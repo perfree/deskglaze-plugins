@@ -63,6 +63,6 @@ console.log(`✓ ${n} 个插件全部通过`);
 const ref = process.argv[2];
 if (ref) {
   if (!NAME.test(ref)) throw new Error('提交号格式不对');
-  fs.writeFileSync(path.join(root, 'index.txt'), ['# 自动生成，不要手改', `ref=${ref}`, '', ...out].join('\n'));
+  fs.writeFileSync(path.join(root, 'index.txt'), ['# 自动生成，不要手改', `ref=${ref}`, `time=${Math.floor(Date.now() / 1000)}`, '', ...out].join('\n'));
   console.log('已写出 index.txt');
 }
