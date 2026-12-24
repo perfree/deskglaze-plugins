@@ -1,0 +1,29 @@
+# 自动生成，不要手改
+ref=a3a09c422f97fed5369693fe9cdce0600a3d0d11
+
+[hitokoto]
+name=一言
+desc=随机一句话，来自 hitokoto.cn（联网）
+author=perfree
+run=1
+file=plugin.ini|1f43be8d6255f212c5f71aaf05d176618078adb6d7eee29610f01e00f5c61cde|499
+
+[memory]
+name=内存用量
+desc=已用内存和总内存，单位 GB
+author=perfree
+file=plugin.ini|4faed9e7baa6ad13fee334639dae41431991292d231de81ca7807d308073171d|370
+
+[uptime]
+name=开机时长
+desc=这次开机已经运行了多久
+author=perfree
+file=plugin.ini|e3fbbaf602e5d15aeeca884b6f3a08ed7baa8d2ef1ee63ee3b0180f7b2f2f706|187
+
+[year-progress]
+name=今年进度
+desc=今年已经过去了百分之多少
+author=perfree
+run=1
+file=plugin.ini|62bdb95bc407e139463728bdb43f9acff4846a2577fc2c1205351a4e8982a594|286
+file=year.ps1|950ac1acd67818c2273b8c4035de6a82fda6ed5694cee19874565b1c1ed9d1f9|137
