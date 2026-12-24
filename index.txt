@@ -1,120 +1,167 @@
 # 自动生成，不要手改
-ref=1d294de044efb5b070a2224be77afcb52e975c12
-time=1798111513
+ref=b561991501b8e94245e041eafd4f692999303324
+time=1798112322
+
+[calendar]
+name=农历日历
+desc=农历、节日与月历，不联网
+author=perfree
+tag=时间
+run=1
+icon=icon.png|d0e71c91fc2a0319c122ed1c46d2ce00f10b0044a562aa6fe7c031e588bd0d5c|3860
+preview=preview.jpg|99df46a98fb13377c060481adae1f505a99e3fbd41904030155b3dda15ded8d5|25477
+file=calendar.ps1|2d0237f6a7154c183d946f23e371f0cbdb4ad6a0b0ad937e2be25327fec042f8|2865
+file=plugin.ini|c0879af3eddc8fff79c1ade9c66f4ab03120f1df75602bbe192e81fedd33d356|233
 
 [disk]
 name=磁盘空间
 desc=剩余空间，点开看各分区
 author=perfree
+tag=系统
 run=1
 icon=icon.png|500d4a9649909b940f2cb39a96ddd0da3e6641018ee2e9adb93228a423ee7d89|4086
 preview=preview.jpg|300c87eefe2d6df8010c26f0c66d97ecdfe4f1e05b111935f24d11cc56be80b7|15697
 file=disk.ps1|cbe65269cacf597650818d3ec349440e1c5a29c38a591078c3c560453d781865|517
-file=plugin.ini|e048a29389874301eee092c1bada85da5f86dcc8972f26ed07ef519d4bfb0d33|442
+file=plugin.ini|4d66216eae367d76d8c9a9f54c3844e130273472ee86e750fcb766d86833bfbf|453
 
 [dock-clock]
 name=时钟
 desc=大字时间与日期
 author=perfree
+tag=时间
 icon=icon.png|8c34ce0f4e6bde6d6e6befda67115145916e4c1588470c4883c86c88dc0b8c60|4344
-preview=preview.jpg|8cb1f879727d1af90d5d6956a90ea56b5afc231e7264b570af5660bbd6c58a28|25744
-file=plugin.ini|03b86ecc971dd6047d042f043285abf6668d20ca835c47a52d0366dc36723eb6|376
+preview=preview.jpg|16e28fcc2369a12e5ec632b45cec54d54a6e67ce377b6112464d40016ab1d2c8|25554
+file=plugin.ini|91b8f08409d83f114076327a1e858f235995c3d4396f90b42e568e2c3ad1eeea|387
 
 [dock-cpu]
 name=占用圆环
 desc=处理器或内存占用
 author=perfree
+tag=系统
 icon=icon.png|bdf46f97b2109c63c076864ed0d5d76a2bc431a6e410cb932c9d6504625f6cbb|5573
 preview=preview.jpg|85976e6a193a8e7eb4acd0ef73782827f3ce2fe21aa6d8fbecef03742edf8259|26145
-file=plugin.ini|2674ebcca34d1f80e60bb234ecff126f0c46de06650b66d993a072e125bf7067|303
+file=plugin.ini|8933ba19b1c905bb84d65db39f451d092ff26bf13771e85ae15349fc95ab04c4|314
 
 [dock-music]
 name=专辑封面
 desc=正在播放的封面，点击控制播放
 author=perfree
+tag=音乐
 icon=icon.png|233a4b18ff5b5f6fb19d33a6f8a6ee8091a3db681f69c0ced54a70495fa5fb05|5652
 preview=preview.jpg|700e4e2828d8b335567a3cef9c230010619ecdd387037428016067ade60ee8db|23903
-file=plugin.ini|0bfccadd9d171cbdf2908c3cba18a2020135622344ab06823cb24303a3eedb6a|195
+file=plugin.ini|eaa1b43b11afddf61c56245ab95052830590c9c8f1d7c8519fb5bb44ea8b42e5|206
 
 [hitokoto]
 name=一言
 desc=随机一句话，来自 hitokoto.cn（联网）
 author=perfree
+tag=生活
 run=1
 icon=icon.png|90eef9ce16156a156325bf2268f7f3a08321accbecc66f38d8c9430c06ef2487|3387
 preview=preview.jpg|a400db537ed4cdb2d7fe03900f7be1c8c1c71d76b89a466c101c75b17bd737bf|24679
-file=plugin.ini|1f43be8d6255f212c5f71aaf05d176618078adb6d7eee29610f01e00f5c61cde|499
+file=plugin.ini|e21be2884e018534e32cc5514a36c7d8696696c01978da7f625a2c351d6f159a|510
 
 [island]
 name=灵动岛
 desc=音乐歌词、倒计时、下载进度、剪贴板、文件暂存
 author=perfree
+tag=系统
 icon=icon.png|9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1|3944
 preview=preview.jpg|a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507|25687
-file=plugin.ini|37058cf62f42643b583017b4961921a869d3fffc54b1ef7bbaf1e6889c111ea2|2400
+file=plugin.ini|652820884a831464bc5f1847981f96ffb2c02842896bb7ea7b77b85e5c9116cb|2411
 
 [links]
 name=快捷入口
 desc=自定义的常用链接
 author=perfree
+tag=效率
 icon=icon.png|389c1b947f09b592e2f466d26f5e28d618bae1ae5613fbbc04989a58b1b108be|4261
 preview=preview.jpg|6aab34fb08374dbef38401f7e59b4f3d3c4d7b5892a93202f5405d5e0c62627d|19050
-file=plugin.ini|820b658619d2092ff2b0af6564b0bc725742a5bd4b4abfa83840b4e5b1e5ebf8|641
+file=plugin.ini|f11f61b870ee2edea2ddf7749978c3cd4cafae49ff7eeeb006c262ee5b61cfef|652
 
 [lyrics]
 name=顶栏歌词
 desc=会把歌名、歌手发给 QQ 音乐和 lrclib.net 查歌词
 author=perfree
+tag=音乐
 icon=icon.png|6b3a98d4c9e3c9d78e7f5b2cb301c2fd6f80b0e4bab8e95dc40f63d49bc47ad6|3792
 preview=preview.jpg|66e4b7cdb490ea6a3340f05eefbfc4f44251d50baa4b8b4fccb7643629f33efa|22404
-file=plugin.ini|66aa003b623203f91eb0d6772cd96cea586477218646517e584ab2af00fadec0|450
+file=plugin.ini|38c1cac8116823d976cdbe417728e3d68963852a321d21c6dc98b24fb771c6a7|461
 
 [memory]
 name=内存用量
 desc=已用内存和总内存，单位 GB
 author=perfree
+tag=系统
 icon=icon.png|7673f2e2164d75ecd6541bf017ee5ea6ab7e2004801d6b16f480767bfef8b751|3576
 preview=preview.jpg|8d3ceacc44ad03c0ede1bdd2819413c09cf14c6fbabbf46186869436c2608fb1|17526
-file=plugin.ini|4faed9e7baa6ad13fee334639dae41431991292d231de81ca7807d308073171d|370
+file=plugin.ini|19b81fcc0fa603cf25e07fb31c6e268097e955582806c5bd4deb0f39592f0f51|381
 
 [music]
 name=正在播放
 desc=歌名、歌手与跳动动画
 author=perfree
+tag=音乐
 icon=icon.png|012c3f25ca85671aea2ec9ddc75fd26304fe82a84ceaeee48e594b88f1f3f428|4560
 preview=preview.jpg|4a0386b572c51441a830836a43c9c36fa3500e83fccb796f5e71cfd3abe0d876|20903
-file=plugin.ini|e78d6d0f8a0059e0891bc19654cbef9357a9853fe70ee610f6dd2015a93a74a8|464
+file=plugin.ini|8695efc58f77a16cf127592178dbc0efb955ae21c28820d1a0b9fbcc2a10cae6|475
 
 [netspeed]
 name=网速
 desc=当前网卡的下载 / 上传速度
 author=perfree
+tag=系统
 icon=icon.png|984b5225eb4e5ca6333900aea25095d0dbf56ca9a09a9ae046600d43ccd7153c|4496
 preview=preview.jpg|cef861ef293e0224b9d1d56dce96d6db37c646105506771892cde3de1961934d|17492
-file=plugin.ini|1e7ba36cd79066f151bebcd9d29260871922b38b70ebdf2d62f1a778ae8d0680|333
+file=plugin.ini|577d25c9b83c0611828a61e52eac2f098e121ba1ebd0ee2a0c22617e35afd6e0|344
 
 [sysmon]
 name=系统监视
 desc=处理器与内存占用，点击看详情
 author=perfree
+tag=系统
 icon=icon.png|767dbb7457b498b4a7987fc3d2046cf541570b9dc072bfd20a5ea8fc692822fa|4112
 preview=preview.jpg|a13f5c339f5e8fc46166dcc89f8ddd231acfbe440241d4c11f292722d5ecd67c|13877
-file=plugin.ini|e12dae89c97886168c23602ab054e6692f964ee1b410acf71fc731c59ad16b4a|571
+file=plugin.ini|6987f20b258c7b589608e70f9e8d8695e0cf92180dce813fe777a965366a7c8a|582
+
+[todo]
+name=待办清单
+desc=点开就能记，内容只存在本机
+author=perfree
+tag=效率
+run=1
+icon=icon.png|62354c61bb6a685d684014ed4aaaa0b5da207c8461e28c4b2aaeadf838b6b6c3|4555
+preview=preview.jpg|999e2dc7f404286bb31cd65c6f2977735714523ae60c1fbc7024daa5d6d86582|26501
+file=plugin.ini|e14f873f2cc70da1c178cac8532ea5327271aba91c04fe317e50b181cbb4801d|221
+file=todo.ps1|e05985b6448782f507f25fa2111238d95c6046b09bd6db10c4785dae4bee785a|1550
 
 [uptime]
 name=开机时长
 desc=这次开机已经运行了多久
 author=perfree
+tag=系统
 icon=icon.png|3cb779364caddc65e6fe5a875c744b0dfdf5f197caf5a9dd42686cb23db6cbb5|4762
 preview=preview.jpg|501cab769ffc6cfcba5672895faa4162445d4219c4b3c21cd53a1cb0bd9810f5|16782
-file=plugin.ini|e3fbbaf602e5d15aeeca884b6f3a08ed7baa8d2ef1ee63ee3b0180f7b2f2f706|187
+file=plugin.ini|9bb24676060a3608a6dad7a897b30b78fb1d40f0ae8f2a20d80b05541edaed01|198
+
+[weather]
+name=天气
+desc=实时天气与六天预报，数据来自 open-meteo.com
+author=perfree
+tag=生活
+run=1
+icon=icon.png|6406814fa0339ad298468cea30b65146912cc7aa0a66fc086a8b9dd298d945e4|4020
+preview=preview.jpg|d0c9ed9118d0d88f682c3c2b32c95d6e77a949a407971167e4d10d4da8fda9e7|28911
+file=plugin.ini|8d27a1a5cf5d898ded83e6f11079f3bc2fe952f82d7ff1ed0e43fdce118a0ac5|452
+file=weather.ps1|14ee0e401e5b056281392258edfbb88962e4b1772828d8c4ddc3c60a618c0ca5|3476
 
 [year-progress]
 name=今年进度
 desc=今年已经过去了百分之多少
 author=perfree
+tag=时间
 run=1
-icon=icon.png|45b3036e221c2856a401299dcdebff81d0ca785b4d91d38b16ba06884ba87c1c|3922
-preview=preview.jpg|be2f2237b9ed0dbbb1affe7c9dd0556f633bac0575798a9f354370cc9be4e926|17281
-file=plugin.ini|62bdb95bc407e139463728bdb43f9acff4846a2577fc2c1205351a4e8982a594|286
+icon=icon.png|c4a8e8ee5f433ab0e7656a217469c4f642b6e9f947f6377670fb8f5ea6098ef7|3715
+preview=preview.jpg|b875ea68cc26f50782a2e3b764d3fbfc02d811b6b812752b569a7d5d4e212d14|17298
+file=plugin.ini|47f8cd43464ad88094ff1911fb9ca4e44fc38d69a3ae3be949723124959d2ba1|297
 file=year.ps1|950ac1acd67818c2273b8c4035de6a82fda6ed5694cee19874565b1c1ed9d1f9|137
