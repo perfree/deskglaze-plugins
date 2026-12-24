@@ -7,8 +7,18 @@ import { createHash } from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'plugins');
 const NAME = /^(?!\.)[A-Za-z0-9_.-]{1,64}(?<!\.)$/, ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
-const EXT = ['.ini', '.ps1', '.py', '.js', '.lua', '.txt', '.json', '.md', '.svg', '.png', '.ico'];
+const EXT = ['.jpg', '.ini', '.ps1', '.py', '.js', '.lua', '.txt', '.json', '.md', '.svg', '.png', '.ico'];
 const MAX_FILE = 256 * 1024, MAX_FILES = 20;
+
+// 商店图片：图标正方形，预览图 2:1
+const PICS = { 'icon.png': ['icon', 64 * 1024, (w, h) => w === h && w >= 128 && w <= 512, '正方形，边长 128–512'], 'preview.png': ['preview', 400 * 1024, (w, h) => w === h * 2 && w >= 480 && w <= 1440, '宽高比 2:1，宽 480–1440'] };
+PICS['preview.jpg'] = PICS['preview.png'];
+// 从文件头读宽高，同时确认内容确实是图片
+function dims(b) {
+  if (b.length > 24 && b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return ['.png', b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b[0] === 0xFF && b[1] === 0xD8) for (let i = 2; i + 9 < b.length && b[i] === 0xFF;) { const m = b[i + 1]; if (m >= 0xC0 && m <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(m)) return ['.jpg', b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); }
+  return null;
+}
 
 const errs = [], out = [];
 for (const id of fs.readdirSync(dir).sort()) {
@@ -19,15 +29,22 @@ for (const id of fs.readdirSync(dir).sort()) {
   if (!names.includes('plugin.ini')) { bad('缺少 plugin.ini'); continue; }
   if (names.length > MAX_FILES) bad(`最多 ${MAX_FILES} 个文件`);
 
-  const files = [];
+  const files = [], pics = [];
+  if (names.includes('preview.png') && names.includes('preview.jpg')) bad('preview.png 和 preview.jpg 只留一个');
   for (const f of names) {
     const p = path.join(d, f), st = fs.lstatSync(p);
     if (!st.isFile()) { bad(`${f}：只能是普通文件，不支持子文件夹和链接`); continue; }
     if (!NAME.test(f)) bad(`${f}：文件名只能用字母、数字、-、_ 和 .`);
     if (!EXT.includes(path.extname(f).toLowerCase())) bad(`${f}：不支持这种文件，可用 ${EXT.join(' ')}`);
-    if (st.size > MAX_FILE) bad(`${f}：超过 256 KB`);
-    const b = fs.readFileSync(p);
-    files.push(`file=${f}|${createHash('sha256').update(b).digest('hex')}|${b.length}`);
+    if (st.size > MAX_FILE && !PICS[f]) bad(`${f}：超过 256 KB`);
+    const b = fs.readFileSync(p), line = `${f}|${createHash('sha256').update(b).digest('hex')}|${b.length}`;
+    const pic = PICS[f];
+    if (!pic) { files.push('file=' + line); continue; }
+    const [kind, max, fit, want] = pic, d2 = dims(b);
+    if (!d2 || d2[0] !== path.extname(f)) bad(`${f}：不是有效的 ${path.extname(f).slice(1)} 图片`);
+    else if (!fit(d2[1], d2[2])) bad(`${f}：尺寸应为${want}，现在是 ${d2[1]}×${d2[2]}`);
+    if (b.length > max) bad(`${f}：超过 ${max / 1024} KB`);
+    pics.push(`${kind}=${line}`);
   }
 
   const raw = fs.readFileSync(path.join(d, 'plugin.ini'));
@@ -38,7 +55,7 @@ for (const id of fs.readdirSync(dir).sort()) {
   if ([...get('name')].length > 24) bad('name 最多 24 个字');
   if ([...get('desc')].length > 40) bad('desc 最多 40 个字');
   if (!['text', 'run', 'icon', 'cover', 'value'].some(get)) bad('plugin.ini 至少要有 text、run、icon、cover、value 中的一项');
-  out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, `author=${get('author')}`, ...(get('run') ? ['run=1'] : []), ...files, '');
+  out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, `author=${get('author')}`, ...(get('run') ? ['run=1'] : []), ...pics, ...files, '');
 }
 if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }
 const n = out.filter(l => l.startsWith('[')).length;
