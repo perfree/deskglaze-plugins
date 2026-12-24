@@ -5,7 +5,7 @@
 ## 提交插件
 
 1. Fork 本仓库，新建文件夹 `plugins/你的插件名/`（小写字母、数字、连字符）
-2. 在里面放 `plugin.ini`，需要时再放脚本。写法见[插件编写说明](docs/writing.md)
+2. 在里面放 `plugin.ini`，需要时再放脚本。可以只显示一行信息，也可以做带卡片、图表、按钮、输入框的[自定义面板](docs/writing.md#自定义面板)。写法见[插件编写说明](docs/writing.md)
 3. 建议加上图片，商店里更好看（没有时显示名称的第一个字）：
    - `icon.png`：图标，正方形，边长 128–512，不超过 64 KB
    - `preview.jpg` 或 `preview.png`：预览图，宽高比 2:1（推荐 720×360），不超过 400 KB
@@ -20,6 +20,7 @@
 name=开机时长
 desc=这次开机已经运行了多久
 author=你的名字
+tag=系统
 icon=E823
 text={uptime}
 every=60
@@ -27,7 +28,7 @@ every=60
 
 ## 要求
 
-- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，以及 `text`、`run`、`icon`、`cover`、`value` 中至少一项
+- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，`tag` 写分类（系统、音乐、时间、效率、生活、其他），以及 `text`、`run`、`icon`、`cover`、`value` 中至少一项
 - 每个插件最多 20 个文件，单个不超过 256 KB，不能有子文件夹
 - 图片要真实反映插件的样子，且你有权使用
 - 只收源码：不收 exe、dll、压缩包，也不收混淆过的脚本

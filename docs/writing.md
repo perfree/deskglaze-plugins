@@ -6,7 +6,7 @@
 
 想分享给大家，按[提交说明](../README.md#提交插件)提 PR，合并后就会出现在「设置 → 插件 → 在线安装」里（需要多写一行 `author=`）。
 
-## 两种写法
+## 三种写法
 
 **只用内置变量**：不启动任何进程，开销最小，优先用这种。
 
@@ -28,12 +28,15 @@ timeout=20
 memory=160
 ```
 
-输出的第一行显示在顶栏，单独一行 `---` 之后的每行是一个菜单项。
+输出的第一行显示在顶栏，单独一行 `---` 之后的每行是一个菜单项。脚本可以用 PowerShell、Python、JavaScript、Lua 等任何能在命令行运行的语言，除了 PowerShell，其他的需要用户自己装好运行环境。
+
+**自定义面板**：点击时打开自己的面板，放卡片、图表、列表、按钮、输入框。加一行 `panel=custom`，内容写在 `ui=` 里或由脚本输出，见[自定义面板](#自定义面板)。
 
 ## plugin.ini
 
 | 键 | 含义 | 默认 |
 | --- | --- | --- |
+| `author` / `tag` | 作者 / 商店分类：`系统` `音乐` `时间` `效率` `生活` `其他` | |
 | `name` / `desc` | 名称 / 设置页里的说明 | 文件夹名 |
 | `place` | `bar` 顶栏、`dock` Dock 小组件、`island` 灵动岛 | `bar` |
 | `icon` | Segoe Fluent Icons 图标的十六进制编码，如 `E9D9` | 无 |
@@ -49,7 +52,9 @@ memory=160
 | `opt_city` | 天气的城市。选了天气并填写后才联网（Open-Meteo） | |
 | `opt_blend` | 灵动岛收起时：`0` 顶栏有底色时融入、`1` 始终黑色、`2` 始终融入 | 0 |
 | `run` | 要运行的命令，`{dir}` 是插件文件夹 | |
-| `panel=monitor` | 点击时打开内置的资源监视面板，右键仍是菜单 | |
+| `panel` | 点击时打开的面板，右键仍是菜单：`custom` 自定义面板、`monitor` 内置的资源监视 | |
+| `width` | 自定义面板的宽度，220–520 | 320 |
+| `ui` | 自定义面板的一个元素，可写多行 | |
 | `every` | 刷新间隔秒数，`5m` 表示 5 分钟。0 = 只在载入时执行一次；脚本最小 5 | 0 |
 | `timeout` | 脚本超时秒数，1–60 | 10 |
 | `memory` | 脚本内存上限 MB，16–512 | 128 |
@@ -99,6 +104,77 @@ set=color | 颜色     | color
 - `open=:prev` / `:playpause` / `:next`：控制音乐
 - `refresh`：点击后立即重新运行插件
 - 单独一行 `---`：分隔线
+
+## 自定义面板
+
+不写脚本，用内置变量就能做一个（打开时每秒更新）：
+
+```
+name=系统概览
+icon=E9D9
+panel=custom
+ui=title 系统概览 | right={time:HH:mm}
+ui=cell 处理器 | value={cpu}
+ui=cell 内存 | value={mem} color=#30D158
+ui=gap
+ui=row 下载 | icon=E896 right={down}
+ui=row 上传 | icon=E898 right={up}
+ui=button 任务管理器 | open=taskmgr.exe
+```
+
+用脚本时，把元素写在单独一行 `===` 之后：
+
+```
+3 项待办
+===
+title 待办清单
+input 写点什么，按回车添加 | act=add
+gap
+row 买牛奶 | check=0 act=flip:0
+```
+
+### 元素
+
+每行一个：`元素 文字 | 选项=值 选项="带空格的值" 开关`。相邻的元素自动放进同一张卡片，`title` 和 `gap` 会另起一张。最多 200 个，超出屏幕高度时可以滚动。
+
+| 元素 | 显示 | 专用选项 |
+| --- | --- | --- |
+| `title` | 标题，在卡片外面 | `right` |
+| `big` | 大号数字或文字 | `sub` 旁边的小字、`right` |
+| `text` | 一段文字，自动换行 | `size` 字号、`bold` |
+| `row` | 列表的一行 | `right`、`sub` 第二行小字、`check=0/1` 圆形勾选框 |
+| `bar` | 进度条 | `value` 0–100、`right` |
+| `cell` | 格子，相邻的并排 | `right` 中间的粗体、`sub` 底部小字、`value` 显示成圆环、`cols` 每行几个（写在第一个上，最多 8）、`check=1` 高亮 |
+| `chart` | 柱状图 | `data=1,2,3`（最多 60 个）、`labels="一,二,三"`、`right`、`size` 高度、`fit` 按最小到最大缩放（默认从 0 画起） |
+| `button` | 按钮，相邻的并排，每行最多 4 个 | `check=1` 显示成主按钮 |
+| `input` | 输入框，每个面板一个，文字是提示语 | `act` 回车时的动作 |
+| `image` | 图片，文字是文件名（png、jpg、webp、bmp） | `size` 高度 |
+| `line` / `gap` | 分隔线 / 另起一张卡片 | |
+
+通用选项：
+
+- `icon`：Segoe Fluent Icons 编码；或 `w` 加[天气代码](https://open-meteo.com/en/docs)显示天气图标，如 `w61` 小雨、`w0n` 夜间晴
+- `color=#RRGGBB`、`dim`（变淡）
+- `open`、`args`：点击后打开，与菜单项相同，面板随即关闭
+- `act=名称`：点击后带着这个动作重新运行脚本，面板不关闭
+- `refresh`：等同于 `act=refresh`
+
+### 脚本能拿到的环境变量
+
+| 变量 | 内容 |
+| --- | --- |
+| `DESKGLAZE_ACTION` | 点了哪个 `act`；平常刷新时没有 |
+| `DESKGLAZE_TEXT` | 输入框里的文字，最多 200 字 |
+| `DESKGLAZE_DATA` | 本插件存数据的文件夹，更新、卸载插件都不会动它。`image` 先在这里找图片，再找插件文件夹 |
+
+注意：
+
+- 只认一行里**最后一个** `|`。外部来的文字（网页内容、用户输入）放在竖线前面是安全的；要放进 `right="…"` 里，先去掉其中的 `"` 和 `|`
+- 每次点击都会启动一次脚本，尽量在半秒内完成；网络数据可以存进 `DESKGLAZE_DATA` 重复使用
+- 内容超过一分钟没更新时，打开面板会自动重新运行脚本
+- PowerShell 脚本开头加上 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`，文件存成带 BOM 的 UTF-8
+
+完整例子：[天气](../plugins/weather/weather.ps1)、[农历日历](../plugins/calendar/calendar.ps1)、[待办清单](../plugins/todo/todo.ps1)。
 
 ## 资源限制
 
