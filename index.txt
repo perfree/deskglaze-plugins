@@ -1,5 +1,5 @@
 # 自动生成，不要手改
-ref=d73be6fffb97d5b62326f321ea0ccffd34b15cb4
+ref=6c5c40362c7c7d143aedb39ed9a9dfa029ce11f2
 
 [disk]
 name=磁盘空间
@@ -36,9 +36,9 @@ file=plugin.ini|1f43be8d6255f212c5f71aaf05d176618078adb6d7eee29610f01e00f5c61cde
 
 [island]
 name=灵动岛
-desc=音乐、倒计时、下载进度、剪贴板、文件暂存、设备与网络提示
+desc=音乐歌词、倒计时、下载进度、剪贴板、文件暂存
 author=perfree
-file=plugin.ini|33462925733d0741a92b3506fc1c9f004c0fce25ef33704b9d2ea0e7496817b4|2418
+file=plugin.ini|37058cf62f42643b583017b4961921a869d3fffc54b1ef7bbaf1e6889c111ea2|2400
 
 [links]
 name=快捷入口
