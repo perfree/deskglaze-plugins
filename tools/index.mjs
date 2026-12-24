@@ -6,8 +6,6 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'plugins');
-// 主程序自带的插件，不能重名
-const BUNDLED = ['sysmon', 'netspeed', 'disk', 'links', 'music', 'lyrics', 'island', 'dock-clock', 'dock-cpu', 'dock-music'];
 const NAME = /^(?!\.)[A-Za-z0-9_.-]{1,64}(?<!\.)$/, ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const EXT = ['.ini', '.ps1', '.py', '.js', '.lua', '.txt', '.json', '.md', '.svg', '.png', '.ico'];
 const MAX_FILE = 256 * 1024, MAX_FILES = 20;
@@ -17,7 +15,6 @@ for (const id of fs.readdirSync(dir).sort()) {
   const bad = m => errs.push(`plugins/${id}: ${m}`), d = path.join(dir, id);
   if (!fs.lstatSync(d).isDirectory()) { bad('plugins/ 里只能放文件夹'); continue; }
   if (!ID.test(id)) bad('文件夹名只能用小写字母、数字和连字符，2–32 个字符');
-  if (BUNDLED.includes(id)) bad('与主程序自带的插件重名');
   const names = fs.readdirSync(d).sort();
   if (!names.includes('plugin.ini')) { bad('缺少 plugin.ini'); continue; }
   if (names.length > MAX_FILES) bad(`最多 ${MAX_FILES} 个文件`);
@@ -40,7 +37,7 @@ for (const id of fs.readdirSync(dir).sort()) {
   for (const k of ['name', 'desc', 'author']) if (!get(k)) bad(`plugin.ini 缺少 ${k}=`);
   if ([...get('name')].length > 24) bad('name 最多 24 个字');
   if ([...get('desc')].length > 40) bad('desc 最多 40 个字');
-  if (!get('text') && !get('run')) bad('plugin.ini 至少要有 text= 或 run=');
+  if (!['text', 'run', 'icon', 'cover', 'value'].some(get)) bad('plugin.ini 至少要有 text、run、icon、cover、value 中的一项');
   out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, `author=${get('author')}`, ...(get('run') ? ['run=1'] : []), ...files, '');
 }
 if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }

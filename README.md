@@ -1,11 +1,11 @@
 # DeskGlaze 插件仓库
 
-[DeskGlaze 琉璃桌面](https://github.com/perfree/deskglaze) 的在线插件。合并到这里的插件，用户可以在「设置 → 插件 → 在线安装」里直接安装和更新。
+[DeskGlaze 琉璃桌面](https://github.com/perfree/deskglaze) 的全部插件都在这里，主程序本身不带插件。合并到这里的插件，用户可以在「设置 → 插件 → 在线安装」里直接安装和更新。
 
 ## 提交插件
 
 1. Fork 本仓库，新建文件夹 `plugins/你的插件名/`（小写字母、数字、连字符）
-2. 在里面放 `plugin.ini`，需要时再放脚本。写法见[插件编写说明](https://github.com/perfree/deskglaze/blob/main/plugins/README.md)
+2. 在里面放 `plugin.ini`，需要时再放脚本。写法见[插件编写说明](docs/writing.md)
 3. 先放到 `%APPDATA%\DeskGlaze\plugins\` 里试用，确认没问题
 4. 有 Node.js 的话运行 `node tools/index.mjs` 自查，然后提交 PR
 
@@ -24,7 +24,7 @@ every=60
 
 ## 要求
 
-- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，以及 `text` 或 `run`
+- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，以及 `text`、`run`、`icon`、`cover`、`value` 中至少一项
 - 每个插件最多 20 个文件，单个不超过 256 KB，不能有子文件夹
 - 只收源码：不收 exe、dll、压缩包，也不收混淆过的脚本
 - 脚本不能下载并执行其他代码，不能要求管理员权限，不能收集个人信息
