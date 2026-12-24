@@ -1,0 +1,45 @@
+# DeskGlaze 插件仓库
+
+[DeskGlaze 琉璃桌面](https://github.com/perfree/deskglaze) 的在线插件。合并到这里的插件，用户可以在「设置 → 插件 → 在线安装」里直接安装和更新。
+
+## 提交插件
+
+1. Fork 本仓库，新建文件夹 `plugins/你的插件名/`（小写字母、数字、连字符）
+2. 在里面放 `plugin.ini`，需要时再放脚本。写法见[插件编写说明](https://github.com/perfree/deskglaze/blob/main/plugins/README.md)
+3. 先放到 `%APPDATA%\DeskGlaze\plugins\` 里试用，确认没问题
+4. 有 Node.js 的话运行 `node tools/index.mjs` 自查，然后提交 PR
+
+`index.txt` 在合并后自动生成，不要手动修改。
+
+最简单的插件只有几行：
+
+```ini
+name=开机时长
+desc=这次开机已经运行了多久
+author=你的名字
+icon=E823
+text={uptime}
+every=60
+```
+
+## 要求
+
+- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，以及 `text` 或 `run`
+- 每个插件最多 20 个文件，单个不超过 256 KB，不能有子文件夹
+- 只收源码：不收 exe、dll、压缩包，也不收混淆过的脚本
+- 脚本不能下载并执行其他代码，不能要求管理员权限，不能收集个人信息
+- 会联网的，在 `desc` 里写明连接哪个网站
+- 能用内置变量做到的，不要启动脚本，更省资源
+
+## 安全
+
+- 每个 PR 由维护者人工审查后才合并
+- 清单记录了提交号和每个文件的 SHA-256。用户即使从第三方加速源下载，内容不一致也不会安装
+- 插件装好后默认不启用。会运行脚本的插件，安装前会标明
+- 审查不能保证绝对安全：脚本拥有和用户一样的权限，请只启用信任的插件
+
+发现有问题的插件，请提 [issue](https://github.com/perfree/deskglaze-plugins/issues)。
+
+## 许可
+
+提交到本仓库的插件按 [MIT](LICENSE) 许可发布。

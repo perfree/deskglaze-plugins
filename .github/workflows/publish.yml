@@ -1,0 +1,30 @@
+# 插件合并到 main 后，重新生成清单。清单里的文件地址固定到触发它的提交
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "tools/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/index.mjs "$(git rev-parse HEAD)"
+      - name: 提交清单
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.txt
+          git commit -m "chore: 更新插件清单" || exit 0
+          git push
+      - name: 刷新 jsDelivr 缓存
+        run: curl -sf "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/index.txt" || true
