@@ -1,5 +1,31 @@
 # 自动生成，不要手改
-ref=a3a09c422f97fed5369693fe9cdce0600a3d0d11
+ref=d73be6fffb97d5b62326f321ea0ccffd34b15cb4
+
+[disk]
+name=磁盘空间
+desc=剩余空间，点开看各分区
+author=perfree
+run=1
+file=disk.ps1|cbe65269cacf597650818d3ec349440e1c5a29c38a591078c3c560453d781865|517
+file=plugin.ini|e048a29389874301eee092c1bada85da5f86dcc8972f26ed07ef519d4bfb0d33|442
+
+[dock-clock]
+name=时钟
+desc=大字时间与日期
+author=perfree
+file=plugin.ini|03b86ecc971dd6047d042f043285abf6668d20ca835c47a52d0366dc36723eb6|376
+
+[dock-cpu]
+name=占用圆环
+desc=处理器或内存占用
+author=perfree
+file=plugin.ini|2674ebcca34d1f80e60bb234ecff126f0c46de06650b66d993a072e125bf7067|303
+
+[dock-music]
+name=专辑封面
+desc=正在播放的封面，点击控制播放
+author=perfree
+file=plugin.ini|0bfccadd9d171cbdf2908c3cba18a2020135622344ab06823cb24303a3eedb6a|195
 
 [hitokoto]
 name=一言
@@ -8,11 +34,47 @@ author=perfree
 run=1
 file=plugin.ini|1f43be8d6255f212c5f71aaf05d176618078adb6d7eee29610f01e00f5c61cde|499
 
+[island]
+name=灵动岛
+desc=音乐、倒计时、下载进度、剪贴板、文件暂存、设备与网络提示
+author=perfree
+file=plugin.ini|33462925733d0741a92b3506fc1c9f004c0fce25ef33704b9d2ea0e7496817b4|2418
+
+[links]
+name=快捷入口
+desc=自定义的常用链接
+author=perfree
+file=plugin.ini|820b658619d2092ff2b0af6564b0bc725742a5bd4b4abfa83840b4e5b1e5ebf8|641
+
+[lyrics]
+name=顶栏歌词
+desc=会把歌名、歌手发给 QQ 音乐和 lrclib.net 查歌词
+author=perfree
+file=plugin.ini|66aa003b623203f91eb0d6772cd96cea586477218646517e584ab2af00fadec0|450
+
 [memory]
 name=内存用量
 desc=已用内存和总内存，单位 GB
 author=perfree
 file=plugin.ini|4faed9e7baa6ad13fee334639dae41431991292d231de81ca7807d308073171d|370
+
+[music]
+name=正在播放
+desc=歌名、歌手与跳动动画
+author=perfree
+file=plugin.ini|e78d6d0f8a0059e0891bc19654cbef9357a9853fe70ee610f6dd2015a93a74a8|464
+
+[netspeed]
+name=网速
+desc=当前网卡的下载 / 上传速度
+author=perfree
+file=plugin.ini|1e7ba36cd79066f151bebcd9d29260871922b38b70ebdf2d62f1a778ae8d0680|333
+
+[sysmon]
+name=系统监视
+desc=处理器与内存占用，点击看详情
+author=perfree
+file=plugin.ini|e12dae89c97886168c23602ab054e6692f964ee1b410acf71fc731c59ad16b4a|571
 
 [uptime]
 name=开机时长
