@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=953af016133393071a507268e9235c6232d63c61
-time=1798192320
+ref=88c160c4d494fd647ccc2ba1899179e55ac74a9e
+time=1798214597
 top=island
 
 [ai-usage]
@@ -176,6 +176,58 @@ icon=icon.png|9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1|3
 preview=preview.jpg|a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507|25687
 file=plugin.ini|53a3f014688108ea1587fb31f2f27189c1a47f62d7319405c79625dfebd3c5a0|4153
 
+[js-clock]
+name=番茄时钟
+desc=代替顶栏的时钟，专注时显示剩余时间；控制中心里拖动选时长
+name.en=Focus clock
+desc.en=Replaces the top bar clock and counts down while you focus
+author=perfree
+tag=效率
+version=1.0.0
+api=4
+icon=icon.png|3638e08e79bd99686ab3dd265f4c066058e0aea017d142d0f1f5cb2b6265cf9b|13220
+file=main.js|d38f9fbd4415d9123886daf44f78c3d7f6f8fbbfc282fd3b43558450e0e0ae81|956
+file=plugin.ini|ec9b2704206779acfdea0fee0c10d9dc42b73b4a80c33f4db5f56e004b2f32fb|491
+
+[js-demo]
+name=JS 计时示例
+desc=倒计时、备注和每天的次数，用来看 JS 插件怎么写
+name.en=JS timer demo
+desc.en=A countdown with notes and a daily count, showing how JS plugins work
+author=perfree
+tag=效率
+version=1.0.0
+api=4
+icon=icon.png|f897acb8c60733df9670b99c3e894240ad6d57742ff79ff17b71b2ee02ef3878|11776
+file=main.js|d129b22235361739523f0d903f8ab05003b01e4b22b01894f09d7e79794a60e3|2359
+file=plugin.ini|009e1a8b52c93597e0d07e561e43aa7676491a1e80480c5653590ec54b74681c|472
+
+[js-search]
+name=算式计算
+desc=在应用面板的搜索框里输入算式，回车复制结果
+name.en=Search calculator
+desc.en=Type a sum in the app search box and press Enter to copy the result
+author=perfree
+tag=效率
+version=1.0.0
+api=4
+icon=icon.png|bdd29358ef7c65c5b0cbdedc2dded83fb8c7c17d2670f9253ed9c51ba7c6740e|11436
+file=main.js|70be9fb259570d697c7bb023e578e90bd9d19ea56368388b045e455c37cfd07b|1702
+file=plugin.ini|a27b17ea91351df0dce2754c57338670ffd9e27e2f1831f525ec60858921cbfc|349
+
+[js-widgets]
+name=JS 控件示例
+desc=专注时钟的样子，把面板的开关、滑块、分段、分栏和画布都用了一遍
+name.en=JS widgets demo
+desc.en=A focus dial that uses switches, sliders, segments, columns and the canvas
+author=perfree
+tag=效率
+version=1.0.0
+api=4
+icon=icon.png|c739f8c36923874a4ff8482e619e5eae8d746357f72f7981bb60ac92aa01ffee|8823
+file=main.js|bcabfe553b3400bc4ea156089e298a8f75e2f96f5b9d2675d73e81fff3ff964c|2512
+file=plugin.ini|edf4d0846c260238db96adbce8df30d3496617ff67d418486daf7ddae019ff1b|383
+
 [ledger]
 name=记账本
 desc=输入「午饭 25」就记一笔，看每月收支，只存本机
@@ -293,6 +345,18 @@ tag=系统
 icon=icon.png|767dbb7457b498b4a7987fc3d2046cf541570b9dc072bfd20a5ea8fc692822fa|4112
 preview=preview.jpg|a13f5c339f5e8fc46166dcc89f8ddd231acfbe440241d4c11f292722d5ecd67c|13877
 file=plugin.ini|9cd9e21be4195311bffa38d69fe176000b161ce6f7649dedc11a79d6be51ffd1|945
+
+[theme-paper]
+name=纸张主题
+desc=米色底、深褐字，圆角悬浮的顶栏
+name.en=Paper theme
+desc.en=Warm paper colors with a floating rounded top bar
+author=perfree
+tag=其他
+version=1.0.0
+api=4
+icon=icon.png|17a89c9d5f5c49fcb123ed2317c0c3433a3d2f009ff0d784ff1c99e197d134d8|6379
+file=plugin.ini|57be93ee2cb6e0184e34ae53a5d2cf5e452e5a4b95c950a6e2e5274693deb23c|741
 
 [todo]
 name=待办清单
