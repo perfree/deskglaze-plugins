@@ -62,14 +62,21 @@ for (const id of fs.readdirSync(dir).sort()) {
   if ([...get('desc.en')].length > 80) bad('desc.en 最多 80 个字符');
   if (get('tag') && !TAGS.includes(get('tag'))) bad(`tag 只能是 ${TAGS.join('、')} 中的一个`);
   if (!['text', 'run', 'icon', 'cover', 'value', 'ui'].some(get)) bad('plugin.ini 至少要有 text、run、icon、cover、value 中的一项');
+  // 岛的外观和内置功能只听官方的灵动岛，别的插件写了没有用
+  const own = ini.split(/\r?\n/).find(l => /^(flash|opt)_/.test(l));
+  if (own && id !== 'island') bad(`${own.split('=')[0]} 只有灵动岛插件能用`);
   out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${get('tag') || '其他'}`, ...(get('run') ? ['run=1'] : []), ...pics, ...files, '');
 }
+// 商店最上面推荐的插件，由维护者写在 top.txt 里；插件自己不能指定
+const topFile = path.join(root, 'top.txt');
+const top = fs.existsSync(topFile) ? fs.readFileSync(topFile, 'utf8').split(/\r?\n/).map(l => l.trim()).find(l => l && !l.startsWith('#')) ?? '' : '';
+if (top && !out.includes(`[${top}]`)) errs.push(`top.txt: 没有叫 ${top} 的插件`);
 if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }
 const n = out.filter(l => l.startsWith('[')).length;
 console.log(`✓ ${n} 个插件全部通过`);
 const ref = process.argv[2];
 if (ref) {
   if (!NAME.test(ref)) throw new Error('提交号格式不对');
-  fs.writeFileSync(path.join(root, 'index.txt'), ['# 自动生成，不要手改', `ref=${ref}`, `time=${Math.floor(Date.now() / 1000)}`, '', ...out].join('\n'));
+  fs.writeFileSync(path.join(root, 'index.txt'), ['# 自动生成，不要手改', `ref=${ref}`, `time=${Math.floor(Date.now() / 1000)}`, ...(top ? [`top=${top}`] : []), '', ...out].join('\n'));
   console.log('已写出 index.txt');
 }
