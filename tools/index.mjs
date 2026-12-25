@@ -23,6 +23,9 @@ function dims(b) {
 // 商店里的分类
 const TAGS = ['系统', '音乐', '时间', '效率', '生活', '其他'];
 
+// JS 插件能声明的权限
+const PERMS = ['net', 'run', 'window', 'media'];
+
 const errs = [], out = [];
 for (const id of fs.readdirSync(dir).sort()) {
   const bad = m => errs.push(`plugins/${id}: ${m}`), d = path.join(dir, id);
@@ -61,11 +64,19 @@ for (const id of fs.readdirSync(dir).sort()) {
   if ([...get('name.en')].length > 24) bad('name.en 最多 24 个字符');
   if ([...get('desc.en')].length > 80) bad('desc.en 最多 80 个字符');
   if (get('tag') && !TAGS.includes(get('tag'))) bad(`tag 只能是 ${TAGS.join('、')} 中的一个`);
-  if (!['text', 'run', 'icon', 'cover', 'value', 'ui'].some(get)) bad('plugin.ini 至少要有 text、run、icon、cover、value 中的一项');
+  if (!['text', 'run', 'js', 'icon', 'cover', 'value', 'ui'].some(get)) bad('plugin.ini 至少要有 text、run、js、icon、cover、value 中的一项');
+  if (get('js') && (!get('js').endsWith('.js') || !names.includes(get('js')))) bad(`js=${get('js')}：插件文件夹里没有这个 .js 文件`);
+  const api = get('api');
+  if (api && !/^[1-9]\d{0,3}$/.test(api)) bad('api 要写整数，如 api=4');
+  const fresh = ini.split(/\r?\n/).find(l => /^(js|replaces|control|search|look_\w+)=/.test(l));
+  if (fresh && Number(api || 0) < 4) bad(`用了 ${fresh.split('=')[0]}=，要写 api=4`);
+  if (get('version') && !/^\d+(\.\d+){0,3}$/.test(get('version'))) bad('version 要写成 1.0.0 这样');
+  const perms = get('permissions').split(',').map(p => p.trim()).filter(Boolean), odd = perms.find(p => !PERMS.includes(p));
+  if (odd) bad(`permissions 里没有 ${odd}，可用 ${PERMS.join('、')}`);
   // 岛的外观和内置功能只听官方的灵动岛，别的插件写了没有用
   const own = ini.split(/\r?\n/).find(l => /^(flash|opt)_/.test(l));
   if (own && id !== 'island') bad(`${own.split('=')[0]} 只有灵动岛插件能用`);
-  out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${get('tag') || '其他'}`, ...(get('run') ? ['run=1'] : []), ...pics, ...files, '');
+  out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${get('tag') || '其他'}`, ...(get('run') && !get('js') ? ['run=1'] : []), ...['version', 'api'].filter(get).map(k => `${k}=${get(k)}`), ...(perms.length ? [`permissions=${perms.join(',')}`] : []), ...pics, ...files, '');
 }
 // 商店最上面推荐的插件，由维护者写在 top.txt 里；插件自己不能指定
 const topFile = path.join(root, 'top.txt');
