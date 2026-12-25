@@ -1,6 +1,7 @@
 # 自动生成，不要手改
-ref=81d7099d7193f6213bfc41ff119e755b34f0231d
-time=1798182777
+ref=953af016133393071a507268e9235c6232d63c61
+time=1798192320
+top=island
 
 [ai-usage]
 name=AI 用量
@@ -242,6 +243,19 @@ tag=系统
 icon=icon.png|984b5225eb4e5ca6333900aea25095d0dbf56ca9a09a9ae046600d43ccd7153c|4496
 preview=preview.jpg|cef861ef293e0224b9d1d56dce96d6db37c646105506771892cde3de1961934d|17492
 file=plugin.ini|09a2bd6519badb6ab24bb99e4d95fa3579dd8e0277262eee2d845b0a0edd802f|640
+
+[pomodoro]
+name=番茄钟
+desc=专注与休息轮换计时，到点提醒，记录每天完成几个
+name.en=Pomodoro
+desc.en=Focus and break timer with reminders and a daily count
+author=perfree
+tag=效率
+run=1
+icon=icon.png|49c7e232660f001306e212c4996617cc00d14fe76cc02a7e18dd1b69ce689e97|4619
+preview=preview.jpg|8f2b0161fd0a9830a95f54b87e24fd3b72542e649cc7bf74712105fc199debb0|26986
+file=plugin.ini|e75ddde942a7c28902223e50b2e603e4cef798791350084b62f90d246d152a62|1083
+file=pomodoro.ps1|c23469f85d6cc99465c3e31a79bf42371cf7b41cd3f14b1743f0107cc4fc33b0|8856
 
 [ports]
 name=本地端口
