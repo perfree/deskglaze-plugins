@@ -1,6 +1,32 @@
 # 自动生成，不要手改
-ref=5ccb186902997490a757a3cb50881ead2691d450
-time=1798171790
+ref=81d7099d7193f6213bfc41ff119e755b34f0231d
+time=1798182777
+
+[ai-usage]
+name=AI 用量
+desc=统计本机 Claude Code 的 token 用量，不联网
+name.en=AI usage
+desc.en=Token usage of Claude Code on this PC, works offline
+author=perfree
+tag=效率
+run=1
+icon=icon.png|322ec922313639faf7acc2bfb585d2b1e82f8bb06baa4ca93e294dcaf5cb2a8e|4105
+preview=preview.jpg|a17e0756033f14b7c043c19239ea1214f914942967cc9e56222583e7672d6361|28285
+file=plugin.ini|fa87692a7f060f1f00288f6b7070391d188d9868fbf1f0c176f79ff53b01c7f3|751
+file=usage.ps1|b4f1643becc1fca9eb192086d056395b8054b421959a26d60348f7ee7efbc69a|16134
+
+[ask-ai]
+name=AI 快问
+desc=问本机的 Ollama，默认只连这台电脑
+name.en=Ask AI
+desc.en=Ask your local Ollama. Connects only to this PC by default
+author=perfree
+tag=效率
+run=1
+icon=icon.png|81ac5d947e313be893b8c634ce3f0d010f132bb6e173a98d4458597750301c7d|4177
+preview=preview.jpg|f9436e71189796742c038c07ba32c56af6e74f9d71e56a26fbb5694cdc9c8dd1|40217
+file=ask.ps1|38046ad6a0279e34cceb82baa37aedd36130d8f07053e67c6033ae0cecc7da50|17613
+file=plugin.ini|8375c1c23f2b3fff1f7ff029c229024dd0941f94e3f23e14f81f8aa0b54cb13e|1013
 
 [calendar]
 name=农历日历
@@ -14,6 +40,32 @@ icon=icon.png|d0e71c91fc2a0319c122ed1c46d2ce00f10b0044a562aa6fe7c031e588bd0d5c|3
 preview=preview.jpg|99df46a98fb13377c060481adae1f505a99e3fbd41904030155b3dda15ded8d5|25477
 file=calendar.ps1|9ea510fa32e30166abe61950c9b60330a460b1ced27f2dc8f111c0aef71a1024|3241
 file=plugin.ini|1745d2d2a6a4a6106d124bada2e9ae48fecabde9d6204d346a09e35b0735966f|307
+
+[countdown]
+name=倒数日
+desc=生日、纪念日与节日还有几天，支持农历，不联网
+name.en=Countdown
+desc.en=Days until birthdays and holidays, lunar dates supported, works offline
+author=perfree
+tag=时间
+run=1
+icon=icon.png|88696acc2049e4db8588ff094a4444b5e543e592f99f285893db73656c913150|4582
+preview=preview.jpg|6f09054bd4292e9035d88f53f730b25acf84bfc2ce720f91d5ffff9ddb783596|28841
+file=countdown.ps1|d64c5dd994ba5ce855c942aed2eaec07125dc8da2dbecbacbabe42e78455c5a0|12663
+file=plugin.ini|a8fa1349b2e585aae3747ab81f334c8ee3380fabbf18585ab0e00170620f627b|562
+
+[currency]
+name=汇率换算
+desc=输入「100 美元 日元」就能换算，汇率来自 frankfurter.dev
+name.en=Currency converter
+desc.en=Type "100 usd to eur" to convert, daily rates from frankfurter.dev
+author=perfree
+tag=生活
+run=1
+icon=icon.png|cee372e4dbc4d466885f72ddfd73ad337258f9f9ed4be0b666efc4c8ef00c483|5613
+preview=preview.jpg|779caea1ffb8dd48fba19b7ba365452429cffd3d0b28a43854b5c55df6e0335c|25844
+file=currency.ps1|a01956ab70da9243df8d15343515271a771aa23c2151bf27e4bc7cebee5d592a|10780
+file=plugin.ini|6ca7c532ae368b1928032bde837a2d08080533dec90d5d574386132734b822a7|838
 
 [disk]
 name=磁盘空间
@@ -61,6 +113,45 @@ icon=icon.png|233a4b18ff5b5f6fb19d33a6f8a6ee8091a3db681f69c0ced54a70495fa5fb05|5
 preview=preview.jpg|700e4e2828d8b335567a3cef9c230010619ecdd387037428016067ade60ee8db|23903
 file=plugin.ini|10b38bc86c1498bc14dae6cf32f2192d51e6b2aab7fdbc562059a056fb6df3ff|374
 
+[docker]
+name=Docker 容器
+desc=查看容器状态和端口，点一下启动、停止或重启
+name.en=Docker containers
+desc.en=See containers and ports, then start, stop or restart them
+author=perfree
+tag=效率
+run=1
+icon=icon.png|b7ace06c427c339e4b23492f42499260b0033754548ec39bb0660d21179c0528|3309
+preview=preview.jpg|d91104c062c8f190732844440e510555e019615fd7d12b1b10535436596447c1|27764
+file=docker.ps1|7f476598811bb27ea7f5e83749b94f418d83d71cf03c859a435193ed5c44a454|8146
+file=plugin.ini|cccc6048e7857cd1b8d8712810f0a23aa2737dc1c9a881fbc48b74fefa45353c|569
+
+[github]
+name=GitHub 仓库动态
+desc=公开仓库的星标和新版本，来自 api.github.com
+name.en=GitHub repos
+desc.en=Stars, issues and releases of public repos, from api.github.com
+author=perfree
+tag=效率
+run=1
+icon=icon.png|3806742cfc51c9d5ac97f9b882c60a3bbc18cb82338e05fe1272b9a4a4f80226|4227
+preview=preview.jpg|7e5409525e5a6f12cc2fec8e2caf2573639f40150c0420c9266ba3f1842f39a6|27444
+file=github.ps1|b0042dc84a1434448ef1d08238cb720f5e9e66b49b025199c124bd4a7819ed57|8718
+file=plugin.ini|894213d29a56e375d40a283bd84cbd6022a3b1c6db35417ec54d40e7213c06c9|684
+
+[habit]
+name=习惯打卡
+desc=每天点一下打卡，看连续天数和月历，只存本机
+name.en=Habit tracker
+desc.en=Daily check-ins with streaks and a month view, kept only on this PC
+author=perfree
+tag=效率
+run=1
+icon=icon.png|6086d489014135f9c3e2d7dfc720f671350058ee88326f8fa579d3d18ba75b64|5820
+preview=preview.jpg|cf7595ed4cbf9d08b7b011938b3e09432604387dc53ddcdb36fb30744e97756e|27193
+file=habit.ps1|1cee74cf8234550bdb027efdc9871af32519b92d1c12c9bfd139e4f433528da9|8558
+file=plugin.ini|40c5c96d454659189edcc6e76c0b54181f5686cb08c8683e8434b34698640d3f|355
+
 [hitokoto]
 name=一言
 desc=随机一句话，来自 hitokoto.cn（联网）
@@ -83,6 +174,19 @@ tag=系统
 icon=icon.png|9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1|3944
 preview=preview.jpg|a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507|25687
 file=plugin.ini|53a3f014688108ea1587fb31f2f27189c1a47f62d7319405c79625dfebd3c5a0|4153
+
+[ledger]
+name=记账本
+desc=输入「午饭 25」就记一笔，看每月收支，只存本机
+name.en=Ledger
+desc.en=Type "Lunch 25" to log it and see monthly totals, kept only on this PC
+author=perfree
+tag=生活
+run=1
+icon=icon.png|a11daf868c4845ea88508867e31b61bfb96a4c54400a715181e57676bc57a384|3822
+preview=preview.jpg|3b545bdd36cd95f437d7d554a07d18344364d0df71cbb9d5fad8bf88b574d8d7|27378
+file=ledger.ps1|23f7a7572552ab2f223bcc68c16a6a094d463bb005516b119f9698d1612a2dba|13222
+file=plugin.ini|d777b4a5329a2912f3041521e9bbd6d6b8ac9e6a1fce9e8c5759794a6891341b|634
 
 [links]
 name=快捷入口
@@ -139,6 +243,32 @@ icon=icon.png|984b5225eb4e5ca6333900aea25095d0dbf56ca9a09a9ae046600d43ccd7153c|4
 preview=preview.jpg|cef861ef293e0224b9d1d56dce96d6db37c646105506771892cde3de1961934d|17492
 file=plugin.ini|09a2bd6519badb6ab24bb99e4d95fa3579dd8e0277262eee2d845b0a0edd802f|640
 
+[ports]
+name=本地端口
+desc=看看哪些程序在监听端口，点一下在浏览器打开，不联网
+name.en=Local ports
+desc.en=See which apps listen on which ports, click to open. Works offline
+author=perfree
+tag=效率
+run=1
+icon=icon.png|6dee876de92a86328a567bef1306f768ad38005edde689dc160edd021da14a37|4464
+preview=preview.jpg|ebaed101f4f27a021bc7ecc730b67564d5007fe86d9ecf335a5bb70fea4d5891|25592
+file=plugin.ini|122aa9176c3a8cff6eaf48d6fa937c74d478deddf16006c0dc413b20de948143|621
+file=ports.ps1|ed26d1b6adaef995ad8d047669ec3426ac30aeade93534acfbdd4d33efaf7093|3184
+
+[quick-calc]
+name=万能输入框
+desc=算式、单位、时间戳、进制，输入就出结果，不联网
+name.en=Quick calc
+desc.en=Math, units, timestamps and number bases in one box, works offline
+author=perfree
+tag=效率
+run=1
+icon=icon.png|5359128fc9b832b287aaa1d3c179720770be0f14711d7bb8953a75afd951aa31|3844
+preview=preview.jpg|2ef54fa3e7939da35eceab27bd7622eafa417c1b77ebf62256ba144bff1963fc|27906
+file=calc.ps1|f68c61b9b5cafcfb9a496a21c6114ff5390dc2b62186e1cd09c7d4a0cadac1b5|27702
+file=plugin.ini|aa64b4bc0bc1ce8d63b26bc27c1234a056e7caccb1cfe151160105c14e6532f6|451
+
 [sysmon]
 name=系统监视
 desc=处理器与内存占用，点击看详情
@@ -174,6 +304,19 @@ icon=icon.png|3cb779364caddc65e6fe5a875c744b0dfdf5f197caf5a9dd42686cb23db6cbb5|4
 preview=preview.jpg|501cab769ffc6cfcba5672895faa4162445d4219c4b3c21cd53a1cb0bd9810f5|16782
 file=plugin.ini|33a50b6f1f44b0a5de63efa4b23916d87630dffcdf479559d4ab86bb26ae6d35|319
 
+[wallpaper]
+name=每日壁纸
+desc=必应每日图片，喜欢就设为壁纸，图片来自 bing.com
+name.en=Daily wallpaper
+desc.en=Bing's picture of the day, set it as wallpaper if you like, from bing.com
+author=perfree
+tag=生活
+run=1
+icon=icon.png|330099df4e6d5e5f8eaa06e48b2ed3b8f5a4a23dcbef4dfbb9ac8d5af2bfe5cc|4281
+preview=preview.jpg|2ac0e861a1877a14c66f5a771c709e92bba91612083748fa8f91b7c2d1c1dde3|23577
+file=plugin.ini|9a31f811b2083e72f9ef350dc8110fa67f8eba067dd343ca97eda5561a2739ec|672
+file=wallpaper.ps1|355b69450ba00ae902b65401adc43b196313c2b68e6e272fc896745be556e122|9492
+
 [weather]
 name=天气
 desc=实时天气与六天预报，数据来自 open-meteo.com
@@ -186,6 +329,19 @@ icon=icon.png|6406814fa0339ad298468cea30b65146912cc7aa0a66fc086a8b9dd298d945e4|4
 preview=preview.jpg|d0c9ed9118d0d88f682c3c2b32c95d6e77a949a407971167e4d10d4da8fda9e7|28911
 file=plugin.ini|3f5eb1d97a34e7c3dd44258ee95f5256a98da34408138639ec7da08adf5d8c40|624
 file=weather.ps1|322e113e28f3517702b1db63813b09827efe5f9efb368d431419dacd53fe52bb|4739
+
+[world-clock]
+name=世界时钟
+desc=各地的时间与时差，自动换算夏令时，不联网
+name.en=World clock
+desc.en=Times and offsets around the world, handles DST, works offline
+author=perfree
+tag=时间
+run=1
+icon=icon.png|e3e288f505918271e9fea4ca398ee52d050d51b0d001d5622f902417c6053aeb|6765
+preview=preview.jpg|4d75c6eb0a4c151b0b15da143a0128021d64b3e7fccb8c3bf4276502e732eef7|29339
+file=clock.ps1|36fc3b2d7a6eead73653f74c458ca211501eb7aaa9ef2f224fc8e0d319bf66cd|13394
+file=plugin.ini|07957e373629f11599a4feb767bc0371664b7bcb7b7dd1d466150af1434bb285|732
 
 [year-progress]
 name=今年进度
