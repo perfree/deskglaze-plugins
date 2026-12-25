@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=88c160c4d494fd647ccc2ba1899179e55ac74a9e
-time=1798214597
+ref=9adb2473adf6893ef33ef0a7e6a7479356897747
+time=1798214765
 top=island
 
 [ai-usage]
@@ -352,11 +352,11 @@ desc=米色底、深褐字，圆角悬浮的顶栏
 name.en=Paper theme
 desc.en=Warm paper colors with a floating rounded top bar
 author=perfree
-tag=其他
+tag=主题
 version=1.0.0
 api=4
 icon=icon.png|17a89c9d5f5c49fcb123ed2317c0c3433a3d2f009ff0d784ff1c99e197d134d8|6379
-file=plugin.ini|57be93ee2cb6e0184e34ae53a5d2cf5e452e5a4b95c950a6e2e5274693deb23c|741
+file=plugin.ini|b40d56ab39c40d6f6b4fc538d50f1a39921652266eb1284925e6b562ca710c4b|741
 
 [todo]
 name=待办清单
