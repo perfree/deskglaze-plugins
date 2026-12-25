@@ -28,7 +28,7 @@ every=60
 
 ## 要求
 
-- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，`tag` 写分类（系统、音乐、时间、效率、生活、其他），以及 `text`、`run`、`js`、`icon`、`cover`、`value` 中至少一项
+- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，`tag` 写分类（系统、音乐、时间、效率、生活、主题、其他），以及 `text`、`run`、`js`、`icon`、`cover`、`value` 中至少一项
 - 每个插件最多 20 个文件，单个不超过 256 KB，不能有子文件夹
 - 图片要真实反映插件的样子，且你有权使用
 - 只收源码：不收 exe、dll、压缩包，也不收混淆过的脚本

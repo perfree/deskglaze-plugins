@@ -21,7 +21,7 @@ function dims(b) {
 }
 
 // 商店里的分类
-const TAGS = ['系统', '音乐', '时间', '效率', '生活', '其他'];
+const TAGS = ['系统', '音乐', '时间', '效率', '生活', '主题', '其他'];
 
 // JS 插件能声明的权限
 const PERMS = ['net', 'run', 'window', 'media'];
