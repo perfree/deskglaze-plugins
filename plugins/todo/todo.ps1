@@ -1,4 +1,5 @@
 ﻿[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$zh = !$env:DESKGLAZE_LANG -or $env:DESKGLAZE_LANG -eq 'zh'
 # 每行一条：第一个字符 0 未完成、1 已完成，后面是内容
 $file = Join-Path $env:DESKGLAZE_DATA 'todo.txt'
 $list = New-Object Collections.ArrayList
@@ -14,12 +15,12 @@ if ($act) { [IO.File]::WriteAllLines($file, [string[]]@($list)) }
 
 $left = @($list | Where-Object { $_[0] -eq '0' }).Count
 $done = $list.Count - $left
-if ($left) { "$left 项待办" } else { '待办' }
+if (!$zh) { if ($left) { "$left to do" } else { 'To-do' } } elseif ($left) { "$left 项待办" } else { '待办' }
 '==='
-"title 待办清单 | right=`"$(if ($list.Count) { "已完成 $done / $($list.Count)" })`""
-'input 写点什么，按回车添加 | act=add'
+"title $(if ($zh) { '待办清单' } else { 'To-do list' }) | right=`"$(if ($list.Count) { "$(if ($zh) { '已完成' } else { 'Done' }) $done / $($list.Count)" })`""
+if ($zh) { 'input 写点什么，按回车添加 | act=add' } else { 'input Type something and press Enter | act=add' }
 'gap'
-if (!$list.Count) { 'text 还没有待办，先记一条吧 | dim' }
+if (!$list.Count) { if ($zh) { 'text 还没有待办，先记一条吧 | dim' } else { 'text Nothing here yet, add your first item | dim' } }
 # 未完成的排在前面；内容放在竖线前，不会被当成选项
 foreach ($want in '0', '1') {
     for ($i = 0; $i -lt $list.Count; $i++) {
@@ -27,4 +28,4 @@ foreach ($want in '0', '1') {
         "row $($list[$i].Substring(1)) | check=$want act=flip:$i$(if ($want -eq '1') { ' dim' })"
     }
 }
-if ($done) { 'gap'; 'button 清除已完成 | icon=E74D act=clear' }
+if ($done) { 'gap'; "button $(if ($zh) { '清除已完成' } else { 'Clear completed' }) | icon=E74D act=clear" }

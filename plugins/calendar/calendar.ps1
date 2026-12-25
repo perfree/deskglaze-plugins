@@ -1,4 +1,5 @@
 ﻿[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$zh = !$env:DESKGLAZE_LANG -or $env:DESKGLAZE_LANG -eq 'zh'
 # 正在看的月份与今天相差几个月；重新打开超过 10 分钟后回到本月
 $save = Join-Path $env:DESKGLAZE_DATA 'month.txt'
 $off = 0
@@ -29,8 +30,8 @@ $l = Lunar $now
 "$($l.month)$($l.day)"
 '==='
 $first = (Get-Date -Year $now.Year -Month $now.Month -Day 1).Date.AddMonths($off)
-"title $($first.ToString('yyyy年M月')) | right=`"$(if ($off) { '回到今天' } else { "今天 $($l.month)$($l.day)" })`" act=today"
-foreach ($w in '一', '二', '三', '四', '五', '六', '日') { "cell $w | cols=7 dim" }
+"title $(if ($zh) { $first.ToString('yyyy年M月') } else { $first.ToString('MMMM yyyy', [Globalization.CultureInfo]::InvariantCulture) }) | right=`"$(if ($off) { if ($zh) { '回到今天' } else { 'Back to today' } } else { "$(if ($zh) { '今天' } else { 'Today' }) $($l.month)$($l.day)" })`" act=today"
+foreach ($w in $(if ($zh) { '一', '二', '三', '四', '五', '六', '日' } else { 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun' })) { "cell $w | cols=7 dim" }
 'line'
 $t = $first.AddDays(-(([int]$first.DayOfWeek + 6) % 7))
 $end = $first.AddMonths(1)
@@ -45,5 +46,5 @@ while ($t -lt $end -or $t.DayOfWeek -ne 'Monday') {
     $t = $t.AddDays(1)
 }
 'gap'
-'button 上个月 | icon=E76B act=prev'
-'button 下个月 | icon=E76C act=next'
+"button $(if ($zh) { '上个月' } else { 'Previous' }) | icon=E76B act=prev"
+"button $(if ($zh) { '下个月' } else { 'Next' }) | icon=E76C act=next"

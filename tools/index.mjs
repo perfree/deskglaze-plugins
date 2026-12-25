@@ -57,9 +57,12 @@ for (const id of fs.readdirSync(dir).sort()) {
   for (const k of ['name', 'desc', 'author']) if (!get(k)) bad(`plugin.ini 缺少 ${k}=`);
   if ([...get('name')].length > 24) bad('name 最多 24 个字');
   if ([...get('desc')].length > 40) bad('desc 最多 40 个字');
+  // 英文名称和说明可以不写
+  if ([...get('name.en')].length > 24) bad('name.en 最多 24 个字符');
+  if ([...get('desc.en')].length > 80) bad('desc.en 最多 80 个字符');
   if (get('tag') && !TAGS.includes(get('tag'))) bad(`tag 只能是 ${TAGS.join('、')} 中的一个`);
   if (!['text', 'run', 'icon', 'cover', 'value', 'ui'].some(get)) bad('plugin.ini 至少要有 text、run、icon、cover、value 中的一项');
-  out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, `author=${get('author')}`, `tag=${get('tag') || '其他'}`, ...(get('run') ? ['run=1'] : []), ...pics, ...files, '');
+  out.push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${get('tag') || '其他'}`, ...(get('run') ? ['run=1'] : []), ...pics, ...files, '');
 }
 if (errs.length) { console.error(errs.map(e => '✗ ' + e).join('\n')); process.exit(1); }
 const n = out.filter(l => l.startsWith('[')).length;

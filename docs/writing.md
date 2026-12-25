@@ -88,6 +88,23 @@ set=color | 颜色     | color
 
 用户的选择存在 `config.ini` 里，不会改动插件文件。
 
+## 多语言
+
+键名后面加语言代码，就只在那种语言下使用，目前有 `zh`（默认，可以不写）和 `en`：
+
+```
+name=网速
+name.en=Network speed
+menu=网络设置 | open=ms-settings:network
+menu.en=Network settings | open=ms-settings:network
+set=every | 刷新间隔 | slider 1 10 1 2 秒
+set.en=every | Refresh every | slider 1 10 1 2 s
+```
+
+- 没写英文的键照常用原来的，可以只翻译一部分。`set.en` 按键名逐项替换；`menu.en`、`ui.en` 写了一条，就整组改用英文的
+- 商店里的 `name.en` 最多 24 个字符，`desc.en` 最多 80 个
+- 脚本从环境变量 `DESKGLAZE_LANG` 得到当前语言（`zh` 或 `en`），旧版本没有这个变量
+
 ## 变量
 
 - 系统：`{cpu}` `{mem}` `{mem_used}` `{mem_total}` `{down}` `{up}` `{battery}` `{disk_free}` `{uptime}` `{self}`（本程序占用的内存）
