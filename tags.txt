@@ -1,0 +1,9 @@
+# 商店里的分类，一行一个，按这里的先后显示：中文名 = 英文名。由维护者决定
+# 加了新分类，合并后程序自动显示，不用更新 DeskGlaze
+系统 = System
+音乐 = Music
+时间 = Time
+效率 = Productivity
+生活 = Life
+主题 = Themes
+其他 = Other

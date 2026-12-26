@@ -3,7 +3,7 @@ name: publish
 on:
   push:
     branches: [main]
-    paths: ["plugins/**", "top.txt", "tools/**", ".github/workflows/publish.yml"]
+    paths: ["plugins/**", "top.txt", "tags.txt", "tools/**", ".github/workflows/publish.yml"]
   workflow_dispatch:
 permissions:
   contents: write

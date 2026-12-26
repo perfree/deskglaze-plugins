@@ -1,6 +1,6 @@
 # DeskGlaze 插件仓库
 
-[DeskGlaze 琉璃桌面](https://github.com/perfree/deskglaze) 的全部插件都在这里，主程序本身不带插件。合并到这里的插件，用户可以在「设置 → 插件 → 在线安装」里直接安装和更新。
+[DeskGlaze 琉璃桌面](https://github.com/perfree/deskglaze) 的全部插件都在这里，主程序本身不带插件。合并到这里的插件，用户可以在「设置 → 插件 → 插件商店」里直接安装和更新。
 
 ## 提交插件
 
@@ -12,7 +12,7 @@
 4. 先放到 `%APPDATA%\DeskGlaze\plugins\` 里试用，确认没问题
 5. 有 Node.js 的话运行 `node tools/index.mjs` 自查，然后提交 PR
 
-`index.txt` 在合并后自动生成，不要手动修改。商店最上面推荐哪个插件由维护者写在 `top.txt` 里，提交插件时也不要改。
+`index.txt` 在合并后自动生成，不要手动修改。商店最上面推荐哪个插件由维护者写在 `top.txt` 里，提交插件时也不要改。有哪些分类写在 `tags.txt` 里，需要新的分类请先开 issue。
 
 最简单的插件只有几行：
 
@@ -28,7 +28,7 @@ every=60
 
 ## 要求
 
-- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，`tag` 写分类（系统、音乐、时间、效率、生活、主题、其他），以及 `text`、`run`、`js`、`icon`、`cover`、`value` 中至少一项
+- `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，`tag` 写分类（[tags.txt](tags.txt) 里的一个），以及 `text`、`run`、`js`、`icon`、`cover`、`value` 中至少一项
 - 每个插件最多 20 个文件，单个不超过 256 KB，不能有子文件夹
 - 图片要真实反映插件的样子，且你有权使用
 - 只收源码：不收 exe、dll、压缩包，也不收混淆过的脚本

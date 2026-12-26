@@ -20,13 +20,18 @@ function dims(b) {
   return null;
 }
 
-// 商店里的分类
-const TAGS = ['系统', '音乐', '时间', '效率', '生活', '主题', '其他'];
+// 商店里的分类，写在 tags.txt 里：[中文名, 英文名]
+const tags = fs.readFileSync(path.join(root, 'tags.txt'), 'utf8').split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split('=').map(s => s.trim()));
+const TAGS = tags.map(t => t[0]);
 
 // JS 插件能声明的权限
 const PERMS = ['net', 'run', 'window', 'media'];
 
 const errs = [], out = [];
+// 程序最多显示 12 个字，名字不能以冒号开头
+for (const [zh, en] of tags) if (!zh || !en || [...zh].length > 12 || zh.startsWith(':') || [...en].length > 24) errs.push(`tags.txt: 「${zh}」要写成 中文名 = 英文名，中文最多 12 个字，英文最多 24 个字符`);
+if (new Set(TAGS).size !== TAGS.length) errs.push('tags.txt: 有重复的分类');
+if (!TAGS.includes('其他')) errs.push('tags.txt: 要留着「其他」，没写分类的插件归到它');
 for (const id of fs.readdirSync(dir).sort()) {
   const bad = m => errs.push(`plugins/${id}: ${m}`), d = path.join(dir, id);
   if (!fs.lstatSync(d).isDirectory()) { bad('plugins/ 里只能放文件夹'); continue; }
@@ -88,6 +93,6 @@ console.log(`✓ ${n} 个插件全部通过`);
 const ref = process.argv[2];
 if (ref) {
   if (!NAME.test(ref)) throw new Error('提交号格式不对');
-  fs.writeFileSync(path.join(root, 'index.txt'), ['# 自动生成，不要手改', `ref=${ref}`, `time=${Math.floor(Date.now() / 1000)}`, ...(top ? [`top=${top}`] : []), '', ...out].join('\n'));
+  fs.writeFileSync(path.join(root, 'index.txt'), ['# 自动生成，不要手改', `ref=${ref}`, `time=${Math.floor(Date.now() / 1000)}`, ...(top ? [`top=${top}`] : []), ...tags.flatMap(([zh, en]) => [`tag=${zh}`, `tag.en=${en}`]), '', ...out].join('\n'));
   console.log('已写出 index.txt');
 }
