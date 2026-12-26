@@ -1,7 +1,21 @@
 # 自动生成，不要手改
-ref=9adb2473adf6893ef33ef0a7e6a7479356897747
-time=1798214765
+ref=88433c8be3328837194b5fc8580e53fe8968e177
+time=1798247845
 top=island
+tag=系统
+tag.en=System
+tag=音乐
+tag.en=Music
+tag=时间
+tag.en=Time
+tag=效率
+tag.en=Productivity
+tag=生活
+tag.en=Life
+tag=主题
+tag.en=Themes
+tag=其他
+tag.en=Other
 
 [ai-usage]
 name=AI 用量
@@ -186,6 +200,7 @@ tag=效率
 version=1.0.0
 api=4
 icon=icon.png|3638e08e79bd99686ab3dd265f4c066058e0aea017d142d0f1f5cb2b6265cf9b|13220
+preview=preview.jpg|d34ade6ddc40d034e04f2a15eefe13b5cfe3562500971444099001220eddc426|17394
 file=main.js|d38f9fbd4415d9123886daf44f78c3d7f6f8fbbfc282fd3b43558450e0e0ae81|956
 file=plugin.ini|ec9b2704206779acfdea0fee0c10d9dc42b73b4a80c33f4db5f56e004b2f32fb|491
 
@@ -199,6 +214,7 @@ tag=效率
 version=1.0.0
 api=4
 icon=icon.png|f897acb8c60733df9670b99c3e894240ad6d57742ff79ff17b71b2ee02ef3878|11776
+preview=preview.jpg|aa5beabe101a85d1cbb65b93212822016fc144fc0e2fe88e3439882c1498e923|23204
 file=main.js|d129b22235361739523f0d903f8ab05003b01e4b22b01894f09d7e79794a60e3|2359
 file=plugin.ini|009e1a8b52c93597e0d07e561e43aa7676491a1e80480c5653590ec54b74681c|472
 
@@ -212,6 +228,7 @@ tag=效率
 version=1.0.0
 api=4
 icon=icon.png|bdd29358ef7c65c5b0cbdedc2dded83fb8c7c17d2670f9253ed9c51ba7c6740e|11436
+preview=preview.jpg|7936c6427afebe42aecd555510e165fa13e9cec3debc1e9f6050465ec12cc711|21850
 file=main.js|70be9fb259570d697c7bb023e578e90bd9d19ea56368388b045e455c37cfd07b|1702
 file=plugin.ini|a27b17ea91351df0dce2754c57338670ffd9e27e2f1831f525ec60858921cbfc|349
 
@@ -225,6 +242,7 @@ tag=效率
 version=1.0.0
 api=4
 icon=icon.png|c739f8c36923874a4ff8482e619e5eae8d746357f72f7981bb60ac92aa01ffee|8823
+preview=preview.jpg|1f31f2765c22f51e63eb2c0967ba71da6462f1ed86a6d31cee6953c428589283|23011
 file=main.js|bcabfe553b3400bc4ea156089e298a8f75e2f96f5b9d2675d73e81fff3ff964c|2512
 file=plugin.ini|edf4d0846c260238db96adbce8df30d3496617ff67d418486daf7ddae019ff1b|383
 
@@ -356,6 +374,7 @@ tag=主题
 version=1.0.0
 api=4
 icon=icon.png|17a89c9d5f5c49fcb123ed2317c0c3433a3d2f009ff0d784ff1c99e197d134d8|6379
+preview=preview.jpg|8353e63d4ac69aceecb5c3f3f1752e8f84af025dc3bcc94e28b726d907f5ed00|28175
 file=plugin.ini|b40d56ab39c40d6f6b4fc538d50f1a39921652266eb1284925e6b562ca710c4b|741
 
 [todo]
