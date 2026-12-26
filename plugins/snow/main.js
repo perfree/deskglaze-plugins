@@ -1,4 +1,4 @@
-// 从顶栏下雪，落在窗口顶上、Dock 和屏幕底边，慢慢积起来。
+// 从顶栏下雪，落在窗口顶上、Dock 和屏幕底边，积上薄薄一层就不再加厚。
 // 每一列只看最高的那条边（天际线）：雪落到那里就停，所以不会飘到窗口前面挡着看东西。坐标是逻辑像素
 const opt = (k, d) => Number(desk.settings[k] ?? d);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -60,7 +60,7 @@ const under = x => sky[clamp(Math.floor(x / BIN), 0, sky.length - 1)];
 
 /** 落在 t 上：那一格厚一点；比旁边高出太多就往低处滑，堆不成尖 */
 function settle(t, x, r) {
-  const deep = opt('deep', 10);
+  const deep = opt('deep', 3);
   if (t.bare || !deep || t.y - roof() < 16) return;
   let p = piles.get(t.id);
   if (!p) { if (piles.size >= PILES) return; p = { x: t.x, y: t.y, w: t.w, d: Array(Math.ceil(t.w / BIN)).fill(0), stale: true }; piles.set(t.id, p); }
@@ -121,7 +121,7 @@ function paint() {
 function heap() {
   const live = new Set();
   for (const [id, p] of piles) {
-    const name = `on ${id}`, H = 22, deep = opt('deep', 10);
+    const name = `on ${id}`, H = 22, deep = opt('deep', 3);
     live.add(name);
     if (!deep) { piles.delete(id); live.delete(name); continue; }
     // 慢慢化一点，不会一直满着
@@ -174,7 +174,7 @@ desk.on('layer', e => {
   p.stale = true;
   soft = 0;
 });
-desk.on('set', () => { soft = 0; for (const p of piles.values()) { p.stale = true; p.d = p.d.map(v => Math.min(v, opt('deep', 10))); } loop(); });
+desk.on('set', () => { soft = 0; for (const p of piles.values()) { p.stale = true; p.d = p.d.map(v => Math.min(v, opt('deep', 3))); } loop(); });
 desk.on('act', ({ act }) => { if (act !== 'clear' || !space) return; for (const p of piles.values()) { shed(p, 1); p.stale = true; } soft = 0; loop(); });
 desk.bar({ icon: 'E9C8', text: '', act: 'clear' });
 desk.menu([{ text: desk.lang === 'zh' ? '抖掉积雪' : 'Shake off the snow', act: 'clear' }]);
