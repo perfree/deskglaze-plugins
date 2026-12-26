@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=6032d2a1608814e5e2e8ef3ed45f3a8969af6782
-time=1798249160
+ref=66ba33031fbd26caadf7f5f2e9dfab7b1f224dc8
+time=1798249677
 top=island
 tag=系统
 tag.en=System
@@ -377,13 +377,13 @@ name.en=Snowfall
 desc.en=Snow drifts from the top bar and settles on windows, the Dock and the floor
 author=perfree
 tag=生活
-version=1.0.0
+version=1.0.1
 api=5
 permissions=layer,layout
 icon=icon.png|a6a9b5b6041322ee900f7a312ae578000ef5e50983eae3809dd2a75f7908166b|12361
-preview=preview.jpg|12bc731c3e00cf6427109309098f58757df4207bb7bfbd81771df97858ca57e9|25939
-file=main.js|e07890ad1b8ea64bf896202e6eb0c716cf5f6eea7832ebbc258c26205d53517b|8857
-file=plugin.ini|b1871a4361fb61c32b08103068837669287689f5193b28b719316a35fcc63005|686
+preview=preview.jpg|1abd93aedf3d65481dede99f5df30bca1562af2af0357744a0cb3d478012353d|25547
+file=main.js|1098ec7cabd2352cbedce2c6dd2d34ac3d9df7153975f9ceea908e18347bfe5a|8872
+file=plugin.ini|e2b423204d77286e93d0a93d90d875571d091afa019ed067d0b9a849b4831171|685
 
 [sysmon]
 name=系统监视
