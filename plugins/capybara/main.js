@@ -1,67 +1,129 @@
-// 卡皮巴拉。主程序只提供三样东西：屏幕上的透明图层、周围的布局、鼠标；其余都在这里。
-// capy0.png、capy1.png 是用 3D 模型渲染出来的动作图，每张 96 格，格子连着编号。位置一律指脚底正中间；坐标是逻辑像素，屏幕左上角是 0,0
-const L = (zh, en) => (desk.lang === 'zh' ? zh : en);
+// 卡皮巴拉 v1.1：基于 DeskGlaze 图层与布局事件的桌面宠物，带真实抛掷物理、顶栏落稳/击穿、局部矢量特效、橘子玩具、叠罗汉与可选高刷动画。
+// capy0.png、capy1.png 是 3D 渲染动作图，每张 96 格，格子连着编号。位置一律指脚底正中间；坐标是逻辑像素，屏幕左上角是 0,0。
+const L = (zh, en) => (String(desk.lang || '').startsWith('zh') ? zh : en);
 const any = v => v[Math.floor(Math.random() * v.length)];
 const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
 const time = () => Date.now() / 1000;
+const n1 = v => (+v).toFixed(1);
+const safeText = s => String(s).replace(/;/g, '；').replace(/[\r\n\t]+/g, ' ');
 
 // ---------- 动作图：每格 168x146，脚底在 140，身子连橘子宽 122、高 118 ----------
 const CELL = { w: 168, h: 146, foot: 140, bw: 122, bh: 118 };
-/** 第 n 格画在 x,y，宽 w 高 h；宽是负数就左右翻过来 */
-const frame = (x, y, w, h, n) => `sprite ${x} ${y} ${w} ${h} 12 8 ${n % 96} capy${Math.floor(n / 96)}.png`;
+/** 第 n 格画在 x,y，宽 w 高 h；宽是负数就左右翻过来；可选 deg 为顺时针旋转角度 */
+const frame = (x, y, w, h, n, deg = 0) => `sprite ${n1(x)} ${n1(y)} ${(+w).toFixed(2)} ${(+h).toFixed(2)} 12 8 ${n % 96} capy${Math.floor(n / 96)}.png${deg ? ` ${deg}` : ''}`;
 /** 动作：[从第几格起, 几格, 一秒几格, 只放一遍] */
 const ACTS = {
   idle: [0, 24, 9], walk: [24, 16, 0], run: [40, 10, 0], turn: [50, 8, 26, 1], front: [58, 12, 8], sit: [70, 16, 6], sleep: [86, 16, 6],
-  lie: [102, 6, 12, 1], crouch: [108, 1, 1, 1], land: [112, 2, 11, 1], sitting: [114, 5, 16, 1], glad: [119, 14, 18], held: [133, 12, 14], eat: [145, 12, 9], look: [157, 9, 0], shake: [166, 9, 14, 1],
+  lie: [102, 6, 12, 1], crouch: [108, 1, 1, 1], land: [112, 2, 11, 1], sitting: [114, 5, 16, 1], glad: [119, 14, 12], held: [133, 12, 13], cling: [133, 4, 4], eat: [145, 12, 9], look: [157, 9, 0], shake: [166, 9, 13, 1],
 };
 /** 走一轮、跑一轮迈出多远（动作图上的像素）：步子跟着路程走，脚不打滑 */
 const STRIDE = { walk: 27, run: 72 };
 
-const opt = (k, d) => desk.settings[k] ?? d;
+// ---------- 设置与性能预算 ----------
+// 严格控制在 16 块图层上限以内：最多 5 宠物 + 5 气泡 + 3 局部特效槽 + 2 物理橘子 = 15 块
+// 顶栏弹窗里的快捷设置保存在 storage.quick 中；若后续在插件设置页改了某项则自动同步让位给设置页
+const quick = Object.assign({}, desk.storage.get('quick', {}));
+const opt = (k, d) => (quick[k] !== undefined ? quick[k] : desk.settings[k]) ?? d;
 const on = k => String(opt(k, '1')) !== '0';
 const lively = () => Number(opt('lively', 1)) || 1;
 const count = () => Math.round(clamp(Number(opt('count', 2)) || 2, 1, 5));
+const fxMode = () => { const m = String(opt('fx', 'glass')); return ['glass', 'comic', 'minimal', 'off'].includes(m) ? m : 'glass'; };
+const PHYS = {
+  soft:   { gain: 0.32, maxV: 2950, g: 1900, wallR: 0.48, floorR: 0.24, maxBounce: 1, bounceMin: 860, barBreak: 1480, winBreak: 1580, hardV: 1460, sq: 0.42, patSq: 0.04, wallCling: 1300, wallBounce: 2050, slideMin: 380, bowlingMin: 680, bowling: 0.52, freeze: 0.032 },
+  normal: { gain: 0.38, maxV: 3350, g: 2050, wallR: 0.62, floorR: 0.35, maxBounce: 2, bounceMin: 760, barBreak: 1580, winBreak: 1680, hardV: 1540, sq: 0.72, patSq: 0.05, wallCling: 1360, wallBounce: 2250, slideMin: 320, bowlingMin: 580, bowling: 0.78, freeze: 0.042 },
+  bouncy: { gain: 0.46, maxV: 3800, g: 2150, wallR: 0.76, floorR: 0.46, maxBounce: 2, bounceMin: 640, barBreak: 1680, winBreak: 1760, hardV: 1620, sq: 1.0,  patSq: 0.08, wallCling: 1260, wallBounce: 2180, slideMin: 260, bowlingMin: 480, bowling: 1.0,  freeze: 0.048 },
+  off:    { gain: 0.30, maxV: 2100, g: 2000, wallR: 0.25, floorR: 0,    maxBounce: 0, bounceMin: 9e9, barBreak: 9e9,  winBreak: 9e9,  hardV: 1650, sq: 0,    patSq: 0,    wallCling: 0,    wallBounce: 0,    slideMin: 9e9, bowlingMin: 9e9, bowling: 0,    freeze: 0 },
+};
+const phys = () => PHYS[String(opt('physics', 'soft'))] ?? PHYS.soft;
+/** 拖拽出手测速：保留方向 + tanh 柔化曲线 + 45ms 防 IPC 尖峰窗口，让高 DPI/高刷鼠标轻中重力度分层更宽 */
+function throwVel(path, endX, endY, gain, maxV) {
+  const recent = path.filter(p => now - p.t < 0.105);
+  const a = recent[0];
+  if (!a) return { vx: 0, vy: 0 };
+  const last = recent[recent.length - 1];
+  if (now - last.t > 0.065 && Math.hypot(endX - last.x, endY - last.y) < 6) return { vx: 0, vy: 0 };
+  const dx = endX - a.x, dy = endY - a.y, dist = Math.hypot(dx, dy);
+  if (dist < 8) return { vx: 0, vy: 0 };
+  const span = Math.max(now - a.t, 0.045);
+  const speed = maxV * Math.tanh(((dist / span) * gain) / maxV);
+  return { vx: (dx / dist) * speed, vy: (dy / dist) * speed };
+}
+const fpsSetting = () => String(opt('fps', 'auto'));
+/** 运动动画目标帧间隔（ms）；静止/待机不走这里，仍按动作本身低帧率休眠 */
+function motionMs() {
+  if (space?.saver) return 33;
+  const f = fpsSetting();
+  if (f === '30') return 33;
+  if (f === '60') return 16;
+  const hz = clamp(Number(space?.hz) || 60, 30, 240);
+  return Math.max(4, Math.floor(1000 / hz));
+}
 /** 几只大小不一样，像一家子 */
 const BUILD = [1, 0.72, 0.88, 0.62, 0.8];
-const size = i => (clamp(Number(opt('size', 112)) || 112, 40, 220) / CELL.w) * BUILD[i];
+const baseSize = i => (clamp(Number(opt('size', 112)) || 112, 40, 220) / CELL.w) * BUILD[i];
 
-// ---------- 能站的地方 ----------
-/** 从 [l, r] 里挖掉几段，剩下的 */
+// ---------- 图层管理器：避免重复删除、杜绝 NaN ----------
+const liveLayers = new Set();
+function setLayer(name, v) {
+  if (v == null) {
+    if (!liveLayers.delete(name)) return;
+    desk.layer(name, null);
+    return;
+  }
+  liveLayers.add(name);
+  desk.layer(name, v);
+}
+
+// ---------- 布局与可站立区域 ----------
 function cut(l, r, holes) {
   let v = [[l, r]];
   for (const [a, b] of holes) v = v.flatMap(([x, y]) => (b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(([p, q]) => q > p)));
   return v.filter(([a, b]) => b - a >= 4);
 }
 const box = o => ({ l: o.x, r: o.x + o.w, t: o.y, b: o.y + o.h, id: o.id });
-/** 每一处：{ at 哪种地方, id 窗口, y 脚踩的高度, l..r 脚能站的范围, k 在那里的大小 }。站在哪都不挡窗口，也不挡顶栏上的图标 */
+const floorY = s => (s?.bar?.low ? s.bar.y : s?.h ?? 1080);
+const barBottom = s => (s?.bar && !s.bar.low ? s.bar.y + s.bar.h : 0);
+
+/** 每一处：{ at, id, y, l, r, k }。开启 floor_top 时，屏幕底部与 Dock 始终提供置顶实心支撑 */
 function spots(s, k) {
   if (!s || s.full) return [];
   const out = [], wins = (s.windows ?? []).map(box), dock = s.dock && box(s.dock), isle = s.island ? [box(s.island)] : [], open = s.island?.open ? isle : [];
-  const add = (at, l, r, y, k, solid, id) => {
-    const w = (CELL.bw * k) / 2, h = CELL.bh * k;
+  const add = (at, l, r, y, sk, solid, id) => {
+    const w = (CELL.bw * sk) / 2, h = CELL.bh * sk;
     const holes = solid.filter(b => b.t < y && b.b > y - h).map(b => [b.l - w, b.r + w]);
-    for (const [a, b] of cut(l + w, r - w, holes)) out.push({ at, id, y, l: a, r: b, k });
+    for (const [a, b] of cut(l + w, r - w, holes)) out.push({ at, id, y, l: a, r: b, k: sk });
   };
-  const top = s.bar && !s.bar.low ? s.bar.y + s.bar.h : 0, floor = s.bar?.low ? s.bar.y : s.h;
-  // 顶栏总在窗口上面，窗口最大化时也能待在里面；有图标、文字的几段让出来，两边再留一点
+  const top = barBottom(s), floor = floorY(s), stayBottom = on('floor_top');
   if (s.bar && on('onbar')) {
     const items = (s.bar.items ?? []).map(i => box({ x: s.bar.x + i.x - 6, w: i.w + 12, y: s.bar.y, h: s.bar.h }));
     add('bar', s.bar.x, s.bar.x + s.bar.w, s.bar.y + s.bar.h, Math.min(k, (s.bar.h - 2) / CELL.bh), [...isle, ...items]);
   }
   const things = [...wins, ...open];
-  if (dock && s.dock.pos === 0) add('dock', dock.l, dock.r, dock.t, k, things);
-  add('floor', 0, s.w, floor, k, dock ? [...things, dock] : things);
+  if (dock && s.dock.pos === 0) add('dock', dock.l, dock.r, dock.t, k, stayBottom ? open : things);
+  // 底部置顶模式：窗口不再把屏幕底边挖成“悬崖”，仅礼让底部 Dock 实体区域
+  const floorHoles = stayBottom ? (dock && s.dock.pos === 0 ? [dock] : []) : (dock ? [...things, dock] : things);
+  add('floor', 0, s.w, floor, k, floorHoles);
   if (on('onwin')) for (const w of wins) {
     if (w.t - CELL.bh * k < top || w.t > floor - 4) continue;
     add('win', Math.max(0, w.l), Math.min(s.w, w.r), w.t, k, [...things.filter(o => o !== w), ...(dock ? [dock] : [])], w.id);
   }
   return out;
 }
+
 const arc = (a, b, h, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t - h * 4 * t * (1 - t) });
-/** 从 a 跳到 b，路上会不会从窗口前面经过 */
+/** 抛物线起跳高度：保证轨迹最高点高出起点与终点中较高者 lift 像素，落向目标上方 */
+function jumpH(fromY, toY, lift) {
+  const dy = Math.abs(fromY - toY);
+  return (dy / 2 + lift + Math.sqrt(lift * (dy + lift))) / 2;
+}
 function clear(s, a, b, h, k) {
+  if (on('floor_top')) {
+    // 底部置顶模式下无需因遮挡窗口而被迫“瞬移”，只需确保不飞出屏幕上沿即可跳
+    for (let i = 1; i < 12; i++) if (arc(a, b, h, i / 12).y - CELL.bh * k < 0) return false;
+    return true;
+  }
   const w = (CELL.bw * k) / 2 - 3, tall = CELL.bh * k;
   for (let i = 1; i < 16; i++) {
     const p = arc(a, b, h, i / 16);
@@ -72,40 +134,771 @@ function clear(s, a, b, h, k) {
 }
 const inside = (p, x, slack = 2) => x >= p.l - slack && x <= p.r + slack;
 
+// ---------- 局部矢量特效系统（最多 3 块小包围盒图层，60 FPS 限频，用完即毁） ----------
+const FX_SLOTS = ['fx0', 'fx1', 'fx2'];
+const fxBursts = [];
+let fxNextDraw = 0;
+
+/** 构造闭合星芒/动漫冲击徽章折线坐标（支持上下不同半径，防止顶栏处被屏幕上沿裁平） */
+function starPts(cx, cy, spikes, rxOut, ryOut, rxIn, ryIn, rot = 0, jitter = null, minY = -9999) {
+  const pts = [];
+  const total = spikes * 2;
+  for (let i = 0; i <= total; i++) {
+    const idx = i % total;
+    const a = rot + (idx / total) * Math.PI * 2;
+    const j = jitter ? jitter[idx] : 1;
+    const isOut = idx % 2 === 0;
+    const rx = (isOut ? rxOut : rxIn) * j;
+    const ry = (isOut ? ryOut : ryIn) * j;
+    pts.push(`${n1(cx + Math.cos(a) * rx)} ${n1(Math.max(minY, cy + Math.sin(a) * ry))}`);
+  }
+  return pts.join(' ');
+}
+
+/** 半圆/弧形冲击波折线（用于顶栏向下扩散或地面向上扩散，避免多余半圆突进顶栏/屏幕外） */
+function arcPts(cx, cy, rx, ry, a0, a1, steps = 16) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = a0 + ((a1 - a0) * i) / steps;
+    pts.push(`${n1(cx + Math.cos(a) * rx)} ${n1(cy + Math.sin(a) * ry)}`);
+  }
+  return pts.join(' ');
+}
+
+/** 动漫粗描边文字（4向墨线 + 偏置硬阴影 + 亮色字芯） */
+function drawComicText(draw, x, y, w, h, sz, txt, fg, ink = '#141418') {
+  const s = safeText(txt);
+  draw.push(`text ${n1(x + 2.4)} ${n1(y + 2.4)} ${n1(w)} ${n1(h)} ${n1(sz)} c ${ink} ${s}`);
+  draw.push(`text ${n1(x - 1.5)} ${n1(y - 1.3)} ${n1(w)} ${n1(h)} ${n1(sz)} c ${ink} ${s}`);
+  draw.push(`text ${n1(x + 1.5)} ${n1(y - 1.3)} ${n1(w)} ${n1(h)} ${n1(sz)} c ${ink} ${s}`);
+  draw.push(`text ${n1(x - 1.5)} ${n1(y + 1.4)} ${n1(w)} ${n1(h)} ${n1(sz)} c ${ink} ${s}`);
+  draw.push(`text ${n1(x + 1.5)} ${n1(y + 1.4)} ${n1(w)} ${n1(h)} ${n1(sz)} c ${ink} ${s}`);
+  draw.push(`text ${n1(x)} ${n1(y)} ${n1(w)} ${n1(h)} ${n1(sz)} c ${fg} ${s}`);
+}
+
+/** 动漫锯齿拟声词冲击徽章（偏置黑影 + 亮黄/红锯齿填充 + 粗墨线描边 + 描边大字） */
+function drawComicBadge(draw, cx, cy, txt, scale, fill = '#FFE600', rim = '#FF3B30') {
+  if (scale < 0.15) return;
+  const chars = [...txt].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 1.05 : 0.6), 0);
+  const rx = Math.max(42, chars * 12 + 22) * scale;
+  const ry = 25 * scale;
+  const jitter = [1.06, 0.96, 1.12, 0.93, 1.04, 0.96, 1.1, 0.94, 1.05, 0.96, 1.11, 0.94, 1.04, 0.95, 1.08, 0.94, 1.06, 0.95, 1.1, 0.94];
+  // 偏置漫画黑影 + 亮黄星芯 + 红边锯齿 + 粗墨外框
+  draw.push(`poly ${n1(5.0 * scale)} #141418 ${starPts(cx + 3 * scale, cy + 3 * scale, 10, rx, ry, rx * 0.74, ry * 0.68, 0.14, jitter)}`);
+  draw.push(`rect ${n1(cx - rx * 0.7)} ${n1(cy - ry * 0.62)} ${n1(rx * 1.4)} ${n1(ry * 1.24)} ${n1(12 * scale)} ${fill}`);
+  draw.push(`poly ${n1(6.2 * scale)} ${fill} ${starPts(cx, cy, 10, rx * 0.88, ry * 0.86, rx * 0.64, ry * 0.6, 0.14, jitter)}`);
+  draw.push(`poly ${n1(3.0 * scale)} ${rim} ${starPts(cx, cy, 10, rx * 0.96, ry * 0.95, rx * 0.73, ry * 0.67, 0.14, jitter)}`);
+  draw.push(`poly ${n1(2.4 * scale)} #141418 ${starPts(cx, cy, 10, rx, ry, rx * 0.76, ry * 0.7, 0.14, jitter)}`);
+  const sz = clamp(18.5 * scale, 9, 23);
+  drawComicText(draw, cx - rx, cy - sz * 0.66, rx * 2, sz * 1.38, sz, txt, '#FFFFFF', '#141418');
+}
+
+/** 动漫/玻璃四角星芒 */
+function drawSparkle4(draw, cx, cy, r, c, ink = null) {
+  if (r < 2) return;
+  const w = Math.max(1.1, r * 0.22);
+  if (ink) {
+    draw.push(`line ${n1(cx - r)} ${n1(cy)} ${n1(cx + r)} ${n1(cy)} ${n1(w + 1.8)} ${ink}`);
+    draw.push(`line ${n1(cx)} ${n1(cy - r)} ${n1(cx)} ${n1(cy + r)} ${n1(w + 1.8)} ${ink}`);
+  }
+  draw.push(`line ${n1(cx - r)} ${n1(cy)} ${n1(cx + r)} ${n1(cy)} ${n1(w)} ${c}`);
+  draw.push(`line ${n1(cx)} ${n1(cy - r)} ${n1(cx)} ${n1(cy + r)} ${n1(w)} ${c}`);
+  draw.push(`circle ${n1(cx)} ${n1(cy)} ${n1(Math.max(1.2, r * 0.24))} #FFFFFF`);
+}
+
+/** 旋转三角形玻璃碎片折线 */
+function shardTri(cx, cy, r, ang, aspect = 0.55) {
+  const c0 = Math.cos(ang), s0 = Math.sin(ang);
+  const p1 = [cx + c0 * r * 1.35, cy + s0 * r * 1.35];
+  const p2 = [cx + Math.cos(ang + 2.35) * r * aspect, cy + Math.sin(ang + 2.35) * r * aspect];
+  const p3 = [cx + Math.cos(ang - 2.2) * r * (aspect + 0.25), cy + Math.sin(ang - 2.2) * r * (aspect + 0.25)];
+  return `${n1(p1[0])} ${n1(p1[1])} ${n1(p2[0])} ${n1(p2[1])} ${n1(p3[0])} ${n1(p3[1])} ${n1(p1[0])} ${n1(p1[1])}`;
+}
+
+function spawnFx(kind, cx, cy, extra = {}) {
+  const style = fxMode();
+  if (style === 'off' || !space || space.full || space.saver || space.idle) return;
+  let w = 180, h = 120, dur = 0.48, anchorY = 0.5, items = [];
+  if (kind === 'break') {
+    if (style === 'comic') {
+      w = 340; h = 215; dur = 0.7; anchorY = 0.26;
+      // 1. 动漫放射集中线（向四周和下方爆射）
+      const speedLines = [];
+      const slCount = 16;
+      for (let i = 0; i < slCount; i++) {
+        const a = -0.22 + (i / (slCount - 1)) * (Math.PI + 0.44) + rand(-0.06, 0.06);
+        const palette = ['#141418', '#FF3B30', '#FFE600', '#FFFFFF'];
+        speedLines.push({
+          a, r0: rand(14, 30), r1: rand(78, 138), w: rand(2.0, 4.4),
+          c: palette[i % palette.length], delay: rand(0, 0.05),
+        });
+      }
+      // 2. 粗墨线动漫闪电裂纹
+      const cracks = [];
+      for (let i = 0; i < 6; i++) {
+        const baseA = 0.14 + (i / 5) * (Math.PI - 0.28) + rand(-0.08, 0.08);
+        const pts = [[0, 0]];
+        let px = 0, py = 0;
+        for (let j = 1; j <= 3; j++) {
+          const len = rand(18, 34), da = baseA + (j % 2 ? 0.34 : -0.34) + rand(-0.1, 0.1);
+          px += Math.cos(da) * len; py += Math.abs(Math.sin(da)) * len;
+          pts.push([px, py]);
+        }
+        cracks.push({ pts, w: rand(2.2, 3.2), c: i % 2 ? '#FFF24D' : '#FFFFFF' });
+      }
+      // 3. 漫画飞溅碎块与四角星芒
+      const chunks = [];
+      for (let i = 0; i < 11; i++) {
+        const a = 0.08 + (i / 10) * (Math.PI - 0.16) + rand(-0.1, 0.1), sp = rand(140, 320);
+        chunks.push({
+          x: Math.cos(a) * rand(12, 26), y: Math.sin(a) * rand(4, 16), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.72,
+          r: rand(4.2, 7.6), c: any(['#FFE600', '#FF5733', '#5AC8FA', '#FFFFFF']),
+        });
+      }
+      const sparkles = Array.from({ length: 5 }, (_, i) => {
+        const a = 0.2 + (i / 4) * (Math.PI - 0.4) + rand(-0.12, 0.12);
+        return { a, dist: rand(52, 118), r: rand(6.5, 11), c: i % 2 ? '#FFE600' : '#FFFFFF', delay: rand(0.02, 0.14) };
+      });
+      const starJitter = Array.from({ length: 24 }, (_, i) => (i % 2 === 0 ? rand(0.86, 1.2) : rand(0.85, 1.05)));
+      items = {
+        speedLines, cracks, chunks, sparkles, starJitter,
+        badgeOffX: rand(-14, 14),
+        stamp: any([L('咔嚓!', 'CRACK!'), L('轰隆!', 'SMASH!'), L('哐当!', 'WHAM!')]),
+      };
+    } else if (style === 'glass') {
+      w = 295; h = 190; dur = 0.72; anchorY = 0.24;
+      // 蛛网状主裂纹 + 两圈环向横裂纹
+      const rayCount = 8;
+      const cracks = [];
+      const ringPts1 = [], ringPts2 = [];
+      for (let i = 0; i < rayCount; i++) {
+        const baseA = 0.06 + (i / (rayCount - 1)) * (Math.PI - 0.12) + rand(-0.05, 0.05);
+        const pts = [[0, 0]];
+        let px = 0, py = 0;
+        for (let j = 1; j <= 3; j++) {
+          const len = rand(18, 34), da = baseA + rand(-0.24, 0.24);
+          px += Math.cos(da) * len; py += Math.abs(Math.sin(da)) * len;
+          pts.push([px, py]);
+          if (j === 1) ringPts1.push([px, py]);
+          if (j === 2) ringPts2.push([px, py]);
+        }
+        cracks.push({ pts, w: rand(1.5, 2.3), c: i % 2 ? '#D9F4FF' : '#FFFFFF' });
+      }
+      // 水平破口线（贴合顶栏/窗顶边缘）
+      cracks.push({ pts: [[-rand(38, 62), 0], [0, 2], [rand(38, 62), 0]], w: 2.2, c: '#FFFFFF' });
+      // 旋转飞溅尖角玻璃片 + 反光星芒
+      const shards = [];
+      for (let i = 0; i < 13; i++) {
+        const a = rand(0.12, Math.PI - 0.12), sp = rand(95, 270);
+        shards.push({
+          x: rand(-22, 22), y: rand(-2, 10), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.75 + rand(20, 90),
+          r: rand(4.5, 9.5), ang: rand(0, 6.28), vr: rand(-10, 10), aspect: rand(0.42, 0.68),
+          c: any(['#FFFFFF', '#D9F4FF', '#B5E6FF', '#EEF9FF']),
+        });
+      }
+      const glints = Array.from({ length: 4 }, () => ({ x: rand(-68, 68), y: rand(10, 66), r: rand(5, 8.5), delay: rand(0.03, 0.2) }));
+      items = { cracks, webs: [ringPts1, ringPts2], shards, glints };
+    } else {
+      // minimal 极简：利落双色细裂纹 + 单细环 + 少量微碎屑
+      w = 210; h = 130; dur = 0.44; anchorY = 0.28;
+      const cracks = [];
+      for (let i = 0; i < 4; i++) {
+        const baseA = 0.25 + (i / 3) * (Math.PI - 0.5) + rand(-0.08, 0.08);
+        const pts = [[0, 0]];
+        let px = 0, py = 0;
+        for (let j = 1; j <= 2; j++) {
+          const len = rand(15, 25), da = baseA + rand(-0.22, 0.22);
+          px += Math.cos(da) * len; py += Math.abs(Math.sin(da)) * len;
+          pts.push([px, py]);
+        }
+        cracks.push({ pts, w: 1.5, c: '#FFFFFF' });
+      }
+      const shards = Array.from({ length: 5 }, () => ({
+        x: rand(-18, 18), y: rand(0, 8), vx: rand(-150, 150), vy: rand(40, 190),
+        r: rand(2.5, 4.2), ang: rand(0, 6.28), vr: rand(-7, 7), aspect: 0.55, c: '#FFFFFF',
+      }));
+      items = { cracks, shards };
+    }
+  } else if (kind === 'slam') {
+    w = style === 'comic' ? 280 : 240; h = style === 'comic' ? 124 : 96; dur = style === 'minimal' ? 0.34 : 0.52; anchorY = 0.85;
+    const n = style === 'minimal' ? 4 : style === 'comic' ? 12 : 8;
+    const puffs = [];
+    for (let i = 0; i < n; i++) {
+      const side = i % 2 ? 1 : -1;
+      puffs.push({ x: side * rand(8, 28), y: -rand(2, 10), vx: side * rand(80, 240), vy: -rand(35, 160), r: rand(3.2, style === 'comic' ? 7.8 : 5.5), c: any(style === 'comic' ? ['#FFF7D6', '#FFE066', '#FFFFFF'] : ['#F2ECE4', '#E6DDD1', '#FFFFFF']) });
+    }
+    const rays = style === 'comic' ? Array.from({ length: 8 }, (_, i) => ({ a: -Math.PI + 0.22 + (i / 7) * (Math.PI - 0.44), r1: rand(46, 86), c: i % 2 ? '#141418' : '#FFE600' })) : [];
+    items = { puffs, rays, ring: style !== 'minimal', stamp: style === 'comic' && extra.hard ? any([L('咚!', 'THUD!'), L('嘭!', 'BAM!')]) : null };
+  } else if (kind === 'wall') {
+    w = style === 'comic' ? 150 : 120; h = style === 'comic' ? 150 : 120; dur = 0.34;
+    const dir = extra.dir || 1, n = style === 'minimal' ? 3 : 8, sparks = [];
+    for (let i = 0; i < n; i++) {
+      sparks.push({ x: 0, y: rand(-18, 18), vx: dir * rand(70, 210), vy: rand(-140, 140), r: rand(2.2, style === 'comic' ? 4.8 : 4), c: any(style === 'comic' ? ['#FFE600', '#FF5733', '#FFFFFF'] : ['#FFFFFF', '#D9F4FF', '#FFE066']) });
+    }
+    const rays = style === 'comic' ? Array.from({ length: 6 }, (_, i) => ({ a: (dir > 0 ? 0 : Math.PI) + (-0.9 + (i / 5) * 1.8), r1: rand(34, 62), c: i % 2 ? '#141418' : '#FFE600' })) : [];
+    items = { sparks, rays, dir };
+  } else if (kind === 'hit') {
+    w = style === 'comic' ? 190 : 150; h = style === 'comic' ? 155 : 130; dur = 0.46;
+    const sparks = [];
+    for (let i = 0; i < (style === 'minimal' ? 4 : 10); i++) {
+      const a = (i / 10) * Math.PI * 2 + rand(-0.18, 0.18), sp = rand(95, 225);
+      sparks.push({ x: 0, y: 0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: rand(2.5, 5), c: any(['#FFE600', '#FF5733', '#FFFFFF']) });
+    }
+    const rays = style === 'comic' ? Array.from({ length: 8 }, (_, i) => ({ a: (i / 8) * Math.PI * 2 + 0.2, r1: rand(44, 72), c: i % 2 ? '#141418' : '#FFE600' })) : [];
+    items = { sparks, rays, ring: style !== 'minimal', stamp: style === 'comic' ? L('砰!', 'BONK!') : null };
+  } else if (kind === 'love') {
+    w = 130; h = 110; dur = 0.72;
+    const glyphs = [];
+    const syms = extra.combo >= 4 ? ['♥', '♪', '★', '♥'] : ['♥', '♪', '✦'];
+    for (let i = 0; i < (style === 'minimal' ? 2 : syms.length); i++) {
+      glyphs.push({ x: rand(-26, 26), y: rand(6, 20), vx: rand(-26, 26), vy: -rand(45, 78), s: syms[i], c: syms[i] === '♥' ? '#FF5E7E' : syms[i] === '★' ? '#FFB800' : '#FF9500' });
+    }
+    items = { glyphs };
+  } else if (kind === 'dizzy') {
+    w = 130; h = 68; dur = 0.95;
+    items = { stars: [0, 2.09, 4.18] };
+  } else if (kind === 'dust') {
+    w = 96; h = 56; dur = 0.28;
+    const puffs = Array.from({ length: style === 'minimal' ? 2 : 4 }, () => ({ x: rand(-8, 8), y: rand(-4, 4), vx: (extra.dir || 1) * rand(25, 80), vy: -rand(15, 55), r: rand(2.2, 4.4), c: '#F2ECE4' }));
+    items = { puffs };
+  } else if (kind === 'zzz') {
+    w = 72; h = 72; dur = 1.4;
+    items = { z: true };
+  }
+  const ox = clamp(cx - w / 2, 0, Math.max(0, space.w - w));
+  const oy = clamp(cy - h * anchorY, 0, Math.max(0, space.h - h));
+  const slot = FX_SLOTS.find(s => !fxBursts.some(b => b.slot === s)) ?? fxBursts.shift().slot;
+  fxBursts.push({ slot, kind, style, x: ox, y: oy, w, h, lx: cx - ox, ly: cy - oy, start: now, dur, items });
+  fxNextDraw = 0;
+}
+
+function clearAllFx() {
+  fxBursts.length = 0;
+  for (const s of FX_SLOTS) setLayer(s, null);
+}
+
+function stepFx() {
+  if (!fxBursts.length) return 1000;
+  if (now < fxNextDraw) return Math.max(8, (fxNextDraw - now) * 1000);
+  fxNextDraw = now + 0.016; // 特效绘制上限锁定 60 FPS，不随 200Hz 重复重绘矢量画布
+  const activeSlots = new Set();
+  for (let i = fxBursts.length - 1; i >= 0; i--) {
+    const b = fxBursts[i], el = now - b.start, t = el / b.dur;
+    if (t >= 1) { fxBursts.splice(i, 1); continue; }
+    activeSlots.add(b.slot);
+    const draw = [], fade = 1 - t, { lx, ly, items } = b;
+    if (b.kind === 'break') {
+      if (b.style === 'comic') {
+        // 1. 首帧动漫冲击闪光（贴合破口向下半扇炸开，绝不在屏幕上沿被裁平）
+        if (t < 0.28) {
+          const ft = t / 0.28, pop = Math.sin(ft * Math.PI);
+          const ro = 24 + ease(Math.min(1, ft * 1.6)) * 52, ri = ro * 0.44;
+          const ry = Math.min(ro * 0.72, Math.max(22, ly - 6));
+          draw.push(`poly ${n1(Math.max(1.2, 4.4 * pop))} #141418 ${starPts(lx, ly + 4, 12, ro * 1.15, ry * 1.08, ri * 1.15, ry * 0.48, 0.1, items.starJitter, 5)}`);
+          draw.push(`poly ${n1(Math.max(0.8, 2.8 * pop))} #FFE600 ${starPts(lx, ly + 4, 12, ro, ry, ri, ry * 0.44, 0.1, items.starJitter, 6)}`);
+          if (ft < 0.65) draw.push(`circle ${n1(lx)} ${n1(ly + 4)} ${n1(16 * (1 - ft / 0.65))} #FFFFFF`);
+        }
+        // 1b. 向下扩散的半弧动漫冲击波
+        if (t < 0.46) {
+          const rt = t / 0.46, rx = 18 + ease(rt) * 76, ry = 14 + ease(rt) * 58, lw = Math.max(0.8, 4.4 * (1 - rt));
+          const wave = arcPts(lx, ly + 2, rx, ry, 0.05, Math.PI - 0.05, 16);
+          draw.push(`poly ${n1(lw + 2.2 * (1 - rt))} #141418 ${wave}`);
+          draw.push(`poly ${n1(lw)} #FFE600 ${wave}`);
+        }
+        // 2. 漫画放射集中线（向外高速划出并收细）
+        if (t < 0.56) {
+          for (const sl of items.speedLines) {
+            const st = clamp((t - sl.delay) / 0.5, 0, 1);
+            if (st <= 0 || st >= 1) continue;
+            const head = sl.r0 + ease(Math.min(1, st * 1.7)) * (sl.r1 - sl.r0);
+            const tail = sl.r0 + ease(Math.max(0, (st - 0.18) / 0.82)) * (sl.r1 - sl.r0);
+            const lw = sl.w * (1 - st * 0.72);
+            if (head - tail < 3 || lw < 0.6) continue;
+            draw.push(`line ${n1(lx + Math.cos(sl.a) * tail)} ${n1(Math.max(4, ly + Math.sin(sl.a) * tail))} ${n1(lx + Math.cos(sl.a) * head)} ${n1(Math.max(4, ly + Math.sin(sl.a) * head))} ${n1(lw)} ${sl.c}`);
+          }
+        }
+        // 3. 粗墨线动漫闪电裂纹（黑底 + 亮黄/白芯，深浅壁纸皆高对比）
+        if (t < 0.82) {
+          const grow = Math.min(1, t * 5.2), cf = 1 - Math.max(0, (t - 0.42) / 0.4);
+          for (const cr of items.cracks) {
+            const coords = cr.pts.map(([px, py]) => `${n1(lx + px * grow)} ${n1(ly + py * grow)}`).join(' ');
+            const lw = cr.w * cf;
+            if (lw < 0.5) continue;
+            draw.push(`poly ${n1(lw + 2.4 * cf)} #141418 ${coords}`);
+            draw.push(`poly ${n1(lw)} ${cr.c} ${coords}`);
+          }
+        }
+        // 4. 粗墨边漫画方块碎块 + 四角动漫星芒
+        for (const s of items.chunks) {
+          const sx = lx + s.x + s.vx * el, sy = ly + s.y + s.vy * el + 520 * el * el;
+          const sr = s.r * (1 - t * 0.85);
+          if (sr < 1.4 || sx < -10 || sx > b.w + 10 || sy > b.h + 10) continue;
+          const bw = sr * 1.9, bh = sr * 1.45;
+          draw.push(`rect ${n1(sx - bw / 2 - 1.4)} ${n1(sy - bh / 2 - 1.4)} ${n1(bw + 2.8)} ${n1(bh + 2.8)} 2 #141418`);
+          draw.push(`rect ${n1(sx - bw / 2)} ${n1(sy - bh / 2)} ${n1(bw)} ${n1(bh)} 1.2 ${s.c}`);
+        }
+        for (const sp of items.sparkles) {
+          const st = clamp((t - sp.delay) / 0.52, 0, 1);
+          if (st <= 0 || st >= 1) continue;
+          const sr = sp.r * Math.sin(st * Math.PI);
+          const dist = sp.dist * (0.55 + 0.45 * ease(st));
+          drawSparkle4(draw, lx + Math.cos(sp.a) * dist, ly + Math.sin(sp.a) * dist, sr, sp.c, '#141418');
+        }
+        // 5. 弹性弹出的动漫拟声词锯齿冲击徽章
+        if (items.stamp && t >= 0.02 && t < 0.78) {
+          const bt = (t - 0.02) / 0.76;
+          const sc = bt < 0.18 ? (0.35 + ease(bt / 0.18) * 0.82)
+            : bt < 0.34 ? (1.17 - ((bt - 0.18) / 0.16) * 0.17)
+            : bt < 0.74 ? 1.0
+            : Math.max(0, 1 - (bt - 0.74) / 0.26);
+          const bx = clamp(lx + items.badgeOffX, 64, b.w - 64);
+          const by = clamp(ly + 66 - ease(Math.min(1, bt * 2.6)) * 12, 36, b.h - 34);
+          drawComicBadge(draw, bx, by, items.stamp, sc);
+        }
+      } else if (b.style === 'glass') {
+        // 破玻璃：冲击白光 + 向下半弧冲击波 + 蛛网双色裂纹 + 旋转尖角玻璃碎片 + 晶芒
+        const grow = Math.min(1, t * 5.0);
+        if (t < 0.16) {
+          const ft = 1 - t / 0.16;
+          draw.push(`circle ${n1(lx)} ${n1(ly + 2)} ${n1(13 * ft)} #FFFFFF`);
+        }
+        if (t < 0.46) {
+          const rt = t / 0.46, rx = 14 + ease(rt) * 72, ry = 10 + ease(rt) * 52, lw = Math.max(0.7, 3.4 * (1 - rt));
+          draw.push(`poly ${n1(lw + 1.2)} #1D2D3D ${arcPts(lx + 1, ly + 2, rx, ry, 0.04, Math.PI - 0.04, 16)}`);
+          draw.push(`poly ${n1(lw)} #D9F4FF ${arcPts(lx, ly + 1, rx, ry, 0.04, Math.PI - 0.04, 16)}`);
+        }
+        if (t < 0.88) {
+          const cf = 1 - Math.max(0, (t - 0.46) / 0.42);
+          // 蛛网环向横裂纹
+          for (const web of items.webs) {
+            if (web.length < 2) continue;
+            const sh = web.map(([px, py]) => `${n1(lx + px * grow + 1)} ${n1(ly + py * grow + 1)}`).join(' ');
+            const fg = web.map(([px, py]) => `${n1(lx + px * grow)} ${n1(ly + py * grow)}`).join(' ');
+            draw.push(`poly ${n1(Math.max(0.5, 1.5 * cf))} #1D2D3D ${sh}`);
+            draw.push(`poly ${n1(Math.max(0.4, 1.0 * cf))} #CFF0FF ${fg}`);
+          }
+          // 主放射裂纹
+          for (const cr of items.cracks) {
+            const sh = cr.pts.map(([px, py]) => `${n1(lx + px * grow + 1.1)} ${n1(ly + py * grow + 1.1)}`).join(' ');
+            const fg = cr.pts.map(([px, py]) => `${n1(lx + px * grow)} ${n1(ly + py * grow)}`).join(' ');
+            draw.push(`poly ${n1(Math.max(0.7, (cr.w + 1.1) * cf))} #1D2D3D ${sh}`);
+            draw.push(`poly ${n1(Math.max(0.5, cr.w * cf))} ${cr.c} ${fg}`);
+          }
+        }
+        for (const s of items.shards) {
+          const sx = lx + s.x + s.vx * el, sy = ly + s.y + s.vy * el + 490 * el * el;
+          const sr = s.r * (1 - t * 0.8);
+          if (sr < 1.1 || sx < -10 || sx > b.w + 10 || sy > b.h + 10) continue;
+          const ang = s.ang + s.vr * el;
+          draw.push(`poly ${n1(Math.max(0.7, sr * 0.28))} #1D2D3D ${shardTri(sx + 0.9, sy + 0.9, sr, ang, s.aspect)}`);
+          draw.push(`poly ${n1(Math.max(0.6, sr * 0.24))} ${s.c} ${shardTri(sx, sy, sr, ang, s.aspect)}`);
+        }
+        for (const g of items.glints) {
+          const gt = clamp((t - g.delay) / 0.36, 0, 1);
+          if (gt <= 0 || gt >= 1) continue;
+          drawSparkle4(draw, lx + g.x, ly + g.y, g.r * Math.sin(gt * Math.PI), '#FFFFFF');
+        }
+      } else {
+        // minimal 极简破屏：利落向下半弧 + 双色细裂纹 + 少量微碎屑
+        const grow = Math.min(1, t * 4.8);
+        if (t < 0.45) {
+          const rt = t / 0.45, rx = 10 + ease(rt) * 48, ry = 8 + ease(rt) * 34;
+          draw.push(`poly ${n1(Math.max(0.6, 2.4 * (1 - rt)))} #26303C ${arcPts(lx + 0.8, ly + 1, rx, ry, 0.06, Math.PI - 0.06, 14)}`);
+          draw.push(`poly ${n1(Math.max(0.5, 1.8 * (1 - rt)))} #FFFFFF ${arcPts(lx, ly, rx, ry, 0.06, Math.PI - 0.06, 14)}`);
+        }
+        if (t < 0.8) {
+          const cf = 1 - Math.max(0, (t - 0.38) / 0.42);
+          for (const cr of items.cracks) {
+            const sh = cr.pts.map(([px, py]) => `${n1(lx + px * grow + 0.8)} ${n1(ly + py * grow + 0.8)}`).join(' ');
+            const fg = cr.pts.map(([px, py]) => `${n1(lx + px * grow)} ${n1(ly + py * grow)}`).join(' ');
+            draw.push(`poly ${n1(Math.max(0.5, 1.8 * cf))} #26303C ${sh}`);
+            draw.push(`poly ${n1(Math.max(0.4, 1.2 * cf))} ${cr.c} ${fg}`);
+          }
+        }
+        for (const s of items.shards) {
+          const sx = lx + s.x + s.vx * el, sy = ly + s.y + s.vy * el + 430 * el * el, sr = s.r * fade;
+          if (sr >= 0.8 && sx >= -6 && sx <= b.w + 6 && sy <= b.h + 6) draw.push(`poly ${n1(Math.max(0.6, sr * 0.35))} ${s.c} ${shardTri(sx, sy, sr, s.ang + s.vr * el, s.aspect)}`);
+        }
+      }
+    } else if (b.kind === 'slam') {
+      const gy = b.h - 16;
+      if (items.ring && t < 0.48) {
+        const rt = t / 0.48, rx = 14 + ease(rt) * 66, ry = 10 + ease(rt) * 34;
+        const wave = arcPts(lx, gy, rx, ry, -Math.PI + 0.06, -0.06, 14);
+        if (b.style === 'comic') draw.push(`poly ${n1(Math.max(1.0, 5.0 * (1 - rt)))} #141418 ${wave}`);
+        draw.push(`poly ${n1(Math.max(0.7, 3.2 * (1 - rt)))} ${b.style === 'comic' ? '#FFE600' : '#FFF4D6'} ${wave}`);
+      }
+      if (b.style === 'comic' && t < 0.42) {
+        const rt = t / 0.42;
+        for (const ray of items.rays) {
+          const h1 = 16 + ease(Math.min(1, rt * 1.6)) * ray.r1, t1 = 14 + ease(Math.max(0, (rt - 0.2) / 0.8)) * ray.r1;
+          if (h1 - t1 > 3) draw.push(`line ${n1(lx + Math.cos(ray.a) * t1)} ${n1(gy + Math.sin(ray.a) * t1)} ${n1(lx + Math.cos(ray.a) * h1)} ${n1(gy + Math.sin(ray.a) * h1)} ${n1(Math.max(0.8, 3 * (1 - rt)))} ${ray.c}`);
+        }
+      }
+      for (const p of items.puffs) {
+        const px = lx + p.x + p.vx * el, py = gy + p.y + p.vy * el + 270 * el * el, r = p.r * fade;
+        if (r >= 0.8) {
+          if (b.style === 'comic') draw.push(`circle ${n1(px)} ${n1(py)} ${n1(r + 1.4)} #141418`);
+          draw.push(`circle ${n1(px)} ${n1(py)} ${n1(r)} ${p.c}`);
+        }
+      }
+      if (items.stamp && t < 0.68) {
+        const bt = t / 0.68;
+        const sc = bt < 0.2 ? (0.4 + ease(bt / 0.2) * 0.72) : bt < 0.72 ? 0.96 : Math.max(0, 1 - (bt - 0.72) / 0.28);
+        drawComicBadge(draw, clamp(lx, 56, b.w - 56), clamp(gy - 52 - ease(Math.min(1, bt * 2)) * 10, 30, gy - 22), items.stamp, sc * 0.86, '#FFE600', '#FF6B2B');
+      }
+    } else if (b.kind === 'wall' || b.kind === 'hit') {
+      if (items.ring && t < 0.52) {
+        const rt = t / 0.52;
+        if (b.style === 'comic') draw.push(`ring ${n1(lx)} ${n1(ly)} ${n1(8 + ease(rt) * 44)} ${n1(Math.max(1.0, 4.6 * (1 - rt)))} 1 #141418`);
+        draw.push(`ring ${n1(lx)} ${n1(ly)} ${n1(8 + ease(rt) * 42)} ${n1(Math.max(0.7, 3.0 * (1 - rt)))} 1 #FFE600`);
+      }
+      if (items.rays?.length && t < 0.5) {
+        const rt = t / 0.5;
+        for (const ray of items.rays) {
+          const h1 = 8 + ease(Math.min(1, rt * 1.6)) * ray.r1, t1 = 6 + ease(Math.max(0, (rt - 0.2) / 0.8)) * ray.r1;
+          if (h1 - t1 > 2) draw.push(`line ${n1(lx + Math.cos(ray.a) * t1)} ${n1(ly + Math.sin(ray.a) * t1)} ${n1(lx + Math.cos(ray.a) * h1)} ${n1(ly + Math.sin(ray.a) * h1)} ${n1(Math.max(0.8, 2.8 * (1 - rt)))} ${ray.c}`);
+        }
+      }
+      for (const s of items.sparks) {
+        const sx = lx + s.x + s.vx * el, sy = ly + s.y + s.vy * el, r = s.r * fade;
+        if (r >= 0.8) {
+          if (b.style === 'comic') draw.push(`circle ${n1(sx)} ${n1(sy)} ${n1(r + 1.3)} #141418`);
+          draw.push(`circle ${n1(sx)} ${n1(sy)} ${n1(r)} ${s.c}`);
+        }
+      }
+      if (items.stamp && t < 0.72) {
+        const bt = t / 0.72;
+        const sc = bt < 0.2 ? (0.4 + ease(bt / 0.2) * 0.72) : bt < 0.72 ? 0.96 : Math.max(0, 1 - (bt - 0.72) / 0.28);
+        drawComicBadge(draw, clamp(lx, 52, b.w - 52), clamp(ly - 8 - ease(Math.min(1, bt * 2)) * 8, 28, b.h - 28), items.stamp, sc * 0.84, '#FFE600', '#FF3B30');
+      }
+    } else if (b.kind === 'love') {
+      for (const g of items.glyphs) {
+        const gx = lx + g.x + g.vx * el, gy = ly + g.y + g.vy * el, sz = 14 * (0.65 + 0.55 * fade);
+        if (sz >= 7) draw.push(`text ${n1(gx - 12)} ${n1(gy - 12)} 24 24 ${n1(sz)} c ${g.c} ${g.s}`);
+      }
+    } else if (b.kind === 'dizzy') {
+      const ang = el * 7.5;
+      for (const a0 of items.stars) {
+        const a = ang + a0, sx = lx + Math.cos(a) * 34, sy = ly + Math.sin(a) * 11, sz = 11 + Math.sin(a) * 2.5;
+        draw.push(`text ${n1(sx - 10)} ${n1(sy - 10)} 20 20 ${n1(sz * (0.4 + 0.6 * fade))} c #FFB800 ★`);
+      }
+    } else if (b.kind === 'dust') {
+      for (const p of items.puffs) {
+        const px = lx + p.x + p.vx * el, py = ly + p.y + p.vy * el, r = p.r * fade;
+        if (r >= 0.7) draw.push(`circle ${n1(px)} ${n1(py)} ${n1(r)} ${p.c}`);
+      }
+    } else if (b.kind === 'zzz') {
+      const rise = t * 34, sz1 = 10 + t * 5, sz2 = 8 + t * 4;
+      draw.push(`text ${n1(lx - 12 + Math.sin(t * 5) * 4)} ${n1(b.h - 24 - rise)} 24 20 ${n1(sz1)} c #FFFFFF Z`);
+      if (t > 0.25) draw.push(`text ${n1(lx + 4 - Math.sin(t * 5) * 4)} ${n1(b.h - 14 - rise * 0.7)} 20 18 ${n1(sz2)} c #E3EDF8 z`);
+    }
+    if (draw.length) setLayer(b.slot, { x: b.x, y: b.y, w: b.w, h: b.h, hit: false, draw });
+    else setLayer(b.slot, null);
+  }
+  for (const s of FX_SLOTS) if (!activeSlots.has(s)) setLayer(s, null);
+  return fxBursts.length ? 16 : 1000;
+}
+
+// ---------- 可追逐、可拨动的物理橘子（按宠物数动态最多 5 颗，严守总图层 <= 15/16） ----------
+const TOY_SLOTS = ['toy0', 'toy1', 'toy2', 'toy3', 'toy4'];
+const toys = [];
+const maxToys = () => clamp(15 - pets.length * 2 - FX_SLOTS.length, 2, TOY_SLOTS.length);
+
+function spawnOrange(x, y, vx, vy) {
+  if (!space || space.full) return null;
+  const cap = maxToys();
+  while (toys.length >= cap) {
+    // 优先淘汰离所有卡皮巴拉最远且最老的橘子，尽量不删嘴边那一颗
+    const victim = toys.slice().sort((a, b) => {
+      const ca = pets.some(p => p.chaseToy === a && Math.abs(p.x - a.x) < 160) ? 1 : 0;
+      const cb = pets.some(p => p.chaseToy === b && Math.abs(p.x - b.x) < 160) ? 1 : 0;
+      return ca - cb || a.born - b.born;
+    })[0];
+    removeOrange(victim);
+  }
+  const slot = TOY_SLOTS.find(s => !toys.some(t => t.slot === s)) ?? TOY_SLOTS[0];
+  const r = 13;
+  // 连续点扔多颗橘子时尽量错开落点，避免叠在同一处
+  let sx = x;
+  if (sx == null) {
+    let bestX = rand(space.w * 0.16, space.w * 0.84), bestGap = -1;
+    for (let i = 0; i < 6; i++) {
+      const cand = rand(space.w * 0.14, space.w * 0.86);
+      const minGap = toys.length ? Math.min(...toys.map(t => Math.abs(t.x - cand))) : 9999;
+      if (minGap > bestGap) { bestGap = minGap; bestX = cand; }
+      if (minGap > 180) break;
+    }
+    sx = bestX;
+  }
+  const o = {
+    slot, r,
+    x: clamp(sx, r + 8, space.w - r - 8),
+    y: y ?? (barBottom(space) + 24),
+    vx: vx ?? rand(-320, 320),
+    vy: vy ?? rand(-140, 40),
+    rot: 0, rotBin: 0, born: now, kicks: 0, grab: null, last: now, drawn: false, spot: '',
+  };
+  toys.push(o);
+  drawOrange(o, true);
+  return o;
+}
+
+function drawOrange(o, force = false) {
+  const s = o.r * 2 + 12, x = +(o.x - s / 2).toFixed(1), y = +(o.y - s / 2).toFixed(1), sp = `${x},${y}`;
+  const bin = Math.floor(o.rot * 2) % 8;
+  const rotChanged = bin !== o.rotBin;
+  if (!force && o.drawn && o.spot === sp && !rotChanged) return;
+  const v = { x, y };
+  if (!o.drawn || force || rotChanged) {
+    const cx = s / 2, cy = s / 2 + 2;
+    const lx = Math.sin(o.rot) * 4, ly = -o.r + 1 + Math.abs(Math.sin(o.rot)) * 1.5;
+    Object.assign(v, {
+      w: s, h: s, hit: true, near: 0,
+      draw: [
+        `rect ${n1(cx - 8)} ${n1(cy + o.r - 2)} 16 3 2 #6E472B`,
+        `circle ${n1(cx)} ${n1(cy)} ${o.r} #FF9500`,
+        `circle ${n1(cx - 4 + lx * 0.35)} ${n1(cy - 4)} 4 #FFCC66`,
+        `line ${n1(cx + lx * 0.5)} ${n1(cy + ly)} ${n1(cx + lx * 0.7 + 1)} ${n1(cy + ly - 4)} 2.2 #6E472B`,
+        `rect ${n1(cx + lx * 0.7 + 1)} ${n1(cy + ly - 5)} 7 4 2 #34C759`,
+      ],
+    });
+    o.drawn = true;
+    o.rotBin = bin;
+  }
+  o.spot = sp;
+  setLayer(o.slot, v);
+}
+
+function removeOrange(o) {
+  const i = toys.indexOf(o);
+  if (i >= 0) toys.splice(i, 1);
+  setLayer(o.slot, null);
+  for (const p of pets) if (p.chaseToy === o) p.chaseToy = null;
+}
+
+function clearAllToys() {
+  while (toys.length) setLayer(toys.pop().slot, null);
+  for (const p of pets) p.chaseToy = null;
+}
+
+/** 尽量为每只卡皮巴拉分配离自己最近且不扎堆的橘子：若多只正追同一颗旧橘子，仅保留最近的那一只，其余自动分头去追新橘子 */
+function assignOranges(allowBar = false) {
+  if (!toys.length) return false;
+  const byToy = new Map();
+  for (const p of pets) {
+    if (p.chaseToy && toys.includes(p.chaseToy) && p.mode !== 'gone') {
+      if (!byToy.has(p.chaseToy)) byToy.set(p.chaseToy, []);
+      byToy.get(p.chaseToy).push(p);
+    }
+  }
+  const keep = new Set();
+  for (const [toy, list] of byToy) {
+    list.sort((a, b) => Math.hypot(toy.x - a.x, toy.y - a.y) - Math.hypot(toy.x - b.x, toy.y - b.y));
+    keep.add(list[0]);
+  }
+  const claimed = new Map();
+  for (const t of toys) claimed.set(t, 0);
+  for (const p of keep) claimed.set(p.chaseToy, (claimed.get(p.chaseToy) || 0) + 1);
+
+  const candidates = pets.filter(p =>
+    p.mode !== 'gone' && p.mode !== 'held' && p.mode !== 'fall' && p.mode !== 'slide' && p.mode !== 'wallslide'
+    && !(p.mode === 'rest' && p.act === 'eat')
+    && !keep.has(p)
+    && (allowBar || p.at !== 'bar'),
+  );
+  candidates.sort((a, b) => (a.at === 'bar' ? 1 : 0) - (b.at === 'bar' ? 1 : 0));
+  let assigned = keep.size > 0;
+  for (const p of candidates) {
+    const pick = toys.slice().sort((a, b) => {
+      const ca = claimed.get(a) || 0, cb = claimed.get(b) || 0;
+      const da = Math.hypot(a.x - p.x, a.y - p.y), db = Math.hypot(b.x - p.x, b.y - p.y);
+      return (ca - cb) * 520 + (da - db);
+    })[0];
+    if (pick && (p.chaseToy === pick || p.chase(pick, allowBar))) {
+      claimed.set(pick, (claimed.get(pick) || 0) + 1);
+      assigned = true;
+    }
+  }
+  return assigned;
+}
+
+function stepToys() {
+  if (!toys.length || !space || space.full) return 1000;
+  const floor = floorY(space), dock = space.dock && space.dock.pos === 0 ? box(space.dock) : null;
+  let moving = false;
+  for (let i = toys.length - 1; i >= 0; i--) {
+    const o = toys[i], dt = Math.min(0.05, Math.max(0.001, now - o.last));
+    o.last = now;
+    // 只要还有卡皮巴拉在积极追赶，就自动续命不半路消失
+    const chased = pets.some(p => p.chaseToy === o && p.mode !== 'gone');
+    if (chased) o.born = Math.max(o.born, now - 10);
+    if (now - o.born > 35 && !o.grab) { removeOrange(o); continue; }
+    if (o.grab) { drawOrange(o); moving = true; continue; }
+    const wasY = o.y;
+    // 屏幕上方外侧同样用紧凑回拉重力，避免甩出屏幕上沿后久久不回
+    o.vy += (o.y < 0 ? 5200 : 2100) * dt;
+    o.x += o.vx * dt;
+    o.y += o.vy * dt;
+    if (Math.abs(o.vx) > 6) o.rot += (o.vx * dt) / o.r;
+    if (o.x < o.r + 4 || o.x > space.w - o.r - 4) { o.x = clamp(o.x, o.r + 4, space.w - o.r - 4); o.vx *= -0.72; }
+    // 如果 Dock 刚升起盖住了橘子，把橘子托到 Dock 上沿或顺滑推到外侧，不埋在 Dock 后面
+    let ground = floor;
+    if (dock && o.x >= dock.l - o.r && o.x <= dock.r + o.r) {
+      if (wasY + o.r <= dock.t + 12 && o.y + o.r >= dock.t) ground = dock.t;
+      else if (o.y + o.r > dock.t + 12) { o.y = dock.t - o.r; o.vy = Math.min(o.vy, -180); ground = dock.t; }
+    }
+    if (o.y + o.r >= ground) {
+      o.y = ground - o.r;
+      if (Math.abs(o.vy) > 150) { o.vy *= -0.52; o.vx *= 0.86; }
+      else { o.vy = 0; o.vx *= Math.exp(-3.2 * dt); if (Math.abs(o.vx) < 8) o.vx = 0; }
+    }
+    if (Math.abs(o.vx) > 2 || Math.abs(o.vy) > 2 || o.y < 0) moving = true;
+  }
+  // 多颗橘子之间柔和弹性碰撞，不叠成一个圆
+  for (let i = 0; i < toys.length; i++) {
+    const a = toys[i];
+    if (a.grab) continue;
+    for (let j = i + 1; j < toys.length; j++) {
+      const b = toys[j];
+      if (b.grab) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, minD = a.r + b.r + 2;
+      const d = Math.hypot(dx, dy);
+      if (d > 0.01 && d < minD) {
+        const nx = dx / d, ny = dy / d, push = (minD - d) * 0.5;
+        a.x -= nx * push; a.y -= ny * push;
+        b.x += nx * push; b.y += ny * push;
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
+        if (vn < 0) {
+          const imp = -0.82 * vn;
+          a.vx -= imp * nx; a.vy -= imp * ny;
+          b.vx += imp * nx; b.vy += imp * ny;
+          moving = true;
+        }
+      }
+    }
+  }
+  for (const o of toys) drawOrange(o);
+  return moving ? motionMs() : 90;
+}
+
+function toyMouseEvent(o, e) {
+  if (e.button !== 0 && e.type !== 'move') return;
+  if (e.type === 'down') { o.grab = { x: e.x, y: e.y, path: [{ x: e.x, y: e.y, t: now }] }; o.born = now; }
+  if (e.type === 'move' && o.grab) {
+    o.x = e.x; o.y = e.y; o.vx = 0; o.vy = 0;
+    o.grab.path = [...o.grab.path.filter(p => now - p.t < 0.12), { x: e.x, y: e.y, t: now }];
+    drawOrange(o);
+  }
+  if (e.type === 'up' && o.grab) {
+    const tv = throwVel(o.grab.path, e.x, e.y, 0.34, 1750);
+    o.grab = null;
+    if (Math.hypot(tv.vx, tv.vy) > 40) {
+      o.vx = tv.vx;
+      o.vy = tv.vy;
+    } else {
+      // 轻点一下橘子：往上弹一跳并吸引空闲卡皮巴拉来追
+      o.vx = rand(-320, 320); o.vy = -520;
+    }
+    assignOranges(false);
+  }
+}
+
+// ---------- 时段问候小台词 ----------
+function timeLine() {
+  const h = new Date().getHours();
+  if (h >= 23 || h < 5) return any([L('这么晚还不睡呀', 'Up late tonight?'), L('夜深啦，早点歇', 'Time to wind down'), L('困困的…', 'Getting sleepy...')]);
+  if (h >= 6 && h <= 10) return any([L('早安，今天也稳稳的', 'Morning, stay chill'), L('新的一天开始啦', 'Fresh new day')]);
+  if (h >= 11 && h <= 13) return any([L('该干饭啦', 'Lunchtime!'), L('中午吃点啥', "What's for lunch?")]);
+  if (h >= 17 && h <= 19) return any([L('快下班了吗', 'Wrapping up?'), L('傍晚风真舒服', 'Nice evening breeze')]);
+  return any([L('…', '…'), L('不急，慢慢来', 'No rush'), L('橘子还在头上', 'Orange still balanced'), L('今天也很稳', 'All chill today'), L('发会儿呆', 'Just vibing')]);
+}
+
+// ---------- 状态 ----------
 let space = null, now = time(), pets = [], picked = null, fed = desk.storage.get('fed', 0);
 
 class Pet {
   constructor(i) {
     this.i = i; this.name = `pet${i}`;
-    Object.assign(this, { x: 0, y: 0, k: size(i), face: any([-1, 1]), at: null, id: undefined, mode: 'gone', act: 'idle', since: now, until: 0, plan: [], far: 0, places: [], shown: '', spot: '', next: 0, talk: null, mouse: null });
+    Object.assign(this, {
+      x: 0, y: 0, k: baseSize(i), scaleMul: 1, face: any([-1, 1]), at: null, id: undefined,
+      mode: 'gone', act: 'idle', since: now, until: 0, plan: [], far: 0, places: [],
+      shown: '', spot: '', next: 0, talk: null, mouse: null,
+      // 物理与创意状态
+      vx: 0, v: 0, sx: 1, sy: 1, freezeUntil: 0, bounces: 0, maxImpactV: 0,
+      barBroken: false, winBroken: new Set(), wallDir: 0, wallEnd: 0, wallGoalY: 0, wallCatch: false, wallDecel: 0, wallStopY: 0,
+      stackHost: null, stackRider: null, chaseToy: null,
+      lastHitBy: 0, lastDodge: 0, hoverStart: 0, hoverPos: null,
+      patCount: 0, lastPat: 0, shakeLog: [], nextZzz: 0,
+    });
   }
+  get fullK() { return clamp(baseSize(this.i) * this.scaleMul, 0.24, 1.85); }
   get half() { return (CELL.bw * this.k) / 2; }
+  get headH() { return CELL.bh * this.k; }
   get here() { return this.places.find(p => p.at === this.at && p.id === this.id && inside(p, this.x)); }
-  mates(p) { return pets.filter(o => o !== this && o.mode !== 'gone' && o.mode !== 'held' && o.at === p.at && Math.abs(o.y - p.y) < 2); }
+  mates(p) { return pets.filter(o => o !== this && o.mode !== 'gone' && o.mode !== 'held' && o.mode !== 'stack' && o.at === p.at && Math.abs(o.y - p.y) < 2); }
+  stackDepth() { let d = 0, h = this.stackHost; while (h && d < 5) { d++; h = h.stackHost; } return d; }
 
-  // ----- 动作排队：[[动作, 几秒, 倒着放, 先掉个头], …]，放完了再想下一件事 -----
-  play(...plan) { this.mode = 'rest'; this.trip = null; this.goal = undefined; this.plan = plan; this.pop(); }
+  // ----- 挤压拉伸辅助（随物理档位自动缩放幅度，避免夸张形变与抖动） -----
+  squash(sx, sy, raw = false) {
+    const k = raw ? 1 : phys().sq;
+    if (k <= 0) return;
+    this.sx = 1 + (sx - 1) * k;
+    this.sy = 1 + (sy - 1) * k;
+  }
+  relaxSquash(dt) {
+    if (this.sx === 1 && this.sy === 1) return;
+    const f = Math.exp(-9.5 * dt);
+    this.sx = 1 + (this.sx - 1) * f;
+    this.sy = 1 + (this.sy - 1) * f;
+    if (Math.abs(this.sx - 1) < 0.012 && Math.abs(this.sy - 1) < 0.012) { this.sx = 1; this.sy = 1; }
+  }
+
+  // ----- 叠罗汉解绑 -----
+  detachHost() {
+    if (this.stackHost) {
+      if (this.stackHost.stackRider === this) this.stackHost.stackRider = null;
+      this.stackHost = null;
+    }
+  }
+  scatterRiders(vx = 0) {
+    const r = this.stackRider;
+    if (!r) return;
+    this.stackRider = null;
+    r.stackHost = null;
+    r.scatterRiders(vx);
+    r.tumble(vx + rand(-180, 180), -rand(220, 380));
+    r.say(any([L('塌啦！', 'Timber!'), L('散架啦', 'Tumble!')]), 1.4);
+  }
+
+  // ----- 动作排队 -----
+  play(...plan) { this.detachHost(); this.mode = 'rest'; this.trip = null; this.goal = undefined; this.plan = plan; this.pop(); }
   pop() {
     const [name, secs, back, flip] = this.plan.shift();
     if (flip) this.face = -this.face;
     Object.assign(this, { act: name, since: now, back: !!back, until: now + (secs ?? ACTS[name][1] / ACTS[name][2]) });
+    if (name === 'sleep') this.nextZzz = now + 2.2;
   }
   idle(a = 1, b = 3) { this.play(['idle', rand(a, b) / lively()]); }
-  /** 转过身去再做别的 */
   turn(...then) { this.play(['turn', 0.2], ['turn', 0.2, true, true], ...then); }
   hello(secs = 2) { this.play(['turn'], ['front', secs], ['turn', undefined, true], ['idle', 1]); }
   nap(secs) { this.play(['lie'], ['sleep', secs], ['lie', undefined, true], ['shake'], ['idle', 1.5]); }
   sit(secs) { this.play(['sitting'], ['sit', secs], ['sitting', undefined, true], ['idle', 0.6]); }
 
-  land(p, x) { Object.assign(this, { at: p.at, id: p.id, x: clamp(x, p.l, p.r), y: p.y, k: p.k }); }
+  land(p, x) {
+    Object.assign(this, { at: p.at, id: p.id, x: clamp(x, p.l, p.r), y: p.y, k: p.k, vx: 0, v: 0, barBroken: false, bounces: 0, maxImpactV: 0 });
+    this.winBroken.clear();
+  }
   away(p) { return Math.hypot(clamp(this.x, p.l, p.r) - this.x, p.y - this.y); }
-  nearest() { return this.free(this.places).slice().sort((a, b) => this.away(a) - this.away(b))[0]; }
-  /** 还塞得下自己的地方；都满了就随便 */
+  nearest(excludeBar = false) {
+    const pool = excludeBar ? this.places.filter(p => p.at !== 'bar') : this.places;
+    const list = pool.length ? pool : this.places;
+    return this.free(list).slice().sort((a, b) => this.away(a) - this.away(b))[0];
+  }
   free(v) {
     const f = v.filter(p => { const m = this.mates(p).map(o => o.goal ?? o.x).filter(x => inside(p, x, 20)).length, w = CELL.bw * p.k; return !m || p.r - p.l > m * w * 1.6; });
     return f.length ? f : v;
   }
-  /** 在 p 上挑个不挤着别的卡皮巴拉的位置 */
   room(p, want) {
     let best = null;
     for (let i = 0; i < 10; i++) {
@@ -116,96 +909,465 @@ class Pet {
     }
     return best[0];
   }
-  /** 换个地方：能跳就跳，会挡到窗口就原地变没，再从那边冒出来 */
-  go(p, x) {
+  go(p, x, fast = false, keepChase = false, direct = false) {
     x = clamp(x ?? this.room(p), p.l, p.r);
-    const to = { x, y: p.y }, from = { x: this.x, y: this.y }, far = Math.abs(to.x - from.x), up = from.y - to.y, h = 26 + far * 0.12 + Math.max(0, -up) * 0.05;
-    const jump = this.mode !== 'gone' && this.at !== 'bar' && p.at !== 'bar' && far < 520 && up < 420 && clear(space, from, to, h, Math.max(this.k, p.k));
+    if (!keepChase) this.chaseToy = null;
+    // 仅刚启动或从全屏恢复（mode === 'gone'）时原地柔和浮现，可见状态下绝不原地消失瞬移
+    if (this.mode === 'gone') {
+      this.detachHost();
+      this.scatterRiders();
+      const to = { x, y: p.y };
+      this.trip = { from: to, to, h: 0, p, k: 0.03, t: now, dur: 0.36 };
+      Object.assign(this, { mode: 'warp', act: 'idle', since: now, back: false, plan: [], goal: x });
+      return;
+    }
+    const fromWall = this.onWall;
+    const from = fromWall
+      ? { x: this.wallDir < 0 ? this.half : space.w - this.half, y: this.y + this.headH * 0.5 }
+      : { x: this.x, y: this.y };
+    // 紧贴顶栏落入（天空落下/爬墙翻上/鼠标轻放）走短距快速缩入动画
+    if (fast) {
+      this.detachHost();
+      this.scatterRiders();
+      if (fromWall) { this.x = from.x; this.y = from.y; }
+      const to = { x, y: p.y }, dist = Math.hypot(to.x - from.x, to.y - from.y);
+      this.trip = { from, to, h: 12, p, k: this.k, t: now, dur: clamp(0.18 + dist / 1400, 0.18, 0.42) };
+      Object.assign(this, { mode: 'hop', act: 'hop', since: now, back: false, plan: [], goal: x });
+      return;
+    }
+    // 长距离移动：如果当前脚下可跑，先跑到离目标最近的边缘再起跳，避免瞬移或夸张跨屏大跳
+    const cur = !direct && !fromWall ? this.here : null;
+    if (cur && cur.at !== 'bar' && Math.abs(x - this.x) > 460) {
+      const edgeX = clamp(x, cur.l, cur.r);
+      if (Math.abs(edgeX - this.x) > 65) {
+        const targetAt = p.at, targetId = p.id, finalX = x;
+        this.walk(edgeX, true, () => {
+          this.places = spots(space, this.fullK);
+          const toy = keepChase && this.chaseToy && toys.includes(this.chaseToy) ? this.chaseToy : null;
+          const nextP = toy ? this.toySpot(toy) : (this.places.find(q => q.at === targetAt && q.id === targetId && inside(q, finalX, 20)) ?? this.places.find(q => q.at === targetAt) ?? this.nearest());
+          if (!nextP) return this.settle();
+          const tx = toy ? clamp(toy.x, nextP.l, nextP.r) : clamp(finalX, nextP.l, nextP.r);
+          this.go(nextP, tx, false, !!toy, true);
+        });
+        return;
+      }
+    }
+    this.detachHost();
+    this.scatterRiders();
+    if (fromWall) { this.x = from.x; this.y = from.y; }
+    // 如果目标平面本身很宽且目标点在远处，先跳到离自己更近的落点，落地后再跑过去
+    const hopX = (p.at !== 'bar' && Math.abs(x - from.x) > 620) ? clamp(from.x, p.l, p.r) : x;
+    const runAfter = Math.abs(x - hopX) > 45 ? x : null;
+    const to = { x: hopX, y: p.y }, far = Math.abs(to.x - from.x), dy = Math.abs(to.y - from.y);
+    const lift = clamp(24 + far * 0.08, 24, 90);
+    const h = jumpH(from.y, to.y, lift);
+    const dur = clamp(0.38 + Math.hypot(far, dy) / 1150, 0.40, 0.96);
     if (far > 4) this.face = to.x < from.x ? -1 : 1;
-    this.trip = { from, to, h, p, k: this.k, t: now + (jump ? 0.16 : 0), dur: jump ? clamp(0.38 + Math.hypot(far, up) / 1000, 0.42, 1) : 0.5 };
-    Object.assign(this, { mode: jump ? 'hop' : 'warp', act: jump ? 'crouch' : 'idle', since: now, back: false, plan: [], goal: x });
+    this.trip = { from, to, h, p, k: this.k, t: now + 0.12, dur, runAfter };
+    Object.assign(this, { mode: 'hop', act: 'crouch', since: now, back: false, plan: [], goal: hopX });
   }
-  /** 没东西踩了，手脚乱蹬地往下掉 */
-  tumble(vx = 0) {
-    Object.assign(this, { mode: 'fall', act: 'held', at: null, id: undefined, trip: null, then: null, meet: null, plan: [], goal: undefined, k: size(this.i), vx, v: 0, since: now, back: false });
-    this.say(any([L('哇啊——', 'Whoa!'), L('欸欸欸', 'Eep!')]), 1.2);
+  tumble(vx = 0, vy = 0) {
+    this.detachHost();
+    this.scatterRiders(vx * 0.5);
+    Object.assign(this, {
+      mode: 'fall', act: 'held', at: null, id: undefined, trip: null, then: null, meet: null, chaseToy: null,
+      plan: [], goal: undefined, k: this.fullK, vx, v: vy, since: now, back: false, bounces: 0, maxImpactV: 0, barBroken: false,
+    });
+    this.winBroken.clear();
+    if (Math.abs(vx) > 80 || Math.abs(vy) > 120) this.say(any([L('哇啊——', 'Whoa!'), L('欸欸欸', 'Eep!')]), 1.1);
   }
-  walk(x, run) {
+  walk(x, run, after = null) {
+    this.detachHost();
+    this.scatterRiders();
     const to = x < this.x ? -1 : 1;
-    if (Math.abs(x - this.x) < 6) return this.idle();
-    const start = () => Object.assign(this, { mode: 'walk', goal: x, act: run ? 'run' : 'walk', far: 0, back: false, trip: null, plan: [], since: now });
+    if (Math.abs(x - this.x) < 6) return after ? after() : this.idle();
+    const start = () => {
+      Object.assign(this, { mode: 'walk', goal: x, act: run ? 'run' : 'walk', far: 0, back: false, trip: null, plan: [], since: now });
+      this.then = after;
+    };
     if (to === this.face) return start();
     this.turn(['idle', 0]);
-    // 转身的工夫布局可能变了，走之前再对一下
-    this.then = () => { const p = this.here; if (!p) return this.settle(); x = clamp(x, p.l, p.r); if ((x < this.x ? -1 : 1) !== this.face) return this.idle(); start(); };
+    this.then = () => {
+      const p = this.here;
+      if (!p) return this.settle();
+      x = clamp(x, p.l, p.r);
+      if (Math.abs(x - this.x) < 6) return after ? after() : this.idle();
+      if ((x < this.x ? -1 : 1) !== this.face) return after ? after() : this.idle();
+      start();
+    };
   }
 
-  /** 布局变了：窗口挪走、压过来，图标多了，或者脚下的地方没了 */
+  /** 顶栏主动跳水到底部 */
+  diveFromBar() {
+    if (this.at !== 'bar' || !on('floor_top') || !space) return this.idle();
+    this.say(any([L('下去逛逛', 'Heading down'), L('起跳！', 'Geronimo!')]), 1.3);
+    Object.assign(this, {
+      mode: 'fall', act: 'hop', at: null, id: undefined, trip: null, then: null, meet: null,
+      plan: [], goal: undefined, vx: this.face * rand(90, 220), v: 180, since: now, back: false,
+      bounces: 0, maxImpactV: 0, barBroken: true,
+    });
+    this.winBroken.clear();
+  }
+
+  /** 尝试叠到另一只卡皮巴拉头顶 */
+  tryStack(host) {
+    if (!host || host === this || host.mode !== 'rest' || host.at === 'bar' || host.stackRider || host.stackDepth() >= 2) return false;
+    const targetY = host.y - CELL.bh * host.k * 0.86;
+    if (targetY - this.headH < barBottom(space) + 8) return false;
+    this.detachHost();
+    this.scatterRiders();
+    const to = { x: host.x, y: targetY }, from = { x: this.x, y: this.y };
+    const far = Math.abs(to.x - from.x);
+    if (far > 460) {
+      // 太远先跑过去再起跳
+      const p = this.here;
+      if (p && host.at === this.at && inside(p, host.x)) {
+        this.walk(clamp(host.x + (this.x < host.x ? -1 : 1) * (this.half + host.half) * 1.1, p.l, p.r), true, () => this.tryStack(host));
+        return true;
+      }
+      return false;
+    }
+    this.face = to.x < from.x ? -1 : 1;
+    const h = 38 + far * 0.14;
+    this.trip = { from, to, h, stackTarget: host, k: this.k, p: { at: host.at, id: host.id, y: targetY, l: host.x - 10, r: host.x + 10, k: this.fullK }, t: now + 0.14, dur: clamp(0.38 + far / 900, 0.38, 0.72) };
+    Object.assign(this, { mode: 'hop', act: 'crouch', since: now, back: false, plan: [], goal: host.x, chaseToy: null });
+    return true;
+  }
+
+  /** 侧壁贴边 X 坐标（90° 侧身踩墙模式下代表四只脚踩在左右屏边的位置） */
+  wallX(dir) { return dir < 0 ? 0 : space.w; }
+  /** 是否处于 90° 侧身踩墙状态 */
+  get onWall() { return this.mode === 'wallcling' || this.mode === 'wallclimb' || this.mode === 'wallslide'; }
+
+  /** 抱住/站稳左右侧屏壁（左墙 +90° / 右墙 270°，四脚平贴屏壁、头朝上） */
+  clingWall(dir, say = true) {
+    this.detachHost();
+    this.scatterRiders();
+    const minY = barBottom(space) + this.half + 14, maxY = floorY(space) - this.half - 14;
+    Object.assign(this, {
+      mode: 'wallcling', act: any(['sit', 'idle']), at: 'wall', id: dir < 0 ? 'L' : 'R',
+      x: this.wallX(dir), y: clamp(this.y, minY, maxY), k: this.fullK,
+      vx: 0, v: 0, wallDir: dir, face: dir < 0 ? -1 : 1, trip: null, then: null, meet: null, plan: [],
+      since: now, until: now + rand(2.4, 5.4), back: false,
+    });
+    this.squash(1.08, 0.92);
+    if (say) this.say(any([L('贴住了', 'Stuck on'), L('抓稳啦', 'Got a grip'), L('壁虎巴拉', 'Gecko mode')]), 1.4);
+  }
+
+  /** 沿左右屏壁顺重力头朝上向下滑动（绝不倒立头朝下） */
+  slideDownWall(dir, targetY, say = false) {
+    if (!space) return;
+    this.detachHost();
+    this.scatterRiders();
+    const minY = barBottom(space) + this.half + 10, maxY = floorY(space) - this.half * 0.5;
+    const stopY = clamp(targetY ?? maxY, minY, maxY);
+    const toFloor = stopY >= maxY - 14;
+    Object.assign(this, {
+      mode: 'wallslide', act: 'crouch', at: 'wall', id: dir < 0 ? 'L' : 'R',
+      x: this.wallX(dir), y: clamp(this.y, minY, maxY), k: this.fullK,
+      vx: 0, v: 135, wallDir: dir, wallDecel: 0, wallStopY: toFloor ? 0 : stopY,
+      wallEnd: now + 3.2, wallCatch: !toFloor, face: dir < 0 ? -1 : 1,
+      trip: null, then: null, meet: null, plan: [], since: now, back: false,
+    });
+    if (say) this.say(any([L('滑下去咯～', 'Sliding down~'), L('呲——下去啦', 'Wee~')]), 1.3);
+  }
+
+  /** 沿左右屏壁往上爬（始终头朝上；目标在下方时自动转重力下滑） */
+  climbWall(dir, targetY) {
+    if (!space) return;
+    const minY = barBottom(space) + this.half + 10, maxY = floorY(space) - this.half * 0.7;
+    const goalY = clamp(targetY ?? rand(minY + 30, maxY - 120), minY, maxY);
+    if (goalY > this.y + 18) return this.slideDownWall(dir, goalY, false);
+    this.detachHost();
+    this.scatterRiders();
+    // 始终头朝上：左墙(+90°) face=-1，右墙(270°) face=+1
+    const face = dir < 0 ? -1 : 1;
+    Object.assign(this, {
+      mode: 'wallclimb', act: 'walk', at: 'wall', id: dir < 0 ? 'L' : 'R',
+      x: this.wallX(dir), k: this.fullK, vx: 0, v: 0, far: 0,
+      wallDir: dir, wallGoalY: goalY, face, trip: null, then: null, meet: null, plan: [],
+      since: now, back: false,
+    });
+  }
+
+  /** 跳向左右侧屏壁再开爬（杜绝跨屏瞬移到墙边） */
+  hopToWall(dir, goalY, direct = false) {
+    if (!space || this.mode === 'gone') return;
+    if (this.onWall && this.wallDir === dir) return this.climbWall(dir, goalY);
+    this.places = spots(space, this.fullK);
+    const edgeTargetX = dir < 0 ? this.half : space.w - this.half;
+    const cur = !direct && !this.onWall ? this.here : null;
+    if (cur && cur.at === 'floor' && ((dir < 0 && cur.l <= this.half + 32) || (dir > 0 && cur.r >= space.w - this.half - 32))) {
+      this.walk(dir < 0 ? cur.l : cur.r, true, () => this.climbWall(dir, goalY));
+      return;
+    }
+    if (cur && cur.at !== 'bar' && Math.abs(edgeTargetX - this.x) > 460) {
+      const edgeX = clamp(edgeTargetX, cur.l, cur.r);
+      if (Math.abs(edgeX - this.x) > 65) {
+        this.walk(edgeX, true, () => this.hopToWall(dir, goalY, true));
+        return;
+      }
+    }
+    this.detachHost();
+    this.scatterRiders();
+    const fromWall = this.onWall;
+    const from = fromWall
+      ? { x: this.wallDir < 0 ? this.half : space.w - this.half, y: this.y + this.headH * 0.5 }
+      : { x: this.x, y: this.y };
+    if (fromWall) { this.x = from.x; this.y = from.y; }
+    const startY = clamp(from.y, barBottom(space) + this.headH + 16, floorY(space) - 10);
+    const to = { x: edgeTargetX, y: startY };
+    const far = Math.abs(to.x - from.x), dy = Math.abs(to.y - from.y);
+    const h = jumpH(from.y, to.y, clamp(28 + far * 0.08, 28, 90));
+    const dur = clamp(0.38 + Math.hypot(far, dy) / 1150, 0.40, 0.92);
+    if (far > 4) this.face = to.x < from.x ? -1 : 1;
+    this.trip = { from, to, h, p: { at: 'wall', id: dir < 0 ? 'L' : 'R', y: startY, l: edgeTargetX, r: edgeTargetX, k: this.fullK }, k: this.k, t: now + 0.12, dur, wallTarget: { dir, goalY } };
+    Object.assign(this, { mode: 'hop', act: 'crouch', since: now, back: false, plan: [], goal: edgeTargetX, chaseToy: null });
+  }
+
+  /** 找到最适合追橘子的地面/Dock 区段 */
+  toySpot(toy) {
+    const cands = this.places.filter(q => q.at === 'floor' || q.at === 'dock');
+    if (!cands.length) return null;
+    return cands.slice().sort((a, b) => {
+      const da = Math.abs(clamp(toy.x, a.l, a.r) - toy.x) + Math.abs(a.y - (toy.y + toy.r)) * 0.5;
+      const db = Math.abs(clamp(toy.x, b.l, b.r) - toy.x) + Math.abs(b.y - (toy.y + toy.r)) * 0.5;
+      return da - db;
+    })[0];
+  }
+
+  /** 找一颗离自己最近且优先未被同伴占满的物理橘子 */
+  nearestToy() {
+    if (!toys.length) return null;
+    return toys.slice().sort((a, b) => {
+      const ca = pets.filter(o => o !== this && o.chaseToy === a && o.mode !== 'gone').length;
+      const cb = pets.filter(o => o !== this && o.chaseToy === b && o.mode !== 'gone').length;
+      const da = Math.hypot(a.x - this.x, a.y - this.y), db = Math.hypot(b.x - this.x, b.y - this.y);
+      return (ca - cb) * 480 + (da - db);
+    })[0];
+  }
+
+  /** 追赶屏幕里的物理橘子（支持跨 Dock 跳跃与从顶栏跳下追，不打断正在吃橘子） */
+  chase(toy, allowBar = false) {
+    if (!toy || !toys.includes(toy) || this.mode === 'held' || this.mode === 'fall' || this.mode === 'slide' || this.mode === 'wallslide') return false;
+    if (this.mode === 'rest' && this.act === 'eat') return false;
+    if (this.at === 'bar' && !allowBar) return false;
+    this.places = spots(space, this.fullK);
+    const target = this.toySpot(toy);
+    if (!target) return false;
+    const p = this.here;
+    this.chaseToy = toy;
+    if (!p || p.at !== target.at || p.l !== target.l || p.r !== target.r) {
+      // 不在同一段地面（例如刚跳上 Dock、在顶栏或墙上）：保留 chaseToy 跨段跳过去继续追！
+      this.go(target, clamp(toy.x, target.l, target.r), false, true);
+      return true;
+    }
+    this.detachHost();
+    this.scatterRiders();
+    const x = clamp(toy.x, p.l, p.r);
+    this.face = x < this.x ? -1 : 1;
+    Object.assign(this, { mode: 'walk', goal: x, act: 'run', far: 0, back: false, trip: null, plan: [], since: now });
+    return true;
+  }
+
+  /** 礼貌让开停留鼠标（步距加大，干净让出按钮与输入区） */
+  dodgeCursor(mx) {
+    const p = this.here;
+    if (!p) return;
+    this.lastDodge = now;
+    this.hoverStart = 0;
+    const leftRoom = this.x - p.l, rightRoom = p.r - this.x;
+    const step = clamp(this.half * 3.8, 165, 290);
+    let dir = mx > this.x ? -1 : 1;
+    if (dir < 0 && leftRoom < step * 0.65 && rightRoom > leftRoom) dir = 1;
+    if (dir > 0 && rightRoom < step * 0.65 && leftRoom > rightRoom) dir = -1;
+    const tx = clamp(this.x + dir * step, p.l, p.r);
+    if (Math.abs(tx - this.x) > 50) {
+      this.say(any([L('借过借过', 'Excuse me'), L('我挪开点', 'Scooting over'), L('不挡你', "Outta your way")]), 1.4);
+      this.detachHost();
+      this.scatterRiders();
+      this.face = tx < this.x ? -1 : 1;
+      Object.assign(this, { mode: 'walk', goal: tx, act: 'run', far: 0, back: false, trip: null, then: null, plan: [], since: now });
+    } else {
+      const barSpot = this.places.find(q => q.at === 'bar');
+      if (barSpot) { this.say(L('我去顶栏躲一下', 'Up to the bar'), 1.5); this.go(barSpot); }
+    }
+  }
+
   settle() {
-    this.places = spots(space, size(this.i));
-    if (this.mode === 'held' || this.mode === 'fall') return;
-    if (!this.places.length) { this.mode = 'gone'; this.trip = null; return; }
-    if (this.mode === 'gone') { const v = this.free(this.places); return this.go(v.find(p => p.at === 'dock') ?? any(v)); }
-    // 脚下的窗口关了、挪开了、或者一下子往下跑了：掉下去
+    this.places = spots(space, this.fullK);
+    if (this.mode === 'held' || this.mode === 'fall' || this.mode === 'slide' || this.mode === 'wallslide') return;
+    if (this.mode === 'wallcling' || this.mode === 'wallclimb') {
+      if (!space || space.full) { this.mode = 'gone'; return; }
+      this.x = this.wallX(this.wallDir);
+      this.y = clamp(this.y, barBottom(space) + this.half + 10, floorY(space) - this.half - 10);
+      return;
+    }
+    if (!this.places.length) { this.detachHost(); this.scatterRiders(); this.mode = 'gone'; this.trip = null; return; }
+    if (this.mode === 'stack') {
+      if (!this.stackHost || this.stackHost.mode !== 'rest') { this.tumble(); return; }
+      this.x = this.stackHost.x;
+      this.y = this.stackHost.y - CELL.bh * this.stackHost.k * 0.86;
+      return;
+    }
+    if (this.mode === 'gone') {
+      const v = this.free(this.places);
+      const p = v.find(q => q.at === 'floor' || q.at === 'dock') ?? any(v);
+      const tx = this.room(p);
+      Object.assign(this, { x: tx, y: p.y, k: 0.03 });
+      this.go(p, tx);
+      this.trip.t = now - this.trip.dur * 0.45;
+      return;
+    }
     const win = this.at === 'win' && !this.trip && (space.windows ?? []).find(w => w.id === this.id);
     if (this.at === 'win' && !this.trip && (!win || this.x < win.x || this.x > win.x + win.w || win.y > this.y + 14)) return this.tumble();
+    const keep = !!(this.chaseToy && toys.includes(this.chaseToy));
     if (this.trip) {
       const t = this.trip;
+      if (t.stackTarget) {
+        if (t.stackTarget.mode !== 'rest') return this.tumble(((t.to.x - t.from.x) / t.dur) * 0.5);
+        return;
+      }
+      if (t.wallTarget) return;
       if (this.places.some(p => p.at === t.p.at && p.id === t.p.id && Math.abs(p.y - t.p.y) < 1 && inside(p, t.to.x))) return;
-      // 跳到一半，要落脚的地方没了
       if (this.mode === 'hop' && now > t.t) return this.tumble(((t.to.x - t.from.x) / t.dur) * 0.6);
-      return this.go(this.nearest(), this.x);
+      return this.go(this.nearest(), this.x, false, keep);
     }
     const p = this.here;
     if (p) {
-      // 脚下的窗口挪了一点：跟着走
       this.land(p, this.x);
       if (this.mode === 'walk') this.goal = clamp(this.goal, p.l, p.r);
       return;
     }
     const n = this.nearest(), x = clamp(this.x, n.l, n.r);
-    // 旁边就有空地，挪一下或者小跑过去；不然跳走
     if (n.at === this.at && n.id === this.id && Math.abs(n.y - this.y) < 1 && Math.abs(x - this.x) < 90) {
       if (Math.abs(x - this.x) < 6) { this.goal = clamp(this.goal ?? x, n.l, n.r); return this.land(n, x); }
       if (this.mode !== 'walk' || !inside(n, this.goal)) { this.then = null; this.face = x < this.x ? -1 : 1; this.walk(x, true); }
       return;
     }
-    this.go(n, x);
+    // 例如 Dock 突然升起：保留正在追的橘子，跳上 Dock 后会立刻跨段去追橘子！
+    this.go(n, x, false, keep);
   }
 
   decide() {
     if (this.then) { const f = this.then; this.then = null; return f(); }
+    if (this.mode === 'stack') {
+      if (!this.stackHost || this.stackHost.mode !== 'rest' || Math.random() < 0.25) {
+        this.detachHost();
+        const fl = this.nearest(true);
+        if (fl) return this.go(fl, clamp(this.x + rand(-140, 140), fl.l, fl.r));
+        return this.tumble(rand(-120, 120), -180);
+      }
+      this.act = any(['sit', 'idle']);
+      this.since = now;
+      this.until = now + rand(3, 7);
+      return;
+    }
+    // 抱在侧壁上时的自主决策：往上爬、顺重力往下滑、或蹬墙跳回地面/追橘子
+    if (this.mode === 'wallcling') {
+      if (space.idle || space.saver) { this.until = now + 15; return; }
+      if (toys.length) {
+        const toy = this.nearestToy(), fl = toy && this.toySpot(toy);
+        if (fl) { this.chaseToy = toy; return this.go(fl, clamp(toy.x, fl.l, fl.r), false, true); }
+      }
+      const r = Math.random();
+      const bBot = barBottom(space), flY = floorY(space);
+      if (r < 0.42 && this.y > bBot + this.headH + 60) {
+        this.say(any([L('往上爬～', 'Climbing up~'), L('爬高高', 'Going up!')]), 1.3);
+        return this.climbWall(this.wallDir, r < 0.2 ? bBot + this.headH * 0.85 : rand(bBot + this.headH + 20, this.y - 90));
+      }
+      if (r < 0.74 && this.y < flY - 90) {
+        // 向下移动始终走重力下滑（头朝上），不再倒立往下爬
+        return this.slideDownWall(this.wallDir, r < 0.56 ? flY : rand(this.y + 120, flY - 30), true);
+      }
+      // 蹬墙小跳回屏幕里
+      this.x = this.wallDir < 0 ? this.half + 8 : space.w - this.half - 8;
+      this.y += this.headH * 0.5;
+      this.tumble(-this.wallDir * rand(180, 320), -rand(160, 280));
+      return;
+    }
     const p = this.here;
     if (!p) return this.settle();
     if (space.idle) return this.nap(20);
     if (space.saver) return Math.random() < 0.5 ? this.sit(20) : this.nap(20);
+    // 有滚动中的物理橘子：优先挑离自己最近且未被抢占的一颗去追
+    if (toys.length && this.at !== 'bar' && Math.random() < 0.95) {
+      const pick = this.nearestToy();
+      if (pick && this.chase(pick)) return;
+    }
+    // 头上还顶着同伴时先稳住不动，偶尔轻轻晃一下
+    if (this.stackRider) {
+      if (Math.random() < 0.8) return this.sit(rand(4, 8));
+      this.scatterRiders();
+    }
+    const creative = on('creative');
     const r = Math.random() / lively(), others = this.free(this.places.filter(o => o !== p)), pals = pets.filter(o => o !== this && o.mode === 'rest');
-    // 挤到别的卡皮巴拉了，先让开
     if (this.mates(p).some(o => o.mode === 'rest' && Math.abs(o.x - this.x) < (o.half + this.half) * 0.8)) {
       const x = this.room(p);
       if (Math.abs(x - this.x) > this.half) return this.walk(x);
       if (others.length) return this.go(any(others));
     }
-    if (r < 0.36 && p.r - p.l > 40) {
-      const run = Math.random() < 0.3;
-      let x = this.room(p, this.x + rand(80, run ? 700 : 380) * any([-1, 1]));
+    // 顶栏无聊时纵身跳水
+    if (creative && this.at === 'bar' && on('floor_top') && r < 0.14) return this.diveFromBar();
+    // 创意叠罗汉
+    if (creative && this.at !== 'bar' && pals.length && r < 0.11) {
+      const host = pals.find(o => o.at !== 'bar' && !o.stackRider && o.stackDepth() < 2);
+      if (host && this.tryStack(host)) return;
+    }
+    // 走到左右侧屏幕边缘并顺着侧壁往上爬！
+    if (creative && phys().wallCling > 0 && p.at === 'floor' && r < 0.18) {
+      const dir = this.x < space.w / 2 ? -1 : 1;
+      const edgeX = dir < 0 ? p.l : p.r;
+      if ((dir < 0 && p.l <= this.half + 24) || (dir > 0 && p.r >= space.w - this.half - 24)) {
+        const startClimb = () => {
+          this.say(any([L('去爬墙', 'Wall time'), L('走壁去咯', 'Climbing up')]), 1.4);
+          this.climbWall(dir, rand(barBottom(space) + this.headH + 40, floorY(space) - 180));
+        };
+        if (Math.abs(this.x - edgeX) < 30) { startClimb(); return; }
+        this.walk(edgeX, false, startClimb);
+        return;
+      }
+    }
+    // 边缘探头偷看（侧脸朝内蹲坐张望，避免正脸）
+    if (creative && p.at === 'floor' && p.r - p.l > 240 && r < 0.22) {
+      const leftEdge = Math.random() < 0.5;
+      const edgeX = leftEdge ? p.l + 4 : p.r - 4;
+      this.walk(edgeX, false, () => {
+        this.face = leftEdge ? 1 : -1;
+        this.say(any([L('偷偷看一眼', 'Peeking...'), L('在忙啥呢', 'Whatcha doing?'), L('我在角落', 'Corner watch')]), 2.0);
+        this.sit(rand(2.4, 4.2));
+      });
+      return;
+    }
+    // 冲刺急刹滑铲
+    if (creative && p.at === 'floor' && p.r - p.l > 360 && r < 0.27) {
+      const dir = this.x < (p.l + p.r) / 2 ? 1 : -1;
+      const targetX = clamp(this.x + dir * rand(280, 560), p.l + 40, p.r - 40);
+      this.walk(targetX, true, () => {
+        Object.assign(this, { mode: 'slide', act: 'crouch', vx: dir * rand(380, 520), v: 0, since: now, back: false });
+        this.squash(1.18, 0.84);
+        this.say(any([L('急刹漂移！', 'Drift!'), L('呲——稳住', 'Skrrt!')]), 1.2);
+      });
+      return;
+    }
+    if (r < 0.42 && p.r - p.l > 40) {
+      const run = Math.random() < 0.34;
+      let x = this.room(p, this.x + rand(80, run ? 720 : 380) * any([-1, 1]));
       if (Math.abs(x - this.x) < 40) x = this.x > (p.l + p.r) / 2 ? p.l : p.r;
       return this.walk(x, run);
     }
-    if (r < 0.48 && others.length) {
-      // 先挑一种地方，再挑具体的：窗口再多，也不会总往窗口上跑
+    if (r < 0.52 && others.length) {
       const kind = any([...new Set(others.map(o => o.at))]);
       return this.go(any(others.filter(o => o.at === kind)));
     }
-    if (r < 0.58 && pals.length) return this.visit(any(pals));
-    if (r < 0.66) return this.hello(rand(1.5, 3.5));
+    if (r < 0.62 && pals.length) return this.visit(any(pals));
     if (r < 0.72) return this.play(['shake'], ['idle', 1]);
-    if (r < 0.84) return this.sit(rand(4, 10));
-    if (r < 0.91) return this.nap(rand(12, 30));
-    if (r < 0.95) this.say(any([L('…', '…'), L('不急', 'No rush'), L('橘子还在', 'Orange: still there'), L('今天也很稳', 'All calm')]));
+    if (r < 0.86) return this.sit(rand(4, 10));
+    if (r < 0.93) return this.nap(rand(12, 28));
+    if (r < 0.97) this.say(timeLine());
     this.idle(2, 5);
   }
-  /** 去找另一只：跑到它旁边，两只一起高兴一下 */
+
   visit(o) {
     const w = (o.half + this.half) * 1.05, side = this.x < o.x ? -1 : 1, p = this.places.find(p => p.at === o.at && p.id === o.id && inside(p, o.x + side * w));
     if (!p) return this.idle();
@@ -213,6 +1375,11 @@ class Pet {
     if (p === this.here) this.walk(o.x + side * w, true); else this.go(p, o.x + side * w);
   }
   arrive(...plan) {
+    // 若正在追橘子且刚跳完跨段，落地立即接着追！
+    if (this.chaseToy && toys.includes(this.chaseToy)) {
+      const toy = this.chaseToy;
+      if (this.chase(toy)) return;
+    }
     const o = this.meet;
     this.meet = null;
     if (o && o.mode === 'rest' && o.act !== 'sleep' && Math.abs(o.y - this.y) < 2 && Math.abs(o.x - this.x) < (o.half + this.half) * 1.5) {
@@ -223,168 +1390,685 @@ class Pet {
     this.play(...plan, ['idle', rand(1, 3) / lively()]);
   }
 
+  /** 同伴保龄球物理碰撞（力度随物理档位缩放，关闭档不触发） */
+  checkPetHits() {
+    const P = phys();
+    if (P.bowling <= 0) return;
+    const speed = Math.hypot(this.vx, this.v);
+    if (speed < P.bowlingMin) return;
+    for (const o of pets) {
+      if (o === this || o.mode === 'gone' || o.mode === 'held' || now - o.lastHitBy < 0.45) continue;
+      const dx = o.x - this.x, dy = (o.y - o.headH * 0.5) - (this.y - this.headH * 0.5);
+      if (Math.abs(dx) < (this.half + o.half) * 0.8 && Math.abs(dy) < (this.headH + o.headH) * 0.42) {
+        o.lastHitBy = now;
+        this.lastHitBy = now;
+        const dir = dx === 0 ? (this.vx >= 0 ? 1 : -1) : Math.sign(dx);
+        const kickVx = dir * clamp(Math.max(240, Math.abs(this.vx) * 0.78) * P.bowling, 180, 1200);
+        const kickVy = -clamp((220 + speed * 0.16) * P.bowling, 160, 560);
+        o.tumble(kickVx, kickVy);
+        o.squash(0.84, 1.16);
+        o.say(any([L('哎哟！', 'Oof!'), L('谁撞我', 'Hey!'), L('全倒啦？！', 'Strike?!')]), 1.3);
+        this.vx *= 0.42;
+        this.v = Math.min(this.v, -120 * P.bowling);
+        this.squash(0.86, 1.14);
+        spawnFx('hit', (this.x + o.x) / 2, (this.y + o.y) / 2 - this.headH * 0.45);
+        break;
+      }
+    }
+  }
+
   /** 走一步，返回多少毫秒后再来 */
   step(dt) {
+    const ms = motionMs();
+    this.relaxSquash(dt);
+    // 撞击顿帧（Hit-Stop）：短暂停住 30-50ms 让击穿更有力量感
+    if (this.freezeUntil > now) return Math.min(ms, Math.max(4, (this.freezeUntil - now) * 1000));
+
+    // 鼠标停留防遮挡检测（0.75s 响应，范围完整覆盖可点击图层 + 22px 边距，微动不轻易打断计时）
+    if (on('dodge') && (this.mode === 'rest' || this.mode === 'wallcling' || this.mode === 'stack') && this.at !== 'bar' && this.mouse && !this.grab && now - this.lastDodge > 2.5) {
+      const hitHalfX = (CELL.w * this.k) * 0.5 + 22, hitH = CELL.h * this.k + 18;
+      const onBody = this.mode === 'wallcling'
+        ? (this.wallDir < 0 ? this.mouse.x <= hitH + 10 : this.mouse.x >= space.w - hitH - 10) && Math.abs(this.mouse.y - this.y) < hitHalfX
+        : Math.abs(this.mouse.x - this.x) < hitHalfX && this.mouse.y >= this.y - hitH && this.mouse.y <= this.y + 18;
+      if (onBody) {
+        if (!this.hoverStart) { this.hoverStart = now; this.hoverPos = { ...this.mouse }; }
+        else if (Math.hypot(this.mouse.x - this.hoverPos.x, this.mouse.y - this.hoverPos.y) > 48) { this.hoverStart = now; this.hoverPos = { ...this.mouse }; }
+        else if (now - this.hoverStart >= 0.75) {
+          if (this.mode === 'wallcling') {
+            this.lastDodge = now; this.hoverStart = 0;
+            if (this.y > floorY(space) * 0.45) {
+              this.say(L('我往上挪点', 'Moving up a bit'), 1.3);
+              this.climbWall(this.wallDir, this.y - 210);
+            } else {
+              this.say(L('我往下滑点', 'Sliding aside'), 1.3);
+              this.slideDownWall(this.wallDir, this.y + 240, false);
+            }
+          } else if (this.mode === 'stack') {
+            this.lastDodge = now; this.hoverStart = 0;
+            const host = this.stackHost;
+            this.detachHost();
+            const fl = this.nearest(true);
+            if (fl) { this.say(L('我下来让让', 'Hopping down'), 1.3); this.go(fl, clamp(this.x + (this.mouse.x > this.x ? -180 : 180), fl.l, fl.r)); }
+            if (host) host.dodgeCursor(this.mouse.x);
+          } else {
+            this.dodgeCursor(this.mouse.x);
+          }
+          return ms;
+        }
+      } else { this.hoverStart = 0; }
+    } else if (!this.mouse) { this.hoverStart = 0; }
+
     const t = this.trip && clamp((now - this.trip.t) / this.trip.dur, 0, 1);
+
     switch (this.mode) {
       case 'walk': {
+        // 追逐物理橘子实时纠偏（若橘子滚到了另一段地面或 Dock 下方，且未在跑向起跳边缘，立刻跨段跳过去追）
+        if (this.chaseToy) {
+          if (!toys.includes(this.chaseToy)) {
+            const nextToy = this.nearestToy();
+            if (nextToy) { this.chase(nextToy); return ms; }
+            this.chaseToy = null; this.idle(0.5, 1.2); return ms;
+          }
+          const toy = this.chaseToy, p = this.here, target = this.toySpot(toy);
+          if (!this.then) {
+            if (target && (!p || p.at !== target.at || p.l !== target.l || p.r !== target.r)) {
+              this.go(target, clamp(toy.x, target.l, target.r), false, true);
+              return ms;
+            }
+            if (p) this.goal = clamp(toy.x, p.l, p.r);
+          }
+          if (Math.abs(toy.x - this.x) < this.half * 0.95 && Math.abs((toy.y + toy.r) - this.y) < this.headH * 0.85) {
+            if (toys.length === 1 && toy.kicks < 1 && on('creative') && Math.random() < 0.5) {
+              // 只有单颗橘子时偶尔先顶一脚玩一下，多颗橘子直接开炫不拖沓
+              toy.kicks++;
+              toy.vx = this.face * rand(320, 520);
+              toy.vy = -rand(220, 360);
+              this.squash(1.08, 0.92);
+              spawnFx('dust', toy.x, toy.y, { dir: this.face });
+              this.say(any([L('顶一下！', 'Boop!'), L('滚呀滚～', 'Roll roll~')]), 1.1);
+              return ms;
+            }
+            removeOrange(toy);
+            this.chaseToy = null;
+            fed += 1;
+            desk.storage.set('fed', fed);
+            panel();
+            spawnFx('love', this.x, this.y - this.headH, { combo: 3 });
+            // 还有剩余橘子时吃快一点，吃完马上冲向下一颗！
+            const more = toys.length > 0;
+            this.play(['eat', more ? 1.4 : 2.3], ...(more ? [] : [['glad', 1.0], ['idle', 1]]));
+            this.say(any([L('抓到橘子啦！', 'Got the orange!'), L('真甜～', 'So sweet~')]), 1.6);
+            return ms;
+          }
+        }
         const d = this.goal - this.x, run = this.act === 'run', dir = Math.sign(d) || 1;
-        // 快到了就慢下来
-        const v = (run ? 240 : 50) * this.k * (lively() > 2 ? 1.25 : 1) * (run ? clamp(Math.abs(d) / 60, 0.45, 1) : 1), n = v * dt;
-        const o = this.mates(this).find(o => (o.x - this.x) * dir > 0 && Math.abs(o.x - this.x) < (o.half + this.half) * 0.95);
+        const v = (run ? 255 : 54) * this.k * (lively() > 2 ? 1.25 : 1) * (run ? clamp(Math.abs(d) / 60, 0.45, 1) : 1), n = v * dt;
+        const o = !this.chaseToy && !this.then && this.mates(this).find(o => (o.x - this.x) * dir > 0 && Math.abs(o.x - this.x) < (o.half + this.half) * 0.95);
         if (o && this.here) {
-          // 前面有同伴：过得去就从头顶跳过去，不然停下来打个招呼
           const p = this.here, x = o.x + dir * (o.half + this.half) * 1.1, h = 26 + CELL.bh * o.k * 1.1;
-          if (this.at !== 'bar' && inside(p, x, 0) && Math.random() < 0.7 && clear(space, this, { x, y: p.y }, h, this.k)) { this.go(p, x); this.trip.h = h; return 16; }
+          if (this.at !== 'bar' && inside(p, x, 0) && Math.random() < 0.7 && clear(space, this, { x, y: p.y }, h, this.k)) { this.go(p, x); this.trip.h = h; return ms; }
           this.x = clamp(this.x, p.l, p.r);
           this.meet = o;
           this.arrive();
-          return 16;
+          return ms;
         }
-        if (Math.abs(d) <= n) { this.far += Math.abs(d); this.x = this.goal; this.arrive(); } else { this.x += dir * n; this.face = dir; this.far += n; }
-        return run ? 16 : 33;
+        if (Math.abs(d) <= n) {
+          this.far += Math.abs(d); this.x = this.goal;
+          if (this.then) { const f = this.then; this.then = null; f(); }
+          else if (this.chaseToy) { this.idle(0.2, 0.4); }
+          else { this.arrive(); }
+        } else {
+          this.x += dir * n; this.face = dir; this.far += n;
+        }
+        return ms; // 走路也同步高刷帧率（原版硬锁 33ms）
       }
       case 'hop': {
-        if (now < this.trip.t) return 16;
+        if (now < this.trip.t) return ms;
         this.act = 'hop';
         Object.assign(this, arc(this.trip.from, this.trip.to, this.trip.h, t));
         this.k = this.trip.k + (this.trip.p.k - this.trip.k) * t;
-        if (t >= 1) { this.land(this.trip.p, this.trip.to.x); this.arrive(['land']); }
-        return 16;
+        if (t >= 1) {
+          if (this.trip.stackTarget && this.trip.stackTarget.mode === 'rest' && !this.trip.stackTarget.stackRider) {
+            const host = this.trip.stackTarget;
+            this.trip = null;
+            this.stackHost = host;
+            host.stackRider = this;
+            Object.assign(this, { mode: 'stack', at: host.at, id: host.id, x: host.x, y: host.y - CELL.bh * host.k * 0.86, k: this.fullK, act: 'sit', since: now, until: now + rand(5, 11) });
+            this.squash(1.18, 0.84);
+            host.squash(1.14, 0.88);
+            this.say(any([L('叠高高！', 'Stacked!'), L('视野真好', 'Nice view!')]), 1.6);
+            return ms;
+          }
+          if (this.trip.wallTarget) {
+            const { dir, goalY } = this.trip.wallTarget;
+            this.trip = null;
+            this.y = clamp(this.y - this.headH * 0.5, barBottom(space) + this.half + 12, floorY(space) - this.half - 12);
+            this.climbWall(dir, goalY);
+            return ms;
+          }
+          const landed = this.trip.p, runAfter = this.trip.runAfter;
+          this.trip = null;
+          this.land(landed, landed ? clamp(this.x, landed.l, landed.r) : this.x);
+          this.squash(1.16, 0.86);
+          if (this.chaseToy && toys.includes(this.chaseToy)) {
+            this.arrive(['land']);
+          } else if (runAfter != null && this.here && Math.abs(runAfter - this.x) > 30) {
+            this.walk(clamp(runAfter, this.here.l, this.here.r), true);
+          } else {
+            this.arrive(['land']);
+          }
+        }
+        return ms;
       }
       case 'warp': {
         if (t < 0.45) this.k = this.trip.k * (1 - ease(t / 0.45));
         else { this.x = this.trip.to.x; this.y = this.trip.to.y; this.k = this.trip.p.k * ease((t - 0.45) / 0.55); }
         if (t >= 1) { this.land(this.trip.p, this.trip.to.x); this.arrive(['land']); }
-        return 16;
+        return ms;
+      }
+      case 'wallclimb': {
+        if (this.wallGoalY > this.y + 18) { this.slideDownWall(this.wallDir, this.wallGoalY, false); return ms; }
+        const dy = this.wallGoalY - this.y;
+        const stepY = 64 * this.k * (lively() > 2 ? 1.25 : 1) * dt;
+        this.x = this.wallX(this.wallDir);
+        this.face = this.wallDir < 0 ? -1 : 1; // 始终头朝上爬
+        if (Math.abs(dy) <= stepY || dy >= 0) {
+          this.y = this.wallGoalY;
+          const bBot = barBottom(space);
+          // 爬到最顶了且有顶栏：顺势翻上顶栏！
+          if (bBot > 0 && this.y <= bBot + this.half + 20) {
+            const barSpots = this.places.filter(q => q.at === 'bar');
+            if (barSpots.length) {
+              const target = barSpots.slice().sort((a, b) => Math.abs(clamp(this.x, a.l, a.r) - this.x) - Math.abs(clamp(this.x, b.l, b.r) - this.x))[0];
+              this.say(L('爬上来啦！', 'Made it up!'), 1.3);
+              this.go(target, clamp(this.x, target.l, target.r), true);
+              return ms;
+            }
+          }
+          this.clingWall(this.wallDir, false);
+          return ms;
+        }
+        this.y -= stepY;
+        this.far += stepY;
+        return ms;
+      }
+      case 'wallcling': {
+        this.x = this.wallX(this.wallDir);
+        if (now >= this.until) { this.decide(); return ms; }
+        const fps = ACTS[this.act][2];
+        const baseWait = Math.min(fps ? 1000 / fps : 180, Math.max(16, (this.until - now) * 1000));
+        return this.sx !== 1 || this.sy !== 1 ? Math.min(ms, baseWait) : baseWait;
+      }
+      case 'wallslide': {
+        this.face = this.wallDir < 0 ? -1 : 1; // 始终头朝上，四脚抵墙顺重力滑落
+        if (this.wallStopY > 0) {
+          // 自主顺重力滑到目标高度：先轻加速，临近目标 80px 内柔和刹停
+          const rem = this.wallStopY - this.y;
+          if (rem <= 6) {
+            this.y = this.wallStopY;
+            this.wallStopY = 0;
+            this.clingWall(this.wallDir, false);
+            return ms;
+          }
+          const targetV = rem < 85 ? clamp(rem * 3.1, 42, 260) : 290;
+          this.v = this.v < targetV ? Math.min(targetV, this.v + 240 * dt) : Math.max(targetV, this.v - 320 * dt);
+        } else if (this.wallCatch) {
+          this.v = Math.max(0, this.v - (this.wallDecel || 140) * dt);
+        } else {
+          this.v = clamp(this.v + 150 * dt, 140, 560);
+        }
+        this.y += this.v * dt;
+        this.x = this.wallX(this.wallDir);
+        if (this.v > 80 && Math.random() < 7 * dt) spawnFx('dust', this.wallDir < 0 ? 8 : space.w - 8, this.y, { dir: -this.wallDir });
+        const floor = floorY(space);
+        if (this.y >= floor - this.half * 0.5) {
+          this.wallStopY = 0;
+          const fl = this.places.find(q => q.at === 'floor' && inside(q, this.wallDir < 0 ? this.half : space.w - this.half, 40)) ?? this.nearest(true);
+          if (fl) {
+            this.land(fl, this.wallDir < 0 ? fl.l : fl.r);
+            this.squash(1.14, 0.86);
+            spawnFx('dust', this.x, floor - 4, { dir: -this.wallDir });
+            this.play(['land'], ['idle', 1.2]);
+            return ms;
+          }
+          this.x = this.wallDir < 0 ? this.half : space.w - this.half;
+          this.y = floor; this.mode = 'fall'; this.v = 160; this.vx = -this.wallDir * 100;
+          return this.drop(dt);
+        }
+        if ((this.wallCatch && !this.wallStopY && this.v <= 38) || now >= this.wallEnd) {
+          this.wallStopY = 0;
+          if (this.wallCatch) {
+            // 中轻速长距离滑行后靠爪子摩擦刹停并重新抓稳抱住！
+            this.clingWall(this.wallDir, false);
+            this.say(any([L('刹住了', 'Stopped!'), L('稳住了…', 'Safe...')]), 1.4);
+            return ms;
+          }
+          this.x = this.wallDir < 0 ? this.half : space.w - this.half;
+          this.mode = 'fall';
+          this.act = 'held';
+          this.vx = -this.wallDir * 150;
+          this.v = 160;
+          this.squash(0.94, 1.06);
+        }
+        return ms;
+      }
+      case 'slide': {
+        const p = this.here ?? this.places.find(q => (q.at === 'floor' || q.at === 'dock') && Math.abs(q.y - this.y) < 4 && inside(q, this.x, 12));
+        this.x += this.vx * dt;
+        this.vx *= Math.exp(-4.8 * dt);
+        if (this.x < this.half || this.x > space.w - this.half) {
+          this.x = clamp(this.x, this.half, space.w - this.half);
+          this.vx *= -0.5;
+          spawnFx('wall', this.x <= this.half + 2 ? 8 : space.w - 8, this.y - this.headH * 0.4, { dir: this.x <= this.half + 2 ? 1 : -1 });
+        }
+        if (p) this.x = clamp(this.x, p.l, p.r);
+        if (Math.abs(this.vx) > 160 && Math.random() < 12 * dt) spawnFx('dust', this.x - Math.sign(this.vx) * this.half * 0.6, this.y - 4, { dir: -Math.sign(this.vx) });
+        this.checkPetHits();
+        if (Math.abs(this.vx) < 48) {
+          const spot = this.here ?? this.nearest();
+          const hard = this.maxImpactV > phys().hardV;
+          if (spot) this.land(spot, this.x);
+          if (hard) {
+            spawnFx('dizzy', this.x, this.y - this.headH - 12);
+            this.say(any([L('眼冒金星…', 'Seeing stars...'), L('还好肉厚', "Good thing I'm chubby")]), 1.8);
+            this.play(['land'], ['shake'], ['idle', 1.4]);
+          } else {
+            this.play(['land'], ['idle', 1.2]);
+          }
+        }
+        return ms;
       }
       case 'fall': return this.drop(dt);
-      case 'held': return 50;
+      case 'held': return ms;
       case 'gone': return 1000;
     }
-    if (now >= this.until) { if (this.plan.length) this.pop(); else this.decide(); return 16; }
-    const fps = ACTS[this.act][2];
-    return Math.min(fps ? 1000 / fps : 200, Math.max(16, (this.until - now) * 1000));
-  }
-  /** 松手之后：带着甩出去的速度往下掉，碰到屏幕边会弹回来，落在第一个能站的地方 */
-  drop(dt) {
-    const was = this.y, floor = space.bar?.low ? space.bar.y : space.h;
-    this.v += 2600 * dt;
-    this.x += this.vx * dt;
-    this.y += this.v * dt;
-    if (this.x < this.half || this.x > space.w - this.half) { this.x = clamp(this.x, this.half, space.w - this.half); this.vx *= -0.55; }
-    if (Math.abs(this.vx) > 60) this.face = this.vx < 0 ? -1 : 1;
-    const p = this.v > 0 && this.places.filter(p => p.at !== 'bar' && p.y >= was - 6 && p.y <= this.y && inside(p, this.x)).sort((a, b) => a.y - b.y)[0];
-    if (p) {
-      const hard = this.v > 1100;
-      this.land(p, this.x);
-      if (hard) this.say(L('嘭', 'Thud'), 1.4);
-      this.play(['land'], ...(hard ? [['shake']] : []), ['idle', 1.5]);
-    } else if (this.y >= floor) {
-      // 下面全被窗口占着：从别处冒出来
-      this.y = floor;
-      if (this.places.length) this.go(this.nearest()); else this.mode = 'gone';
+
+    // 午睡微气泡
+    if (this.act === 'sleep' && on('creative') && now >= this.nextZzz && !space.saver && !space.idle) {
+      this.nextZzz = now + rand(3.2, 4.8);
+      spawnFx('zzz', this.x + this.face * this.half * 0.5, this.y - this.headH * 0.85);
     }
-    return 16;
+    if (now >= this.until) { if (this.plan.length) this.pop(); else this.decide(); return ms; }
+    const fps = ACTS[this.act][2];
+    const baseWait = Math.min(fps ? 1000 / fps : 200, Math.max(16, (this.until - now) * 1000));
+    return this.sx !== 1 || this.sy !== 1 ? Math.min(ms, baseWait) : baseWait;
   }
 
-  // ----- 画 -----
+  /** 松手/抛掷后的完整物理模拟：上方开放天空、顶栏单向承接/超速击穿、侧壁反弹/贴墙滑落、窗顶分级、底部弹跳滑行 */
+  drop(dt) {
+    const ms = motionMs(), P = phys();
+    const wasY = this.y, floor = floorY(space), bBot = barBottom(space);
+    // 顶栏跳水时在空中顺滑长回原体型
+    const full = this.fullK;
+    if (this.k < full) this.k = Math.min(full, this.k + (full - this.k) * Math.min(1, 9 * dt) + 0.02);
+
+    // 屏幕上方外侧使用更紧凑的回拉重力（约 3.4x），既保持出/回屏速度守恒，又把滞空时间控制在 0.25–0.7s
+    const gEff = this.y < 0 ? P.g * 3.4 : P.g;
+    this.v += gEff * dt;
+    this.x += this.vx * dt;
+    this.y += this.v * dt;
+
+    // 1. 左右屏幕壁：按速度分级互动（轻扔直接抱住 / 中速长距离贴墙下滑 / 大力猛砸或陡峭斜上冲天高弹力反弹）
+    if (this.x < this.half || this.x > space.w - this.half) {
+      const dir = this.x < this.half ? -1 : 1; // -1 撞左墙，1 撞右墙
+      this.x = clamp(this.x, this.half, space.w - this.half);
+      const hitVx = Math.abs(this.vx);
+      const visible = this.y > bBot + 24 && this.y < floor - 14;
+      // 只有撞墙时仍高速陡峭朝上飞才跳过抱壁继续冲天；常规向左右抛掷一律走三档侧壁互动
+      const steepSky = this.v < -1150 && -this.v > hitVx * 0.95;
+      if (visible && P.wallCling > 0 && !this.barBroken && !steepSky) {
+        if (hitVx < P.wallCling) {
+          // 轻扔：直接抱住/踩稳侧屏壁！
+          this.y = this.y - this.headH * 0.5;
+          this.clingWall(dir, true);
+          return ms;
+        }
+        if (hitVx < P.wallBounce) {
+          // 中速：四脚抵墙长距离慢慢下滑（中轻速靠爪子摩擦逐渐刹停抓稳，中重速一路长滑向底部）
+          const ratio = clamp((hitVx - P.wallCling) / Math.max(1, P.wallBounce - P.wallCling), 0, 1);
+          const canCatch = ratio < 0.58;
+          const slideV = 270 + ratio * 230 + clamp(this.v * 0.15, 0, 120);
+          const decel = canCatch ? (155 - ratio * 45) : -85;
+          Object.assign(this, {
+            mode: 'wallslide', act: 'crouch', x: this.wallX(dir),
+            y: clamp(this.y - this.headH * 0.5, bBot + this.half + 10, floor - this.half - 10),
+            vx: 0, v: slideV, wallDir: dir, wallDecel: decel, wallStopY: 0,
+            wallEnd: now + (canCatch ? 2.8 : (1.55 + ratio * 0.65)),
+            wallCatch: canCatch, face: dir < 0 ? -1 : 1,
+          });
+          this.squash(1.12, 0.88);
+          spawnFx('wall', dir < 0 ? 10 : space.w - 10, this.y, { dir: -dir });
+          this.say(any([L('手滑了…', 'Slipping...'), L('慢点滑…', 'Slow slide...'), L('爪子冒烟了', 'Warm paws...')]), 1.4);
+          return ms;
+        }
+      }
+      // 大力猛砸侧壁或陡峭向左上/右上冲天：高弹性撞墙反弹
+      this.vx = -this.vx * P.wallR;
+      if (hitVx > 550 && this.y > 0 && P.sq > 0) {
+        this.squash(0.82, 1.16);
+        spawnFx('wall', dir < 0 ? 10 : space.w - 10, clamp(this.y - this.headH * 0.45, 16, floor - 16), { dir: -dir });
+      }
+    }
+    if (Math.abs(this.vx) > 60) this.face = this.vx < 0 ? -1 : 1;
+
+    // 2. 开放天空 + 顶栏单向平台：向上飞（v <= 0）畅通穿过顶栏与屏幕上沿、无撞击阻拦；
+    // 仅从上方下落（v > 0）经过顶栏底沿时：速度适中稳稳落进顶栏空位，下坠过猛则砸穿顶栏继续坠落到底部
+    const barSpots = this.places.filter(p => p.at === 'bar');
+    if (this.v > 0 && bBot > 0 && barSpots.length && !this.barBroken) {
+      if (wasY <= bBot + 8 && this.y >= bBot) {
+        if (this.v >= P.barBreak) {
+          this.barBroken = true;
+          this.maxImpactV = Math.max(this.maxImpactV, this.v);
+          this.squash(0.82, 1.22);
+          if (P.freeze > 0) this.freezeUntil = now + P.freeze;
+          spawnFx('break', this.x, bBot + 6);
+          this.say(any([L('哎呀穿了…', 'Broke right through...'), L('顶栏碎啦', 'Oops, broke it'), L('太猛了啦', 'Too fast!')]), 1.5);
+          return ms;
+        }
+        const targetBar = barSpots.slice().sort((a, b) => Math.abs(clamp(this.x, a.l, a.r) - this.x) - Math.abs(clamp(this.x, b.l, b.r) - this.x))[0];
+        this.y = bBot;
+        this.squash(1.12, 0.88);
+        this.say(any([L('稳稳停住', 'Soft landing'), L('刚好落稳', 'Just right')]), 1.2);
+        this.go(targetBar, clamp(this.x, targetBar.l, targetBar.r), true);
+        return ms;
+      }
+    }
+
+    // 3. 同伴碰撞检测
+    this.checkPetHits();
+
+    // 4. 经过普通窗口顶部：慢落停稳，高速击穿继续坠落
+    if (this.v > 0) {
+      const winSpot = this.places.filter(p => p.at === 'win' && !this.winBroken.has(p.id) && p.y >= wasY - 8 && p.y <= this.y && inside(p, this.x)).sort((a, b) => a.y - b.y)[0];
+      if (winSpot) {
+        if (this.v >= P.winBreak) {
+          this.winBroken.add(winSpot.id);
+          this.v *= 0.86;
+          if (P.freeze > 0) this.freezeUntil = now + P.freeze * 0.7;
+          this.squash(0.86, 1.16);
+          spawnFx('break', this.x, winSpot.y + 4);
+        } else {
+          this.y = winSpot.y;
+          this.maxImpactV = Math.max(this.maxImpactV, this.v);
+          if (P.maxBounce > 0 && this.v > P.bounceMin && this.bounces < 1) {
+            this.v = -this.v * P.floorR; this.vx *= 0.78; this.bounces++;
+            this.squash(1.18, 0.84);
+            spawnFx('slam', this.x, winSpot.y, { hard: false });
+          } else {
+            this.land(winSpot, this.x);
+            this.squash(1.14, 0.86);
+            this.play(['land'], ...(this.maxImpactV > P.hardV ? [['shake']] : []), ['idle', 1.4]);
+          }
+          return ms;
+        }
+      }
+    }
+
+    // 5. 底部 Dock 或屏幕底边：弹性回弹 + 水平滑行刹车
+    const dockSpot = this.v > 0 && this.places.find(p => p.at === 'dock' && p.y >= wasY - 8 && p.y <= this.y && inside(p, this.x));
+    const groundY = dockSpot ? dockSpot.y : floor;
+    if (this.v > 0 && this.y >= groundY) {
+      const impact = this.v;
+      this.maxImpactV = Math.max(this.maxImpactV, impact);
+      this.y = groundY;
+      const groundSpot = dockSpot ?? this.places.find(p => p.at === 'floor' && inside(p, this.x, 8));
+      if (!groundSpot && !on('floor_top')) {
+        if (this.places.length) this.go(this.nearest()); else this.mode = 'gone';
+        return ms;
+      }
+      const hard = impact > P.hardV;
+      if (P.maxBounce > 0 && impact > P.bounceMin && this.bounces < P.maxBounce) {
+        const restit = this.bounces === 0 ? P.floorR : P.floorR * 0.65;
+        this.v = -impact * restit;
+        this.vx *= 0.76;
+        this.bounces++;
+        this.squash(clamp(1.12 + impact / 5200, 1.12, 1.28), clamp(0.88 - impact / 6400, 0.74, 0.88));
+        spawnFx('slam', this.x, groundY, { hard });
+        if (hard && this.bounces === 1) this.say(any([L('嘭！', 'Thud!'), L('咚！', 'Bump!')]), 1.2);
+        return ms;
+      }
+      // 垂直弹跳结束：如果有剩余横速，切入底部滑行刹车
+      if (Math.abs(this.vx) > P.slideMin) {
+        Object.assign(this, { mode: 'slide', act: 'crouch', v: 0, at: groundSpot?.at ?? 'floor', id: groundSpot?.id, since: now, back: false });
+        this.squash(1.14, 0.86);
+        return ms;
+      }
+      const finalSpot = groundSpot ?? { at: 'floor', id: undefined, y: floor, l: this.half, r: space.w - this.half, k: this.fullK };
+      const wasHard = this.maxImpactV > P.hardV;
+      this.land(finalSpot, this.x);
+      this.squash(1.14, 0.86);
+      if (wasHard) {
+        if (P.sq > 0) spawnFx('dizzy', this.x, this.y - this.headH - 12);
+        this.say(any([L('眼冒金星…', 'Seeing stars...'), L('转圈圈了…', 'So dizzy...'), L('还好肉厚', "Good thing I'm chubby")]), 1.6);
+        this.play(['land'], ['shake'], ['idle', 1.4]);
+      } else {
+        this.play(['land'], ['idle', 1.4]);
+      }
+    }
+    return ms;
+  }
+
+  // ----- 绘制 -----
   cell() {
-    if (this.act === 'hop') return 109 + Math.min(2, Math.floor(clamp((now - this.trip.t) / this.trip.dur, 0, 1) * 3));
+    if (this.act === 'hop') return 109 + Math.min(2, Math.floor(clamp(this.trip ? (now - this.trip.t) / this.trip.dur : 0.5, 0, 1) * 3));
     const [from, n, fps, once] = ACTS[this.act];
-    if (this.mode === 'walk') return from + (Math.floor((this.far / this.k / STRIDE[this.act]) * n) % n);
-    // 鼠标在旁边就看着它
+    if (this.mode === 'walk' || this.mode === 'wallclimb') return from + (Math.floor((this.far / this.k / STRIDE[this.act]) * n) % n);
     if (this.act === 'idle' && this.mode === 'rest' && this.mouse) {
       const dx = (this.mouse.x - this.x) * this.face, dy = this.mouse.y - (this.y - CELL.bh * this.k * 0.6);
-      return ACTS.look[0] + (dy < -this.half * 0.8 ? 0 : dy > this.half * 0.7 ? 6 : 3) + (dx > this.half * 1.6 ? 0 : dx > this.half * 0.4 ? 1 : 2);
+      // 仅使用侧脸两列（跳过正脸列 +2），保持左右侧脸观感
+      return ACTS.look[0] + (dy < -this.half * 0.8 ? 0 : dy > this.half * 0.7 ? 6 : 3) + (dx > this.half * 1.2 ? 0 : 1);
     }
     const i = Math.floor((now - this.since) * fps), j = once ? Math.min(i, n - 1) : i % n;
     return from + (this.back ? n - 1 - j : j);
   }
   draw() {
-    if (this.mode === 'gone' || this.k < 0.02) { if (this.shown !== 'no') desk.layer(this.name, { w: 0, h: 0, near: 0 }); this.shown = 'no'; this.spot = ''; return; }
-    const w = CELL.w * this.k, h = CELL.h * this.k, v = { x: +(this.x - w / 2).toFixed(1), y: +(this.y - CELL.foot * this.k).toFixed(1) };
-    const look = frame(0, 0, (w * this.face).toFixed(2), h.toFixed(2), this.cell()), spot = `${v.x},${v.y}`;
-    // 什么都没变就不打扰主程序；样子没变就只挪位置，省得重画
+    if (this.mode === 'gone' || this.k < 0.02 || (!this.onWall && this.y < -14)) {
+      if (this.shown !== 'no') setLayer(this.name, { w: 0, h: 0, near: 0 });
+      this.shown = 'no'; this.spot = ''; return;
+    }
+    // 量化挤压比例到 0.03 档，减少非必要 Direct2D 重绘
+    const qx = Math.round(this.sx * 33) / 33, qy = Math.round(this.sy * 33) / 33;
+    const sw = CELL.w * this.k * qx, sh = CELL.h * this.k * qy;
+    let lw, lh, ox, oy, vx, vy, deg = 0;
+    if (this.onWall) {
+      // 左墙 +90° / 右墙 270°：四只脚严丝合缝贴在左右屏幕边沿，头朝上/下、小橘子朝屏幕内侧
+      deg = this.wallDir < 0 ? 90 : 270;
+      const box = Math.ceil(Math.max(sw, sh) + 2);
+      lw = box; lh = box;
+      ox = (lw - sw) / 2; oy = (lh - sh) / 2;
+      const footOff = (CELL.foot - CELL.h / 2) * this.k * qy;
+      vx = this.wallDir < 0 ? (footOff - lw / 2) : (space.w - lw / 2 - footOff);
+      vy = this.y - lh / 2;
+    } else {
+      lw = Math.ceil(Math.max(CELL.w * this.k, sw));
+      lh = Math.ceil(Math.max(CELL.h * this.k, sh));
+      ox = (lw - sw) / 2; oy = lh - sh;
+      const footRatio = CELL.foot / CELL.h;
+      vx = this.x - lw / 2;
+      vy = this.y - (oy + sh * footRatio);
+    }
+    const v = { x: +vx.toFixed(1), y: +vy.toFixed(1) };
+    const look = frame(ox, oy, sw * this.face, sh, this.cell(), deg), spot = `${v.x},${v.y}`;
     if (look === this.shown && spot === this.spot) return;
-    if (look !== this.shown) Object.assign(v, { w, h, draw: [look], near: 150 });
+    if (look !== this.shown) Object.assign(v, { w: lw, h: lh, draw: [look], near: 110 });
     this.shown = look; this.spot = spot;
-    desk.layer(this.name, v);
+    setLayer(this.name, v);
   }
-  say(text, secs = 2.6) {
-    if (!on('talk') || this.mode === 'gone') return;
-    const w = [...text].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 13 : 7.5), 26);
+  say(text, secs = 2.4) {
+    if (!on('talk') || this.mode === 'gone' || !space) return;
+    const clean = safeText(text);
+    const w = Math.ceil([...clean].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 13 : 7.5), 28));
     this.talk = { until: now + secs, w };
-    desk.layer(`say${this.i}`, { ...this.above(), w, h: 28, hit: false, draw: [`rect 0 0 ${w} 28 14 #FFFFFF`, `text 0 3 ${w} 22 12.5 c #4A3426 ${text.replace(/;/g, '；')}`] });
+    setLayer(`say${this.i}`, { ...this.above(), w, h: 28, hit: false, draw: [`rect 0 0 ${w} 28 14 #FFFFFF`, `text 0 3 ${w} 22 12.5 c #4A3426 ${clean}`] });
   }
-  /** 气泡在头顶；头顶没地方就放脚下 */
   above() {
+    if (this.onWall) {
+      const bx = this.wallDir < 0 ? Math.min(space.w - this.talk.w - 4, this.headH + 8) : Math.max(4, space.w - this.headH - this.talk.w - 8);
+      const by = clamp(this.y - this.half - 10, 4, space.h - 32);
+      return { x: +bx.toFixed(1), y: +by.toFixed(1) };
+    }
     const y = this.y - CELL.bh * this.k - 32;
     return { x: +clamp(this.x + this.face * 20 * this.k - this.talk.w / 2, 4, space.w - this.talk.w - 4).toFixed(1), y: +(y < 2 ? this.y + 8 : y).toFixed(1) };
   }
   tick() {
-    if (now >= this.next) { this.next = now + this.step(Math.min(0.05, now - (this.last ?? now))) / 1000; this.last = now; this.draw(); }
+    if (now >= this.next) {
+      const dt = Math.min(0.05, Math.max(0.001, now - (this.last ?? now)));
+      this.next = now + this.step(dt) / 1000;
+      this.last = now;
+      this.draw();
+    }
     if (!this.talk) return;
-    if (now > this.talk.until || this.mode === 'gone') { this.talk = null; desk.layer(`say${this.i}`, null); }
-    else if (this.mode !== 'rest') desk.layer(`say${this.i}`, this.above());
+    if (now > this.talk.until || this.mode === 'gone') { this.talk = null; setLayer(`say${this.i}`, null); }
+    else if (this.mode !== 'rest') setLayer(`say${this.i}`, this.above());
     else this.next = Math.min(this.next, Math.max(now + 0.016, this.talk.until));
   }
-  gone() { desk.layer(this.name, null); desk.layer(`say${this.i}`, null); }
+  gone() { this.detachHost(); this.scatterRiders(); setLayer(this.name, null); setLayer(`say${this.i}`, null); }
 
-  // ----- 和主人玩 -----
+  // ----- 鼠标交互（拎甩、摇晃眩晕、滚轮缩放、连点摸头） -----
   mouseEvent(e) {
-    if (e.type === 'near' || e.type === 'far') {
-      this.mouse = e.type === 'near' ? { x: e.x, y: e.y } : null;
-      // 绕到身后去了：转过来看
-      if (this.mouse && this.act === 'idle' && this.mode === 'rest' && !this.then && (e.x - this.x) * this.face < -this.half * 1.3) this.turn(['idle', 2.5]);
+    if (e.type === 'wheel') {
+      if (!on('creative')) return;
+      const step = e.delta > 0 ? 1.1 : 0.91;
+      const next = clamp(this.scaleMul * step, 0.6, 1.65);
+      if (Math.abs(next - this.scaleMul) < 0.01) return;
+      this.scaleMul = next;
+      this.places = spots(space, this.fullK);
+      const h = this.here;
+      if (h) this.k = h.k; else if (this.at !== 'bar') this.k = this.fullK;
+      this.squash(e.delta > 0 ? 1.15 : 0.88, e.delta > 0 ? 1.15 : 0.88);
+      this.say(e.delta > 0 ? L('变大啦', 'Bigger!') : L('变小啦', 'Smaller!'), 1.1);
       return;
     }
-    if (e.type === 'enter' || e.type === 'down') picked = this;
+    if (e.type === 'near' || e.type === 'far') {
+      this.mouse = e.type === 'near' ? { x: e.x, y: e.y } : null;
+      const closeY = this.mouse && Math.abs(e.y - (this.y - this.headH * 0.5)) < this.headH * 1.6;
+      if (closeY && this.act === 'idle' && this.mode === 'rest' && !this.then && (e.x - this.x) * this.face < -this.half * 1.3) this.turn(['idle', 2.5]);
+      return;
+    }
+    if (e.type === 'enter' || e.type === 'down') { picked = this; if (e.type === 'enter') this.mouse = { x: e.x, y: e.y }; }
     if (e.button !== 0) return;
-    if (e.type === 'down') this.grab = { x: e.x, y: e.y, path: [] };
+    if (e.type === 'down') {
+      this.grab = { x: e.x, y: e.y, path: [{ x: e.x, y: e.y, t: now }], dizzy: false };
+      this.shakeLog = [];
+    }
     if (e.type === 'move' && this.grab) {
       if (this.mode !== 'held') {
         if (Math.hypot(e.x - this.grab.x, e.y - this.grab.y) < 5) return;
-        Object.assign(this, { mode: 'held', trip: null, then: null, meet: null, plan: [], k: size(this.i), act: 'held', since: now, back: false });
-        this.say(any([L('欸？', 'Eh?'), L('飞起来了', 'I can fly')]), 1.5);
+        this.detachHost();
+        this.scatterRiders();
+        Object.assign(this, { mode: 'held', trip: null, then: null, meet: null, chaseToy: null, plan: [], k: this.fullK, act: 'held', since: now, back: false, barBroken: false, bounces: 0, maxImpactV: 0 });
+        this.winBroken.clear();
+        this.say(any([L('欸？', 'Eh?'), L('飞起来了', 'I can fly')]), 1.4);
       }
-      // 拎着后颈
+      const prevX = this.x;
       Object.assign(this, { x: e.x, y: e.y + 88 * this.k });
       this.grab.path = [...this.grab.path.filter(p => now - p.t < 0.12), { x: e.x, y: e.y, t: now }];
+      // 快速左右摇晃触发头晕吐槽
+      if (on('creative') && Math.abs(e.x - prevX) > 10) {
+        const dir = Math.sign(e.x - prevX);
+        const last = this.shakeLog[this.shakeLog.length - 1];
+        if (!last || last.dir !== dir) {
+          this.shakeLog.push({ dir, t: now });
+          this.shakeLog = this.shakeLog.filter(s => now - s.t < 0.65);
+          if (this.shakeLog.length >= 5 && !this.grab.dizzy) {
+            this.grab.dizzy = true;
+            spawnFx('dizzy', this.x, this.y - this.headH - 10);
+            this.say(any([L('别晃啦头晕…', 'Stop shaking...'), L('橘子要掉啦！', 'My orange!'), L('天旋地转…', 'Spinning...')]), 1.6);
+          }
+        }
+      }
     }
     if (e.type === 'up' && this.grab) {
-      const path = this.grab.path.filter(p => now - p.t < 0.15), a = path[0], b = path[path.length - 1], secs = path.length > 1 ? b.t - a.t : 0;
+      const path = this.grab.path, dizzy = this.grab.dizzy;
       this.grab = null;
       if (this.mode !== 'held') return this.pat();
-      this.places = spots(space, size(this.i));
-      const top = space.bar && !space.bar.low ? space.bar.y + space.bar.h : -1, p = this.places.find(p => p.at === 'bar' && inside(p, this.x, 60));
-      if (p && this.y - CELL.bh * this.k * 0.6 < top) return this.go(p, this.x);
-      const speed = (m, n) => (secs > 0.01 ? clamp((n - m) / secs, -1600, 1600) : 0);
-      Object.assign(this, { mode: 'fall', at: null, vx: a ? speed(a.x, b.x) : 0, v: a ? speed(a.y, b.y) : 0 });
+      this.places = spots(space, this.fullK);
+      const P = phys();
+      const { vx, vy } = throwVel(path, e.x, e.y, P.gain, P.maxV);
+      // 轻放在顶栏区域里且几乎没有甩动速度时，直接乖乖落进顶栏；若正往上甩（vy < -380）则放行飞向开放天空
+      const top = barBottom(space), barSpot = this.places.find(p => p.at === 'bar' && inside(p, this.x, 70));
+      if (barSpot && top > 0 && this.y - this.headH * 0.65 < top && vy >= -380 && Math.hypot(vx, vy) < 820) {
+        return this.go(barSpot, clamp(this.x, barSpot.l, barSpot.r), true);
+      }
+      Object.assign(this, { mode: 'fall', at: null, vx, v: vy, bounces: 0, maxImpactV: dizzy ? P.hardV + 200 : 0, barBroken: false });
+      this.winBroken.clear();
     }
   }
   pat() {
-    if (this.mode !== 'rest' && this.mode !== 'walk') return;
+    if (this.mode !== 'rest' && this.mode !== 'walk' && this.mode !== 'stack' && this.mode !== 'wallcling') return;
+    const prevPat = this.lastPat;
+    if (now - prevPat < 1.5) this.patCount++; else this.patCount = 1;
+    this.lastPat = now;
+    const ps = phys().patSq;
+    // 连点时给 0.22s 节流和轻微幅度，避免夸张挤压和高频抽搐
+    if (ps > 0 && now - prevPat > 0.22) this.squash(1 + ps, 1 - ps, true);
+    if (this.mode === 'stack' || this.mode === 'wallcling') {
+      if (this.patCount >= 3 && on('creative')) spawnFx('love', this.x, this.y - this.headH, { combo: this.patCount });
+      this.say(this.mode === 'wallcling' ? L('挂着也能摸～', 'Wall pets~') : (this.patCount >= 3 ? L('高处摸摸 ♥', 'Up-high pets ♥') : L('嘿嘿', 'Hehe')));
+      return;
+    }
     this.then = null;
-    this.play(['glad', 1.7], ['idle', 1.2]);
-    this.say(any([L('嘿嘿', 'Hehe'), L('舒服～', 'Nice~'), L('再摸一下', 'Again'), L('噗噜', 'Purr')]));
+    // 已经在播开心动作时只顺延收尾时间，不打断重播第 0 帧
+    if (this.mode === 'rest' && this.act === 'glad') {
+      this.until = Math.max(this.until, now + 0.9);
+    } else {
+      this.play(['glad', 1.05], ['idle', 1.2]);
+    }
+    if (this.patCount >= 3 && on('creative')) {
+      if (this.patCount === 3 || this.patCount % 3 === 0) spawnFx('love', this.x, this.y - this.headH, { combo: this.patCount });
+      this.say(any([L('呼噜呼噜 ♪', 'Purr purr ♪'), L('好舒服呀 ♥', 'So comfy ♥'), L('再多摸会儿～', 'More pets~')]));
+    } else {
+      this.say(any([L('嘿嘿', 'Hehe'), L('舒服～', 'Nice~'), L('嗯嗯', 'Mhm~'), L('眯会儿眼', 'Cozy~')]));
+    }
   }
-  eat() { if (this.mode === 'rest' || this.mode === 'walk') { this.then = null; this.play(['eat', 3], ['glad', 1.2], ['idle', 1]); this.say(L('橘子！！', 'Orange!!')); } }
+  eat() {
+    if (this.mode === 'rest' || this.mode === 'walk' || this.mode === 'stack') {
+      this.then = null;
+      if (this.mode !== 'stack') this.play(['eat', 2.8], ['glad', 1.2], ['idle', 1]);
+      this.say(any([L('开饭啦！', 'Orange time!'), L('真香～', 'Yum~')]));
+    }
+  }
   send(at) {
+    if (at === 'wall') {
+      if (!space || this.mode === 'gone') return;
+      const dir = this.x < space.w / 2 ? -1 : 1;
+      const topY = barBottom(space) + this.half + 40, botY = floorY(space) - this.half - 60, midY = (topY + botY) / 2;
+      this.say(any([L('去爬屏边！', 'To the wall!'), L('走壁去咯', 'Climbing!')]), 1.3);
+      const goalY = this.y > midY ? rand(topY, midY - 40) : rand(midY + 40, botY);
+      this.hopToWall(dir, goalY);
+      return;
+    }
+    this.places = spots(space, this.fullK);
     const v = this.places.filter(p => p.at === at);
     if (!v.length) return this.say(L('那里没地方站', 'No room there'));
-    if (this.mode === 'rest' || this.mode === 'walk') { this.then = null; this.go(any(this.free(v))); }
+    if (this.mode !== 'gone') {
+      this.then = null;
+      const free = this.free(v);
+      const target = at === 'bar'
+        ? free.slice().sort((a, b) => this.away(a) - this.away(b))[0]
+        : any(free);
+      this.go(target, at === 'bar' ? this.room(target, this.x) : undefined, false);
+    }
   }
 }
 
+// ---------- 主循环：静止自适应休眠，运动按所选帧率平滑步进 ----------
 let timer = 0;
 function loop() {
   clearTimeout(timer);
   now = time();
+  if (space && (space.full || space.saver || space.idle)) {
+    if (fxBursts.length) clearAllFx();
+    if (toys.length) clearAllToys();
+  }
   for (const p of pets) p.tick();
-  timer = setTimeout(loop, clamp((Math.min(...pets.map(p => p.next)) - time()) * 1000, 4, 1000));
+  const fxWait = stepFx();
+  const toyWait = stepToys();
+  const petWait = pets.length ? (Math.min(...pets.map(p => p.next)) - time()) * 1000 : 1000;
+  const minWait = fpsSetting() === '30' ? 33 : fpsSetting() === '60' ? 16 : 4;
+  timer = setTimeout(loop, clamp(Math.min(petWait, fxWait, toyWait), minWait, 1000));
 }
-/** 数量跟着设置走 */
+
 function herd() {
   while (pets.length > count()) pets.pop().gone();
   while (pets.length < count()) pets.push(new Pet(pets.length));
@@ -392,45 +2076,161 @@ function herd() {
 }
 const wake = () => { for (const p of pets) p.next = 0; loop(); };
 
-const NAMES = { dock: 'Dock', bar: L('顶栏', 'Top bar'), floor: L('桌面', 'Desktop'), win: L('窗口顶上', 'On a window') };
+/** 一键召唤叠罗汉 */
+function stackAll() {
+  if (!space) return;
+  if (pets.length < 2) return pets[0]?.say(L('至少养两只才能叠哦', 'Need 2+ capys to stack'));
+  const base = pets.find(p => p.at !== 'bar' && p.at !== 'wall' && p.mode === 'rest') ?? pets[0];
+  if (base.at === 'bar' || base.at === 'wall' || !base.here) {
+    const fl = base.places.find(p => p.at === 'floor' || p.at === 'dock');
+    if (!fl) return base.say(L('下面没地方叠', 'No floor to stack'));
+    base.go(fl, space.w * 0.5);
+    return;
+  }
+  base.scatterRiders();
+  base.play(['sit', 12]);
+  // 优先挑离底座近的同伴先起跳，最多叠 2 层（共 3 只），避免还没落稳就抢着叠在移动中的同伴头上
+  const cands = pets
+    .filter(p => p !== base && p.mode !== 'gone' && p.mode !== 'held' && p.at !== 'bar')
+    .sort((a, b) => Math.abs(a.x - base.x) - Math.abs(b.x - base.x));
+  const first = cands[0];
+  if (first) {
+    first.tryStack(base);
+    if (cands[1]) {
+      const prev = first.then;
+      // 第一只叠稳后如果还有空余，第二只顺势补上第三层
+      if (!prev) {
+        cands[1].walk(clamp(base.x + (cands[1].x < base.x ? -1 : 1) * (base.half + cands[1].half) * 1.4, base.here.l, base.here.r), true, () => {
+          if (first.mode === 'stack') cands[1].tryStack(first);
+        });
+      }
+    }
+  }
+}
+
+const NAMES = { dock: 'Dock', bar: L('顶栏', 'Bar'), floor: L('底部', 'Floor'), win: L('窗顶', 'Win'), wall: L('屏边', 'Wall') };
+
 desk.on('layer', e => {
+  now = time();
+  const toy = toys.find(t => t.slot === e.name);
+  if (toy) { toyMouseEvent(toy, e); loop(); return; }
   const p = pets.find(p => p.name === e.name);
   if (!p) return;
-  now = time();
   p.mouseEvent(e);
   p.next = 0;
   loop();
 });
-desk.on('act', ({ act: a }) => {
+
+const PHYS_LABELS = [
+  ['soft', L('柔和', 'Soft')],
+  ['normal', L('标准', 'Std')],
+  ['bouncy', L('Q弹', 'Bouncy')],
+  ['off', L('基础', 'Basic')],
+];
+const FX_LABELS = [
+  ['glass', L('破玻璃', 'Glass')],
+  ['comic', L('动漫', 'Anime')],
+  ['minimal', L('极简', 'Min')],
+  ['off', L('关闭', 'Off')],
+];
+
+desk.on('act', ({ act: a, text }) => {
   now = time();
-  if (a.startsWith('go:')) picked.send(a.slice(3));
+  if (a.startsWith('q:')) {
+    const k = a.slice(2);
+    if (k === 'floor_top' || k === 'dodge') quick[k] = text === '1' ? '1' : '0';
+    else if (k === 'physics') quick.physics = PHYS_LABELS.find(([, t]) => t === text)?.[0] ?? 'soft';
+    else if (k === 'fx') quick.fx = FX_LABELS.find(([, t]) => t === text)?.[0] ?? 'glass';
+    else if (k === 'fps') quick.fps = text === '60' ? '60' : text === '30' ? '30' : 'auto';
+    desk.storage.set('quick', quick);
+    if (fxMode() === 'off') clearAllFx();
+    for (const p of pets) {
+      p.settle();
+      if (p.mode === 'rest' || p.mode === 'walk') { const h = p.here; if (h) p.k = h.k; }
+    }
+    wake();
+    panel();
+    return;
+  }
+  if (a.startsWith('go:')) picked?.send(a.slice(3));
   if (a.startsWith('all:')) for (const p of pets) p.send(a.slice(4));
-  if (a === 'feed') { fed += pets.length; desk.storage.set('fed', fed); for (const p of pets) p.eat(); }
-  if (a === 'nap' && picked.mode === 'rest') { picked.then = null; picked.nap(60); }
+  if (a === 'feed') {
+    fed += pets.length;
+    desk.storage.set('fed', fed);
+    for (const p of pets) p.eat();
+  }
+  if (a === 'throw') {
+    const o = spawnOrange();
+    if (o) {
+      const chased = assignOranges(true);
+      if (!chased) pets[0]?.say(L('橘子掉下来啦', 'Orange incoming!'));
+    }
+  }
+  if (a === 'stack') stackAll();
+  if (a === 'settings') { desk.open(space?.hz ? ':settings:capybara' : ':settings'); return; }
+  if (a === 'nap' && picked && (picked.mode === 'rest' || picked.mode === 'walk')) { picked.then = null; picked.nap(60); }
   wake();
   panel();
 });
-desk.on('set', () => {
+
+desk.on('set', changed => {
   now = time();
+  let dirty = false;
+  for (const k of Object.keys(changed || {})) {
+    if (quick[k] !== undefined) { delete quick[k]; dirty = true; }
+  }
+  if (dirty) desk.storage.set('quick', quick);
+  if (fxMode() === 'off') clearAllFx();
   herd();
-  for (const p of pets) { p.settle(); if (p.mode === 'rest' || p.mode === 'walk') { const h = p.here; if (h) p.k = h.k; } }
+  for (const p of pets) {
+    p.settle();
+    if (p.mode === 'rest' || p.mode === 'walk') { const h = p.here; if (h) p.k = h.k; }
+  }
   wake();
+  panel();
 });
 desk.on('show', () => panel());
 
 function panel() {
+  const autoLbl = space?.hz ? `${space.hz}Hz` : L('跟随屏幕', 'Auto');
+  const fpsVal = fpsSetting() === '60' ? '60' : fpsSetting() === '30' ? '30' : autoLbl;
+  const hzNote = fpsSetting() === 'auto' ? (space?.hz ? `${space.hz} Hz` : '60 FPS') : `${fpsSetting()} FPS`;
+  const physVal = PHYS_LABELS.find(([k]) => k === String(opt('physics', 'soft')))?.[1] ?? PHYS_LABELS[0][1];
+  const fxVal = FX_LABELS.find(([k]) => k === fxMode())?.[1] ?? FX_LABELS[0][1];
+  const actions = [
+    { tag: 'button', text: L('扔橘子', 'Toss'), act: 'throw', check: true },
+    { tag: 'button', text: L('开饭', 'Feed'), act: 'feed' },
+    { tag: 'button', text: L('回顶栏', 'To bar'), act: 'all:bar' },
+  ];
+  if (pets.length >= 2) actions.splice(2, 0, { tag: 'button', text: L('叠罗汉', 'Stack'), act: 'stack' });
   desk.panel([
-    { tag: 'canvas', size: 146, w: 276, draw: [frame(54, 0, 168, 146, ACTS.front[0])] },
-    { tag: 'row', text: L('吃过的橘子', 'Oranges eaten'), right: `${fed}`, icon: 'E734' },
-    { tag: 'button', text: L('开饭', 'Feed them'), act: 'feed' },
+    { tag: 'canvas', size: 122, w: 276, draw: [frame(68, 0, 140, 122, ACTS.front[0])] },
+    { tag: 'row', text: L('吃过的橘子', 'Oranges eaten'), right: `${fed}`, sub: L(`当前动画：${hzNote}`, `Animation: ${hzNote}`), icon: 'E734' },
+    ...actions,
     { tag: 'title', text: L('叫它们去', 'Send them to') },
     ...Object.entries(NAMES).map(([k, text]) => ({ tag: 'cell', text, act: `all:${k}` })),
+    { tag: 'title', text: L('快捷设置', 'Quick settings') },
+    { tag: 'switch', text: L('有窗口时留在底部', 'Stay over apps'), check: on('floor_top'), act: 'q:floor_top' },
+    { tag: 'switch', text: L('鼠标停留自动让开', 'Dodge idle cursor'), check: on('dodge'), act: 'q:dodge' },
+    { tag: 'select', text: L('物理手感', 'Physics'), options: PHYS_LABELS.map(([, t]) => t), value: physVal, act: 'q:physics' },
+    { tag: 'select', text: L('特效风格', 'Effects'), options: FX_LABELS.map(([, t]) => t), value: fxVal, act: 'q:fx' },
+    { tag: 'select', text: L('动画帧率', 'Frame rate'), options: [autoLbl, '60', '30'], value: fpsVal, act: 'q:fps' },
+    { tag: 'line' },
+    { tag: 'row', text: L('完整插件设置', 'All settings'), right: L('数量、大小等', 'Count, size...'), icon: 'E713', open: space?.hz ? ':settings:capybara' : ':settings' },
   ]);
 }
+
 desk.bar({ icon: 'E99A', text: '' });
 desk.menu([
-  { text: L('喂橘子', 'Feed oranges'), act: 'feed' }, { text: L('去睡觉', 'Take a nap'), act: 'nap' }, { sep: true },
-  ...Object.entries(NAMES).map(([k, t]) => ({ text: L(`去${t}`, `Go: ${t}`), act: `go:${k}` })),
+  { text: L('扔一颗橘子', 'Toss an orange'), act: 'throw' },
+  { text: L('直接开饭', 'Feed oranges'), act: 'feed' },
+  { text: L('叠罗汉', 'Stack up'), act: 'stack' },
+  { text: L('全部回顶栏', 'All to top bar'), act: 'all:bar' },
+  { text: L('去睡觉', 'Take a nap'), act: 'nap' },
+  { sep: true },
+  ...Object.entries(NAMES).map(([k, t]) => ({ text: L(t === 'Dock' ? '去 Dock' : `去${t}`, `Go: ${t}`), act: `go:${k}` })),
+  { sep: true },
+  { text: L('完整插件设置', 'Plugin settings'), icon: 'E713', act: 'settings' },
 ]);
 herd();
 panel();
@@ -439,7 +2239,14 @@ desk.on('space', s => {
   const first = !space;
   space = s;
   now = time();
-  for (const p of pets) { const m = p.mode, t = p.trip; p.settle(); if (p.mode !== m || p.trip !== t || first) p.next = 0; }
-  if (first) pets[0].say(L('来了', "I'm here"));
+  for (const p of pets) {
+    const m = p.mode, t = p.trip;
+    p.settle();
+    if (p.mode !== m || p.trip !== t || first) p.next = 0;
+  }
+  if (first) {
+    pets[0]?.say(L('来了', "I'm here"));
+    panel();
+  }
   loop();
 });
