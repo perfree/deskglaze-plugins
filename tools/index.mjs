@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto';
 const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'plugins');
 const NAME = /^(?!\.)[A-Za-z0-9_.-]{1,64}(?<!\.)$/, ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const EXT = ['.jpg', '.ini', '.ps1', '.py', '.js', '.lua', '.txt', '.json', '.md', '.svg', '.png', '.ico'];
-const MAX_FILE = 256 * 1024, MAX_FILES = 20;
+// 不能再大：DeskGlaze 0.2.2 及更早的版本，清单里有超过 1 MB 的文件时整个商店都打不开
+const MAX_FILE = 1024 * 1024, MAX_FILES = 20;
 
 // 商店图片：图标正方形，预览图 2:1
 const PICS = { 'icon.png': ['icon', 64 * 1024, (w, h) => w === h && w >= 128 && w <= 512, '正方形，边长 128–512'], 'preview.png': ['preview', 400 * 1024, (w, h) => w === h * 2 && w >= 480 && w <= 1440, '宽高比 2:1，宽 480–1440'] };
@@ -25,7 +26,7 @@ const tags = fs.readFileSync(path.join(root, 'tags.txt'), 'utf8').split(/\r?\n/)
 const TAGS = tags.map(t => t[0]);
 
 // JS 插件能声明的权限
-const PERMS = ['net', 'run', 'window', 'media'];
+const PERMS = ['net', 'run', 'window', 'media', 'layer', 'layout'];
 
 const errs = [], out = [];
 // 程序最多显示 12 个字，名字不能以冒号开头
@@ -47,7 +48,7 @@ for (const id of fs.readdirSync(dir).sort()) {
     if (!st.isFile()) { bad(`${f}：只能是普通文件，不支持子文件夹和链接`); continue; }
     if (!NAME.test(f)) bad(`${f}：文件名只能用字母、数字、-、_ 和 .`);
     if (!EXT.includes(path.extname(f).toLowerCase())) bad(`${f}：不支持这种文件，可用 ${EXT.join(' ')}`);
-    if (st.size > MAX_FILE && !PICS[f]) bad(`${f}：超过 256 KB`);
+    if (st.size > MAX_FILE && !PICS[f]) bad(`${f}：超过 1 MB`);
     const b = fs.readFileSync(p), line = `${f}|${createHash('sha256').update(b).digest('hex')}|${b.length}`;
     const pic = PICS[f];
     if (!pic) { files.push('file=' + line); continue; }
@@ -75,6 +76,7 @@ for (const id of fs.readdirSync(dir).sort()) {
   if (api && !/^[1-9]\d{0,3}$/.test(api)) bad('api 要写整数，如 api=4');
   const fresh = ini.split(/\r?\n/).find(l => /^(js|replaces|control|search|look_\w+)=/.test(l));
   if (fresh && Number(api || 0) < 4) bad(`用了 ${fresh.split('=')[0]}=，要写 api=4`);
+  if (/^permissions=.*\b(layer|layout)\b/m.test(ini) && Number(api || 0) < 5) bad('用了 layer 或 layout 权限，要写 api=5');
   if (get('version') && !/^\d+(\.\d+){0,3}$/.test(get('version'))) bad('version 要写成 1.0.0 这样');
   const perms = get('permissions').split(',').map(p => p.trim()).filter(Boolean), odd = perms.find(p => !PERMS.includes(p));
   if (odd) bad(`permissions 里没有 ${odd}，可用 ${PERMS.join('、')}`);

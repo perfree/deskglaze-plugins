@@ -29,12 +29,12 @@ every=60
 ## 要求
 
 - `plugin.ini` 用 UTF-8 编码，必须有 `name`（24 字以内）、`desc`（40 字以内）、`author`，`tag` 写分类（[tags.txt](tags.txt) 里的一个），以及 `text`、`run`、`js`、`icon`、`cover`、`value` 中至少一项
-- 每个插件最多 20 个文件，单个不超过 256 KB，不能有子文件夹
+- 每个插件最多 20 个文件，单个不超过 1 MB，不能有子文件夹
 - 图片要真实反映插件的样子，且你有权使用
 - 只收源码：不收 exe、dll、压缩包，也不收混淆过的脚本
 - 脚本不能下载并执行其他代码，不能要求管理员权限，不能收集个人信息
 - 会联网的，在 `desc` 里写明连接哪个网站
-- 用了 `js=`、`look_`、`replaces=`、`control=` 或 `search=` 的，要写 `api=4`；只声明真正用到的 `permissions`
+- 用了 `js=`、`look_`、`replaces=`、`control=` 或 `search=` 的，要写 `api=4`；用了 `layer` 或 `layout` 权限的写 `api=5`；只声明真正用到的 `permissions`
 - 能用内置变量做到的，不要启动脚本，更省资源
 
 ## 安全
