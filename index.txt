@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=66ba33031fbd26caadf7f5f2e9dfab7b1f224dc8
-time=1798249677
+ref=9e63d5b796fa35fe1ccbe7fef253abaad1097ddf
+time=1798260676
 top=island
 tag=系统
 tag.en=System
@@ -369,6 +369,29 @@ icon=icon.png|5359128fc9b832b287aaa1d3c179720770be0f14711d7bb8953a75afd951aa31|3
 preview=preview.jpg|2ef54fa3e7939da35eceab27bd7622eafa417c1b77ebf62256ba144bff1963fc|27906
 file=calc.ps1|f68c61b9b5cafcfb9a496a21c6114ff5390dc2b62186e1cd09c7d4a0cadac1b5|27702
 file=plugin.ini|aa64b4bc0bc1ce8d63b26bc27c1234a056e7caccb1cfe151160105c14e6532f6|451
+
+[quota-island]
+name=额度岛
+desc=灵动岛/桌面看 AI 额度，经 CLI 联网 OpenAI/Google
+name.en=Quota Island
+desc.en=AI quota on island & desktop; CLIs contact OpenAI/Google, Claude local
+author=asuka832
+tag=效率
+version=0.3.0
+api=5
+permissions=run,layer
+icon=icon.png|7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05|17213
+preview=preview.png|49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43|103491
+file=README.md|3e85e4a5c68fd1f08d1249a181707f7db2a795e29b47d4f6bde9daf626f6ab79|1281
+file=antigravity.png|5c8d92e3686587ce16e9e53d419dbebc98bcf6c6c7191da3636d7f671afd46ee|35537
+file=claude-status.ps1|5e08e9e3362cd8f4bb6727deb83944e996c00a4d11086cbed0e88394beea64d0|1956
+file=claude.png|ecf72df267de7d0cd4aa1831f588ae840449fc2f2d20ef69886d8c7346a66780|7432
+file=codex-light.png|123bb0c7b15d881deb597b09dc2eba16400e3f0e2ae4d3912f74d0e010137cb4|5680
+file=codex.png|161a476677df9b699d29cb4f2d7405fe393299155578e38c1285345f7ed9aecf|8068
+file=limits.ps1|04aea0418de47a9ecc5e67e320155822fda9e3ce507239aef5ffe41703ec5a5a|4628
+file=main.js|6c34e869df38503d98db9b26df33175f1a5ec07c55546a9f52ec67487c9b16eb|27895
+file=plugin.ini|56db6ee9023ecfb9cad8658d02f16a2cf4cf8a9811840f91ff47d3aa98ca1baa|1491
+file=read.ps1|c5cc9563890d5bec92fa37394996d1aa0d4ae8d47df0c59aceb100eec9bbd998|5848
 
 [snow]
 name=下雪
