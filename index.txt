@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=88433c8be3328837194b5fc8580e53fe8968e177
-time=1798247845
+ref=6032d2a1608814e5e2e8ef3ed45f3a8969af6782
+time=1798249160
 top=island
 tag=系统
 tag.en=System
@@ -55,6 +55,23 @@ icon=icon.png|d0e71c91fc2a0319c122ed1c46d2ce00f10b0044a562aa6fe7c031e588bd0d5c|3
 preview=preview.jpg|99df46a98fb13377c060481adae1f505a99e3fbd41904030155b3dda15ded8d5|25477
 file=calendar.ps1|9ea510fa32e30166abe61950c9b60330a460b1ced27f2dc8f111c0aef71a1024|3241
 file=plugin.ini|1745d2d2a6a4a6106d124bada2e9ae48fecabde9d6204d346a09e35b0735966f|307
+
+[capybara]
+name=卡皮巴拉
+desc=3D 卡皮巴拉在顶栏、Dock、桌面和窗口顶上溜达，会让开图标，能拎能喂
+name.en=Capybara
+desc.en=3D capybaras roam your bar, Dock and windows. Pick them up, feed them oranges
+author=perfree
+tag=生活
+version=1.0.0
+api=5
+permissions=layer,layout
+icon=icon.png|d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f|22700
+preview=preview.jpg|55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d|20891
+file=capy0.png|be8e8b0b56a7522637cda413d76e8c11ec82b27f5c05fa6e9a1ca453245aee4b|997306
+file=capy1.png|56a038c417c918b6e19328489f78b5f4f8fef28ad021461c98864324b85e138f|788026
+file=main.js|d88429a2e82309568724717d737b9a7a906adcb793c74a79a67cd9eb96970c66|24392
+file=plugin.ini|f777a538ab2a6587712ae2ef0f4d5521b2d2e7d95960697b92a1de46c51c1222|955
 
 [countdown]
 name=倒数日
@@ -352,6 +369,21 @@ icon=icon.png|5359128fc9b832b287aaa1d3c179720770be0f14711d7bb8953a75afd951aa31|3
 preview=preview.jpg|2ef54fa3e7939da35eceab27bd7622eafa417c1b77ebf62256ba144bff1963fc|27906
 file=calc.ps1|f68c61b9b5cafcfb9a496a21c6114ff5390dc2b62186e1cd09c7d4a0cadac1b5|27702
 file=plugin.ini|aa64b4bc0bc1ce8d63b26bc27c1234a056e7caccb1cfe151160105c14e6532f6|451
+
+[snow]
+name=下雪
+desc=雪从顶栏飘下来，积在窗口顶上、Dock 和屏幕底边。鼠标一扫就散，拖动窗口会抖落
+name.en=Snowfall
+desc.en=Snow drifts from the top bar and settles on windows, the Dock and the floor
+author=perfree
+tag=生活
+version=1.0.0
+api=5
+permissions=layer,layout
+icon=icon.png|a6a9b5b6041322ee900f7a312ae578000ef5e50983eae3809dd2a75f7908166b|12361
+preview=preview.jpg|12bc731c3e00cf6427109309098f58757df4207bb7bfbd81771df97858ca57e9|25939
+file=main.js|e07890ad1b8ea64bf896202e6eb0c716cf5f6eea7832ebbc258c26205d53517b|8857
+file=plugin.ini|b1871a4361fb61c32b08103068837669287689f5193b28b719316a35fcc63005|686
 
 [sysmon]
 name=系统监视
