@@ -24,24 +24,32 @@ const STRIDE = { walk: 27, run: 72 };
 // ---------- 设置与性能预算 ----------
 // 严格控制在 16 块图层上限以内：最多 5 宠物 + 5 气泡 + 3 局部特效槽 + 2 物理橘子 = 15 块
 // 顶栏弹窗与右键的快捷修改优先经 desk.set 双向同步到插件设置页；旧版主程序无 desk.set 时平滑降级到 storage.quick
-const quick = Object.assign({}, desk.storage.get('quick', {}));
+const quick = {};
 const opt = (k, d) => (quick[k] !== undefined ? quick[k] : desk.settings[k]) ?? d;
+const pendingSets = new Map();
+let lastSettings = { ...desk.settings };
 function setOpt(k, v) {
   const sv = String(v);
   if (typeof desk.set === 'function') {
-    desk.settings[k] = sv;
-    lastSettings[k] = sv;
+    if (String(desk.settings[k]) !== sv) {
+      // 主程序可能合并连续写入，也可能先回显较早的整份设置。
+      const pending = pendingSets.get(k) ?? { before: String(desk.settings[k]), sent: new Set() };
+      pending.sent.add(sv);
+      pendingSets.set(k, pending);
+      desk.settings[k] = lastSettings[k] = sv;
+      desk.set(k, sv);
+    }
     if (quick[k] !== undefined) { delete quick[k]; desk.storage.set('quick', quick); }
-    desk.set(k, sv);
   } else {
     quick[k] = sv;
     desk.storage.set('quick', quick);
   }
 }
 const on = k => String(opt(k, '1')) !== '0';
-const lively = () => Number(opt('lively', 1)) || 1;
+const lively = () => clamp(Number(opt('lively', 1)) || 1, 0.4, 2.5);
 const count = () => Math.round(clamp(Number(opt('count', 2)) || 2, 1, 5));
-const fxMode = () => { const m = String(opt('fx', 'glass')); return ['glass', 'comic', 'minimal', 'off'].includes(m) ? m : 'glass'; };
+const FX_MODES = ['glass', 'comic', 'minimal', 'off'];
+const fxMode = () => { const m = String(opt('fx', 'glass')); return FX_MODES.includes(m) ? m : 'glass'; };
 const PIN_ZONES = ['free', 'dock', 'bar', 'floor', 'win', 'wall'];
 const pinZone = () => { const z = String(opt('pin', 'free')); return PIN_ZONES.includes(z) ? z : 'free'; };
 const petZone = p => {
@@ -49,14 +57,21 @@ const petZone = p => {
   const z = p.onWall ? 'wall' : p.at;
   return PIN_ZONES.includes(z) && z !== 'free' ? z : null;
 };
-let lastPinChoice = (() => { const z = String(desk.storage.get('lastPin', 'bar')); return PIN_ZONES.includes(z) && z !== 'free' ? z : 'bar'; })();
+let lastPinChoice = desk.storage.get('lastPin', null);
+function rememberPin(zone) {
+  lastPinChoice = zone;
+  desk.storage.set('lastPin', zone);
+}
 const PHYS = {
   soft:   { gain: 0.32, maxV: 2950, g: 1900, wallR: 0.48, floorR: 0.24, maxBounce: 1, bounceMin: 860, barBreak: 1480, winBreak: 1580, hardV: 1460, sq: 0.42, patSq: 0.04, wallCling: 1300, wallBounce: 2050, slideMin: 380, bowlingMin: 680, bowling: 0.52, freeze: 0.032 },
   normal: { gain: 0.38, maxV: 3350, g: 2050, wallR: 0.62, floorR: 0.35, maxBounce: 2, bounceMin: 760, barBreak: 1580, winBreak: 1680, hardV: 1540, sq: 0.72, patSq: 0.05, wallCling: 1360, wallBounce: 2250, slideMin: 320, bowlingMin: 580, bowling: 0.78, freeze: 0.042 },
   bouncy: { gain: 0.46, maxV: 3800, g: 2150, wallR: 0.76, floorR: 0.46, maxBounce: 2, bounceMin: 640, barBreak: 1680, winBreak: 1760, hardV: 1620, sq: 1.0,  patSq: 0.08, wallCling: 1260, wallBounce: 2180, slideMin: 260, bowlingMin: 480, bowling: 1.0,  freeze: 0.048 },
   off:    { gain: 0.30, maxV: 2100, g: 2000, wallR: 0.25, floorR: 0,    maxBounce: 0, bounceMin: 9e9, barBreak: 9e9,  winBreak: 9e9,  hardV: 1650, sq: 0,    patSq: 0,    wallCling: 0,    wallBounce: 0,    slideMin: 9e9, bowlingMin: 9e9, bowling: 0,    freeze: 0 },
 };
-const phys = () => PHYS[String(opt('physics', 'soft'))] ?? PHYS.soft;
+const phys = () => {
+  const key = String(opt('physics', 'soft'));
+  return Object.prototype.hasOwnProperty.call(PHYS, key) ? PHYS[key] : PHYS.soft;
+};
 /** 拖拽出手测速：保留方向 + tanh 柔化曲线 + 45ms 防 IPC 尖峰窗口，让高 DPI/高刷鼠标轻中重力度分层更宽 */
 function throwVel(path, endX, endY, gain, maxV) {
   const recent = path.filter(p => now - p.t < 0.105);
@@ -70,7 +85,10 @@ function throwVel(path, endX, endY, gain, maxV) {
   const speed = maxV * Math.tanh(((dist / span) * gain) / maxV);
   return { vx: (dx / dist) * speed, vy: (dy / dist) * speed };
 }
-const fpsSetting = () => String(opt('fps', 'auto'));
+const fpsSetting = () => {
+  const v = String(opt('fps', 'auto'));
+  return v === '30' || v === '60' ? v : 'auto';
+};
 /** 运动动画目标帧间隔（ms）；静止/待机不走这里，仍按动作本身低帧率休眠 */
 function motionMs() {
   if (space?.saver) return 33;
@@ -103,11 +121,12 @@ function cut(l, r, holes) {
   return v.filter(([a, b]) => b - a >= 4);
 }
 const box = o => ({ l: o.x, r: o.x + o.w, t: o.y, b: o.y + o.h, id: o.id });
+const validRect = o => o && [o.x, o.y, o.w, o.h].every(Number.isFinite) && o.w > 0 && o.h > 0;
 const floorY = s => (s?.bar?.low ? s.bar.y : s?.h ?? 1080);
 const barBottom = s => (s?.bar && !s.bar.low ? s.bar.y + s.bar.h : 0);
 
-/** 每一处：{ at, id, y, l, r, k }。开启 floor_top 时，屏幕底部与 Dock 始终提供置顶实心支撑 */
-function spots(s, k) {
+/** 拖动已固定的宠物时，按各候选区域固定后的规则找支撑，真正落稳才写设置。 */
+function spots(s, k, manual = false) {
   if (!s || s.full) return [];
   const out = [], wins = (s.windows ?? []).map(box), dock = s.dock && box(s.dock), isle = s.island ? [box(s.island)] : [], open = s.island?.open ? isle : [];
   const add = (at, l, r, y, sk, solid, id) => {
@@ -115,8 +134,10 @@ function spots(s, k) {
     const holes = solid.filter(b => b.t < y && b.b > y - h).map(b => [b.l - w, b.r + w]);
     for (const [a, b] of cut(l + w, r - w, holes)) out.push({ at, id, y, l: a, r: b, k: sk });
   };
-  const top = barBottom(s), floor = floorY(s), pinned = pinZone(), stayBottom = on('floor_top') || pinned === 'floor';
-  if (s.bar && (on('onbar') || pinned === 'bar')) {
+  const top = barBottom(s), floor = floorY(s), pinned = pinZone();
+  const repin = manual && pinned !== 'free';
+  const stayBottom = on('floor_top') || pinned === 'floor' || repin;
+  if (s.bar && s.bar.h > 2 && (on('onbar') || pinned === 'bar' || repin)) {
     const items = (s.bar.items ?? []).map(i => box({ x: s.bar.x + i.x - 6, w: i.w + 12, y: s.bar.y, h: s.bar.h }));
     add('bar', s.bar.x, s.bar.x + s.bar.w, s.bar.y + s.bar.h, Math.min(k, (s.bar.h - 2) / CELL.bh), [...isle, ...items]);
   }
@@ -125,7 +146,7 @@ function spots(s, k) {
   // 底部置顶或固定底部模式：窗口不再把屏幕底边挖成“悬崖”，仅礼让底部 Dock 实体区域
   const floorHoles = stayBottom ? (dock && s.dock.pos === 0 ? [dock] : []) : (dock ? [...things, dock] : things);
   add('floor', 0, s.w, floor, k, floorHoles);
-  if (on('onwin') || pinned === 'win') for (const w of wins) {
+  if (on('onwin') || pinned === 'win' || repin) for (const w of wins) {
     if (w.t - CELL.bh * k < top || w.t > floor - 4) continue;
     add('win', Math.max(0, w.l), Math.min(s.w, w.r), w.t, k, [...things.filter(o => o !== w), ...(dock ? [dock] : [])], w.id);
   }
@@ -139,7 +160,7 @@ function jumpH(fromY, toY, lift) {
   return (dy / 2 + lift + Math.sqrt(lift * (dy + lift))) / 2;
 }
 function clear(s, a, b, h, k) {
-  if (on('floor_top') || pinZone() === 'floor') {
+  if (on('floor_top') || pinZone() === 'floor' || (a.at === 'dock' && pinZone() === 'dock')) {
     // 底部置顶或固定底部模式下无需因遮挡窗口而被迫“瞬移”，只需确保不飞出屏幕上沿即可跳
     for (let i = 1; i < 12; i++) if (arc(a, b, h, i / 12).y - CELL.bh * k < 0) return false;
     return true;
@@ -807,6 +828,7 @@ function stepToys() {
 }
 
 function toyMouseEvent(o, e) {
+  if (e.type === 'cancel') { o.grab = null; return; }
   if (e.button !== 0 && e.type !== 'move') return;
   if (e.type === 'down') { o.grab = { x: e.x, y: e.y, path: [{ x: e.x, y: e.y, t: now }] }; o.born = now; }
   if (e.type === 'move' && o.grab) {
@@ -840,22 +862,20 @@ function timeLine() {
 
 // ---------- 状态 ----------
 let space = null, now = time(), pets = [], picked = null, fed = desk.storage.get('fed', 0);
-let lastSettings = Object.assign({}, desk.settings);
-// 升级到支持 desk.set 的主程序后，一次性把旧版 storage.quick 迁移到统一插件配置，消除两套状态分叉
-if (typeof desk.set === 'function' && Object.keys(quick).length) {
-  for (const [k, v] of Object.entries(quick)) {
-    if (Object.prototype.hasOwnProperty.call(desk.settings, k)) {
-      const sv = String(v);
-      if (String(desk.settings[k]) !== sv) {
-        desk.settings[k] = sv;
-        lastSettings[k] = sv;
-        desk.set(k, sv);
-      }
-    }
-    delete quick[k];
+// 只迁移宿主会接受的旧值，否则本地设置会被宿主拒绝的值覆盖。
+{
+  const saved = desk.storage.get('quick', {}) ?? {};
+  const allowed = { floor_top: ['0', '1'], dodge: ['0', '1'], pin: PIN_ZONES,
+    physics: Object.keys(PHYS), fx: FX_MODES, fps: ['auto', '60', '30'] };
+  for (const [k, choices] of Object.entries(allowed)) {
+    const value = String(saved[k]);
+    if (!choices.includes(value)) continue;
+    if (typeof desk.set === 'function') setOpt(k, value);
+    else quick[k] = value;
   }
-  desk.storage.set('quick', quick);
+  if (Object.keys(saved).length !== Object.keys(quick).length) desk.storage.set('quick', quick);
 }
+if (pinZone() !== 'free' && lastPinChoice !== pinZone()) rememberPin(pinZone());
 
 class Pet {
   constructor(i) {
@@ -875,7 +895,10 @@ class Pet {
   get fullK() { return clamp(baseSize(this.i) * this.scaleMul, 0.24, 1.85); }
   get half() { return (CELL.bw * this.k) / 2; }
   get headH() { return CELL.bh * this.k; }
-  get here() { return this.places.find(p => p.at === this.at && p.id === this.id && inside(p, this.x)); }
+  get here() {
+    if (this.mode !== 'rest' && this.mode !== 'walk' && this.mode !== 'slide') return;
+    return this.places.find(p => p.at === this.at && p.id === this.id && inside(p, this.x));
+  }
   mates(p) { return pets.filter(o => o !== this && o.mode !== 'gone' && o.mode !== 'held' && o.mode !== 'stack' && o.at === p.at && Math.abs(o.y - p.y) < 2); }
   stackDepth() { let d = 0, h = this.stackHost; while (h && d < 5) { d++; h = h.stackHost; } return d; }
   /** 当前是否可作为叠罗汉底座（允许静止站稳或稳稳叠在二层的同伴，且仍在宠物列表中） */
@@ -940,32 +963,25 @@ class Pet {
   sit(secs) { this.play(['sitting'], ['sit', secs], ['sitting', undefined, true], ['idle', 0.6]); }
 
   land(p, x) {
-    const prevAt = this.at;
+    const hard = this.maxImpactV > phys().hardV;
     Object.assign(this, { at: p.at, id: p.id, x: clamp(x, p.l, p.r), y: p.y, k: p.k, vx: 0, v: 0, barBroken: false, bounces: 0, maxImpactV: 0 });
     this.winBroken.clear();
-    if (prevAt !== this.at && pinZone() === 'free' && (this === picked || this === pets[0])) refreshMenu();
+    this.onUserSettled(p.at, hard);
   }
   /** 鼠标手动拖拽/抛掷落地后拥有最高优先级：固定开关开启时自动改固定到新落点并同步三端状态 */
   onUserSettled(zone, silent = false) {
     if (!this.userMoved) return;
     this.userMoved = false;
     if (!PIN_ZONES.includes(zone) || zone === 'free') return;
-    lastPinChoice = zone;
-    desk.storage.set('lastPin', zone);
-    if (pinZone() !== 'free') {
-      const changed = pinZone() !== zone;
-      if (changed) {
-        setOpt('pin', zone);
-        if (!silent) this.say(L(`已改固定在${NAMES[zone]}`, `Pinned to ${NAMES[zone]}`), 1.6);
-        for (const o of pets) {
-          if (o !== this && o.mode === 'rest') o.until = Math.min(o.until, now + 0.8);
-        }
-      }
+    rememberPin(zone);
+    if (pinZone() !== 'free' && pinZone() !== zone) {
+      setOpt('pin', zone);
+      if (!silent) this.say(L(`已改固定在${NAMES[zone]}`, `Pinned to ${NAMES[zone]}`), 1.6);
+      settlePets(zone, this);
       refreshMenu();
       panel();
-    } else if (this === picked || this === pets[0]) {
-      refreshMenu();
     }
+    this.places = spots(space, this.fullK);
   }
   away(p) { return Math.hypot(clamp(this.x, p.l, p.r) - this.x, p.y - this.y); }
   nearest(excludeBar = false) {
@@ -988,6 +1004,8 @@ class Pet {
     return best[0];
   }
   go(p, x, fast = false, keepChase = false, direct = false) {
+    this.then = null;
+    this.nextStackRider = null;
     x = clamp(x ?? this.room(p), p.l, p.r);
     if (!keepChase) this.chaseToy = null;
     // 仅刚启动或从全屏恢复（mode === 'gone'）时原地柔和浮现，可见状态下绝不原地消失瞬移
@@ -1044,11 +1062,11 @@ class Pet {
     this.trip = { from, to, h, p, k: this.k, t: now + 0.12, dur, runAfter };
     Object.assign(this, { mode: 'hop', act: 'crouch', since: now, back: false, plan: [], goal: hopX });
   }
-  tumble(vx = 0, vy = 0) {
+  tumble(vx = 0, vy = 0, manual = false) {
     this.detachHost();
     this.scatterRiders(vx * 0.5);
     this.nextStackRider = null;
-    this.userMoved = false;
+    this.userMoved = manual;
     Object.assign(this, {
       mode: 'fall', act: 'held', at: null, id: undefined, trip: null, then: null, meet: null, chaseToy: null,
       plan: [], goal: undefined, k: this.fullK, vx, v: vy, since: now, back: false, bounces: 0, maxImpactV: 0, barBroken: false,
@@ -1092,6 +1110,7 @@ class Pet {
 
   /** 尝试叠到另一只卡皮巴拉头顶（支持三只逐层叠罗汉） */
   tryStack(host) {
+    if (this.userMoved || this.mode === 'held' || this.mode === 'gone') return false;
     if (!host || host === this || !host.canHost() || host.stackDepth() >= 2) return false;
     const targetY = host.y - CELL.bh * host.k * 0.86;
     if (targetY - this.headH < barBottom(space) + 8) return false;
@@ -1103,11 +1122,12 @@ class Pet {
       // 太远先跑过去再起跳
       const p = this.here;
       if (p && host.at === this.at && inside(p, host.x)) {
-        this.walk(clamp(host.x + (this.x < host.x ? -1 : 1) * (this.half + host.half) * 1.1, p.l, p.r), true, () => this.tryStack(host));
+        this.walk(clamp(host.x + (this.x < host.x ? -1 : 1) * 400, p.l, p.r), true, () => this.tryStack(host));
         return true;
       }
       return false;
     }
+    this.then = null;
     this.face = to.x < from.x ? -1 : 1;
     const h = 38 + far * 0.14;
     this.trip = { from, to, h, stackTarget: host, k: this.k, p: { at: host.at, id: host.id, y: targetY, l: host.x - 10, r: host.x + 10, k: this.fullK }, t: now + 0.14, dur: clamp(0.38 + far / 900, 0.38, 0.72) };
@@ -1132,8 +1152,8 @@ class Pet {
       since: now, until: now + rand(2.4, 5.4), back: false,
     });
     this.squash(1.08, 0.92);
-    if (say) this.say(any([L('贴住了', 'Stuck on'), L('抓稳啦', 'Got a grip'), L('壁虎巴拉', 'Gecko mode')]), 1.4);
-    if (pinZone() === 'free' && (this === picked || this === pets[0])) refreshMenu();
+    if (say && !(this.userMoved && pinZone() !== 'free' && pinZone() !== 'wall')) this.say(any([L('贴住了', 'Stuck on'), L('抓稳啦', 'Got a grip'), L('壁虎巴拉', 'Gecko mode')]), 1.4);
+    this.onUserSettled('wall');
   }
 
   /** 沿左右屏壁顺重力头朝上向下滑动（绝不倒立头朝下） */
@@ -1181,7 +1201,11 @@ class Pet {
     const edgeTargetX = dir < 0 ? this.half : space.w - this.half;
     const cur = !direct && !this.onWall ? this.here : null;
     if (cur && cur.at === 'floor' && ((dir < 0 && cur.l <= this.half + 32) || (dir > 0 && cur.r >= space.w - this.half - 32))) {
-      this.walk(dir < 0 ? cur.l : cur.r, true, () => this.climbWall(dir, goalY));
+      this.walk(dir < 0 ? cur.l : cur.r, true, () => {
+        const edge = dir < 0 ? this.half : space.w - this.half;
+        if (Math.abs(edge - this.x) < 38) this.climbWall(dir, goalY);
+        else this.hopToWall(dir, goalY, true);
+      });
       return;
     }
     if (cur && cur.at !== 'bar' && Math.abs(edgeTargetX - this.x) > 460) {
@@ -1232,7 +1256,7 @@ class Pet {
 
   /** 追赶屏幕里的物理橘子（支持跨 Dock 跳跃与从顶栏跳下追，不打断正在吃橘子或半空跳跃） */
   chase(toy, allowBar = false) {
-    if (!toy || !toys.includes(toy) || this.mode === 'held' || this.mode === 'fall' || this.mode === 'slide' || this.mode === 'wallslide') return false;
+    if (!toy || !toys.includes(toy) || this.userMoved || this.mode === 'held' || this.mode === 'fall' || this.mode === 'slide' || this.mode === 'wallslide') return false;
     if (this.mode === 'rest' && this.act === 'eat') return false;
     if (this.at === 'bar' && !allowBar) return false;
     this.places = spots(space, this.fullK);
@@ -1288,17 +1312,35 @@ class Pet {
   }
 
   settle() {
-    this.places = spots(space, this.fullK);
+    this.places = spots(space, this.fullK, this.userMoved);
+    if (!space || space.full) {
+      this.detachHost();
+      this.scatterRiders();
+      Object.assign(this, { mode: 'gone', at: null, trip: null, grab: null, userMoved: false, then: null, nextStackRider: null });
+      return;
+    }
     if (this.mode === 'held' || this.mode === 'fall' || this.mode === 'slide' || this.mode === 'wallslide') return;
     if (this.mode === 'wallcling' || this.mode === 'wallclimb') {
-      if (!space || space.full) { this.mode = 'gone'; return; }
+      this.k = this.fullK;
       this.x = this.wallX(this.wallDir);
       this.y = clamp(this.y, barBottom(space) + this.half + 10, floorY(space) - this.half - 10);
       return;
     }
-    if (!this.places.length) { this.detachHost(); this.scatterRiders(); this.mode = 'gone'; this.trip = null; return; }
+    if (!this.places.length) {
+      if (pinZone() === 'wall') {
+        if (this.trip?.wallTarget) return;
+        if (this.mode !== 'gone') return this.send('wall', true);
+        this.k = this.fullK;
+        this.y = rand(space.h * 0.25, space.h * 0.75);
+        return this.clingWall(any([-1, 1]), false);
+      }
+      this.detachHost(); this.scatterRiders();
+      Object.assign(this, { mode: 'gone', at: null, trip: null, grab: null, userMoved: false, then: null });
+      return;
+    }
     if (this.mode === 'stack') {
       if (!this.stackHost || !this.stackHost.canHost(this)) { this.detachHost(); this.tumble(); return; }
+      this.k = this.fullK;
       this.syncStackPos();
       return;
     }
@@ -1329,12 +1371,14 @@ class Pet {
         return;
       }
       if (t.wallTarget) return;
-      if (this.places.some(p => p.at === t.p.at && p.id === t.p.id && Math.abs(p.y - t.p.y) < 1 && inside(p, t.to.x))) return;
-      if (this.mode === 'hop' && now > t.t) return this.tumble(((t.to.x - t.from.x) / t.dur) * 0.6);
+      const target = this.places.find(p => p.at === t.p.at && p.id === t.p.id && Math.abs(p.y - t.p.y) < 1 && inside(p, t.to.x));
+      if (target) { t.p = target; return; }
+      if (this.mode === 'hop' && (this.userMoved || now > t.t)) return this.tumble(((t.to.x - t.from.x) / t.dur) * 0.6, 0, this.userMoved);
       return this.go(this.nearest(), this.x, false, keep);
     }
     const p = this.here;
     if (p) {
+      if (Math.abs(p.y - this.y) > 14) return this.go(p, this.x, true, keep);
       this.land(p, this.x);
       if (this.mode === 'walk') this.goal = clamp(this.goal, p.l, p.r);
       return;
@@ -1369,9 +1413,9 @@ class Pet {
     // 抱在侧壁上时的自主决策：往上爬、顺重力往下滑、或蹬墙跳回地面/追橘子
     if (this.mode === 'wallcling') {
       if (space.idle || space.saver) { this.until = now + 15; return; }
-      if (toys.length) {
+      if (toys.length && (pinned === 'free' || pinned === 'floor' || pinned === 'dock')) {
         const toy = this.nearestToy(), fl = toy && this.toySpot(toy);
-        if (fl) {
+        if (fl && (pinned === 'free' || fl.at === pinned)) {
           this.chaseToy = toy;
           this.then = null;
           return this.go(fl, clamp(toy.x, fl.l, fl.r), false, true);
@@ -1417,10 +1461,11 @@ class Pet {
     if (!p) return this.settle();
     if (space.idle) return this.nap(20);
     if (space.saver) return Math.random() < 0.5 ? this.sit(20) : this.nap(20);
-    // 有滚动中的物理橘子：优先挑离自己最近且未被抢占的一颗去追
-    if (toys.length && this.at !== 'bar' && Math.random() < 0.95) {
+    // 有滚动中的物理橘子：优先挑离自己最近且未被抢占的一颗去追（固定区域时仅追当前固定区内的橘子）
+    if (toys.length && this.at !== 'bar' && (pinned === 'free' || pinned === 'floor' || pinned === 'dock') && Math.random() < 0.95) {
       const pick = this.nearestToy();
-      if (pick && this.chase(pick)) return;
+      const fl = pick && this.toySpot(pick);
+      if (pick && fl && (pinned === 'free' || fl.at === pinned) && this.chase(pick)) return;
     }
     // 头上还顶着同伴时先稳住不动，偶尔轻轻晃一下
     if (this.stackRider) {
@@ -1462,7 +1507,7 @@ class Pet {
       if ((dir < 0 && p.l <= this.half + 24) || (dir > 0 && p.r >= space.w - this.half - 24)) {
         const startClimb = () => {
           this.say(any([L('去爬墙', 'Wall time'), L('走壁去咯', 'Climbing up')]), 1.4);
-          this.climbWall(dir, rand(barBottom(space) + this.headH + 40, floorY(space) - 180));
+          this.hopToWall(dir, rand(barBottom(space) + this.headH + 40, floorY(space) - 180));
         };
         if (Math.abs(this.x - edgeX) < 30) { startClimb(); return; }
         this.walk(edgeX, false, startClimb);
@@ -1538,7 +1583,7 @@ class Pet {
     const speed = Math.hypot(this.vx, this.v);
     if (speed < P.bowlingMin) return;
     for (const o of pets) {
-      if (o === this || o.mode === 'gone' || o.mode === 'held' || now - o.lastHitBy < 0.45) continue;
+      if (o === this || o.userMoved || o.mode === 'gone' || o.mode === 'held' || now - o.lastHitBy < 0.45) continue;
       const dx = o.x - this.x, dy = (o.y - o.headH * 0.5) - (this.y - this.headH * 0.5);
       if (Math.abs(dx) < (this.half + o.half) * 0.8 && Math.abs(dy) < (this.headH + o.headH) * 0.42) {
         o.lastHitBy = now;
@@ -1561,6 +1606,7 @@ class Pet {
   /** 走一步，返回多少毫秒后再来 */
   step(dt) {
     const ms = motionMs();
+    if (this.mode === 'stack') this.syncStackPos();
     this.relaxSquash(dt);
     // 撞击顿帧（Hit-Stop）：短暂停住 30-50ms 让击穿更有力量感
     if (this.freezeUntil > now) return Math.min(ms, Math.max(4, (this.freezeUntil - now) * 1000));
@@ -1674,7 +1720,7 @@ class Pet {
             const host = this.trip.stackTarget;
             const nextRider = this.nextStackRider;
             this.nextStackRider = null;
-            if (host.canHost() && host.stackDepth() < 2) {
+            if (host.canHost() && host.stackDepth() < 2 && Math.abs(host.x - this.x) < 12 && Math.abs(host.y - CELL.bh * host.k * 0.86 - this.y) < 12) {
               this.trip = null;
               this.stackHost = host;
               host.stackRider = this;
@@ -1782,23 +1828,17 @@ class Pet {
             this.clingWall(this.wallDir, false);
             return ms;
           }
-          let fl = this.places.find(q => q.at === 'floor' && inside(q, this.wallDir < 0 ? this.half : space.w - this.half, 40)) ?? this.places.find(q => q.at === 'floor');
-          if (!fl && this.userMoved && pinZone() !== 'free') {
-            this.onUserSettled('floor');
-            this.places = spots(space, this.fullK);
-            fl = this.places.find(q => q.at === 'floor' && inside(q, this.wallDir < 0 ? this.half : space.w - this.half, 40)) ?? this.places.find(q => q.at === 'floor');
-          }
-          fl = fl ?? this.nearest(true);
+          const edge = this.wallDir < 0 ? this.half : space.w - this.half;
+          const fl = this.places.find(q => q.at === 'floor' && inside(q, edge, 8));
           if (fl) {
-            this.land(fl, this.wallDir < 0 ? fl.l : fl.r);
-            this.onUserSettled(fl.at);
+            this.land(fl, edge);
             this.squash(1.14, 0.86);
             spawnFx('dust', this.x, floor - 4, { dir: -this.wallDir });
             this.play(['land'], ['idle', 1.2]);
             return ms;
           }
-          this.x = this.wallDir < 0 ? this.half : space.w - this.half;
-          this.y = floor; this.mode = 'fall'; this.v = 160; this.vx = -this.wallDir * 100;
+          this.x = edge;
+          this.y = floor; this.mode = 'fall'; this.at = null; this.v = 160; this.vx = -this.wallDir * 100;
           return this.drop(dt);
         }
         if ((this.wallCatch && !this.wallStopY && this.v <= 38) || now >= this.wallEnd) {
@@ -1807,12 +1847,12 @@ class Pet {
             // 中轻速长距离滑行后靠爪子摩擦刹停并重新抓稳抱住！
             const hadPinChange = this.userMoved && pinZone() !== 'free' && pinZone() !== 'wall';
             this.clingWall(this.wallDir, false);
-            this.onUserSettled('wall');
             if (!hadPinChange) this.say(any([L('刹住了', 'Stopped!'), L('稳住了…', 'Safe...')]), 1.4);
             return ms;
           }
           this.x = this.wallDir < 0 ? this.half : space.w - this.half;
           this.mode = 'fall';
+          this.at = null;
           this.act = 'held';
           this.vx = -this.wallDir * 150;
           this.v = 160;
@@ -1821,7 +1861,12 @@ class Pet {
         return ms;
       }
       case 'slide': {
-        const p = this.here ?? this.places.find(q => (q.at === 'floor' || q.at === 'dock') && Math.abs(q.y - this.y) < 4 && inside(q, this.x, 12));
+        const p = this.places.find(q => q.at === this.at && Math.abs(q.y - this.y) < 4 && inside(q, this.x, 8));
+        if (!p) {
+          // Dock 收起或布局改变时从当前位置继续下落，不能直接落到远处的最近平台。
+          Object.assign(this, { mode: 'fall', act: 'held', at: null, id: undefined, v: 0 });
+          return this.drop(dt);
+        }
         this.x += this.vx * dt;
         this.vx *= Math.exp(-4.8 * dt);
         if (this.x < this.half || this.x > space.w - this.half) {
@@ -1829,18 +1874,12 @@ class Pet {
           this.vx *= -0.5;
           spawnFx('wall', this.x <= this.half + 2 ? 8 : space.w - 8, this.y - this.headH * 0.4, { dir: this.x <= this.half + 2 ? 1 : -1 });
         }
-        if (p) this.x = clamp(this.x, p.l, p.r);
+        this.x = clamp(this.x, p.l, p.r);
         if (Math.abs(this.vx) > 160 && Math.random() < 12 * dt) spawnFx('dust', this.x - Math.sign(this.vx) * this.half * 0.6, this.y - 4, { dir: -Math.sign(this.vx) });
         this.checkPetHits();
         if (Math.abs(this.vx) < 48) {
-          const spot = this.here ?? this.nearest();
           const hard = this.maxImpactV > phys().hardV;
-          if (spot) {
-            this.land(spot, this.x);
-            this.onUserSettled(spot.at, hard);
-          } else {
-            this.userMoved = false;
-          }
+          this.land(p, this.x);
           if (hard) {
             spawnFx('dizzy', this.x, this.y - this.headH - 12);
             this.say(any([L('眼冒金星…', 'Seeing stars...'), L('还好肉厚', "Good thing I'm chubby")]), 1.8);
@@ -1854,6 +1893,14 @@ class Pet {
       case 'fall': return this.drop(dt);
       case 'held': return ms;
       case 'gone': return 1000;
+    }
+
+    // 主程序只在鼠标移动时发 near。转身中途或冷却期间的最后一次移动也要在待机后生效。
+    if (this.barGaze && this.mouse && !this.then && (this.act === 'idle' || this.act === 'sit')
+        && (this.mouse.x - this.x) * this.face < -56 && now - this.lastBarTurn >= 0.35) {
+      this.lastBarTurn = now;
+      if (this.act === 'idle') this.turn(['idle', 3.5]);
+      else this.face = -this.face;
     }
 
     // 午睡微气泡
@@ -1893,9 +1940,7 @@ class Pet {
         if (hitVx < P.wallCling) {
           // 轻扔：直接抱住/踩稳侧屏壁！
           this.y = this.y - this.headH * 0.5;
-          const hadPinChange = this.userMoved && pinZone() !== 'free' && pinZone() !== 'wall';
-          this.clingWall(dir, !hadPinChange);
-          this.onUserSettled('wall');
+          this.clingWall(dir);
           return ms;
         }
         if (hitVx < P.wallBounce) {
@@ -1944,7 +1989,6 @@ class Pet {
         this.y = bBot;
         this.squash(1.12, 0.88);
         const hadPinChange = this.userMoved && pinZone() !== 'free' && pinZone() !== 'bar';
-        this.onUserSettled('bar');
         if (!hadPinChange) this.say(any([L('稳稳停住', 'Soft landing'), L('刚好落稳', 'Just right')]), 1.2);
         this.go(targetBar, clamp(this.x, targetBar.l, targetBar.r), true);
         return ms;
@@ -1974,7 +2018,6 @@ class Pet {
           } else {
             const wasHard = this.maxImpactV > P.hardV;
             this.land(winSpot, this.x);
-            this.onUserSettled('win', wasHard);
             this.squash(1.14, 0.86);
             this.play(['land'], ...(wasHard ? [['shake']] : []), ['idle', 1.4]);
           }
@@ -1990,19 +2033,13 @@ class Pet {
       const impact = this.v;
       this.maxImpactV = Math.max(this.maxImpactV, impact);
       this.y = groundY;
-      let groundSpot = dockSpot ?? this.places.find(p => p.at === 'floor' && inside(p, this.x, 8));
-      if (!groundSpot && !on('floor_top') && pinZone() !== 'floor') {
-        if (this.userMoved && pinZone() !== 'free') {
-          // 手动拖到屏幕底部且固定开关已开：拖拽优先级最高，自动改固定到底部并立即提供底边支撑
-          this.onUserSettled('floor');
-          this.places = spots(space, this.fullK);
-          groundSpot = this.places.find(p => p.at === 'floor' && inside(p, this.x, 8))
-            ?? { at: 'floor', id: undefined, y: floor, l: this.half, r: space.w - this.half, k: this.fullK };
-        } else {
-          this.userMoved = false;
-          if (this.places.length) this.go(this.nearest()); else this.mode = 'gone';
-          return ms;
-        }
+      const groundSpot = dockSpot ?? this.places.find(p => p.at === 'floor' && inside(p, this.x, 8));
+      if (!groundSpot) {
+        const next = this.nearest(true);
+        if (next) this.go(next, this.x);
+        else if (pinZone() === 'wall' && !this.userMoved) this.send('wall', true);
+        else { this.userMoved = false; this.mode = 'gone'; }
+        return ms;
       }
       const hard = impact > P.hardV;
       if (P.maxBounce > 0 && impact > P.bounceMin && this.bounces < P.maxBounce) {
@@ -2017,14 +2054,12 @@ class Pet {
       }
       // 垂直弹跳结束：如果有剩余横速，切入底部滑行刹车
       if (Math.abs(this.vx) > P.slideMin) {
-        Object.assign(this, { mode: 'slide', act: 'crouch', v: 0, at: groundSpot?.at ?? 'floor', id: groundSpot?.id, since: now, back: false });
+        Object.assign(this, { mode: 'slide', act: 'crouch', v: 0, at: groundSpot.at, id: groundSpot.id, since: now, back: false });
         this.squash(1.14, 0.86);
         return ms;
       }
-      const finalSpot = groundSpot ?? { at: 'floor', id: undefined, y: floor, l: this.half, r: space.w - this.half, k: this.fullK };
       const wasHard = this.maxImpactV > P.hardV;
-      this.land(finalSpot, this.x);
-      this.onUserSettled(finalSpot.at, wasHard);
+      this.land(groundSpot, this.x);
       this.squash(1.14, 0.86);
       if (wasHard) {
         if (P.sq > 0) spawnFx('dizzy', this.x, this.y - this.headH - 12);
@@ -2038,11 +2073,16 @@ class Pet {
   }
 
   // ----- 绘制 -----
+  get barGaze() {
+    return this.at === 'bar' && this.mode === 'rest'
+      && (this.act === 'idle' || this.act === 'sit' || this.act === 'turn')
+      && !space?.full && !space?.saver && !space?.idle;
+  }
   cell() {
     if (this.act === 'hop') return 109 + Math.min(2, Math.floor(clamp(this.trip ? (now - this.trip.t) / this.trip.dur : 0.5, 0, 1) * 3));
     const [from, n, fps, once] = ACTS[this.act];
     if (this.mode === 'walk' || this.mode === 'wallclimb') return from + (Math.floor((this.far / this.k / STRIDE[this.act]) * n) % n);
-    if (this.act === 'idle' && this.mode === 'rest' && this.mouse) {
+    if (this.act === 'idle' && this.mode === 'rest' && this.mouse && (this.at !== 'bar' || this.barGaze)) {
       const dx = (this.mouse.x - this.x) * this.face, dy = this.mouse.y - (this.y - CELL.bh * this.k * 0.6);
       if (this.at === 'bar') {
         // 顶栏全屏视角跟随：按屏幕夹角在平视/低头与大侧脸/微侧脸间平滑切换，始终避开正脸列 (+2)
@@ -2058,9 +2098,15 @@ class Pet {
     return from + (this.back ? n - 1 - j : j);
   }
   draw() {
+    if (pinZone() === 'free' && (this === picked || this === pets[0]) && menuZone !== (petZone(picked) ?? petZone(pets[0]))) refreshMenu();
     if (this.mode === 'gone' || this.k < 0.02 || (!this.onWall && this.y < -14)) {
       if (this.shown !== 'no') setLayer(this.name, { w: 0, h: 0, near: 0 });
+      this.mouse = null; this.hoverStart = 0; this.lastBarTurn = 0;
       this.shown = 'no'; this.spot = ''; this.lastNear = 0; return;
+    }
+    const wantNear = this.barGaze ? 4000 : 110;
+    if (this.lastNear === 4000 && wantNear !== 4000) {
+      this.mouse = null; this.hoverStart = 0; this.lastBarTurn = 0;
     }
     // 量化挤压比例到 0.03 档，减少非必要 Direct2D 重绘
     const qx = Math.round(this.sx * 33) / 33, qy = Math.round(this.sy * 33) / 33;
@@ -2084,7 +2130,6 @@ class Pet {
       vy = this.y - (oy + sh * footRatio);
     }
     const v = { x: +vx.toFixed(1), y: +vy.toFixed(1) };
-    const wantNear = (this.at === 'bar' && !space?.saver && !space?.idle) ? 4000 : 110;
     const look = frame(ox, oy, sw * this.face, sh, this.cell(), deg), spot = `${v.x},${v.y}`;
     if (look === this.shown && spot === this.spot && wantNear === this.lastNear) return;
     if (look !== this.shown) Object.assign(v, { w: lw, h: lh, draw: [look], near: wantNear });
@@ -2123,36 +2168,30 @@ class Pet {
   gone() { this.removed = true; this.userMoved = false; this.mode = 'gone'; this.nextStackRider = null; this.detachHost(); this.scatterRiders(); setLayer(this.name, null); setLayer(`say${this.i}`, null); }
 
   // ----- 鼠标交互（拎甩、摇晃眩晕、滚轮缩放、连点摸头） -----
+  cancelDrag() {
+    this.grab = null;
+    this.userMoved = false;
+    if (this.mode === 'held') this.tumble();
+    this.settle();
+  }
   mouseEvent(e) {
+    if (e.type === 'cancel') return this.cancelDrag();
+    if (this.mode === 'gone') return;
     if (e.type === 'wheel') {
       if (!on('creative')) return;
       const step = e.delta > 0 ? 1.1 : 0.91;
       const next = clamp(this.scaleMul * step, 0.6, 1.65);
       if (Math.abs(next - this.scaleMul) < 0.01) return;
       this.scaleMul = next;
-      this.places = spots(space, this.fullK);
-      const h = this.here;
-      if (h) this.k = h.k; else if (this.at !== 'bar') this.k = this.fullK;
+      this.settle();
+      if (!this.trip && this.at !== 'bar') this.k = this.fullK;
       this.squash(e.delta > 0 ? 1.15 : 0.88, e.delta > 0 ? 1.15 : 0.88);
       this.say(e.delta > 0 ? L('变大啦', 'Bigger!') : L('变小啦', 'Smaller!'), 1.1);
       return;
     }
     if (e.type === 'near' || e.type === 'far') {
-      this.mouse = e.type === 'near' ? { x: e.x, y: e.y } : null;
-      if (this.mouse && this.at === 'bar' && this.mode === 'rest' && !this.then) {
-        // 顶栏全屏视角跟随：鼠标越过身体另一侧（带 56px 防抖滞回与 0.35s 冷却）平滑转身追看
-        const behind = (e.x - this.x) * this.face < -56;
-        if (behind && now - this.lastBarTurn > 0.35) {
-          if (this.act === 'idle') {
-            this.lastBarTurn = now;
-            this.turn(['idle', 3.5]);
-          } else if (this.act === 'sit') {
-            this.lastBarTurn = now;
-            this.face = e.x < this.x ? -1 : 1;
-          }
-        }
-        return;
-      }
+      this.mouse = e.type === 'near' && (this.at !== 'bar' || this.barGaze) ? { x: e.x, y: e.y } : null;
+      if (this.at === 'bar') return;
       const closeY = this.mouse && Math.abs(e.y - (this.y - this.headH * 0.5)) < this.headH * 1.6;
       if (closeY && this.act === 'idle' && this.mode === 'rest' && !this.then && (e.x - this.x) * this.face < -this.half * 1.3) this.turn(['idle', 2.5]);
       return;
@@ -2160,12 +2199,10 @@ class Pet {
     if (e.type === 'enter' || e.type === 'down') {
       const prevPicked = picked;
       picked = this;
-      if (e.type === 'enter') {
-        this.mouse = { x: e.x, y: e.y };
-        if (pinZone() === 'free' && prevPicked !== this) refreshMenu();
-      }
+      if (e.type === 'enter') this.mouse = { x: e.x, y: e.y };
+      if (pinZone() === 'free' && prevPicked !== this) refreshMenu();
     }
-    if (e.button !== 0) return;
+    if (e.button !== 0 && e.type !== 'move') return;
     if (e.type === 'down') {
       this.grab = { x: e.x, y: e.y, path: [{ x: e.x, y: e.y, t: now }], dizzy: false };
       this.shakeLog = [];
@@ -2173,11 +2210,16 @@ class Pet {
     if (e.type === 'move' && this.grab) {
       if (this.mode !== 'held') {
         if (Math.hypot(e.x - this.grab.x, e.y - this.grab.y) < 5) return;
+        // 固定区只有一个。先抛出的同伴即便晚落地，也不能覆盖这次拖动。
+        for (const other of pets) {
+          if (other !== this && other.userMoved) other.cancelDrag();
+          if (other.nextStackRider === this) other.nextStackRider = null;
+        }
         this.detachHost();
         this.scatterRiders();
         this.nextStackRider = null;
         this.userMoved = true;
-        Object.assign(this, { mode: 'held', trip: null, then: null, meet: null, chaseToy: null, plan: [], k: this.fullK, act: 'held', since: now, back: false, barBroken: false, bounces: 0, maxImpactV: 0 });
+        Object.assign(this, { mode: 'held', at: null, id: undefined, trip: null, then: null, meet: null, chaseToy: null, goal: undefined, plan: [], k: this.fullK, act: 'held', since: now, back: false, barBroken: false, bounces: 0, maxImpactV: 0 });
         this.winBroken.clear();
         this.say(any([L('欸？', 'Eh?'), L('飞起来了', 'I can fly')]), 1.4);
       }
@@ -2203,19 +2245,15 @@ class Pet {
       const path = this.grab.path, dizzy = this.grab.dizzy;
       this.grab = null;
       if (this.mode !== 'held') return this.pat();
-      this.places = spots(space, this.fullK);
+      // move 受宿主节流，最后一个采样点可能早于实际松手位置。
+      this.x = e.x; this.y = e.y + 88 * this.k;
+      this.places = spots(space, this.fullK, this.userMoved);
       const P = phys();
       const { vx, vy } = throwVel(path, e.x, e.y, P.gain, P.maxV);
       // 轻放在顶栏区域里且几乎没有甩动速度时，直接乖乖落进顶栏；若正往上甩（vy < -380）则放行飞向开放天空
       const top = barBottom(space);
-      let barSpot = this.places.find(p => p.at === 'bar' && inside(p, this.x, 70));
-      if (!barSpot && space?.bar && !space.bar.low && this.userMoved && pinZone() !== 'free' && top > 0 && this.y - this.headH * 0.65 < top && vy >= -380 && Math.hypot(vx, vy) < 820) {
-        this.onUserSettled('bar');
-        this.places = spots(space, this.fullK);
-        barSpot = this.places.find(p => p.at === 'bar' && inside(p, this.x, 70));
-      }
-      if (barSpot && top > 0 && this.y - this.headH * 0.65 < top && vy >= -380 && Math.hypot(vx, vy) < 820) {
-        this.onUserSettled('bar');
+      const barSpot = this.places.find(p => p.at === 'bar' && inside(p, this.x, 70));
+      if (barSpot && top > 0 && e.y >= space.bar.y && e.y < top + 12 && vy >= -380 && Math.hypot(vx, vy) < 820) {
         return this.go(barSpot, clamp(this.x, barSpot.l, barSpot.r), true);
       }
       // 轻拖贴近左右屏边松手时直接抱住侧屏壁，固定开关开着则顺便把固定区切到屏边
@@ -2224,9 +2262,7 @@ class Pet {
           && this.y > top + 24 && this.y < floorY(space) - 24 && Math.hypot(vx, vy) < 420) {
         const dir = this.x <= edgeMargin ? -1 : 1;
         this.y = this.y - this.headH * 0.5;
-        const hadPinChange = this.userMoved && pinZone() !== 'free' && pinZone() !== 'wall';
-        this.clingWall(dir, !hadPinChange);
-        this.onUserSettled('wall');
+        this.clingWall(dir);
         return;
       }
       Object.assign(this, { mode: 'fall', at: null, vx, v: vy, bounces: 0, maxImpactV: dizzy ? P.hardV + 200 : 0, barBroken: false });
@@ -2268,6 +2304,7 @@ class Pet {
     }
   }
   send(at, quiet = false) {
+    if (this.mode === 'held') return;
     this.userMoved = false;
     if (at === 'wall') {
       if (!space || this.mode === 'gone') return;
@@ -2322,29 +2359,48 @@ function herd() {
 }
 const wake = () => { for (const p of pets) p.next = 0; loop(); };
 
+// 固定区是全局设置。先刷新每只的可用落点，再让同伴跟随，不能打断正在拖放的那只。
+function settlePets(zone = 'free', except = null) {
+  for (const p of pets) {
+    if (p === except) continue;
+    p.settle();
+    if (zone === 'free' || p.userMoved || p.mode === 'gone') continue;
+    if (p.mode === 'walk' || p.mode === 'rest') p.then = null;
+    if ((p.trip?.p.at ?? petZone(p)) !== zone) p.send(zone, true);
+    p.next = 0;
+  }
+}
+
 /** 一键召唤叠罗汉 */
 function stackAll() {
-  if (!space) return;
+  if (!space || space.full) return;
   if (pets.length < 2) return pets[0]?.say(L('至少养两只才能叠哦', 'Need 2+ capys to stack'));
-  const base = pets.find(p => p.at !== 'bar' && p.at !== 'wall' && p.mode === 'rest') ?? pets[0];
-  if (base.at === 'bar' || base.at === 'wall' || !base.here) {
+  const ready = pets.filter(p => !p.userMoved && p.here && (p.mode === 'rest' || p.mode === 'walk'));
+  const bases = ready.filter(p => p.at !== 'bar');
+  // 优先选已有同伴能直接跳到的底座，避免选中落单的宠物后整队等待长跑。
+  const base = bases.find(p => bases.some(o => o !== p && Math.abs(o.x - p.x) <= 460))
+    ?? bases[0] ?? ready[0] ?? pets.find(p => p.mode === 'wallcling');
+  if (!base) return;
+  if (base.at === 'bar' || base.at === 'wall') {
     const fl = base.places.find(p => p.at === 'floor' || p.at === 'dock');
     if (!fl) return base.say(L('下面没地方叠', 'No floor to stack'));
     base.go(fl, space.w * 0.5);
     return;
   }
   base.scatterRiders();
+  base.then = null;
   base.play(['sit', 12]);
   // 优先挑离底座近的同伴先起跳，最多叠 2 层（共 3 只），第 3 只由第 2 只成功落稳时再触发起跳
   const cands = pets
-    .filter(p => p !== base && p.mode !== 'gone' && p.mode !== 'held' && p.at !== 'bar')
+    .filter(p => p !== base && !p.userMoved && p.mode !== 'gone' && p.mode !== 'held' && p.at !== 'bar')
     .sort((a, b) => Math.abs(a.x - base.x) - Math.abs(b.x - base.x));
   const first = cands[0];
   if (first) {
     first.nextStackRider = cands[1] ?? null;
     if (first.tryStack(base) && cands[1]) {
       const stageX = clamp(base.x + (cands[1].x < base.x ? -1 : 1) * (base.half + cands[1].half) * 1.4, base.here.l, base.here.r);
-      if (cands[1].here === base.here && Math.abs(cands[1].x - stageX) > 40) cands[1].walk(stageX, true);
+      const stage = cands[1].here;
+      if (stage && stage.at === base.at && stage.id === base.id && Math.abs(stage.y - base.here.y) < 1 && inside(stage, stageX) && Math.abs(cands[1].x - stageX) > 40) cands[1].walk(stageX, true);
     } else {
       first.nextStackRider = null;
     }
@@ -2355,6 +2411,10 @@ const NAMES = { dock: 'Dock', bar: L('顶栏', 'Bar'), floor: L('底部', 'Floor
 
 desk.on('layer', e => {
   now = time();
+  if (['near', 'enter', 'down', 'move', 'up'].includes(e.type) && (!Number.isFinite(e.x) || !Number.isFinite(e.y))) {
+    if (e.type !== 'up') return;
+    e = { name: e.name, type: 'cancel' };
+  }
   const toy = toys.find(t => t.slot === e.name);
   if (toy) { toyMouseEvent(toy, e); loop(); return; }
   const p = pets.find(p => p.name === e.name);
@@ -2366,14 +2426,14 @@ desk.on('layer', e => {
 
 const PHYS_LABELS = [
   ['bouncy', L('Q弹', 'Bouncy')],
-  ['normal', L('标准', 'Std')],
+  ['normal', L('标准', 'Balanced')],
   ['soft', L('柔和', 'Soft')],
   ['off', L('基础', 'Basic')],
 ];
 const FX_LABELS = [
   ['glass', L('破玻璃', 'Glass')],
   ['comic', L('动漫', 'Anime')],
-  ['minimal', L('极简', 'Min')],
+  ['minimal', L('极简', 'Minimal')],
   ['off', L('关闭', 'Off')],
 ];
 
@@ -2381,30 +2441,35 @@ desk.on('act', ({ act: a, text }) => {
   now = time();
   if (a.startsWith('q:')) {
     const k = a.slice(2);
+    let zone = 'free';
     if (k === 'floor_top' || k === 'dodge') setOpt(k, text === '1' ? '1' : '0');
     else if (k === 'pin_toggle') {
       if (text === '1') {
         const cur = petZone(picked) ?? petZone(pets[0]);
-        const zone = PIN_ZONES.includes(lastPinChoice) && lastPinChoice !== 'free'
+        zone = PIN_ZONES.includes(lastPinChoice) && lastPinChoice !== 'free'
           ? lastPinChoice
           : (cur ?? 'bar');
         setOpt('pin', zone);
-        lastPinChoice = zone;
-        desk.storage.set('lastPin', zone);
-        for (const p of pets) p.settle();
-        for (const p of pets) if ((zone === 'wall' ? !p.onWall : p.at !== zone)) p.send(zone, true);
+        rememberPin(zone);
       } else {
         setOpt('pin', 'free');
       }
     }
-    else if (k === 'physics') setOpt('physics', PHYS_LABELS.find(([, t]) => t === text)?.[0] ?? 'soft');
-    else if (k === 'fx') setOpt('fx', FX_LABELS.find(([, t]) => t === text)?.[0] ?? 'glass');
-    else if (k === 'fps') setOpt('fps', text === '60' ? '60' : text === '30' ? '30' : 'auto');
-    if (fxMode() === 'off') clearAllFx();
-    for (const p of pets) {
-      p.settle();
-      if (p.mode === 'rest' || p.mode === 'walk') { const h = p.here; if (h) p.k = h.k; }
+    else {
+      const autoLbl = space?.hz ? `${space.hz}Hz` : L('跟随屏幕', 'Auto');
+      if (k === 'fps') {
+        const v = text === '60' || text === '60 FPS' ? '60' : text === '30' || text === '30 FPS' ? '30' : (text === autoLbl || text === 'auto' || text === L('跟随屏幕', 'Auto') ? 'auto' : null);
+        if (!v) return;
+        setOpt(k, v);
+      } else {
+        const labels = k === 'physics' ? PHYS_LABELS : k === 'fx' ? FX_LABELS : null;
+        const choice = labels?.find(([key, label]) => text === label || text === key);
+        if (!choice) return;
+        setOpt(k, choice[0]);
+      }
     }
+    if (fxMode() === 'off') clearAllFx();
+    settlePets(zone);
     wake();
     refreshMenu();
     panel();
@@ -2414,16 +2479,15 @@ desk.on('act', ({ act: a, text }) => {
     const who = picked ?? pets[0];
     if (pinZone() !== 'free') {
       setOpt('pin', 'free');
+      settlePets();
       who?.say(L('已取消固定，自由活动啦', 'Unpinned! Free roam'), 1.5);
     } else {
       const cur = petZone(who) ?? petZone(pets[0]);
       const fallback = PIN_ZONES.includes(lastPinChoice) && lastPinChoice !== 'free' ? lastPinChoice : 'bar';
       const zone = cur ?? fallback;
       setOpt('pin', zone);
-      lastPinChoice = zone;
-      desk.storage.set('lastPin', zone);
-      for (const p of pets) p.settle();
-      for (const p of pets) if ((zone === 'wall' ? !p.onWall : p.at !== zone)) p.send(zone, true);
+      rememberPin(zone);
+      settlePets(zone);
       who?.say(L(`已固定在${NAMES[zone]}`, `Pinned to ${NAMES[zone]}`), 1.5);
     }
     wake();
@@ -2434,12 +2498,10 @@ desk.on('act', ({ act: a, text }) => {
   if (a.startsWith('go:')) {
     const dest = a.slice(3);
     if (PIN_ZONES.includes(dest) && dest !== 'free') {
-      lastPinChoice = dest;
-      desk.storage.set('lastPin', dest);
+      rememberPin(dest);
       if (pinZone() !== 'free') {
         setOpt('pin', dest);
-        for (const p of pets) p.settle();
-        for (const o of pets) if (o !== picked && o.mode === 'rest') o.until = Math.min(o.until, now + 0.8);
+        settlePets(dest, picked);
         refreshMenu();
       }
     }
@@ -2448,11 +2510,10 @@ desk.on('act', ({ act: a, text }) => {
   if (a.startsWith('all:')) {
     const dest = a.slice(4);
     if (PIN_ZONES.includes(dest) && dest !== 'free') {
-      lastPinChoice = dest;
-      desk.storage.set('lastPin', dest);
+      rememberPin(dest);
       if (pinZone() !== 'free') {
         setOpt('pin', dest);
-        for (const p of pets) p.settle();
+        settlePets();
         refreshMenu();
       }
     }
@@ -2477,28 +2538,45 @@ desk.on('act', ({ act: a, text }) => {
   panel();
 });
 
-desk.on('set', changed => {
+// 主程序没有单独的 Reset 事件，只在保存的设置有变化时发送整份值。
+// 旧版忽略 def=，恢复默认时会选 lively、physics 的首项。
+function isDefaultSnapshot(values) {
+  const defaults = { count: '2', size: '112', pin: 'free', floor_top: '1', onbar: '1', onwin: '1',
+    dodge: '1', fx: 'glass', fps: 'auto', talk: '1', creative: '1' };
+  return Object.entries(defaults).every(([k, v]) => String(values[k]) === v)
+    && ((String(values.lively) === '1' && values.physics === 'soft')
+      || (typeof desk.set !== 'function' && String(values.lively) === '2.5' && values.physics === 'bouncy'));
+}
+
+desk.on('set', (changed = {}) => {
   now = time();
-  const prevRaw = String(quick.pin !== undefined ? quick.pin : (lastSettings.pin ?? 'free'));
+  const prevRaw = String(quick.pin ?? lastSettings.pin ?? 'free');
   const prevPinned = PIN_ZONES.includes(prevRaw) ? prevRaw : 'free';
+  const entries = Object.entries(changed);
+  const echo = entries.some(([k, v]) => pendingSets.get(k)?.sent.has(String(v)));
+  const reset = isDefaultSnapshot(changed) && !(echo && entries.every(([k, v]) => String(v) === String(lastSettings[k])));
   let dirty = false;
-  for (const k of Object.keys(changed || {})) {
-    if (quick[k] !== undefined && String(changed[k]) !== String(lastSettings[k])) { delete quick[k]; dirty = true; }
+  for (const [k, v] of entries) {
+    const pending = pendingSets.get(k);
+    if (pending) {
+      // jshost 在调用本回调之前已把回显写进 desk.settings。
+      if (!reset && echo && String(v) !== lastSettings[k] && (pending.sent.has(String(v)) || String(v) === pending.before)) {
+        desk.settings[k] = lastSettings[k];
+        continue;
+      }
+      pendingSets.delete(k);
+    }
+    if (quick[k] !== undefined && (reset || String(v) !== String(lastSettings[k]))) { delete quick[k]; dirty = true; }
   }
-  lastSettings = Object.assign({}, desk.settings);
+  if (reset) rememberPin(null);
+  if (!dirty && entries.every(([k]) => String(desk.settings[k]) === String(lastSettings[k]))) return;
+  lastSettings = { ...desk.settings };
   if (dirty) desk.storage.set('quick', quick);
   const pinned = pinZone();
-  if (pinned !== 'free') {
-    lastPinChoice = pinned;
-    desk.storage.set('lastPin', pinned);
-  }
+  if (pinned !== 'free' && pinned !== prevPinned) rememberPin(pinned);
   if (fxMode() === 'off') clearAllFx();
   herd();
-  for (const p of pets) {
-    p.settle();
-    if (p.mode === 'rest' || p.mode === 'walk') { const h = p.here; if (h) p.k = h.k; }
-    if (pinned !== 'free' && pinned !== prevPinned && p.mode !== 'gone' && (pinned === 'wall' ? !p.onWall : p.at !== pinned)) p.send(pinned, true);
-  }
+  settlePets(pinned !== prevPinned ? pinned : 'free');
   wake();
   refreshMenu();
   panel();
@@ -2508,7 +2586,7 @@ desk.on('show', () => panel());
 function panel() {
   const autoLbl = space?.hz ? `${space.hz}Hz` : L('跟随屏幕', 'Auto');
   const fpsVal = fpsSetting() === '60' ? '60' : fpsSetting() === '30' ? '30' : autoLbl;
-  const hzNote = fpsSetting() === 'auto' ? (space?.hz ? `${space.hz} Hz` : '60 FPS') : `${fpsSetting()} FPS`;
+  const hzNote = space?.saver ? '30 FPS' : fpsSetting() === 'auto' ? (space?.hz ? `${space.hz} Hz` : '60 FPS') : `${fpsSetting()} FPS`;
   const physVal = PHYS_LABELS.find(([k]) => k === String(opt('physics', 'soft')))?.[1] ?? L('柔和', 'Soft');
   const fxVal = FX_LABELS.find(([k]) => k === fxMode())?.[1] ?? FX_LABELS[0][1];
   const pinned = pinZone();
@@ -2544,9 +2622,11 @@ function panel() {
   ]);
 }
 
+let menuZone = null;
 function refreshMenu() {
   const pinned = pinZone();
   const curZone = petZone(picked) ?? petZone(pets[0]);
+  menuZone = curZone;
   desk.menu([
     { text: L('扔一颗橘子', 'Toss an orange'), act: 'throw' },
     { text: L('直接开饭', 'Feed oranges'), act: 'feed' },
@@ -2573,17 +2653,27 @@ herd();
 panel();
 
 desk.on('space', s => {
+  if (!s || !Number.isFinite(s.w) || !Number.isFinite(s.h) || s.w <= 0 || s.h <= 0) return;
+  // 在布局入口排除无效坐标，避免污染运动状态及由它派生的气泡、橘子和特效。
+  s = {
+    ...s,
+    hz: Number.isFinite(s.hz) && s.hz > 0 ? s.hz : undefined,
+    bar: validRect(s.bar) ? { ...s.bar, items: (s.bar.items ?? []).filter(i => Number.isFinite(i?.x) && Number.isFinite(i.w)) } : null,
+    dock: validRect(s.dock) ? s.dock : null,
+    island: validRect(s.island) ? s.island : null,
+    windows: (s.windows ?? []).filter(validRect),
+  };
   const first = !space;
+  const powerChanged = space?.saver !== s.saver || space?.idle !== s.idle || space?.full !== s.full;
+  const hzChanged = space?.hz !== s.hz;
   space = s;
   now = time();
   for (const p of pets) {
     const m = p.mode, t = p.trip;
     p.settle();
-    if (p.mode !== m || p.trip !== t || first) p.next = 0;
+    if (p.mode !== m || p.trip !== t || first || powerChanged) p.next = 0;
   }
-  if (first) {
-    pets[0]?.say(L('来了', "I'm here"));
-    panel();
-  }
+  if (first) pets[0]?.say(L('来了', "I'm here"));
+  if (first || hzChanged || powerChanged) panel();
   loop();
 });
