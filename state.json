@@ -1,6 +1,6 @@
 {
- "serial": 17,
- "sha": "6bc0897810efe5111c57c388b8fa58fdc49cc7366742cf10f10c2212c4b61334",
+ "serial": 18,
+ "sha": "09249254f42cc9aaa21af5fac8da6e8abe3ba8e5bd357f5ab319d4155fa0c0ef",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3b62e0c96835e5b813c8be9f7ff23c5def1816d0d10bb2e1298f39cf85e77e7f\""
+    "etag": "W/\"66da6d732e8fa1007ea6d89967ab8800cb672a230725c1ae03d33db009e6cbc3\""
    }
   },
   "youtuan": {
@@ -392,7 +392,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72cb0dfc13621c4c19df0b27876391446fcac66a6dfdc61bec4466b23d475e29\""
+    "etag": "W/\"380809baf262a2be4f30eda39339b99b0ea93c9872e1caede7d62e25266a9b2a\""
    }
   },
   "capybara": {
@@ -558,7 +558,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9b2c5c71b71f2dbd56045f8ece033cf0159d381054576e8fee70402f62cc5abc\""
+    "etag": "W/\"05672aedcbbe035ee342b3d78685c2aaab7db5a5837d8f7509400a42aa0f0581\""
    }
   },
   "paper-plane": {
@@ -688,7 +688,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"55b1cc5c316164393e447ae3822bf8dc9959dbe4880a8b898beaaf2d432927c6\""
+    "etag": "W/\"e1e7e5359be6a917e3d5d7926585ea8eaece9e348418bfc12ba880ab25395059\""
    }
   }
  },
@@ -704,7 +704,7 @@
      "en": "Token usage of Claude Code on this PC, works offline"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "AI"
    },
    "release": {
     "version": null,
@@ -759,7 +759,7 @@
      "en": "Hosts Argus native taskbar monitor window in the top bar"
     },
     "author": "AhYi8",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": "1.0.1",
@@ -811,7 +811,7 @@
      "en": "Ask your local Ollama. Connects only to this PC by default"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "AI"
    },
    "release": {
     "version": null,
@@ -989,7 +989,7 @@
      "en": "3D capybaras roam bar, Dock, floor & walls with physics, stacking & oranges"
     },
     "author": "perfree",
-    "category": "生活"
+    "category": "趣味"
    },
    "release": {
     "version": "1.1.0",
@@ -1167,7 +1167,7 @@
      "en": "Apps search: math, timestamps, port lookup/kill, Base64, color, UUID & IP"
     },
     "author": "li-debug-eng",
-    "category": "效率"
+    "category": "开发"
    },
    "release": {
     "version": "1.1.0",
@@ -1235,7 +1235,7 @@
      "en": "Free space, click to see every drive"
     },
     "author": "perfree",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": null,
@@ -1338,7 +1338,7 @@
      "en": "CPU or memory usage"
     },
     "author": "perfree",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": null,
@@ -1388,7 +1388,7 @@
      "en": "Cover of what is playing, click for controls"
     },
     "author": "perfree",
-    "category": "音乐"
+    "category": "影音"
    },
    "release": {
     "version": null,
@@ -1436,7 +1436,7 @@
      "en": "See containers and ports, then start, stop or restart them"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "开发"
    },
    "release": {
     "version": null,
@@ -1491,7 +1491,7 @@
      "en": "Stars, issues and releases of public repos, from api.github.com"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "开发"
    },
    "release": {
     "version": null,
@@ -1756,7 +1756,7 @@
      "en": "A countdown with notes and a daily count, showing how JS plugins work"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "开发"
    },
    "release": {
     "version": "1.0.0",
@@ -1867,7 +1867,7 @@
      "en": "A focus dial that uses switches, sliders, segments, columns and the canvas"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "开发"
    },
    "release": {
     "version": "1.0.0",
@@ -2027,7 +2027,7 @@
      "en": "Sends title and artist to QQ Music and lrclib.net to find lyrics"
     },
     "author": "perfree",
-    "category": "音乐"
+    "category": "影音"
    },
    "release": {
     "version": null,
@@ -2077,7 +2077,7 @@
      "en": "Used and total memory in GB"
     },
     "author": "perfree",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": null,
@@ -2127,7 +2127,7 @@
      "en": "Title and artist with moving bars"
     },
     "author": "perfree",
-    "category": "音乐"
+    "category": "影音"
    },
    "release": {
     "version": null,
@@ -2175,7 +2175,7 @@
      "en": "Download and upload speed of the active network"
     },
     "author": "perfree",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": null,
@@ -2278,7 +2278,7 @@
      "en": "See which apps listen on which ports, click to open. Works offline"
     },
     "author": "perfree",
-    "category": "效率"
+    "category": "开发"
    },
    "release": {
     "version": null,
@@ -2388,7 +2388,7 @@
      "en": "AI quota on island & desktop; CLIs contact OpenAI/Google, Claude local"
     },
     "author": "asuka832",
-    "category": "效率"
+    "category": "AI"
    },
    "release": {
     "version": "0.3.0",
@@ -2486,7 +2486,7 @@
      "en": "Snow drifts from the top bar and settles on windows, the Dock and the floor"
     },
     "author": "perfree",
-    "category": "生活"
+    "category": "趣味"
    },
    "release": {
     "version": "1.0.1",
@@ -2544,7 +2544,7 @@
      "en": "CPU and memory usage, click for details"
     },
     "author": "perfree",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": null,
@@ -2699,7 +2699,7 @@
      "en": "How long this PC has been on"
     },
     "author": "perfree",
-    "category": "系统"
+    "category": "监控"
    },
    "release": {
     "version": null,
@@ -2817,7 +2817,7 @@
      "en": "Bing's picture of the day, set it as wallpaper if you like, from bing.com"
     },
     "author": "perfree",
-    "category": "生活"
+    "category": "主题"
    },
    "release": {
     "version": null,
