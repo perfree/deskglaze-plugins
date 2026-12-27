@@ -1,0 +1,15 @@
+{
+  "repositoryId": 1513570397,
+  "ownerId": 228291403,
+  "tagCommit": "558493b3020e9a3e7fdffd60d864c833acf4da38",
+  "version": "1.1.0",
+  "packageSha256": "714f64e50d042ab0b4716c71176898b5a50adc1ed787971bc03b357abfcc763e",
+  "iconSha256": "20fd8af75e49e8aa1dba19fe3c0eeed752290c2ea1bbe9b80603547df4aeab06",
+  "previewSha256": "e88787c620a3646ae7e9d71f496290b8d2328bade693b1ea6614ac436624b27d",
+  "capabilities": [
+    "run",
+    "js",
+    "control"
+  ],
+  "reviewedBy": "perfree"
+}
