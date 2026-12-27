@@ -1,6 +1,6 @@
 {
- "serial": 15,
- "sha": "815c35657fc511c9c4d95ce9fbc051e12b34de5c3af2bacbe183a6d452efc287",
+ "serial": 16,
+ "sha": "91a23a3fccb8f9af55ba36c5cdc6e17f63c0807b2dc857dc0fd36972bac61931",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"51c97034ba7216e658a28adfc8bb0924613c81111405cc6258d2c80491461d8a\""
+    "etag": "W/\"bc9759747d6e6391b4f8d8f7ca983ffa97b5808a1d2ba9e5fe95c0471747f646\""
    }
   },
   "youtuan": {
@@ -280,6 +280,30 @@
    },
    "seen": {
     "etag": "W/\"180a41d23f87be475abed161935a1ae05adf38248bc4cdd10813887e4e19b6b8\""
+   },
+   "hold": {
+    "version": "1.3.0",
+    "why": [
+     "新增权限 run",
+     "能运行外部程序，每个版本都要看"
+    ],
+    "approve": {
+     "repositoryId": 1513263989,
+     "ownerId": 34746579,
+     "tagCommit": "e36e0be368ecba8b532ee721bc976aff3cf5c9b1",
+     "version": "1.3.0",
+     "packageSha256": "3d50f0c0db89b7d4f95de3a9681bb5e83c7785819ee7ec1aee84aa02e242d6d9",
+     "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+     "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+     "capabilities": [
+      "net",
+      "run",
+      "media",
+      "layer",
+      "layout",
+      "js"
+     ]
+    }
    }
   },
   "desktop-icons": {
@@ -368,7 +392,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b29fc4fd8d88b7e927d36388a8827cb7f7beb66f4c9571afaa061ba9be72c1f1\""
+    "etag": "W/\"ff3578800868cc4042d76f679a34aeea5b8d546741546cc8a47a0ef607822047\""
    }
   },
   "capybara": {
@@ -534,7 +558,31 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fe604ce9f9079142656409f8a2a779ebfdb355e41daa7b6057d7aa5e2056aa3f\""
+    "etag": "W/\"efa63c3e88dcab30e52feaec7fda2de19bdd1f73690e3571aca4ed24c9dc387f\""
+   }
+  },
+  "paper-plane": {
+   "releases": [],
+   "hold": {
+    "version": "1.0.0",
+    "why": [
+     "第一次收录"
+    ],
+    "approve": {
+     "repositoryId": 1513696732,
+     "ownerId": 131505478,
+     "tagCommit": "fb9d732bba8387988bfec58dafe6e11e8b48ad63",
+     "version": "1.0.0",
+     "packageSha256": "c7eec8550f0be6aa248fd9d85dad81ae604492c50b3ac028cdd80842ae99c39e",
+     "iconSha256": "85085af4eb89ebd4f41a01e1c284997e797c45a80871a0ff11fc775c8550f2de",
+     "previewSha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+     "capabilities": [
+      "layer",
+      "layout",
+      "js",
+      "control"
+     ]
+    }
    }
   }
  },
