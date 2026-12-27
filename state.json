@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cecd42bbd84fa863e571d9f535ea9978be6b020dfec372113fd5d16d8a1fd73a\""
+    "etag": "W/\"32b4e2f75f191cd3db9a18fa271849772922cbe10f5eef2323dd072c9f6130a0\""
    }
   },
   "youtuan": {
@@ -185,7 +185,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"56463b0d77a919b95f19fcc7b967227580e22672ed961805d04616517317586c\""
+    "etag": "W/\"7eea05f242b7b0dfde19dbb5fb9d08cad282c5a6e269d3bc4ac3a9da573d5888\""
    }
   },
   "desktop-icons": {
@@ -274,7 +274,30 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cb2f4dec4484ea49672f0e3cebe04b9939bc96ac5fd35c6bdefa3cce7cdf8d31\""
+    "etag": "W/\"2a4bd3824d05f9b0f6d43d063623449ca4dee7c33a34dcd82f2084428f7ba527\""
+   }
+  },
+  "capybara": {
+   "releases": [],
+   "hold": {
+    "version": "1.2.0",
+    "why": [
+     "第一次收录"
+    ],
+    "approve": {
+     "repositoryId": 1513625874,
+     "ownerId": 131505478,
+     "tagCommit": "5203e48da8e4ebc8a114ade42e315d837241f2b7",
+     "version": "1.2.0",
+     "packageSha256": "1dbed7a8415a4e250720919672e78e5d8b329a8b39f4ebe4b97758d81aff5cd0",
+     "iconSha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f",
+     "previewSha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d",
+     "capabilities": [
+      "layer",
+      "layout",
+      "js"
+     ]
+    }
    }
   }
  },
