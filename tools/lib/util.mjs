@@ -46,3 +46,5 @@ export function validate(s, v, root = s, at = '') {
   }
   return o;
 }
+/** 改过名的分类：旧名 → 新名。作者照旧名写也认 */
+export const kind = k => ({ 音乐: '影音' })[k] ?? k;

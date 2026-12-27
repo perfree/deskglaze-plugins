@@ -1,6 +1,6 @@
 // 新目录的规则：收集作者发布的版本、决定能不能自动收录、合成清单。
 // 收集只读、没有任何凭据；发布前会用同样的规则再判断一遍
-import { sha, ver, cmp, same, HEX, COMMIT, REPO, ID } from './util.mjs';
+import { sha, ver, cmp, same, HEX, COMMIT, REPO, ID, kind } from './util.mjs';
 import { inspect, picture, LIMIT } from './plugin.mjs';
 
 /** 目前程序支持到的能力版本；更高的照样收，只有新版程序会显示能装 */
@@ -22,7 +22,7 @@ export function registry(list, { owned, kinds }) {
     repos.add(r.repo?.toLowerCase());
     if (![r.repositoryId, r.ownerId].every(n => Number.isSafeInteger(n) && n > 0)) bad('repositoryId、ownerId 要写数字');
     if (r.channel !== 'stable') bad('channel 只支持 stable');
-    if (!kinds.includes(r.category)) bad(`category 只能是 ${kinds.join('、')}`);
+    if (!kinds.includes(kind(r.category))) bad(`category 只能是 ${kinds.join('、')}`);
     if (typeof r.license !== 'string' || !/^[A-Za-z0-9.+ ()-]{2,60}$/.test(r.license)) bad('license 写许可证名称，如 MIT');
     if (!['active', 'frozen', 'delisted'].includes(r.status)) bad('status 只能是 active、frozen、delisted');
   }
@@ -142,7 +142,7 @@ export function compose({ legacy, regs, state, revoked, top, featured = [], inst
     const own = (s?.releases ?? []).filter(good), all = [...keep(own.filter(r => ready(`${tag(r)}/${r.package.name}`))), ...(l && good(l.release) ? [l.release] : [])].filter(r => ready(`${tag(r)}/${r.package.name}`));
     if (!all.length) { if ((s?.releases.length || l) && !banned(revoked, id, null) && (own.length || l && good(l.release))) lost.push(id); continue; }
     const m = all[0].source.type === 'legacy' ? l.meta : s.meta, pic = (r, k) => r[k] && ready(`${tag(r)}/${r[k].name}`) ? r[k] : null;
-    out.push({ id, category: reg?.category ?? l.meta.category, author: m.author, name: m.name, desc: m.desc, releases: all.map(r => ({ ...r, icon: pic(r, 'icon'), preview: pic(r, 'preview') })) });
+    out.push({ id, category: kind(reg?.category ?? l.meta.category), author: m.author, name: m.name, desc: m.desc, releases: all.map(r => ({ ...r, icon: pic(r, 'icon'), preview: pic(r, 'preview') })) });
   }
   const has = id => out.some(p => p.id === id);
   return { content: { top: has(top) ? top : null, featured: [...new Set(featured)].filter(has), installs: Object.fromEntries(Object.entries(installs).filter(([id]) => has(id)).sort(([a], [b]) => a < b ? -1 : 1)), categories, plugins: out, revoked }, lost };

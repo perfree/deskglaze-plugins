@@ -4,7 +4,7 @@ name: publish
 on:
   push:
     branches: [main]
-    paths: ["plugins/**", "top.txt", "tags.txt", "tools/index.mjs", "tools/check-v1.mjs", "tools/lib/**", "policy/v1-removed.json", ".github/workflows/publish.yml"]
+    paths: ["plugins/**", "top.txt", "tags.txt", "kinds.txt", "tools/index.mjs", "tools/check-v1.mjs", "tools/lib/**", "policy/v1-removed.json", ".github/workflows/publish.yml"]
   workflow_dispatch:
 permissions:
   contents: write

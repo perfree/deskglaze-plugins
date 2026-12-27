@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { LIMIT, icons, ini as linesOf } from './lib/plugin.mjs';
+import { kind as renamed } from './lib/util.mjs';
 
 const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'plugins');
 const NAME = /^(?!\.)[A-Za-z0-9_.-]{1,64}(?<!\.)$/, ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
@@ -25,6 +26,9 @@ function dims(b) {
 // 商店里的分类，写在 tags.txt 里：[中文名, 英文名]
 const tags = fs.readFileSync(path.join(root, 'tags.txt'), 'utf8').split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split('=').map(s => s.trim()));
 const TAGS = tags.map(t => t[0]);
+// 维护者另外指定的分类，写在 kinds.txt 里
+const kindFile = path.join(root, 'kinds.txt');
+const kinds = new Map((fs.existsSync(kindFile) ? fs.readFileSync(kindFile, 'utf8') : '').split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split('=').map(s => s.trim())));
 
 // JS 插件能声明的权限
 const PERMS = ['net', 'run', 'window', 'media', 'layer', 'layout'];
@@ -33,6 +37,7 @@ const errs = [], out = [], more = [];
 // 程序最多显示 12 个字，名字不能以冒号开头
 for (const [zh, en] of tags) if (!zh || !en || [...zh].length > 12 || zh.startsWith(':') || [...en].length > 24) errs.push(`tags.txt: 「${zh}」要写成 中文名 = 英文名，中文最多 12 个字，英文最多 24 个字符`);
 if (new Set(TAGS).size !== TAGS.length) errs.push('tags.txt: 有重复的分类');
+for (const [id, k] of kinds) if (!fs.existsSync(path.join(dir, id)) || !TAGS.includes(k)) errs.push(`kinds.txt: 「${id} = ${k}」要写成 plugins/ 里的文件夹名 = tags.txt 里的分类`);
 if (!TAGS.includes('其他')) errs.push('tags.txt: 要留着「其他」，没写分类的插件归到它');
 for (const id of fs.readdirSync(dir).sort()) {
   const bad = m => errs.push(`plugins/${id}: ${m}`), d = path.join(dir, id);
@@ -74,7 +79,7 @@ for (const id of fs.readdirSync(dir).sort()) {
   // 英文名称和说明可以不写
   if ([...get('name.en')].length > 24) bad('name.en 最多 24 个字符');
   if ([...get('desc.en')].length > 80) bad('desc.en 最多 80 个字符');
-  if (get('tag') && !TAGS.includes(get('tag'))) bad(`tag 只能是 ${TAGS.join('、')} 中的一个`);
+  if (get('tag') && !TAGS.includes(renamed(get('tag')))) bad(`tag 只能是 ${TAGS.join('、')} 中的一个`);
   if (!['text', 'run', 'js', 'icon', 'cover', 'value', 'ui'].some(get)) bad('plugin.ini 至少要有 text、run、js、icon、cover、value 中的一项');
   if (get('js') && (!get('js').endsWith('.js') || !names.includes(get('js')))) bad(`js=${get('js')}：插件文件夹里没有这个 .js 文件`);
   const api = get('api');
@@ -90,7 +95,7 @@ for (const id of fs.readdirSync(dir).sort()) {
   const own = ini.split(/\r?\n/).find(l => /^(flash|opt)_/.test(l));
   if (own && id !== 'island') bad(`${own.split('=')[0]} 只有灵动岛插件能用`);
   if (big && [...get('author')].length > 24) bad('author 最多 24 个字');
-  (big ? more : out).push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${get('tag') || '其他'}`, ...(get('run') && !get('js') ? ['run=1'] : []), ...['version', 'api'].filter(get).map(k => `${k}=${get(k)}`), ...(perms.length ? [`permissions=${perms.join(',')}`] : []), ...pics, ...files, '');
+  (big ? more : out).push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${kinds.get(id) ?? (renamed(get('tag')) || '其他')}`, ...(get('run') && !get('js') ? ['run=1'] : []), ...['version', 'api'].filter(get).map(k => `${k}=${get(k)}`), ...(perms.length ? [`permissions=${perms.join(',')}`] : []), ...pics, ...files, '');
 }
 // 商店最上面推荐的插件，由维护者写在 top.txt 里；插件自己不能指定
 const topFile = path.join(root, 'top.txt');

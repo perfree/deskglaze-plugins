@@ -1,0 +1,24 @@
+# plugins/ 里的插件在商店里归到哪一类，一行一个：文件夹名 = 分类。由维护者决定，提交插件时不要改
+# 只写和 plugin.ini 的 tag 不一样的：改 plugin.ini 会让安装包变样，所有人都会看到一次假的更新
+ai-usage = AI
+ask-ai = AI
+quota-island = AI
+dev-search = 开发
+docker = 开发
+github = 开发
+js-demo = 开发
+js-widgets = 开发
+ports = 开发
+argus = 监控
+disk = 监控
+dock-cpu = 监控
+memory = 监控
+netspeed = 监控
+sysmon = 监控
+uptime = 监控
+dock-music = 影音
+lyrics = 影音
+music = 影音
+capybara = 趣味
+snow = 趣味
+wallpaper = 主题
