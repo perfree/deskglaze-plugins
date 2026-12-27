@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c5667337296692694a3cc9421eb461b5ea90bf938409bb3e9fdb58155c5e6a3b\""
+    "etag": "W/\"a7c480724407593124398ad0b4b9861c3e51619ef98ba74bc5b339173e0a5d8e\""
    }
   },
   "youtuan": {
@@ -186,6 +186,28 @@
    },
    "seen": {
     "etag": "W/\"07dc9b56dd43721f6109722a77bd56957c07494de401302c440decaccec0e333\""
+   },
+   "hold": {
+    "version": "1.2.0",
+    "why": [
+     "新增权限 net"
+    ],
+    "approve": {
+     "repositoryId": 1513263989,
+     "ownerId": 34746579,
+     "tagCommit": "7fdc8bbe2d966d4b5426fcadc90f915489cee629",
+     "version": "1.2.0",
+     "packageSha256": "756b9e0f975674967da53fce4a707c2f0da029ccdf3299d423e2d06ec565b16a",
+     "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+     "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+     "capabilities": [
+      "net",
+      "media",
+      "layer",
+      "layout",
+      "js"
+     ]
+    }
    }
   },
   "desktop-icons": {
@@ -274,7 +296,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d6b472471fc1a06f105b6ba7bf24e5b8b25f2fa990f172e73e25b825131e1578\""
+    "etag": "W/\"f0fefa23284fb6e3dd9fb77d536b24fdd473aa01c56139f427fbb9dbcb8fdc5a\""
    }
   },
   "capybara": {
@@ -440,7 +462,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"55e667d1185c6b8cd4312c479f7e776898079e241cfab871cc9020c51086336a\""
+    "etag": "W/\"ff7c3be7652f2c3ae1a0b3a7ea1323be3211b1b0fdf3af385e3a58fc3e7d1f08\""
    }
   }
  },
