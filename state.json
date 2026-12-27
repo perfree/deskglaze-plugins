@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"956682f228a17b35fffa14290d8a97c7301272943eba0b95fb4ff20d9adeb679\""
+    "etag": "W/\"b7597767ea5e77cf07cac7e262480c6421ece3c0f8c27e1b7f57b488f0cc76a2\""
    }
   },
   "youtuan": {
@@ -384,7 +384,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"595d9f5a0bf593ca9e058b3c8be0f19e5f14591d3de726b8adf444c8a1880985\""
+    "etag": "W/\"5a4c3ec837ea0269d92d4561231507d1b9384604b29312ec09e6f31a394497e3\""
    }
   },
   "desktop-icons": {
@@ -473,7 +473,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7ee24dd808054d0c5b64a2925e1b5bb9a62f68e5f858565d5f5410d9889119e5\""
+    "etag": "W/\"8e2b6cf9a444300a4b18589cf5ff62327fa12aac1567e5a8f5135cce0898b7e1\""
    }
   },
   "capybara": {
@@ -639,7 +639,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"da4c7540fcb8fe2d181e5fb66ed885a90df6fa61f1f6721393495a7989c81f71\""
+    "etag": "W/\"ca9319e6e40e206db6bf6d3a5abf47f225cf9529262106902b84f40f3dca5f3e\""
    }
   },
   "paper-plane": {
@@ -769,7 +769,31 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d56df9a9d1600096ed1ad995500c995f3a7f3cb263f99c0b593bf0d265153588\""
+    "etag": "W/\"46ce53bdab95f0b5eba3b88aa203952fcb2e8dacb471eaf7f7710df6cd58c2cc\""
+   }
+  },
+  "quota-island": {
+   "releases": [],
+   "hold": {
+    "version": "0.4.0",
+    "why": [
+     "第一次收录",
+     "能运行外部程序，每个版本都要看"
+    ],
+    "approve": {
+     "repositoryId": 1513727621,
+     "ownerId": 266648357,
+     "tagCommit": "c2a57a2d950174982b5ddc430ab59429b145000a",
+     "version": "0.4.0",
+     "packageSha256": "fe8762307e306e99695006fe2ee78638fc0bfd218c0d1194e8cca85650552a5f",
+     "iconSha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05",
+     "previewSha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43",
+     "capabilities": [
+      "run",
+      "layer",
+      "js"
+     ]
+    }
    }
   }
  },
