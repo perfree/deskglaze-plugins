@@ -1,6 +1,6 @@
 {
- "serial": 16,
- "sha": "91a23a3fccb8f9af55ba36c5cdc6e17f63c0807b2dc857dc0fd36972bac61931",
+ "serial": 17,
+ "sha": "6bc0897810efe5111c57c388b8fa58fdc49cc7366742cf10f10c2212c4b61334",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bc9759747d6e6391b4f8d8f7ca983ffa97b5808a1d2ba9e5fe95c0471747f646\""
+    "etag": "W/\"3b62e0c96835e5b813c8be9f7ff23c5def1816d0d10bb2e1298f39cf85e77e7f\""
    }
   },
   "youtuan": {
@@ -282,7 +282,7 @@
     "etag": "W/\"180a41d23f87be475abed161935a1ae05adf38248bc4cdd10813887e4e19b6b8\""
    },
    "hold": {
-    "version": "1.3.0",
+    "version": "1.4.0",
     "why": [
      "新增权限 run",
      "能运行外部程序，每个版本都要看"
@@ -290,9 +290,9 @@
     "approve": {
      "repositoryId": 1513263989,
      "ownerId": 34746579,
-     "tagCommit": "e36e0be368ecba8b532ee721bc976aff3cf5c9b1",
-     "version": "1.3.0",
-     "packageSha256": "3d50f0c0db89b7d4f95de3a9681bb5e83c7785819ee7ec1aee84aa02e242d6d9",
+     "tagCommit": "cae75c6b30e261724acc107ca8ced2d5ae63238b",
+     "version": "1.4.0",
+     "packageSha256": "2f1983176ab57bedbb0eb8db3ccc2e8978859840b6eadd38d913204e825b15d8",
      "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
      "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
      "capabilities": [
@@ -392,7 +392,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ff3578800868cc4042d76f679a34aeea5b8d546741546cc8a47a0ef607822047\""
+    "etag": "W/\"72cb0dfc13621c4c19df0b27876391446fcac66a6dfdc61bec4466b23d475e29\""
    }
   },
   "capybara": {
@@ -558,31 +558,137 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"efa63c3e88dcab30e52feaec7fda2de19bdd1f73690e3571aca4ed24c9dc387f\""
+    "etag": "W/\"9b2c5c71b71f2dbd56045f8ece033cf0159d381054576e8fee70402f62cc5abc\""
    }
   },
   "paper-plane": {
-   "releases": [],
-   "hold": {
-    "version": "1.0.0",
-    "why": [
-     "第一次收录"
-    ],
-    "approve": {
-     "repositoryId": 1513696732,
-     "ownerId": 131505478,
-     "tagCommit": "fb9d732bba8387988bfec58dafe6e11e8b48ad63",
+   "releases": [
+    {
      "version": "1.0.0",
-     "packageSha256": "c7eec8550f0be6aa248fd9d85dad81ae604492c50b3ac028cdd80842ae99c39e",
-     "iconSha256": "85085af4eb89ebd4f41a01e1c284997e797c45a80871a0ff11fc775c8550f2de",
-     "previewSha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
-     "capabilities": [
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-paper-plane",
+      "repositoryId": 1513696732,
+      "ownerId": 131505478,
+      "tag": "v1.0.0",
+      "commit": "fb9d732bba8387988bfec58dafe6e11e8b48ad63"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
       "layer",
-      "layout",
+      "layout"
+     ],
+     "capabilities": [
       "js",
       "control"
-     ]
+     ],
+     "package": {
+      "name": "paper-plane-1.0.0.zip",
+      "size": 4244838,
+      "sha256": "c7eec8550f0be6aa248fd9d85dad81ae604492c50b3ac028cdd80842ae99c39e"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1069,
+       "sha256": "72740eb01b48c0e74ada761785cc0db446b6d9a7d99e16d4163b7b5c1f1d1a15"
+      },
+      {
+       "name": "fx_atlas.png",
+       "size": 349946,
+       "sha256": "e7bc851500f24b14b38a0fc1768e51a310a771da3683adc9d28c2f4c5f4b1698"
+      },
+      {
+       "name": "main.js",
+       "size": 261151,
+       "sha256": "3efb9e2566b3d075f846f750f6df6257b4ddb1e8822ee48dde9aa968eb69e779"
+      },
+      {
+       "name": "morph_comic.png",
+       "size": 495222,
+       "sha256": "55e806b0ab1e0609fa1d67421f9d1bad4cbe04351c6bb9dde4f640abc45fc955"
+      },
+      {
+       "name": "morph_foil.png",
+       "size": 404158,
+       "sha256": "16a970eed0fbe2b68035e8b6d7815354a9eba8884e92eb6773cb353f3ba86c46"
+      },
+      {
+       "name": "morph_kraft.png",
+       "size": 413152,
+       "sha256": "ed147647a039afc79e355ca52a8539fb27d1a98b6cd42d7ad2b1bad45ca526a9"
+      },
+      {
+       "name": "morph_lined.png",
+       "size": 419525,
+       "sha256": "c40ef418858372646f98761e4dd72fa5f8faee95190c1c309338bb02e11a2f71"
+      },
+      {
+       "name": "morph_origami.png",
+       "size": 405076,
+       "sha256": "1d3f5785d2a2b929331eff016f11f650177edd7473e581da30b4e8812171819e"
+      },
+      {
+       "name": "plane_comic.png",
+       "size": 349950,
+       "sha256": "7e0727986a17495f5d5f2a36a7e6e48b2e4a38223c1b4d2d1b2bdaca27c56643"
+      },
+      {
+       "name": "plane_foil.png",
+       "size": 272457,
+       "sha256": "3633bf3120855dd0d76b0112aa02fcfee3ed900b32a2fa988b8d312271a18473"
+      },
+      {
+       "name": "plane_kraft.png",
+       "size": 292049,
+       "sha256": "24a4c9e63b9066c62c5dcfc8e000a426bfc5d5fd65b9c948e4274d745b5823a5"
+      },
+      {
+       "name": "plane_lined.png",
+       "size": 290880,
+       "sha256": "56dd431d3648843b4181d8379122167c7d4bc14634a4236aba64ecc3fedfd983"
+      },
+      {
+       "name": "plane_origami.png",
+       "size": 285557,
+       "sha256": "cb1d0b54f4551ab1de22b9ac9784dc9f0540fc0c944cc6246156f8f34e68ed23"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 3176,
+       "sha256": "b3b5ea7509bbc57c3f912d0dc736e6bc66672ca3e058d373450b96b9ff75c83d"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 33723,
+      "sha256": "85085af4eb89ebd4f41a01e1c284997e797c45a80871a0ff11fc775c8550f2de"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 80186,
+      "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7"
+     }
     }
+   ],
+   "meta": {
+    "name": {
+     "zh": "百变折纸",
+     "en": "Origami Pets"
+    },
+    "desc": {
+     "zh": "九大百变折纸桌宠：混编变换、按压水波物理、白手套拎放、特效开关与窗口破坏",
+     "en": "9-form origami pets: auto-morph, glove carry, FX toggle & app-window chaos"
+    },
+    "author": "shixiaogaoya"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"55b1cc5c316164393e447ae3822bf8dc9959dbe4880a8b898beaaf2d432927c6\""
    }
   }
  },
@@ -3658,6 +3764,18 @@
   "p-youtuan-v1.2.0/youtuan-1.2.0.zip": {
    "sha256": "756b9e0f975674967da53fce4a707c2f0da029ccdf3299d423e2d06ec565b16a",
    "size": 3942952
+  },
+  "p-paper-plane-v1.0.0/icon.png": {
+   "sha256": "85085af4eb89ebd4f41a01e1c284997e797c45a80871a0ff11fc775c8550f2de",
+   "size": 33723
+  },
+  "p-paper-plane-v1.0.0/preview.jpg": {
+   "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+   "size": 80186
+  },
+  "p-paper-plane-v1.0.0/paper-plane-1.0.0.zip": {
+   "sha256": "c7eec8550f0be6aa248fd9d85dad81ae604492c50b3ac028cdd80842ae99c39e",
+   "size": 4244838
   }
  },
  "revoked": [],
