@@ -1,6 +1,6 @@
 {
- "serial": 20,
- "sha": "a8e3cc1c058325ad4ad9e3907e236ef5f93d5bc9c348555297509ea14af9ea5b",
+ "serial": 21,
+ "sha": "81e11283830ee6634027a7554460d3813ba4ca22e06b40e46d4cbd4eabf17811",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5108f0afb28a5a12255a651c403418aaef71d90615bc9af7d8e93059088db813\""
+    "etag": "W/\"334b4a9839c82f0d1f4eee5022312d7ba418d17adda695c0b851c3e9cc6ae5ab\""
    }
   },
   "youtuan": {
@@ -384,7 +384,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f52075ca6ac6c0fe64a76679ec14767bc07865be0967b75d1b0708282f91d4a3\""
+    "etag": "W/\"c06325def16819cb159cc5810cd1df87da31fcc0097b1aefc41ab9c0d05c6082\""
    }
   },
   "desktop-icons": {
@@ -473,7 +473,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"28a38196a1ee8cf00abb0d938cce8eaef2f20f016aeb4ed4e15b57955b565622\""
+    "etag": "W/\"b0fbd89538c4b34368a05203ef6cc7c009c1c43b9a323e746b0fd51f13a0704a\""
    }
   },
   "capybara": {
@@ -639,7 +639,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a32177c06bf75417bde0882af4240e2e8762d922533850204b1416380eb65c98\""
+    "etag": "W/\"caba660cf707e1d37a66937d30994e2908205d15ee1bec763ecc249b29f15a1d\""
    }
   },
   "paper-plane": {
@@ -769,7 +769,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1496aba657aee86c4455ebffc2102228e7e9007e8cb33044e1f132b9f4c3e2e2\""
+    "etag": "W/\"09016d9872f119b39250b75b5e4f535bb642dd6935a23f55b1d19679025f1daf\""
    }
   },
   "quota-island": {
@@ -883,7 +883,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"06f978d46423ba7b9c3efb5025dca5e990ad2bafa44e147a3bd0da7fd1722932\""
+    "etag": "W/\"100bc61aa1a61e129ebd42a00afb8b5ce86dbf09e199a41c7d278963e2d81094\""
    }
   }
  },
@@ -1673,6 +1673,66 @@
      "size": 27764,
      "sha256": "d91104c062c8f190732844440e510555e019615fd7d12b1b10535436596447c1"
     }
+   }
+  },
+  "file-search": {
+   "meta": {
+    "name": {
+     "zh": "文件搜索",
+     "en": "File search"
+    },
+    "desc": {
+     "zh": "通过 Arke 或 Everything 即时搜索本机文件",
+     "en": "Instant local file search powered by Arke or Everything"
+    },
+    "author": "AhYi8",
+    "category": "效率"
+   },
+   "release": {
+    "version": "1.0.0",
+    "source": {
+     "type": "legacy",
+     "repo": "perfree/deskglaze-plugins",
+     "ref": "75a4347e64463185ccfb042549f763ce41a14037"
+    },
+    "api": 7,
+    "minApp": null,
+    "permissions": [
+     "run",
+     "ipc"
+    ],
+    "capabilities": [
+     "js"
+    ],
+    "package": {
+     "name": "file-search-75a4347e64463185ccfb042549f763ce41a14037.zip",
+     "size": 40715,
+     "sha256": "4da75f6b8e9461bf328667291a1d8d24a071a8fe53665c6e2edaa19aa5b016bd"
+    },
+    "files": [
+     {
+      "name": "arke.js",
+      "size": 6093,
+      "sha256": "9126df34788a15d9b5eb57c323eed7e5aa6738640967b7168c867a47cdf0518c"
+     },
+     {
+      "name": "everything.js",
+      "size": 7418,
+      "sha256": "936565b5d5d76a73e0f5dc82039830a58ee49f64e4cb168d661bf453a9ad12f4"
+     },
+     {
+      "name": "main.js",
+      "size": 24965,
+      "sha256": "aa14a861eaa005e9cedadde59ff0f46897add803aa164433afbc626d528e69f3"
+     },
+     {
+      "name": "plugin.ini",
+      "size": 1839,
+      "sha256": "7aacf119e3d2d9246537e2496d9893bb4a06e64777b8dadbd3f06336dffe4758"
+     }
+    ],
+    "icon": null,
+    "preview": null
    }
   },
   "github": {
@@ -3995,6 +4055,10 @@
   "p-quota-island-v0.4.0/preview.png": {
    "sha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43",
    "size": 103491
+  },
+  "legacy-file-search-75a4347e64463185ccfb042549f763ce41a14037/file-search-75a4347e64463185ccfb042549f763ce41a14037.zip": {
+   "sha256": "4da75f6b8e9461bf328667291a1d8d24a071a8fe53665c6e2edaa19aa5b016bd",
+   "size": 40715
   }
  },
  "revoked": [],
