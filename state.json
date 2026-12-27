@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"efb953907563accff960e64efce89719d4add2b628e48e3c2fc7529c79726b0c\""
+    "etag": "W/\"cc0c9e4f24d5e487c17d818b8c18dec4dba64cc5c64d4c87462e9fbf3344014b\""
    }
   },
   "youtuan": {
@@ -185,7 +185,31 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"71f3fb455e3de065bd2f79287248a0bcae0efdc9fab73963a0bf8477e5344f77\""
+    "etag": "W/\"25e28a2cce99b5b43937ebc5944c47c042c29890122e1eeafa725c1061d1d53c\""
+   }
+  },
+  "desktop-icons": {
+   "releases": [],
+   "hold": {
+    "version": "1.1.0",
+    "why": [
+     "第一次收录",
+     "能运行外部程序，每个版本都要看"
+    ],
+    "approve": {
+     "repositoryId": 1513570397,
+     "ownerId": 228291403,
+     "tagCommit": "558493b3020e9a3e7fdffd60d864c833acf4da38",
+     "version": "1.1.0",
+     "packageSha256": "714f64e50d042ab0b4716c71176898b5a50adc1ed787971bc03b357abfcc763e",
+     "iconSha256": "20fd8af75e49e8aa1dba19fe3c0eeed752290c2ea1bbe9b80603547df4aeab06",
+     "previewSha256": "e88787c620a3646ae7e9d71f496290b8d2328bade693b1ea6614ac436624b27d",
+     "capabilities": [
+      "run",
+      "js",
+      "control"
+     ]
+    }
    }
   }
  },
