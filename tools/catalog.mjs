@@ -14,6 +14,7 @@ import { LIMIT } from './lib/plugin.mjs';
 import { Cnb } from './lib/cnb.mjs';
 import { GitHub, Branch } from './lib/github.mjs';
 import { installs } from './lib/installs.mjs';
+import { waits } from './lib/waits.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const FILE = 'index-v2.json', CHANNEL = 'channel-v1', FREE = 100 * 2 ** 30;
@@ -186,6 +187,10 @@ async function main() {
   const own = env.GITHUB_REPOSITORY, count = own && env.GITHUB_TOKEN ? ids => installs({ gh, fetch, repo: own, token: env.GITHUB_TOKEN, ids, write: !dry }) : null;
   const res = await publish({ repo, base, got, branch, cnb, keys: conf.keys, kid: conf.current, key, now, renew: a.renew, mirror: a.mirror, dry, count });
   say(summary(got, res));
+  // 提醒维护者去批准；没提醒成不影响已经发布的目录，下次运行会补上
+  if (own && env.GITHUB_TOKEN) try {
+    for (const t of await waits({ gh, fetch, token: env.GITHUB_TOKEN, own, regs: repo.regs.map(x => x.r), plugins: res.state.plugins, dry })) console.log((dry ? '预演：' : '') + t);
+  } catch (e) { console.log(`::warning::等批准的 issue 没有更新：${quiet(e.message)}`); }
   if (res.failed.length) process.exitCode = 1;
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main().catch(e => { console.error('✗ ' + e.message); process.exitCode = 1; });

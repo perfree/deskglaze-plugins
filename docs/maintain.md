@@ -23,7 +23,7 @@
 
 | 要做的事 | 怎么做 |
 | --- | --- |
-| 审核新插件或敏感更新 | 看 `catalog` 运行摘要，下载那个包看过后，把摘要里的 JSON 存到它说的位置，填上 `reviewedBy`，提 PR |
+| 审核新插件或敏感更新 | 会自动开一个「等待批准」的 issue 并 @ 仓库所有者。看过安装包后，点里面的链接新建批准文件，填上 `reviewedBy` 提交；收录后 issue 自动关掉。不批准就直接关掉 issue，这个版本不再提醒。`catalog` 运行摘要里也有同样的内容 |
 | 暂停收录 / 下架 / 恢复 | `registry/{id}.json` 的 `status` 改成 `frozen` / `delisted` / `active` |
 | 紧急撤销 | `policy/revoked.json` 加 `{"id": "x", "scope": "package", "sha256": "安装包的", "reason": "原因"}`；整个插件写 `"scope": "all", "sha256": null`。合并后自动发布，作者离线也能发。撤销过的不能再删掉 |
 | 旧商店也要撤下 | 从 `plugins/` 删掉，并把名字写进 `policy/v1-removed.json`。旧程序不读新目录，**必须单独做** |

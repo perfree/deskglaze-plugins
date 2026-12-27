@@ -31,6 +31,8 @@ export class World {
     if (f) { f.times--; return reply(f.status, '<html>验证码</html>'); }
     // 凭据只能出现在各自的接口上
     if (auth && !['api.github.com', 'uploads.github.com', 'api.cnb.cool'].includes(u.host)) throw new Error('把令牌发给了别的主机：' + u.host);
+    const is = u.host === 'api.github.com' && p.match(/^\/repos\/([^/]+\/[^/]+)\/issues(?:\/(\d+))?(\/comments)?$/);
+    if (is) return this.issues(this.repos[is[1]].issues, Number(is[2]), !!is[3], method, body && JSON.parse(body), u);
     if (method === 'POST' && u.host === 'api.github.com') { const r = this.repos[p.split('/').slice(2, 4).join('/')], o = JSON.parse(body); r.tags[o.tag_name] = { assets: {}, rel: { id: this.next++, tag_name: o.tag_name, assets: [] } }; return reply(201, JSON.stringify(r.tags[o.tag_name].rel)); }
     if (u.host === 'uploads.github.com') { const r = Object.values(this.repos[p.split('/').slice(2, 4).join('/')].tags).find(t => String(t.rel.id) === p.split('/')[5]); r.rel.assets.push({ name: u.searchParams.get('name'), download_count: 0 }); return reply(201, '{}'); }
     if (u.host === 'api.github.com') return this.github(p, headers, u);
@@ -42,6 +44,13 @@ export class World {
     if (u.host === 'upload.example.com') { this.pending[p.slice(1)].data = Buffer.from(body); return reply(200); }
     throw new TypeError('fetch failed');
   };
+  issues(all, n, note, method, o, u) {
+    if (method === 'GET') return js(all.slice((u.searchParams.get('page') - 1) * 100, u.searchParams.get('page') * 100));
+    if (method === 'POST' && !n) { all.push({ number: this.next++, state: 'open', user: { login: 'github-actions[bot]' }, comments: [], ...o }); return reply(201, '{}'); }
+    const i = all.find(i => i.number === n);
+    if (note) i.comments.push(o.body); else Object.assign(i, o);
+    return reply(note ? 201 : 200, '{}');
+  }
   github(p, headers, u) {
     const m = p.match(/^\/repos\/([^/]+\/[^/]+)(.*)$/), r = this.repos[m?.[1]];
     if (!r) return reply(404);

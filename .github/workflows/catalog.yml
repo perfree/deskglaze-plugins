@@ -71,6 +71,8 @@ jobs:
     environment: store-release
     permissions:
       contents: write
+      # 有版本等批准时开 issue，批准后关掉
+      issues: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
