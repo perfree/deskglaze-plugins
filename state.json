@@ -1,6 +1,6 @@
 {
- "serial": 19,
- "sha": "31a54144d6cc4683b91d1a9c44821f0395f04ed04f60deb05645447eec3fb69f",
+ "serial": 20,
+ "sha": "a8e3cc1c058325ad4ad9e3907e236ef5f93d5bc9c348555297509ea14af9ea5b",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b7597767ea5e77cf07cac7e262480c6421ece3c0f8c27e1b7f57b488f0cc76a2\""
+    "etag": "W/\"5108f0afb28a5a12255a651c403418aaef71d90615bc9af7d8e93059088db813\""
    }
   },
   "youtuan": {
@@ -384,7 +384,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5a4c3ec837ea0269d92d4561231507d1b9384604b29312ec09e6f31a394497e3\""
+    "etag": "W/\"f52075ca6ac6c0fe64a76679ec14767bc07865be0967b75d1b0708282f91d4a3\""
    }
   },
   "desktop-icons": {
@@ -473,7 +473,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8e2b6cf9a444300a4b18589cf5ff62327fa12aac1567e5a8f5135cce0898b7e1\""
+    "etag": "W/\"28a38196a1ee8cf00abb0d938cce8eaef2f20f016aeb4ed4e15b57955b565622\""
    }
   },
   "capybara": {
@@ -639,7 +639,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ca9319e6e40e206db6bf6d3a5abf47f225cf9529262106902b84f40f3dca5f3e\""
+    "etag": "W/\"a32177c06bf75417bde0882af4240e2e8762d922533850204b1416380eb65c98\""
    }
   },
   "paper-plane": {
@@ -769,31 +769,121 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"46ce53bdab95f0b5eba3b88aa203952fcb2e8dacb471eaf7f7710df6cd58c2cc\""
+    "etag": "W/\"1496aba657aee86c4455ebffc2102228e7e9007e8cb33044e1f132b9f4c3e2e2\""
    }
   },
   "quota-island": {
-   "releases": [],
-   "hold": {
-    "version": "0.4.0",
-    "why": [
-     "第一次收录",
-     "能运行外部程序，每个版本都要看"
-    ],
-    "approve": {
-     "repositoryId": 1513727621,
-     "ownerId": 266648357,
-     "tagCommit": "c2a57a2d950174982b5ddc430ab59429b145000a",
+   "releases": [
+    {
      "version": "0.4.0",
-     "packageSha256": "fe8762307e306e99695006fe2ee78638fc0bfd218c0d1194e8cca85650552a5f",
-     "iconSha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05",
-     "previewSha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43",
-     "capabilities": [
+     "source": {
+      "type": "github-release",
+      "repo": "asuka832/deskglaze-quota-island",
+      "repositoryId": 1513727621,
+      "ownerId": 266648357,
+      "tag": "v0.4.0",
+      "commit": "c2a57a2d950174982b5ddc430ab59429b145000a"
+     },
+     "api": 6,
+     "minApp": null,
+     "permissions": [
       "run",
-      "layer",
+      "layer"
+     ],
+     "capabilities": [
       "js"
-     ]
+     ],
+     "package": {
+      "name": "quota-island-0.4.0.zip",
+      "size": 110310,
+      "sha256": "fe8762307e306e99695006fe2ee78638fc0bfd218c0d1194e8cca85650552a5f"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1065,
+       "sha256": "50f7ad6cb0ded55f31cfd05176bf795b50b27e2ec285231d6258386db887331a"
+      },
+      {
+       "name": "README.md",
+       "size": 2455,
+       "sha256": "9939b39df7bc6d1e600628c1eed6b262fa0146e525af3b833fc6ceb3ca26178e"
+      },
+      {
+       "name": "antigravity.png",
+       "size": 35537,
+       "sha256": "5c8d92e3686587ce16e9e53d419dbebc98bcf6c6c7191da3636d7f671afd46ee"
+      },
+      {
+       "name": "claude-status.ps1",
+       "size": 1956,
+       "sha256": "5e08e9e3362cd8f4bb6727deb83944e996c00a4d11086cbed0e88394beea64d0"
+      },
+      {
+       "name": "claude.png",
+       "size": 7432,
+       "sha256": "ecf72df267de7d0cd4aa1831f588ae840449fc2f2d20ef69886d8c7346a66780"
+      },
+      {
+       "name": "codex-light.png",
+       "size": 5680,
+       "sha256": "123bb0c7b15d881deb597b09dc2eba16400e3f0e2ae4d3912f74d0e010137cb4"
+      },
+      {
+       "name": "codex.png",
+       "size": 8068,
+       "sha256": "161a476677df9b699d29cb4f2d7405fe393299155578e38c1285345f7ed9aecf"
+      },
+      {
+       "name": "limits.ps1",
+       "size": 4628,
+       "sha256": "04aea0418de47a9ecc5e67e320155822fda9e3ce507239aef5ffe41703ec5a5a"
+      },
+      {
+       "name": "main.js",
+       "size": 34571,
+       "sha256": "accea66d3ce8dabf17bb7f9242e472cb0190aa1490e88d4b0c4786b7142b9ee4"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1970,
+       "sha256": "423358973edd75c57d23e43cbc965e3cbcf41a705926ffb046f663693a3bc9bd"
+      },
+      {
+       "name": "read.ps1",
+       "size": 5848,
+       "sha256": "c5cc9563890d5bec92fa37394996d1aa0d4ae8d47df0c59aceb100eec9bbd998"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 17213,
+      "sha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05"
+     },
+     "preview": {
+      "name": "preview.png",
+      "size": 103491,
+      "sha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43"
+     }
     }
+   ],
+   "meta": {
+    "name": {
+     "zh": "额度岛",
+     "en": "Quota Island"
+    },
+    "desc": {
+     "zh": "灵动岛/桌面看 AI 额度，经 CLI 联网 OpenAI/Google",
+     "en": "AI quota on island & desktop; CLIs contact OpenAI/Google, Claude local"
+    },
+    "author": "asuka832"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"06f978d46423ba7b9c3efb5025dca5e990ad2bafa44e147a3bd0da7fd1722932\""
    }
   }
  },
@@ -3893,6 +3983,18 @@
   "p-youtuan-v1.4.0/youtuan-1.4.0.zip": {
    "sha256": "2f1983176ab57bedbb0eb8db3ccc2e8978859840b6eadd38d913204e825b15d8",
    "size": 3968578
+  },
+  "p-quota-island-v0.4.0/icon.png": {
+   "sha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05",
+   "size": 17213
+  },
+  "p-quota-island-v0.4.0/quota-island-0.4.0.zip": {
+   "sha256": "fe8762307e306e99695006fe2ee78638fc0bfd218c0d1194e8cca85650552a5f",
+   "size": 110310
+  },
+  "p-quota-island-v0.4.0/preview.png": {
+   "sha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43",
+   "size": 103491
   }
  },
  "revoked": [],
