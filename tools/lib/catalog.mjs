@@ -132,7 +132,7 @@ export function keep(list) {
 }
 
 /** 合成清单内容。ready(标签/文件名)：CNB 上已经核对过的才能写进去 */
-export function compose({ legacy, regs, state, revoked, top, categories, ready }) {
+export function compose({ legacy, regs, state, revoked, top, featured = [], installs = {}, categories, ready }) {
   const out = [], lost = [], ids = [...new Set([...Object.keys(legacy), ...regs.map(r => r.id)])].sort();
   for (const id of ids) {
     const reg = regs.find(r => r.id === id), s = state[id], l = legacy[id];
@@ -144,7 +144,8 @@ export function compose({ legacy, regs, state, revoked, top, categories, ready }
     const m = all[0].source.type === 'legacy' ? l.meta : s.meta, pic = (r, k) => r[k] && ready(`${tag(r)}/${r[k].name}`) ? r[k] : null;
     out.push({ id, category: reg?.category ?? l.meta.category, author: m.author, name: m.name, desc: m.desc, releases: all.map(r => ({ ...r, icon: pic(r, 'icon'), preview: pic(r, 'preview') })) });
   }
-  return { content: { top: out.some(p => p.id === top) ? top : null, categories, plugins: out, revoked }, lost };
+  const has = id => out.some(p => p.id === id);
+  return { content: { top: has(top) ? top : null, featured: [...new Set(featured)].filter(has), installs: Object.fromEntries(Object.entries(installs).filter(([id]) => has(id)).sort(([a], [b]) => a < b ? -1 : 1)), categories, plugins: out, revoked }, lost };
 }
 
 /** 发布前最后一道：不能悄悄少了插件，历史撤销只增不减 */

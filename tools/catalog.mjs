@@ -13,6 +13,7 @@ import { registry, revocations, visit, recheck, compose, regress, banned } from 
 import { LIMIT } from './lib/plugin.mjs';
 import { Cnb } from './lib/cnb.mjs';
 import { GitHub, Branch } from './lib/github.mjs';
+import { installs } from './lib/installs.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const FILE = 'index-v2.json', CHANNEL = 'channel-v1', FREE = 100 * 2 ** 30;
@@ -27,6 +28,7 @@ export function repoFiles(dir = root) {
   return {
     regs: names(path.join(dir, 'registry')).filter(f => f.endsWith('.json')).map(file => ({ file, r: json(path.join(dir, 'registry', file)) })), approvals,
     revoked: json(path.join(dir, 'policy/revoked.json')), removed: json(path.join(dir, 'policy/v1-removed.json')), index: fs.readFileSync(path.join(dir, 'index.txt'), 'utf8'), more: fs.existsSync(path.join(dir, 'index-more.txt')) ? fs.readFileSync(path.join(dir, 'index-more.txt'), 'utf8') : null, top: rows(path.join(dir, 'top.txt'))[0] ?? null,
+    featured: fs.existsSync(path.join(dir, 'featured.txt')) ? rows(path.join(dir, 'featured.txt')) : [],
     categories: rows(path.join(dir, 'tags.txt')).map(l => l.split('=').map(s => s.trim())).map(([name, en]) => ({ name, en })), read: fromGit(dir), schema: json(path.join(root, 'schemas/index-v2.json')),
   };
 }
@@ -74,7 +76,8 @@ export async function collect({ repo, base, gh, only, full, budget = 100 }) {
 }
 
 /** 发布。先写 dist-v1（提交成功序号才算数），再把同一份文件放到 CNB；CNB 没放成的，下次运行会补上 */
-export async function publish({ repo, base, got, branch, cnb, keys, kid, key, now, renew, mirror, dry, log = console.log }) {
+/** count(插件们)：读安装次数。读不到时沿用上次的，不影响发布 */
+export async function publish({ repo, base, got, branch, cnb, keys, kid, key, now, renew, mirror, dry, count, log = console.log }) {
   check(repo);
   const state = structuredClone(base.state), regs = repo.regs.map(x => x.r), blob = k => { const b = got.blobs.get(k); if (!b) throw new Error(`没有 ${k} 的内容`); return b; };
   if (!renew && !mirror) for (const [id, s] of Object.entries(got.plugins)) {
@@ -113,7 +116,12 @@ export async function publish({ repo, base, got, branch, cnb, keys, kid, key, no
     } catch (e) { failed.push(`${w.k}: ${e.message}`); }
   }));
 
-  const { content, lost } = compose({ legacy: state.legacy, regs, state: state.plugins, revoked: state.revoked, top: repo.top, categories: repo.categories, ready: k => !!state.mirror[k] });
+  let times = base.doc?.installs ?? {};
+  if (count && !renew && !mirror) try {
+    // 文件被删过、重新数起时，不让次数倒退
+    for (const [id, n] of Object.entries(await count([...new Set([...Object.keys(state.legacy), ...regs.filter(r => r.status !== 'delisted').map(r => r.id)])].sort()))) times = { ...times, [id]: Math.max(n, times[id] ?? 0) };
+  } catch (e) { log(`⚠ 没有读到安装次数，沿用上次的：${e.message}`); }
+  const { content, lost } = compose({ legacy: state.legacy, regs, state: state.plugins, revoked: state.revoked, top: repo.top, featured: repo.featured, installs: times, categories: repo.categories, ready: k => !!state.mirror[k] });
   const errs = regress(base.doc, content, { delisted: regs.filter(r => r.status === 'delisted').map(r => r.id), allowed: repo.removed });
   // 第一次必须一个不少；以后个别没镜像好的，保留它上次的版本
   if (!base.doc) errs.push(...lost.map(id => `${id} 还没有镜像好`));
@@ -175,7 +183,8 @@ async function main() {
     if (env.CNB_REPO !== conf.cnb) throw new Error('CNB_REPO 与 policy/keys.json 不一致');
   }
   const cnb = conf.cnb ? new Cnb({ repo: conf.cnb, token: env.CNB_TOKEN, fetch, dry, log: console.log }) : null;
-  const res = await publish({ repo, base, got, branch, cnb, keys: conf.keys, kid: conf.current, key, now, renew: a.renew, mirror: a.mirror, dry });
+  const own = env.GITHUB_REPOSITORY, count = own && env.GITHUB_TOKEN ? ids => installs({ gh, fetch, repo: own, token: env.GITHUB_TOKEN, ids, write: !dry }) : null;
+  const res = await publish({ repo, base, got, branch, cnb, keys: conf.keys, kid: conf.current, key, now, renew: a.renew, mirror: a.mirror, dry, count });
   say(summary(got, res));
   if (res.failed.length) process.exitCode = 1;
 }

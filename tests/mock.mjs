@@ -30,8 +30,10 @@ export class World {
     const f = this.faults.find(f => url.includes(f.match) && f.times > 0 && (!f.method || f.method === method));
     if (f) { f.times--; return reply(f.status, '<html>验证码</html>'); }
     // 凭据只能出现在各自的接口上
-    if (auth && !['api.github.com', 'api.cnb.cool'].includes(u.host)) throw new Error('把令牌发给了别的主机：' + u.host);
-    if (u.host === 'api.github.com') return this.github(p, headers);
+    if (auth && !['api.github.com', 'uploads.github.com', 'api.cnb.cool'].includes(u.host)) throw new Error('把令牌发给了别的主机：' + u.host);
+    if (method === 'POST' && u.host === 'api.github.com') { const r = this.repos[p.split('/').slice(2, 4).join('/')], o = JSON.parse(body); r.tags[o.tag_name] = { assets: {}, rel: { id: this.next++, tag_name: o.tag_name, assets: [] } }; return reply(201, JSON.stringify(r.tags[o.tag_name].rel)); }
+    if (u.host === 'uploads.github.com') { const r = Object.values(this.repos[p.split('/').slice(2, 4).join('/')].tags).find(t => String(t.rel.id) === p.split('/')[5]); r.rel.assets.push({ name: u.searchParams.get('name'), download_count: 0 }); return reply(201, '{}'); }
+    if (u.host === 'api.github.com') return this.github(p, headers, u);
     if (u.host === 'github.com') { const m = p.match(/^\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\/(.+)$/), t = m && this.repos[m[1]]?.tags[m[2]]; return t?.assets[m[3]] ? reply(302, '', { location: `https://release-assets.githubusercontent.com/x/${m[1]}/${m[2]}/${m[3]}?sig=secret` }) : reply(404); }
     if (u.host === 'release-assets.githubusercontent.com') { const m = p.match(/^\/x\/([^/]+\/[^/]+)\/([^/]+)\/(.+)$/); return reply(200, this.repos[m[1]].tags[m[2]].assets[m[3]]); }
     if (u.host === 'cnb.cool') { const m = p.match(/^\/([^/]+\/[^/]+)\/-\/releases\/download\/(.+)$/); return m ? reply(302, '', { location: `https://asset.cnb.cool/assets/t/${Buffer.from(m[1] + '|' + m[2]).toString('base64url')}` }) : reply(404); }
@@ -40,13 +42,14 @@ export class World {
     if (u.host === 'upload.example.com') { this.pending[p.slice(1)].data = Buffer.from(body); return reply(200); }
     throw new TypeError('fetch failed');
   };
-  github(p, headers) {
+  github(p, headers, u) {
     const m = p.match(/^\/repos\/([^/]+\/[^/]+)(.*)$/), r = this.repos[m?.[1]];
     if (!r) return reply(404);
     const h = { 'x-ratelimit-remaining': String(this.left ?? 5000), 'x-ratelimit-reset': '0' };
     if (m[2] === '') return js({ id: r.id, owner: { id: r.owner }, full_name: r.name, private: false }, h);
     if (m[2] === '/releases/latest') { if (!r.latest) return reply(404); const o = r.tags[r.latest].rel, etag = `"${sha(JSON.stringify(o))}"`; return headers['If-None-Match'] === etag ? reply(304, null, h) : js(o, { ...h, etag }); }
     let x = m[2].match(/^\/releases\/tags\/(.+)$/); if (x) return r.tags[x[1]] ? js(r.tags[x[1]].rel, h) : reply(404);
+    x = m[2].match(/^\/releases\/(\d+)\/assets$/); if (x) { const v = Object.values(r.tags).find(t => String(t.rel.id) === x[1]).rel.assets, n = Number(u.searchParams.get('page')); return js(v.slice((n - 1) * 100, n * 100), h); }
     // 附注标签：先指向标签对象，再指向提交
     x = m[2].match(/^\/git\/ref\/tags\/(.+)$/); if (x) return r.tags[x[1]] ? js({ object: { type: 'tag', sha: 't-' + x[1] } }, h) : reply(404);
     x = m[2].match(/^\/git\/tags\/t-(.+)$/); if (x) return js({ object: { type: 'commit', sha: r.tags[x[1]].commit } }, h);

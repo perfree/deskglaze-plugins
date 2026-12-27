@@ -56,7 +56,7 @@
 4. 先放到 `%APPDATA%\DeskGlaze\plugins\` 里试用，确认没问题
 5. 有 Node.js 的话运行 `node tools/index.mjs` 自查，然后提交 PR
 
-`index.txt` 和 `index-more.txt` 在合并后自动生成，不要手动修改。商店最上面推荐哪个插件由维护者写在 `top.txt` 里，提交插件时也不要改。有哪些分类写在 `tags.txt` 里，需要新的分类请先开 issue。
+`index.txt` 和 `index-more.txt` 在合并后自动生成，不要手动修改。商店最上面推荐哪个插件由维护者写在 `top.txt` 里，「精选」有哪些写在 `featured.txt` 里，提交插件时也不要改。有哪些分类写在 `tags.txt` 里，需要新的分类请先开 issue。
 
 最简单的插件只有几行：
 
