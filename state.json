@@ -1,6 +1,6 @@
 {
- "serial": 11,
- "sha": "9bd8d6bf4e379f86cbe1640bf41f078f73f52549f6fc6b4242bc61f8a3c595d8",
+ "serial": 12,
+ "sha": "33556f051b54af3540a04940b485f70144c5bac9828a5f7953f879ed91d25cde",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"227be47ad2e84a3b0c368429cba3db1096b0a26730ce8df35abe55d53ca90b55\""
+    "etag": "W/\"cecd42bbd84fa863e571d9f535ea9978be6b020dfec372113fd5d16d8a1fd73a\""
    }
   },
   "youtuan": {
@@ -185,31 +185,96 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"db1fb4614df085257c5bb80a7ea9629302a1346aa1070e03a3dff0273f74cb4a\""
+    "etag": "W/\"56463b0d77a919b95f19fcc7b967227580e22672ed961805d04616517317586c\""
    }
   },
   "desktop-icons": {
-   "releases": [],
-   "hold": {
-    "version": "1.1.0",
-    "why": [
-     "第一次收录",
-     "能运行外部程序，每个版本都要看"
-    ],
-    "approve": {
-     "repositoryId": 1513570397,
-     "ownerId": 228291403,
-     "tagCommit": "558493b3020e9a3e7fdffd60d864c833acf4da38",
+   "releases": [
+    {
      "version": "1.1.0",
-     "packageSha256": "714f64e50d042ab0b4716c71176898b5a50adc1ed787971bc03b357abfcc763e",
-     "iconSha256": "20fd8af75e49e8aa1dba19fe3c0eeed752290c2ea1bbe9b80603547df4aeab06",
-     "previewSha256": "e88787c620a3646ae7e9d71f496290b8d2328bade693b1ea6614ac436624b27d",
+     "source": {
+      "type": "github-release",
+      "repo": "l1099962267-cmyk/deskglaze-desktop-icons",
+      "repositoryId": 1513570397,
+      "ownerId": 228291403,
+      "tag": "v1.1.0",
+      "commit": "558493b3020e9a3e7fdffd60d864c833acf4da38"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "run"
+     ],
      "capabilities": [
-      "run",
       "js",
       "control"
-     ]
+     ],
+     "package": {
+      "name": "desktop-icons-1.1.0.zip",
+      "size": 109455,
+      "sha256": "714f64e50d042ab0b4716c71176898b5a50adc1ed787971bc03b357abfcc763e"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1082,
+       "sha256": "7e2c6517a949cabd3e093488defd8f01cf4ceadb0662f51dabbf20263432684d"
+      },
+      {
+       "name": "desktop-icons.ps1",
+       "size": 3122,
+       "sha256": "44592728b260148932eb7aaf8cb9ee0b52b2a69118e91507e7163fc31a1b9b87"
+      },
+      {
+       "name": "dock-eye.png",
+       "size": 52329,
+       "sha256": "20fd8af75e49e8aa1dba19fe3c0eeed752290c2ea1bbe9b80603547df4aeab06"
+      },
+      {
+       "name": "dock-lock.png",
+       "size": 47009,
+       "sha256": "8dcef929aebead9d4ab153a04052fdf56a926484a56adefac5a14234c903cb58"
+      },
+      {
+       "name": "main.js",
+       "size": 4802,
+       "sha256": "6395d26c98743d3cfcfca6acb88e35ddbbf6a0f47835323e7fc20947b5a96a44"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 493,
+       "sha256": "5180e7e7a7d30d3559e4e4ef02636556d07b5a530292dae3a97ac863881f4f3e"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 52329,
+      "sha256": "20fd8af75e49e8aa1dba19fe3c0eeed752290c2ea1bbe9b80603547df4aeab06"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 46754,
+      "sha256": "e88787c620a3646ae7e9d71f496290b8d2328bade693b1ea6614ac436624b27d"
+     }
     }
+   ],
+   "meta": {
+    "name": {
+     "zh": "桌面图标",
+     "en": "Desktop icons"
+    },
+    "desc": {
+     "zh": "点 Dock 图标一键隐藏或显示桌面快捷方式，桌面保持清爽",
+     "en": "One click from the Dock to hide or show desktop shortcuts"
+    },
+    "author": "baowen"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"cb2f4dec4484ea49672f0e3cebe04b9939bc96ac5fd35c6bdefa3cce7cdf8d31\""
    }
   }
  },
@@ -3237,6 +3302,18 @@
   "legacy-volume-mixer-58f878c9b05cf75030c629b32dfee65a90442d35/preview.png": {
    "sha256": "e6fe2d1ca898a73e39914ef174f83540041ad4026ec8b28f18273836d39ee888",
    "size": 78261
+  },
+  "p-desktop-icons-v1.1.0/desktop-icons-1.1.0.zip": {
+   "sha256": "714f64e50d042ab0b4716c71176898b5a50adc1ed787971bc03b357abfcc763e",
+   "size": 109455
+  },
+  "p-desktop-icons-v1.1.0/preview.jpg": {
+   "sha256": "e88787c620a3646ae7e9d71f496290b8d2328bade693b1ea6614ac436624b27d",
+   "size": 46754
+  },
+  "p-desktop-icons-v1.1.0/icon.png": {
+   "sha256": "20fd8af75e49e8aa1dba19fe3c0eeed752290c2ea1bbe9b80603547df4aeab06",
+   "size": 52329
   }
  },
  "revoked": [],
