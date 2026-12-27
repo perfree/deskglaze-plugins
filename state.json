@@ -1,6 +1,6 @@
 {
- "serial": 13,
- "sha": "c0e6c2923d7a77fe803de2b43c90c1c0a2d3bc6dc9812bccb60321b2935c0d57",
+ "serial": 14,
+ "sha": "2b36ed04040f1b7bbb75be587e97c9527c05b7ee3932a5d8c0f83b46ae6bd938",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1295c865f23c3bd781c72a1983641d67b2da49365330f0f11910fa43dc847e82\""
+    "etag": "W/\"c5667337296692694a3cc9421eb461b5ea90bf938409bb3e9fdb58155c5e6a3b\""
    }
   },
   "youtuan": {
@@ -185,7 +185,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"85959c44fff6292c7cf390b7c9367d92688757ea1fad89a609db16abec25d16d\""
+    "etag": "W/\"07dc9b56dd43721f6109722a77bd56957c07494de401302c440decaccec0e333\""
    }
   },
   "desktop-icons": {
@@ -274,11 +274,83 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"89c107284bf9bd4aa97178f9867c52ca0667f9bfda4e91d6d1db83abc8b685a4\""
+    "etag": "W/\"d6b472471fc1a06f105b6ba7bf24e5b8b25f2fa990f172e73e25b825131e1578\""
    }
   },
   "capybara": {
    "releases": [
+    {
+     "version": "1.3.0",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-capybara",
+      "repositoryId": 1513625874,
+      "ownerId": 131505478,
+      "tag": "v1.3.0",
+      "commit": "d3db2e2b7db83e16e0e0166b95477cadfbf63e39"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "capybara-1.3.0.zip",
+      "size": 2950588,
+      "sha256": "c17aa139a685aa5061455f4fe67d4b351078ca931d4ccc685fc29caaa2ed1281"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1078,
+       "sha256": "ecc28c445622b67c6c26b9305a1756c12af643be157588a3bb2a13b7f193bd84"
+      },
+      {
+       "name": "capy0.png",
+       "size": 997306,
+       "sha256": "be8e8b0b56a7522637cda413d76e8c11ec82b27f5c05fa6e9a1ca453245aee4b"
+      },
+      {
+       "name": "capy1.png",
+       "size": 788026,
+       "sha256": "56a038c417c918b6e19328489f78b5f4f8fef28ad021461c98864324b85e138f"
+      },
+      {
+       "name": "capy2.png",
+       "size": 907780,
+       "sha256": "bad4ae1d45a38c104266f6c7f832d5d8993a2792c52b26d567ea212008dab5b8"
+      },
+      {
+       "name": "main.js",
+       "size": 248723,
+       "sha256": "2d407a19dbeff75dabe989ce56ae3a8cfeeb64ee16999cb1857799c87f18d50f"
+      },
+      {
+       "name": "orange.png",
+       "size": 4620,
+       "sha256": "ffdb9d294307114bad0e5b81a372dfa53e44fc83da2a8cb81736357902f2e40c"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2371,
+       "sha256": "310a101608621d240f4542a241262b67639440191f430c54e3a68754e2b12573"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 22700,
+      "sha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 20891,
+      "sha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d"
+     }
+    },
     {
      "version": "1.2.0",
      "source": {
@@ -368,7 +440,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"977ec65a52f438be5b657ceda8bb3b6830d741e4a9f27c000ef4ecc0da0b6067\""
+    "etag": "W/\"55e667d1185c6b8cd4312c479f7e776898079e241cfab871cc9020c51086336a\""
    }
   }
  },
@@ -3420,6 +3492,18 @@
   "p-capybara-v1.2.0/capybara-1.2.0.zip": {
    "sha256": "1dbed7a8415a4e250720919672e78e5d8b329a8b39f4ebe4b97758d81aff5cd0",
    "size": 2936145
+  },
+  "p-capybara-v1.3.0/icon.png": {
+   "sha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f",
+   "size": 22700
+  },
+  "p-capybara-v1.3.0/preview.jpg": {
+   "sha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d",
+   "size": 20891
+  },
+  "p-capybara-v1.3.0/capybara-1.3.0.zip": {
+   "sha256": "c17aa139a685aa5061455f4fe67d4b351078ca931d4ccc685fc29caaa2ed1281",
+   "size": 2950588
   }
  },
  "revoked": [],
