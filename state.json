@@ -1,6 +1,6 @@
 {
- "serial": 10,
- "sha": "93446667a42479d63595cf251dd8622bd8fbaaf9ed61053d3111ea8c8771b7ca",
+ "serial": 11,
+ "sha": "9bd8d6bf4e379f86cbe1640bf41f078f73f52549f6fc6b4242bc61f8a3c595d8",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cc0c9e4f24d5e487c17d818b8c18dec4dba64cc5c64d4c87462e9fbf3344014b\""
+    "etag": "W/\"227be47ad2e84a3b0c368429cba3db1096b0a26730ce8df35abe55d53ca90b55\""
    }
   },
   "youtuan": {
@@ -185,7 +185,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"25e28a2cce99b5b43937ebc5944c47c042c29890122e1eeafa725c1061d1d53c\""
+    "etag": "W/\"db1fb4614df085257c5bb80a7ea9629302a1346aa1070e03a3dff0273f74cb4a\""
    }
   },
   "desktop-icons": {
@@ -390,11 +390,11 @@
     "category": "系统"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "f4fa634c91d3f63c14bce03b2b3317876fbe65f7"
+     "ref": "58f878c9b05cf75030c629b32dfee65a90442d35"
     },
     "api": 4,
     "minApp": null,
@@ -406,30 +406,30 @@
      "control"
     ],
     "package": {
-     "name": "caffeine-f4fa634c91d3f63c14bce03b2b3317876fbe65f7.zip",
-     "size": 16596,
-     "sha256": "6877bc6cd4de516fbef9ae933c1f8efb70faf999db360109c30ee9f645f0d348"
+     "name": "caffeine-58f878c9b05cf75030c629b32dfee65a90442d35.zip",
+     "size": 29033,
+     "sha256": "b2e9ded882ee44311b4403de5eda4f4b0cc731d50da0b62da25347113e18f5f6"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 986,
-      "sha256": "2fc2bed1d8f9e73408811df95f95649876d3b2fa82851ff271aba19e9feed373"
+      "size": 1373,
+      "sha256": "fb3b72cb603ce6fa714974dba3e314b3698f8a5104d08bc3ee9ce363c0987d67"
      },
      {
       "name": "caff.ps1",
-      "size": 4970,
-      "sha256": "6bd5240b6a4c2b09f262c2e85b8cb8e9282998cb1eb7d42969e3b2b22b721eec"
+      "size": 5471,
+      "sha256": "3cc92f5dc5d8cb2e57adc232e46502e5ca8d47790739bc14a6fb14f4b5aafcce"
      },
      {
       "name": "main.js",
-      "size": 9468,
-      "sha256": "c9d347743b718f695cca63d63b0d0ecd2e02f55475825ccbc2442ce9b40404cb"
+      "size": 20747,
+      "sha256": "a0816e6a1f514e1540d75f3ec184decc973aea01c6f8d32f384b6441e4c5e615"
      },
      {
       "name": "plugin.ini",
-      "size": 778,
-      "sha256": "35c93c8e13c9398d9430412ef7eaaa695989b9f0d30eea6136dfabf0220d3f56"
+      "size": 1048,
+      "sha256": "3113a93ee666e21a7060b56aa3b855febe32452994202e9346d59baa8ecbe3ab"
      }
     ],
     "icon": {
@@ -685,17 +685,17 @@
     },
     "desc": {
      "zh": "应用面板搜算式、时间戳、端口查杀、编解码、颜色、UUID 与 IP，不联网",
-     "en": "Apps search tools: math, timestamps, ports, Base64, color, UUID & IP"
+     "en": "Apps search: math, timestamps, port lookup/kill, Base64, color, UUID & IP"
     },
     "author": "li-debug-eng",
     "category": "效率"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "d0dd47bc4a50a56ae60a030a75896ac7513bf891"
+     "ref": "58f878c9b05cf75030c629b32dfee65a90442d35"
     },
     "api": 4,
     "minApp": null,
@@ -707,30 +707,30 @@
      "search"
     ],
     "package": {
-     "name": "dev-search-d0dd47bc4a50a56ae60a030a75896ac7513bf891.zip",
-     "size": 28757,
-     "sha256": "70c0572b64dae78015392f20492b06cc2cf1b8462730cc2b7242c9db63504480"
+     "name": "dev-search-58f878c9b05cf75030c629b32dfee65a90442d35.zip",
+     "size": 73362,
+     "sha256": "857e266406bca58f3bfd846e1f05d4a2e33afa55cf543487a0767fcb307a9e59"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 1242,
-      "sha256": "780d8a7ee5495379053a3d4c94ecc182959376bbb54f992dd3075da5bd79d2f5"
+      "size": 1825,
+      "sha256": "aed44c96a21f8055306b76ab7dde2c0ccc11374b295518b37170d1a690d44845"
      },
      {
       "name": "dev.ps1",
-      "size": 4164,
-      "sha256": "ca99e4af953d91a3b6ca9bc74e88425708c876bd0bd4688fb8d939ef9e69250d"
+      "size": 29424,
+      "sha256": "ce75e5e22300d8707c30911c678544dde0b02a23cc7330f67050beec1b8a44b9"
      },
      {
       "name": "main.js",
-      "size": 22523,
-      "sha256": "24e784ab1bb1ba96795165712559f1845acc0f74bd21c42e75fcc378b4560022"
+      "size": 40938,
+      "sha256": "19ee9f457dc2fdb175bcb914cbdfcefcb413b7d250a2bc2757f129849891c889"
      },
      {
       "name": "plugin.ini",
-      "size": 436,
-      "sha256": "f9e14fb7b4ad0e27f887d291be1bd2a2e045e63be0ac390057f7c8af59db84bc"
+      "size": 783,
+      "sha256": "e4320ac2f30796847e2fee006fbfce97311d294c83f5793eed07343f6ef6dff6"
      }
     ],
     "icon": {
@@ -2273,11 +2273,11 @@
     "category": "系统"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "f4fa634c91d3f63c14bce03b2b3317876fbe65f7"
+     "ref": "58f878c9b05cf75030c629b32dfee65a90442d35"
     },
     "api": 4,
     "minApp": null,
@@ -2289,30 +2289,30 @@
      "control"
     ],
     "package": {
-     "name": "volume-mixer-f4fa634c91d3f63c14bce03b2b3317876fbe65f7.zip",
-     "size": 29121,
-     "sha256": "e23954f11843b3e241faa94670b14787ca5747959bf67d0401198aac4056a28a"
+     "name": "volume-mixer-58f878c9b05cf75030c629b32dfee65a90442d35.zip",
+     "size": 56504,
+     "sha256": "a07aece4dcf56a5e8279aa5abc91b7c3623e77bc945b7dc25e51bdf34738ee9e"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 859,
-      "sha256": "1bc9d119a630056cea44379e273a1ce5c3e00d4bf8ab1dfc9d6748b89d01ee55"
+      "size": 1142,
+      "sha256": "a881e2a5edefba713ae7ad97d9365fdf9916a4930f748f6089912dbaed807d17"
      },
      {
       "name": "main.js",
-      "size": 7642,
-      "sha256": "dafb77b756f899848711014f5010ef9ea0ba6b72338f822a800584483e85727e"
+      "size": 27787,
+      "sha256": "1c2534a2f54ffb47b2871abfcffa7ad5538352431f5859d022d4624e7367da2e"
      },
      {
       "name": "plugin.ini",
-      "size": 455,
-      "sha256": "207c9abebbcb646e5ed78b50da0136026791d65ae1b33a3b1b8ddcb4ab6a7cf6"
+      "size": 787,
+      "sha256": "467a27d7f1306e9abf3b029255b6b9c83b81b7ef2746e040023a5fcd0a20fc54"
      },
      {
       "name": "vol.ps1",
-      "size": 19773,
-      "sha256": "86657feb9ec0cf003eac716ae7a047779b3e35637bd2d6f79c5a63f70ca9b32b"
+      "size": 26396,
+      "sha256": "7edace8ee263250bc1ed84166b7c6da4515e0172dca3a05e1d8dc664d4d8f73f"
      }
     ],
     "icon": {
@@ -3201,6 +3201,42 @@
   "legacy-argus-c149440c529db607fa001c1b17b6b5e6cea82859/icon.png": {
    "sha256": "7fdd8b313c24d62a0c3a187a9b2f50450a04eaab8e33bcb5dad76e5592259d4f",
    "size": 14383
+  },
+  "legacy-caffeine-58f878c9b05cf75030c629b32dfee65a90442d35/caffeine-58f878c9b05cf75030c629b32dfee65a90442d35.zip": {
+   "sha256": "b2e9ded882ee44311b4403de5eda4f4b0cc731d50da0b62da25347113e18f5f6",
+   "size": 29033
+  },
+  "legacy-caffeine-58f878c9b05cf75030c629b32dfee65a90442d35/icon.png": {
+   "sha256": "280ba202aaa423408e02d66056c767d6279ce17dd3c2276a532c55947a14a865",
+   "size": 6802
+  },
+  "legacy-dev-search-58f878c9b05cf75030c629b32dfee65a90442d35/dev-search-58f878c9b05cf75030c629b32dfee65a90442d35.zip": {
+   "sha256": "857e266406bca58f3bfd846e1f05d4a2e33afa55cf543487a0767fcb307a9e59",
+   "size": 73362
+  },
+  "legacy-caffeine-58f878c9b05cf75030c629b32dfee65a90442d35/preview.png": {
+   "sha256": "843b99e60f73407991d6c8ce38cd0b46a876720cf1a0115e214fe9819def7b43",
+   "size": 84113
+  },
+  "legacy-dev-search-58f878c9b05cf75030c629b32dfee65a90442d35/icon.png": {
+   "sha256": "d3a75a902986963c0ec20627da441ab60b792ea459062ae5bb66805d6c07fc07",
+   "size": 8955
+  },
+  "legacy-dev-search-58f878c9b05cf75030c629b32dfee65a90442d35/preview.png": {
+   "sha256": "4ffbfa4a398848d656f2118548c588a9263c4ad38b88529a53eb887cf2cc24e8",
+   "size": 77814
+  },
+  "legacy-volume-mixer-58f878c9b05cf75030c629b32dfee65a90442d35/icon.png": {
+   "sha256": "709d43c9b3944d1111afa3fc25924dc832985e1c923a2f617fd48087e6215b83",
+   "size": 7281
+  },
+  "legacy-volume-mixer-58f878c9b05cf75030c629b32dfee65a90442d35/volume-mixer-58f878c9b05cf75030c629b32dfee65a90442d35.zip": {
+   "sha256": "a07aece4dcf56a5e8279aa5abc91b7c3623e77bc945b7dc25e51bdf34738ee9e",
+   "size": 56504
+  },
+  "legacy-volume-mixer-58f878c9b05cf75030c629b32dfee65a90442d35/preview.png": {
+   "sha256": "e6fe2d1ca898a73e39914ef174f83540041ad4026ec8b28f18273836d39ee888",
+   "size": 78261
   }
  },
  "revoked": [],
