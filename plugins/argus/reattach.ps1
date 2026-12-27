@@ -122,9 +122,39 @@ if ([string]::IsNullOrWhiteSpace($exePath)) {
 $exeDir = Split-Path -Path $exePath -Parent
 $launcher = Join-Path $exeDir 'argus-launcher.exe'
 $useLauncher = Test-Path -LiteralPath $launcher
-if (-not $useLauncher -and $argus.Name -eq 'argus-admin') {
+$canDirectFallback = ($argus.Name -ne 'argus-admin') -and (Test-Path -LiteralPath $exePath)
+if (-not $useLauncher -and -not $canDirectFallback) {
     [Console]::Error.WriteLine("argus-launcher.exe not found next to $exePath")
     exit 1
+}
+
+function Invoke-ArgusLauncher([string]$Path) {
+    try {
+        $p = Start-Process -FilePath $Path -ArgumentList '--argus-launch', 'dev.argus.taskmanager', '--hidden' -PassThru -Wait -WindowStyle Hidden -ErrorAction Stop
+        if ($null -eq $p) {
+            return @{ Ok = $false; Code = 1; Err = "failed to start $Path" }
+        }
+        if ($p.ExitCode -ne 0) {
+            return @{ Ok = $false; Code = $p.ExitCode; Err = "argus-launcher exited with code $($p.ExitCode)" }
+        }
+        return @{ Ok = $true; Code = 0; Err = '' }
+    } catch {
+        return @{ Ok = $false; Code = 1; Err = "failed to start ${Path}: $($_.Exception.Message)" }
+    }
+}
+
+function Invoke-ArgusCim([string]$Path, [string]$WorkDir) {
+    try {
+        $cmd = "`"$Path`" --hidden"
+        $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $WorkDir } -ErrorAction Stop
+        if ($null -eq $r -or $r.ReturnValue -ne 0) {
+            $rc = if ($null -eq $r) { 'null' } else { "$($r.ReturnValue)" }
+            return @{ Ok = $false; Code = 1; Err = "Win32_Process.Create returned $rc" }
+        }
+        return @{ Ok = $true; Code = 0; Err = '' }
+    } catch {
+        return @{ Ok = $false; Code = 1; Err = "Win32_Process.Create failed: $($_.Exception.Message)" }
+    }
 }
 
 try {
@@ -146,22 +176,31 @@ try {
 Start-Sleep -Milliseconds 300
 
 # Even if tray::direct() temporarily drops DeskGlaze's Shell_TrayWnd to HWND_BOTTOM
-# or DeskGlaze exits mid-restart, always relaunch Argus so it is not left killed.
+# or DeskGlaze exits mid-restart, always relaunch Argus with a recovery route so it is not left stopped.
 if ($useLauncher) {
-    $p = Start-Process -FilePath $launcher -ArgumentList '--argus-launch', 'dev.argus.taskmanager', '--hidden' -PassThru -Wait -WindowStyle Hidden
-    if ($null -eq $p) {
-        [Console]::Error.WriteLine("failed to start $launcher")
-        exit 1
-    }
-    if ($p.ExitCode -ne 0) {
-        [Console]::Error.WriteLine("argus-launcher exited with code $($p.ExitCode)")
-        exit $p.ExitCode
+    $res = Invoke-ArgusLauncher -Path $launcher
+    if (-not $res.Ok) {
+        $firstErr = $res.Err
+        if ($canDirectFallback) {
+            $res = Invoke-ArgusCim -Path $exePath -WorkDir $exeDir
+        } else {
+            Start-Sleep -Milliseconds 500
+            $res = Invoke-ArgusLauncher -Path $launcher
+        }
+        if (-not $res.Ok) {
+            [Console]::Error.WriteLine("$firstErr; recovery failed: $($res.Err)")
+            exit $(if ($res.Code -ne 0) { $res.Code } else { 1 })
+        }
     }
 } else {
-    $cmd = "`"$exePath`" --hidden"
-    $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $exeDir }
-    if ($r.ReturnValue -ne 0) {
-        [Console]::Error.WriteLine("failed to relaunch Argus: return code $($r.ReturnValue)")
-        exit 1
+    $res = Invoke-ArgusCim -Path $exePath -WorkDir $exeDir
+    if (-not $res.Ok) {
+        $firstErr = $res.Err
+        Start-Sleep -Milliseconds 500
+        $res = Invoke-ArgusCim -Path $exePath -WorkDir $exeDir
+        if (-not $res.Ok) {
+            [Console]::Error.WriteLine("$firstErr; recovery failed: $($res.Err)")
+            exit 1
+        }
     }
 }
