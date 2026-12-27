@@ -1,6 +1,6 @@
 {
- "serial": 14,
- "sha": "2b36ed04040f1b7bbb75be587e97c9527c05b7ee3932a5d8c0f83b46ae6bd938",
+ "serial": 15,
+ "sha": "815c35657fc511c9c4d95ce9fbc051e12b34de5c3af2bacbe183a6d452efc287",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,11 +70,105 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a7c480724407593124398ad0b4b9861c3e51619ef98ba74bc5b339173e0a5d8e\""
+    "etag": "W/\"51c97034ba7216e658a28adfc8bb0924613c81111405cc6258d2c80491461d8a\""
    }
   },
   "youtuan": {
    "releases": [
+    {
+     "version": "1.2.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-youtuan",
+      "repositoryId": 1513263989,
+      "ownerId": 34746579,
+      "tag": "v1.2.0",
+      "commit": "7fdc8bbe2d966d4b5426fcadc90f915489cee629"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "net",
+      "media",
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "youtuan-1.2.0.zip",
+      "size": 3942952,
+      "sha256": "756b9e0f975674967da53fce4a707c2f0da029ccdf3299d423e2d06ec565b16a"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "cat0.png",
+       "size": 898458,
+       "sha256": "0b42db3feccf8f1a3435477800919a41baca973bc639f3896ed2189524ae881c"
+      },
+      {
+       "name": "cat1.png",
+       "size": 770294,
+       "sha256": "786be9baa13dc812e71922da25fd881e88d4975e0db3986f78f7d13c94c07e01"
+      },
+      {
+       "name": "cat2.png",
+       "size": 611192,
+       "sha256": "c6cdda2d621f12c67294e393b5a58df17cbcfe5df5a0fa1458dd0fc121a7ec40"
+      },
+      {
+       "name": "cat3.png",
+       "size": 386216,
+       "sha256": "5ae6c9689a2db0a4b23a2ac7f7072d6235c029c95fcbe934fd6408577773b5b0"
+      },
+      {
+       "name": "cat4.png",
+       "size": 337378,
+       "sha256": "cff5bb676bfba1d2cf0efc54ff99f8a862dc9107161160a8a9423a42199fcaf6"
+      },
+      {
+       "name": "cat5.png",
+       "size": 435189,
+       "sha256": "43fadeeaadd084167e835abfa767ea699aaacf60d49a7b64ba7fc65032c64064"
+      },
+      {
+       "name": "cat6.png",
+       "size": 447917,
+       "sha256": "40393c3b1d20bbf6bc9b2bd5088d101b397ba51e853939bbe3930fa8e8f7eb32"
+      },
+      {
+       "name": "clips.json",
+       "size": 3726,
+       "sha256": "69bccee303f6f3bd45e44634ddcec0670ccc3719e6d5d7aaf366e0c6fa64844e"
+      },
+      {
+       "name": "main.js",
+       "size": 48358,
+       "sha256": "09370d1094be23e6e13dd9f74fe634c5aaefbae55258cbeb033c98fee6ddddaf"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2114,
+       "sha256": "5b8fac73467169ff6cce1d66d6cf222ab82385c9f2c4cee6383beb16a1491a83"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 32400,
+      "sha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 84051,
+      "sha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505"
+     }
+    },
     {
      "version": "1.1.0",
      "source": {
@@ -175,8 +269,8 @@
      "en": "Youtuan"
     },
     "desc": {
-     "zh": "和釉团听歌、摸摸头，看它在顶栏溜达、在窗口边捉迷藏",
-     "en": "A kitten that listens with you, roams the top bar and hides around windows"
+     "zh": "会听歌和捉迷藏的小猫。可选 AI 将对话、风格和猫咪状态发往自选服务",
+     "en": "Optional AI sends chat, style and pet activity to your chosen provider."
     },
     "author": "perfree"
    },
@@ -185,29 +279,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"07dc9b56dd43721f6109722a77bd56957c07494de401302c440decaccec0e333\""
-   },
-   "hold": {
-    "version": "1.2.0",
-    "why": [
-     "新增权限 net"
-    ],
-    "approve": {
-     "repositoryId": 1513263989,
-     "ownerId": 34746579,
-     "tagCommit": "7fdc8bbe2d966d4b5426fcadc90f915489cee629",
-     "version": "1.2.0",
-     "packageSha256": "756b9e0f975674967da53fce4a707c2f0da029ccdf3299d423e2d06ec565b16a",
-     "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
-     "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
-     "capabilities": [
-      "net",
-      "media",
-      "layer",
-      "layout",
-      "js"
-     ]
-    }
+    "etag": "W/\"180a41d23f87be475abed161935a1ae05adf38248bc4cdd10813887e4e19b6b8\""
    }
   },
   "desktop-icons": {
@@ -296,7 +368,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f0fefa23284fb6e3dd9fb77d536b24fdd473aa01c56139f427fbb9dbcb8fdc5a\""
+    "etag": "W/\"b29fc4fd8d88b7e927d36388a8827cb7f7beb66f4c9571afaa061ba9be72c1f1\""
    }
   },
   "capybara": {
@@ -462,7 +534,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ff7c3be7652f2c3ae1a0b3a7ea1323be3211b1b0fdf3af385e3a58fc3e7d1f08\""
+    "etag": "W/\"fe604ce9f9079142656409f8a2a779ebfdb355e41daa7b6057d7aa5e2056aa3f\""
    }
   }
  },
@@ -3526,6 +3598,18 @@
   "p-capybara-v1.3.0/capybara-1.3.0.zip": {
    "sha256": "c17aa139a685aa5061455f4fe67d4b351078ca931d4ccc685fc29caaa2ed1281",
    "size": 2950588
+  },
+  "p-youtuan-v1.2.0/icon.png": {
+   "sha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+   "size": 32400
+  },
+  "p-youtuan-v1.2.0/preview.jpg": {
+   "sha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+   "size": 84051
+  },
+  "p-youtuan-v1.2.0/youtuan-1.2.0.zip": {
+   "sha256": "756b9e0f975674967da53fce4a707c2f0da029ccdf3299d423e2d06ec565b16a",
+   "size": 3942952
   }
  },
  "revoked": [],
