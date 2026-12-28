@@ -1,0 +1,18 @@
+{
+  "repositoryId": 1513263989,
+  "ownerId": 34746579,
+  "tagCommit": "9491d54b399efc5726015369f1b3bca0effc3319",
+  "version": "1.6.0",
+  "packageSha256": "0b0d8e8bdbdfcc8017c4c8bb9bde90f95c9fdfc30e66188df69107dbf79ca37c",
+  "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+  "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+  "capabilities": [
+    "net",
+    "run",
+    "media",
+    "layer",
+    "layout",
+    "js"
+  ],
+  "reviewedBy": "perfree"
+}
