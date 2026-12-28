@@ -1,6 +1,6 @@
 {
- "serial": 25,
- "sha": "3cc64e86308243df77ee40db9619f61d74103b6d8ca5de56fa13649f0cda9e7d",
+ "serial": 26,
+ "sha": "fcc5eb902c5fda721862280a3371161cf08a940d10b088bf9928375e3040c81d",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7ebd4e5c31ec4ef20a5d5792ffac02b549996ccaf4c034cdde1cc6753bdc75b0\""
+    "etag": "W/\"949ac01da300a66c6f36bae07e29025a7e8ed855363791d0aadf5da2836d250b\""
    }
   },
   "youtuan": {
@@ -385,6 +385,29 @@
    },
    "seen": {
     "etag": "W/\"a5ffbb202781d17158b06a87de117f3ca1b475aa27d719c8d227b7e77dce4562\""
+   },
+   "hold": {
+    "version": "1.6.0",
+    "why": [
+     "能运行外部程序，每个版本都要看"
+    ],
+    "approve": {
+     "repositoryId": 1513263989,
+     "ownerId": 34746579,
+     "tagCommit": "9491d54b399efc5726015369f1b3bca0effc3319",
+     "version": "1.6.0",
+     "packageSha256": "0b0d8e8bdbdfcc8017c4c8bb9bde90f95c9fdfc30e66188df69107dbf79ca37c",
+     "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+     "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+     "capabilities": [
+      "net",
+      "run",
+      "media",
+      "layer",
+      "layout",
+      "js"
+     ]
+    }
    }
   },
   "desktop-icons": {
@@ -473,11 +496,88 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"62efb3e73e5c10630a845fe4868b63b084f6f191792976b0be4ad25b7aaf7c69\""
+    "etag": "W/\"bad945a6750e2980a5b8ddcfc96410a99488c0f918ca9e5c296fa57477137880\""
    }
   },
   "capybara": {
    "releases": [
+    {
+     "version": "1.4.0",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-capybara",
+      "repositoryId": 1513625874,
+      "ownerId": 131505478,
+      "tag": "v1.4.0",
+      "commit": "ed937e85bd874cdfab58f6f5b044a021296ad36e"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "capybara-1.4.0.zip",
+      "size": 10564448,
+      "sha256": "390278d617a2c0de5ef2a9866ca1741525de3dcbe8c5d96bfdbe6324a2eeb18d"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1078,
+       "sha256": "ecc28c445622b67c6c26b9305a1756c12af643be157588a3bb2a13b7f193bd84"
+      },
+      {
+       "name": "capy0.png",
+       "size": 3547281,
+       "sha256": "e3a268dbeb00e2955da8112446e54a0250bde3c45801b337945bf3437665d6cc"
+      },
+      {
+       "name": "capy1.png",
+       "size": 2739957,
+       "sha256": "6221a2ccc0fa53aa709708654d7816a66e838aa36b76ef9be78c13a7697af74e"
+      },
+      {
+       "name": "capy2.png",
+       "size": 3861994,
+       "sha256": "a2707167393ba92a61b6783aa894bdf4c7dcb3c8630057c171c79dbf14a4436b"
+      },
+      {
+       "name": "glove.png",
+       "size": 20079,
+       "sha256": "c9afdb073b3b7481ea575d0d33b2e0527714e4312d1ce05127cdd27c1f9bf751"
+      },
+      {
+       "name": "main.js",
+       "size": 371226,
+       "sha256": "7e97f482df57e8dae833e051ed185b1cef6fa441fd428cc19d7e31fc026ce1b8"
+      },
+      {
+       "name": "orange.png",
+       "size": 19684,
+       "sha256": "7662d68ce9e09250b1e491011f53533d9e469c0367a82f25d55f11688fe0df43"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2371,
+       "sha256": "fab807f582b7b3b21326420b57ac87347e353bfabae943baa40540d82477a717"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 22700,
+      "sha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 20891,
+      "sha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d"
+     }
+    },
     {
      "version": "1.3.0",
      "source": {
@@ -639,11 +739,119 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"aa6389fba9e00c8fcf7865661eb5a01138dd7216981e90ab548b2120cd7599ec\""
+    "etag": "W/\"f672712ddf1d57aa770fc28d4308180c28d68d3042ef91f83c9240e7d2665c9b\""
    }
   },
   "paper-plane": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-paper-plane",
+      "repositoryId": 1513696732,
+      "ownerId": 131505478,
+      "tag": "v1.0.1",
+      "commit": "13873af6da2aacf0ffb4eaa9a53b9de10e06790a"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "paper-plane-1.0.1.zip",
+      "size": 4324875,
+      "sha256": "159c0cc976bb6293fcfaf9fac4fddfd9658adfc54aa7047060a9a1fe54f6609e"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1069,
+       "sha256": "72740eb01b48c0e74ada761785cc0db446b6d9a7d99e16d4163b7b5c1f1d1a15"
+      },
+      {
+       "name": "fx_atlas.png",
+       "size": 349946,
+       "sha256": "e7bc851500f24b14b38a0fc1768e51a310a771da3683adc9d28c2f4c5f4b1698"
+      },
+      {
+       "name": "main.js",
+       "size": 341189,
+       "sha256": "8ab38afc4a51c2db9241a0265c5ac98e3b8a2704ab3f4e83a34a897a698e089d"
+      },
+      {
+       "name": "morph_comic.png",
+       "size": 495222,
+       "sha256": "55e806b0ab1e0609fa1d67421f9d1bad4cbe04351c6bb9dde4f640abc45fc955"
+      },
+      {
+       "name": "morph_foil.png",
+       "size": 404158,
+       "sha256": "16a970eed0fbe2b68035e8b6d7815354a9eba8884e92eb6773cb353f3ba86c46"
+      },
+      {
+       "name": "morph_kraft.png",
+       "size": 413152,
+       "sha256": "ed147647a039afc79e355ca52a8539fb27d1a98b6cd42d7ad2b1bad45ca526a9"
+      },
+      {
+       "name": "morph_lined.png",
+       "size": 419525,
+       "sha256": "c40ef418858372646f98761e4dd72fa5f8faee95190c1c309338bb02e11a2f71"
+      },
+      {
+       "name": "morph_origami.png",
+       "size": 405076,
+       "sha256": "1d3f5785d2a2b929331eff016f11f650177edd7473e581da30b4e8812171819e"
+      },
+      {
+       "name": "plane_comic.png",
+       "size": 349950,
+       "sha256": "7e0727986a17495f5d5f2a36a7e6e48b2e4a38223c1b4d2d1b2bdaca27c56643"
+      },
+      {
+       "name": "plane_foil.png",
+       "size": 272457,
+       "sha256": "3633bf3120855dd0d76b0112aa02fcfee3ed900b32a2fa988b8d312271a18473"
+      },
+      {
+       "name": "plane_kraft.png",
+       "size": 292049,
+       "sha256": "24a4c9e63b9066c62c5dcfc8e000a426bfc5d5fd65b9c948e4274d745b5823a5"
+      },
+      {
+       "name": "plane_lined.png",
+       "size": 290880,
+       "sha256": "56dd431d3648843b4181d8379122167c7d4bc14634a4236aba64ecc3fedfd983"
+      },
+      {
+       "name": "plane_origami.png",
+       "size": 285557,
+       "sha256": "cb1d0b54f4551ab1de22b9ac9784dc9f0540fc0c944cc6246156f8f34e68ed23"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 3175,
+       "sha256": "ae04e8e61e73208267a09cf7338016c27ac22345421d1680296edaa74c67eac6"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 33723,
+      "sha256": "85085af4eb89ebd4f41a01e1c284997e797c45a80871a0ff11fc775c8550f2de"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 80186,
+      "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -759,8 +967,8 @@
      "en": "Origami Pets"
     },
     "desc": {
-     "zh": "九大百变折纸桌宠：混编变换、按压水波物理、白手套拎放、特效开关与窗口破坏",
-     "en": "9-form origami pets: auto-morph, glove carry, FX toggle & app-window chaos"
+     "zh": "九大百变折纸桌宠：混编变换、按压水波物理、白手套拎放、破坏贴花与桌宠联动",
+     "en": "9-form origami pets: auto-morph, glove carry, FX toggle, decals & peer link"
     },
     "author": "shixiaogaoya"
    },
@@ -769,7 +977,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e2dee541f7689682d35b06ba0ccf0b37946faaa2e9403df84f3bc6684fa44e75\""
+    "etag": "W/\"edf265a4c1dc4f796685d522514a10f9749d31b2bd84a26f6d62a236d9e993d7\""
    }
   },
   "quota-island": {
@@ -883,7 +1091,806 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c798fe23b4b3899c9991cdcc74200bb63a13d04f3d94222be602928c99c92fff\""
+    "etag": "W/\"7ce484f9d4fdf3f472b4994e412e99df715f27648ebd576cb0330b72b00c5ea7\""
+   }
+  },
+  "aquarium": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-aquarium",
+      "repositoryId": 1515370179,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "9405680edb93216fa82321f8ee525a2e274e9585"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "aquarium-1.0.0.zip",
+      "size": 4580980,
+      "sha256": "1c0f9357fa29bba7968fd683f740533f821a94fc29d8e08c4050b631d6a89308"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "angel.png",
+       "size": 649602,
+       "sha256": "0901cce44939e635aea23060519f1e7afca58d13b01510f74a48a5dc954aeb47"
+      },
+      {
+       "name": "bubble.png",
+       "size": 4414,
+       "sha256": "5c4750dad4b21ee9101204c69c98687c38c065f5962e5f55887decec905a76f5"
+      },
+      {
+       "name": "clown.png",
+       "size": 487765,
+       "sha256": "3563271a7d1d3f68ebcdb3daee639b8b9e1adf5f87c9be88cd60485f36d70985"
+      },
+      {
+       "name": "glass.png",
+       "size": 31804,
+       "sha256": "f1361b91ffabfc1826b325d9d2516f8b3577b32596a4e24017ba551b2aa44cd7"
+      },
+      {
+       "name": "guppy.png",
+       "size": 520589,
+       "sha256": "8e95a81b4ddb06f7da3276d71ea73017c408c2e94d62efc04c2e3fb732647f92"
+      },
+      {
+       "name": "jelly.png",
+       "size": 392704,
+       "sha256": "69acd293f494aa04d5bda9743d3987637d1c7f2d98e10cda439e79c801f60918"
+      },
+      {
+       "name": "koi.png",
+       "size": 468488,
+       "sha256": "685582e58689782af02d730f2c5bc198da856c79e088111541c2ab0677545f6b"
+      },
+      {
+       "name": "main.js",
+       "size": 30309,
+       "sha256": "0cade585a713aeda7567bbb1d3c7a06beabf2ff459b113bdc34ceb1e343650d1"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 797,
+       "sha256": "59e72f92596afde38fc2af2144f9fee545dad540ab4eea8e8447e74a0cb0b079"
+      },
+      {
+       "name": "puffed.png",
+       "size": 410696,
+       "sha256": "b496ef0306c93d4b8c4f423416406778d36ad0c9ce993d9e83a4358ae21bcfd6"
+      },
+      {
+       "name": "puffer.png",
+       "size": 373275,
+       "sha256": "00b73efb8a1b96b881b74ef83b729909b4379a679534891a9710f390a7d35b5d"
+      },
+      {
+       "name": "rays.png",
+       "size": 20038,
+       "sha256": "84db3ba245c769d8556c508a4c9129013f94d0d72b1caa46b5355fdefd7b1fa9"
+      },
+      {
+       "name": "tang.png",
+       "size": 450923,
+       "sha256": "37729599a397a8fd26dca0981567d89a2e28d4cd195bb5d92d7c5e96bcb40078"
+      },
+      {
+       "name": "tank.png",
+       "size": 206576,
+       "sha256": "7342550235ae15172df35e795904795b20b1e3b83136046e35c23f6d9c8cfc27"
+      },
+      {
+       "name": "weed.png",
+       "size": 530414,
+       "sha256": "6916b6d3049465a3a8bcf8a171f5d54b82c6766348dc57bde4b187154b304a2f"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 42496,
+      "sha256": "196c9bb99d3301f1d1a4e78c6dfa288cfeaafea2f9d9168f488d5831ccffeaa9"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 49879,
+      "sha256": "7bbd3be1ef0ca5d92c9ea50c43e669decbdb5c70acf76a61ca9caa55b612c236"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "桌面养鱼",
+     "en": "Desktop aquarium"
+    },
+    "desc": {
+     "zh": "几条小鱼在桌面上悠闲地游，也可以养在鱼缸里。会躲鼠标、抢鱼食、慢慢长大",
+     "en": "Fish drift around your desktop or a little tank. Feed them and watch them grow"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"2ba2314a9df834efc0d8c678bdfe4e2414ed23d4e09a66774daf8e711b43986f\""
+   }
+  },
+  "desk-widgets": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-desk-widgets",
+      "repositoryId": 1515370174,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "0b2676dc45881ded9d5136e65e7ed4b0e1c72271"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "net",
+      "media",
+      "layer"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "desk-widgets-1.0.0.zip",
+      "size": 278024,
+      "sha256": "1290835c61b64adffe5d0b3bb199205d615ed0cc83ef884d1dbceae3d5027167"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "covers.png",
+       "size": 182225,
+       "sha256": "5d5f009eb4ebf2a51322add5a2399084ccaa901cb3085dff357c25b95eb56224"
+      },
+      {
+       "name": "main.js",
+       "size": 40246,
+       "sha256": "7e8233363ec63794fc82bae86542ff285d7ad5b4998ab68c7635dd5fc9716dc8"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 918,
+       "sha256": "ea1d03ea0dce693ed795b0cc9975e96352b85906ce9d07eec88a7fed436e7408"
+      },
+      {
+       "name": "sky.png",
+       "size": 53079,
+       "sha256": "82333dc5d2b6a0c0cee1757ce9683699ab4025de0f6e04eb10279b0ebda7ef6a"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 7958,
+      "sha256": "9aa6734426b125f09335a40d7f85e0d461c29744e18f14caa4749280ff251f24"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 52115,
+      "sha256": "17adf4e0a77af43c08bebbc384db712998a41eabc1239526fd6b4ad5e91607e7"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "桌面小组件",
+     "en": "Desktop widgets"
+    },
+    "desc": {
+     "zh": "时钟、农历、天气、倒数日、正在播放。城市名会发给 open-meteo.com",
+     "en": "Glass clock, calendar, weather (open-meteo.com, once a city is set), music"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"f0d95a44585185f54f3c7651ebba78c723e718a3682dfcc60c1979918af21c6f\""
+   }
+  },
+  "colloid-icons": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-colloid-icons",
+      "repositoryId": 1515369888,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "589289ed85b1d4133ca06cc2007528abb14eb96e"
+     },
+     "api": 6,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "icons"
+     ],
+     "package": {
+      "name": "colloid-icons-1.0.0.zip",
+      "size": 4913047,
+      "sha256": "65e6e66a6786a9945b9a6e2d115ca42a553c5daf6badc22ce434aa27cce05006"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 35129,
+       "sha256": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
+      },
+      {
+       "name": "NOTICE.txt",
+       "size": 2162,
+       "sha256": "13af05262a97f06ca84bffa768567895ed5117db7cd572f1b2220b3ddd6e7755"
+      },
+      {
+       "name": "icons.zip",
+       "size": 4851727,
+       "sha256": "3843f199cf03da59c0a4ce2dcd676eceb228ee8621eefae0f5343250ae9b752c"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 23623,
+       "sha256": "98f94cd81dfb82734c2614132d7463b46f836b02d3f3f879b388f39717c9deeb"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 23851,
+      "sha256": "23e34beb1e465d987537d706e4d8fb95bbdcdb04aca37746ffe203f2cc38ac9b"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 68155,
+      "sha256": "81383f054e3202eb406f0e4dda5e102718619ed6444698cc2054f283e1bbc738"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "Colloid 图标包",
+     "en": "Colloid icons"
+    },
+    "desc": {
+     "zh": "圆角方块图标，换掉系统应用和常用软件的图标，共 406 个",
+     "en": "Rounded-square icons for Windows and popular apps, 406 in total"
+    },
+    "author": "vinceliuice、perfree"
+   },
+   "entry": {
+    "js": "",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"bc45c388f0dca5d9b49eb5f4d9666103d1717cccccdde7bee20b08efdbadd4d3\""
+   }
+  },
+  "dock-pinball": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-dock-pinball",
+      "repositoryId": 1515370430,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "b41794ecf6a8a280976165759ee3c4817dd0142b"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "dock-pinball-1.0.0.zip",
+      "size": 2914637,
+      "sha256": "0e3d80f361750baa2d9e0596a06ff977a639c7fe0898bfa8d38e3425f178b08c"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "basket.png",
+       "size": 535813,
+       "sha256": "e5100057fc0942313ecef678d53f7ea0db718fe4e2c3c75bd050b935ed750cc1"
+      },
+      {
+       "name": "beach.png",
+       "size": 182786,
+       "sha256": "eac7f6f589f323f8377ab34773055beab2cd17689afd57a39415c24d3dd4b508"
+      },
+      {
+       "name": "candy.png",
+       "size": 452407,
+       "sha256": "eef221e3e3b67d722f67ad1eeece204a403819cdbb0a5b9a3ef0fa46523af818"
+      },
+      {
+       "name": "glass.png",
+       "size": 360512,
+       "sha256": "d6ee8b2e05b40ccf10f988498ebbdc60597491a047141fa604c3e632558e60ab"
+      },
+      {
+       "name": "glow.png",
+       "size": 5938,
+       "sha256": "a9986183c7c9cf87e759ddcdb931a0b608f536f3cf0a6abb6e51b75d12b89106"
+      },
+      {
+       "name": "main.js",
+       "size": 36775,
+       "sha256": "08b5c02abb0df93eb3317887c660579941e0c143eaad3224b28f98bebdcebe85"
+      },
+      {
+       "name": "neon.png",
+       "size": 704348,
+       "sha256": "49c17d132831a3f300077b8ead979b1d67e9ad58385b86f6f83739afecec1f9f"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 465,
+       "sha256": "0f4273c00f6afdc808b7a013cace23cacb6a88aa97bc3874bdb36a4b33e0b75c"
+      },
+      {
+       "name": "shadow.png",
+       "size": 5091,
+       "sha256": "37b31a03956388eb6d7f2520b51a1cc9f3817b48b931a4d4b979097a09b2efe2"
+      },
+      {
+       "name": "tennis.png",
+       "size": 628199,
+       "sha256": "f00235135aebc3bc110e7deaa17bce3c1827c69c105557a0303b9134b15364ef"
+      },
+      {
+       "name": "touch.png",
+       "size": 85,
+       "sha256": "259685ed016985fd9960730f86a850319247098c1396ac41a1d9a8d79d8d244e"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 10766,
+      "sha256": "cd49483af02dd3f90f4d0fa1ce81e571348ae763f7b8699614db8d8ae6a07dae"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 37057,
+      "sha256": "6b16b81cf3201a3dbc327b05b0b4f05a23a2410852e94afa4ad22724fe2ed448"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "Dock 弹球",
+     "en": "Dock pinball"
+    },
+    "desc": {
+     "zh": "一颗会砸 Dock 图标的小球，抓起来扔、点一下弹起，还能玩接球挑战",
+     "en": "A ball that bounces off your Dock icons: grab it, throw it, or keep it up"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"0e3dc62d904b88324ac62196204032b08b2ef1ea2c3fe3cbfe7b4911a0933857\""
+   }
+  },
+  "fluent-icons": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-fluent-icons",
+      "repositoryId": 1515369895,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "a83acd8fe517fd5f023893442966659c988a9a08"
+     },
+     "api": 6,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "theme",
+      "icons"
+     ],
+     "package": {
+      "name": "fluent-icons-1.0.0.zip",
+      "size": 4344947,
+      "sha256": "13555fe034281dcd635a597a236d0e9c2f3a317be3a005beece75cdf2ad7ef55"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 35147,
+       "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+       "name": "NOTICE.txt",
+       "size": 1618,
+       "sha256": "5e2cc56176d159a1c6c75233e7241996bcab58781f72fd3c32692694fab372e9"
+      },
+      {
+       "name": "icons.zip",
+       "size": 4286155,
+       "sha256": "9276834edef05a8729af16492d1bc49d6842c18eaf8efe975aac931eaafb7278"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 21621,
+       "sha256": "f5230a66354f860d2927ca372d4e835eadbb045e1d5dc5330ee8de8ce411349a"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 34283,
+      "sha256": "faf20141ab9304d6d807df83cb6e952007016171ea2ac3365a200fbc82bc5d00"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 57887,
+      "sha256": "6875983f55c9dda52bc75b59d8970a25b5d8da1213d8e111fb7c235e207093e3"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "Fluent 图标包",
+     "en": "Fluent icons"
+    },
+    "desc": {
+     "zh": "Fluent 风格的半透明图标，换掉系统应用和常用软件的图标，共 360 个",
+     "en": "Fluent-style icons for Windows and popular apps, 360 in total"
+    },
+    "author": "vinceliuice、perfree"
+   },
+   "entry": {
+    "js": "",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"5b5f52a05374866e7835f2c46378dbd3180b5011358c0926efe01ad386bcc6f7\""
+   }
+  },
+  "seasons": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-seasons",
+      "repositoryId": 1515370438,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "ae55fd7abfc8270c24daa0c9ad1816ddfc624df2"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "seasons-1.0.0.zip",
+      "size": 440537,
+      "sha256": "bde516f6eb376bec024b5c7075cf03456b4ea5300b70861b4dde96d773c18407"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "bead.png",
+       "size": 19998,
+       "sha256": "5d73d23d1acb4962dbab09e2ab1d9ff528bbbb40f3f35a900a186630af02a132"
+      },
+      {
+       "name": "glow.png",
+       "size": 28003,
+       "sha256": "2008344ca19f234c6d066d8227f1ba17bffa4210f777d596602d5c00c0db031c"
+      },
+      {
+       "name": "leaf.png",
+       "size": 255015,
+       "sha256": "e9b133e3e3c73acef1f0dad5e9dacbec6a5040f8b6c2df2a230652680150c0e7"
+      },
+      {
+       "name": "main.js",
+       "size": 27646,
+       "sha256": "052947265a64e4d5d727556f583bc0b2fb1e991f773dad3edfb262589197112d"
+      },
+      {
+       "name": "petal.png",
+       "size": 91523,
+       "sha256": "1d4cff6e1cd758c4425596c5c79c6fe8f0bfaec279f15aee6d47adc350453fa2"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1425,
+       "sha256": "4c5ce3a0209dce10ffc93a5678268442843cfe1821785b8c632f3d2879cc55ed"
+      },
+      {
+       "name": "splash.png",
+       "size": 15091,
+       "sha256": "cbb326608d99ab33ad8d91e104585986232110a183e564c5141338192a7d3fc5"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 33050,
+      "sha256": "5dc4bc3198c8bd1f063191a34e62e2325be7634da89e26f89b3942144d3e5e42"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 33373,
+      "sha256": "dca9b56d13934e4ba0c9393b2b5539d2ede4ab4bdcf241826707f3b205f58206"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "四季飘落",
+     "en": "Falling Seasons"
+    },
+    "desc": {
+     "zh": "樱花、落叶、雨水落在窗口顶上、Dock 和屏幕底边，可按月份自动切换",
+     "en": "Sakura, autumn leaves or rain landing on your windows, the Dock and the floor"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"08f4712ec8f553cfcd8c2a575c573d84afd5123f10535a3515371cf996bad09b\""
+   }
+  },
+  "sticky-notes": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-sticky-notes",
+      "repositoryId": 1515369899,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "489682c8e0ccbc491427811b4aabad481b8658bb"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "sticky-notes-1.0.0.zip",
+      "size": 159037,
+      "sha256": "41b6b670c740aed4d7b300419ea3b1e4cbc38d39ff60e4abf5dae7c01b5933c0"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "fold.png",
+       "size": 73620,
+       "sha256": "67bbbf10e9beae3c1c228127748a034f2c663be9271fe1b7656aa7b33baff809"
+      },
+      {
+       "name": "main.js",
+       "size": 29348,
+       "sha256": "3431b1caccdb63eaadb0148c66dd77da33c867bc9dee95824bf67ddf6389265d"
+      },
+      {
+       "name": "pin.png",
+       "size": 7571,
+       "sha256": "1791f6997d2c0b754f3037c84f8f3a44a03c8be2c27ec950e4d673e71939dbb2"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 812,
+       "sha256": "cdb2b6957471407e216bbbfa82cb5b165f203385bdd36d31bf5f68dff173a964"
+      },
+      {
+       "name": "shade1.png",
+       "size": 11762,
+       "sha256": "7aa96e157e8903371352844dcb1d5f8d8d3476ea3cb4e11388b95e50b86a5ce8"
+      },
+      {
+       "name": "shade2.png",
+       "size": 11184,
+       "sha256": "7d3a7a6c4efde82e6d033cecb9de1df70bffc52f251af71357aa2d898479cd3a"
+      },
+      {
+       "name": "shade3.png",
+       "size": 9643,
+       "sha256": "23781c66ffa63efb519457f0a6e4ded6f3e19c679a4d5ce8b7a8e2dd70899d9e"
+      },
+      {
+       "name": "sheen.png",
+       "size": 455,
+       "sha256": "12f3fc063a31aecd380cb36f5abac29cf19bfa93eed3fad9b4c44a3b342af844"
+      },
+      {
+       "name": "tape.png",
+       "size": 12616,
+       "sha256": "22bc6ea34838c13af989d037f04a0efd3fb71dd23d283ede03ed580bbd119cdd"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 11765,
+      "sha256": "d2988de9ff6bc31c17c2da5b8dc470917da3dcbde74c4855fdd3988fce3b4c83"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 53046,
+      "sha256": "4ca25047911c1a9aa6d1d033e3785a33f1f9bfe5d225a1f731cf8d6c70d16461"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "桌面便签",
+     "en": "Sticky notes"
+    },
+    "desc": {
+     "zh": "贴在桌面上的便签，能拖动、换颜色、勾待办，内容只存在本机",
+     "en": "Notes on your desktop: drag, recolor, tick off to-dos. Stored locally only"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"a9e2ac849f75ea94801889eacf61bb8bebf1b64d7647686ccb5f0c7dd3ab9e7e\""
+   }
+  },
+  "theme-pack": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-theme-pack",
+      "repositoryId": 1515370168,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "f6e96656757910ef08357c2b6dff6f80f77efdfa"
+     },
+     "api": 7,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js",
+      "theme"
+     ],
+     "package": {
+      "name": "theme-pack-1.0.0.zip",
+      "size": 23788,
+      "sha256": "763935f5ff0497e9ce98c062eb01eb666869997a7cae4ea8cbf182970f5a1321"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 13969,
+       "sha256": "940deb13bb04f22da3a8688e68462a1de4ab47c567142b0d89b3c951745b7cd7"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 8449,
+       "sha256": "b7bac98a60ff0aba20ec66ffd0227290a8d81c7a1e340f0b8e5ea081b9b89533"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 8669,
+      "sha256": "9450d663f12a496580530dab82b658bd21dbdd8bd48ddc5f94706897f56af2ed"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 58225,
+      "sha256": "67e48a5791e193a23880f1f73fe31e1120aefef3c608751aeb6701b5df9b7e59"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "主题合集",
+     "en": "Theme Pack"
+    },
+    "desc": {
+     "zh": "莫兰迪、赛博霓虹、水墨、樱花等 8 套完整主题，点一下整套换掉，停用后恢复原样",
+     "en": "Eight complete themes, switched with one click. Turn it off to go back"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"7d88882d361e2277ac8ae9ab62fcee82491e22c191c75b2a552e058cd60fad6d\""
+   }
+  },
+  "wooden-fish": {
+   "releases": [],
+   "hold": {
+    "version": "1.0.0",
+    "why": [
+     "第一次收录"
+    ],
+    "approve": {
+     "repositoryId": 1515370440,
+     "ownerId": 34746579,
+     "tagCommit": "f76a2c879a1f22c1838f9a96495a908abb42a41a",
+     "version": "1.0.0",
+     "packageSha256": "7511a66deb9c66cc99728bd083014b515fc9a12e8223723dbff75d4fc62f1687",
+     "iconSha256": null,
+     "previewSha256": "0012ad2df962da22c3f471a341d94eff18ce9089963774f75c5ccf9123a8be56",
+     "capabilities": [
+      "layer",
+      "js"
+     ]
+    }
    }
   }
  },
@@ -4078,6 +5085,126 @@
   "legacy-file-search-f6539bdfe5be91ba1631adaaaf227b6e332ccc54/file-search-f6539bdfe5be91ba1631adaaaf227b6e332ccc54.zip": {
    "sha256": "027c2ef4d7e84a84fa7afe35fbbf1509785b7847e9316001ebb0862aecdb6b3d",
    "size": 129642
+  },
+  "p-capybara-v1.4.0/icon.png": {
+   "sha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f",
+   "size": 22700
+  },
+  "p-capybara-v1.4.0/preview.jpg": {
+   "sha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d",
+   "size": 20891
+  },
+  "p-paper-plane-v1.0.1/paper-plane-1.0.1.zip": {
+   "sha256": "159c0cc976bb6293fcfaf9fac4fddfd9658adfc54aa7047060a9a1fe54f6609e",
+   "size": 4324875
+  },
+  "p-paper-plane-v1.0.1/icon.png": {
+   "sha256": "85085af4eb89ebd4f41a01e1c284997e797c45a80871a0ff11fc775c8550f2de",
+   "size": 33723
+  },
+  "p-paper-plane-v1.0.1/preview.jpg": {
+   "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+   "size": 80186
+  },
+  "p-capybara-v1.4.0/capybara-1.4.0.zip": {
+   "sha256": "390278d617a2c0de5ef2a9866ca1741525de3dcbe8c5d96bfdbe6324a2eeb18d",
+   "size": 10564448
+  },
+  "p-aquarium-v1.0.0/icon.png": {
+   "sha256": "196c9bb99d3301f1d1a4e78c6dfa288cfeaafea2f9d9168f488d5831ccffeaa9",
+   "size": 42496
+  },
+  "p-aquarium-v1.0.0/preview.jpg": {
+   "sha256": "7bbd3be1ef0ca5d92c9ea50c43e669decbdb5c70acf76a61ca9caa55b612c236",
+   "size": 49879
+  },
+  "p-desk-widgets-v1.0.0/desk-widgets-1.0.0.zip": {
+   "sha256": "1290835c61b64adffe5d0b3bb199205d615ed0cc83ef884d1dbceae3d5027167",
+   "size": 278024
+  },
+  "p-aquarium-v1.0.0/aquarium-1.0.0.zip": {
+   "sha256": "1c0f9357fa29bba7968fd683f740533f821a94fc29d8e08c4050b631d6a89308",
+   "size": 4580980
+  },
+  "p-desk-widgets-v1.0.0/icon.png": {
+   "sha256": "9aa6734426b125f09335a40d7f85e0d461c29744e18f14caa4749280ff251f24",
+   "size": 7958
+  },
+  "p-desk-widgets-v1.0.0/preview.jpg": {
+   "sha256": "17adf4e0a77af43c08bebbc384db712998a41eabc1239526fd6b4ad5e91607e7",
+   "size": 52115
+  },
+  "p-colloid-icons-v1.0.0/icon.png": {
+   "sha256": "23e34beb1e465d987537d706e4d8fb95bbdcdb04aca37746ffe203f2cc38ac9b",
+   "size": 23851
+  },
+  "p-colloid-icons-v1.0.0/preview.jpg": {
+   "sha256": "81383f054e3202eb406f0e4dda5e102718619ed6444698cc2054f283e1bbc738",
+   "size": 68155
+  },
+  "p-dock-pinball-v1.0.0/icon.png": {
+   "sha256": "cd49483af02dd3f90f4d0fa1ce81e571348ae763f7b8699614db8d8ae6a07dae",
+   "size": 10766
+  },
+  "p-colloid-icons-v1.0.0/colloid-icons-1.0.0.zip": {
+   "sha256": "65e6e66a6786a9945b9a6e2d115ca42a553c5daf6badc22ce434aa27cce05006",
+   "size": 4913047
+  },
+  "p-dock-pinball-v1.0.0/preview.jpg": {
+   "sha256": "6b16b81cf3201a3dbc327b05b0b4f05a23a2410852e94afa4ad22724fe2ed448",
+   "size": 37057
+  },
+  "p-dock-pinball-v1.0.0/dock-pinball-1.0.0.zip": {
+   "sha256": "0e3d80f361750baa2d9e0596a06ff977a639c7fe0898bfa8d38e3425f178b08c",
+   "size": 2914637
+  },
+  "p-fluent-icons-v1.0.0/icon.png": {
+   "sha256": "faf20141ab9304d6d807df83cb6e952007016171ea2ac3365a200fbc82bc5d00",
+   "size": 34283
+  },
+  "p-fluent-icons-v1.0.0/preview.jpg": {
+   "sha256": "6875983f55c9dda52bc75b59d8970a25b5d8da1213d8e111fb7c235e207093e3",
+   "size": 57887
+  },
+  "p-fluent-icons-v1.0.0/fluent-icons-1.0.0.zip": {
+   "sha256": "13555fe034281dcd635a597a236d0e9c2f3a317be3a005beece75cdf2ad7ef55",
+   "size": 4344947
+  },
+  "p-seasons-v1.0.0/icon.png": {
+   "sha256": "5dc4bc3198c8bd1f063191a34e62e2325be7634da89e26f89b3942144d3e5e42",
+   "size": 33050
+  },
+  "p-seasons-v1.0.0/preview.jpg": {
+   "sha256": "dca9b56d13934e4ba0c9393b2b5539d2ede4ab4bdcf241826707f3b205f58206",
+   "size": 33373
+  },
+  "p-seasons-v1.0.0/seasons-1.0.0.zip": {
+   "sha256": "bde516f6eb376bec024b5c7075cf03456b4ea5300b70861b4dde96d773c18407",
+   "size": 440537
+  },
+  "p-sticky-notes-v1.0.0/icon.png": {
+   "sha256": "d2988de9ff6bc31c17c2da5b8dc470917da3dcbde74c4855fdd3988fce3b4c83",
+   "size": 11765
+  },
+  "p-sticky-notes-v1.0.0/preview.jpg": {
+   "sha256": "4ca25047911c1a9aa6d1d033e3785a33f1f9bfe5d225a1f731cf8d6c70d16461",
+   "size": 53046
+  },
+  "p-sticky-notes-v1.0.0/sticky-notes-1.0.0.zip": {
+   "sha256": "41b6b670c740aed4d7b300419ea3b1e4cbc38d39ff60e4abf5dae7c01b5933c0",
+   "size": 159037
+  },
+  "p-theme-pack-v1.0.0/theme-pack-1.0.0.zip": {
+   "sha256": "763935f5ff0497e9ce98c062eb01eb666869997a7cae4ea8cbf182970f5a1321",
+   "size": 23788
+  },
+  "p-theme-pack-v1.0.0/icon.png": {
+   "sha256": "9450d663f12a496580530dab82b658bd21dbdd8bd48ddc5f94706897f56af2ed",
+   "size": 8669
+  },
+  "p-theme-pack-v1.0.0/preview.jpg": {
+   "sha256": "67e48a5791e193a23880f1f73fe31e1120aefef3c608751aeb6701b5df9b7e59",
+   "size": 58225
   }
  },
  "revoked": [],
