@@ -1,6 +1,6 @@
 {
- "serial": 27,
- "sha": "3f02a0a168a64cc750da09008f452490dc69e8b7a23c21f2d4e8bef8004f812c",
+ "serial": 28,
+ "sha": "51f0d38068140669311853af927cd997f40510a1663bac8941d8ae35d2d6a44a",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,11 +70,116 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f147056f977f4671ee5404081c2df36209c9df117a5dfe32290fd8f6e87f3abd\""
+    "etag": "W/\"a649c48357e1fd2aba27e0380721293ea79e21249a5255993a4808149a8f5fd4\""
    }
   },
   "youtuan": {
    "releases": [
+    {
+     "version": "1.6.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-youtuan",
+      "repositoryId": 1513263989,
+      "ownerId": 34746579,
+      "tag": "v1.6.0",
+      "commit": "9491d54b399efc5726015369f1b3bca0effc3319"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "net",
+      "run",
+      "media",
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "youtuan-1.6.0.zip",
+      "size": 3990454,
+      "sha256": "0b0d8e8bdbdfcc8017c4c8bb9bde90f95c9fdfc30e66188df69107dbf79ca37c"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "cat0.png",
+       "size": 898458,
+       "sha256": "0b42db3feccf8f1a3435477800919a41baca973bc639f3896ed2189524ae881c"
+      },
+      {
+       "name": "cat1.png",
+       "size": 770294,
+       "sha256": "786be9baa13dc812e71922da25fd881e88d4975e0db3986f78f7d13c94c07e01"
+      },
+      {
+       "name": "cat2.png",
+       "size": 611192,
+       "sha256": "c6cdda2d621f12c67294e393b5a58df17cbcfe5df5a0fa1458dd0fc121a7ec40"
+      },
+      {
+       "name": "cat3.png",
+       "size": 386216,
+       "sha256": "5ae6c9689a2db0a4b23a2ac7f7072d6235c029c95fcbe934fd6408577773b5b0"
+      },
+      {
+       "name": "cat4.png",
+       "size": 337378,
+       "sha256": "cff5bb676bfba1d2cf0efc54ff99f8a862dc9107161160a8a9423a42199fcaf6"
+      },
+      {
+       "name": "cat5.png",
+       "size": 435189,
+       "sha256": "43fadeeaadd084167e835abfa767ea699aaacf60d49a7b64ba7fc65032c64064"
+      },
+      {
+       "name": "cat6.png",
+       "size": 447917,
+       "sha256": "40393c3b1d20bbf6bc9b2bd5088d101b397ba51e853939bbe3930fa8e8f7eb32"
+      },
+      {
+       "name": "clips.json",
+       "size": 3726,
+       "sha256": "69bccee303f6f3bd45e44634ddcec0670ccc3719e6d5d7aaf366e0c6fa64844e"
+      },
+      {
+       "name": "dialog.ps1",
+       "size": 4987,
+       "sha256": "0e6771afd1029202c761385f5812957a50b64fb9cc76091580dac3680e7b5ffb"
+      },
+      {
+       "name": "main.js",
+       "size": 85683,
+       "sha256": "37143e74133c87175c00be8b88b8c8f8d9ba1e0b8bafef6125550a2c2bf13e3d"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2428,
+       "sha256": "fad27b7c80163880ff84ad095c34102bbc9fec69e74d856d1caa536e8d70445f"
+      },
+      {
+       "name": "vault.ps1",
+       "size": 4686,
+       "sha256": "c1cf39b44b6f1cebbce4db8c5c46d0ca3193851768baa1c01f51c85fbeec2bfa"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 32400,
+      "sha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 84051,
+      "sha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505"
+     }
+    },
     {
      "version": "1.4.0",
      "source": {
@@ -384,30 +489,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a5ffbb202781d17158b06a87de117f3ca1b475aa27d719c8d227b7e77dce4562\""
-   },
-   "hold": {
-    "version": "1.6.0",
-    "why": [
-     "能运行外部程序，每个版本都要看"
-    ],
-    "approve": {
-     "repositoryId": 1513263989,
-     "ownerId": 34746579,
-     "tagCommit": "9491d54b399efc5726015369f1b3bca0effc3319",
-     "version": "1.6.0",
-     "packageSha256": "0b0d8e8bdbdfcc8017c4c8bb9bde90f95c9fdfc30e66188df69107dbf79ca37c",
-     "iconSha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
-     "previewSha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
-     "capabilities": [
-      "net",
-      "run",
-      "media",
-      "layer",
-      "layout",
-      "js"
-     ]
-    }
+    "etag": "W/\"9eb1f121a32938d945c7353444aa5e4a2a063d2c520b7a284e8aabf0c1ecab64\""
    }
   },
   "desktop-icons": {
@@ -496,7 +578,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b7ead54ffd14d6f8000a2da29a89b5996a31a70915b1fa728ebe64ee4c972744\""
+    "etag": "W/\"eeb52998f0d0c3120ce711f0421746d477a53b7278eb581c84add6318acd401c\""
    }
   },
   "capybara": {
@@ -739,7 +821,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7a45d42f46057dd90eb1b19c0492f548f3e240ed70eae5d4cc0b78aa69315be6\""
+    "etag": "W/\"b4d254ffdae88e878f4aa274611b663fc742bde9a9834cc18ab2800e33cec354\""
    }
   },
   "paper-plane": {
@@ -977,7 +1059,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d095751d26f892580318f55d054378d1d2a5ed820345c5f8bea5fc81d8921604\""
+    "etag": "W/\"b995c5bff0dc120bc662d3a7fae35f8a4a8fc458f06ff273c35ab9ed3428f05e\""
    }
   },
   "quota-island": {
@@ -1091,7 +1173,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"28aecbc94c258937964ecac00163a15e22f92ed4660f1b5c87a26354ef722ccf\""
+    "etag": "W/\"8a12d2477f193d0164af50722310e9d50448840286b11f18e0362b2a1f14b3fb\""
    }
   },
   "aquarium": {
@@ -1231,7 +1313,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6c7136475505630f0fb082cc0f3f5ab42c122e8250a7a1d32ba830e1bb264073\""
+    "etag": "W/\"07acdfd3d4d58e26284ff04bbf6cf5b4eacd3d0fafefef377e347d84177389cd\""
    }
   },
   "desk-widgets": {
@@ -1316,7 +1398,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a1f662160d6b7d397b56d300939f78e25e7a6e37c8243625add4a5ed00199c2d\""
+    "etag": "W/\"da507af74eda73bdad151b41f530993dfd8886532422236c0f55b575eb460515\""
    }
   },
   "colloid-icons": {
@@ -1392,7 +1474,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7cc9be10a10c965a4ff5e598f9403710ca18b61e76f2dba5c9070e314c78d7b9\""
+    "etag": "W/\"97f4dce349f2ce1d9c15541afda070e7a9d97e304b598911d0a05413ef516106\""
    }
   },
   "dock-pinball": {
@@ -1511,7 +1593,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fdd36372d86bbb2474076c9db7d4cb99f335ef5412fc9f569697b8c0bd8774e4\""
+    "etag": "W/\"9ad331d57def49168ba16e036ac203b4847df45baf93338caed7fc9efed9c100\""
    }
   },
   "fluent-icons": {
@@ -1588,7 +1670,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"918ba54bf8a6c4adcbe3517edfea75cb7ac211cc40b760cff2ad72f8f478aeb7\""
+    "etag": "W/\"a15deb035d63707235ee98347253c7c0a4562c1f2672c1e3b49b03b0657386c2\""
    }
   },
   "seasons": {
@@ -1688,7 +1770,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1a3dede4559aefd32b12c4425e3ef6e13ec62349144fad634ce431fcde569c76\""
+    "etag": "W/\"453fb16fc0e7bbc384d15e8afce08cc04114dcd2878837d7254a255648711e99\""
    }
   },
   "sticky-notes": {
@@ -1796,7 +1878,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"76aa18a277972cf8061998187832e394f7ee1cbcb9716aa1b158b2e286df39f5\""
+    "etag": "W/\"083adb87a072630c2187d69a62d459d39d1225ec3b50acbba12b607599285c1b\""
    }
   },
   "theme-pack": {
@@ -1868,7 +1950,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8aa2bf8b62e14c3fec4bb506db887b1ee7ed1e197d0513592f2d6c39079dc829\""
+    "etag": "W/\"ad370c9fe694c11bf4c1eb549a4b1b15b14bb279a9b273ccc0ed32e6f38c9e3e\""
    }
   },
   "wooden-fish": {
@@ -1991,7 +2073,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5309dea0d9df328434bb25a88ca443792836d0da4376f66e3c190ff41513b906\""
+    "etag": "W/\"ec8af8c5fa71dfd869e97ad8685d3bb73a3f7d51ee00b4ca8e95a78db58e7922\""
    }
   }
  },
@@ -5318,6 +5400,18 @@
   "p-wooden-fish-v1.0.1/wooden-fish-1.0.1.zip": {
    "sha256": "1e5d2b1576690aa3beb869581e3278012da0a9fada0fd997b7baa456f0c33513",
    "size": 2392245
+  },
+  "p-youtuan-v1.6.0/icon.png": {
+   "sha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+   "size": 32400
+  },
+  "p-youtuan-v1.6.0/preview.jpg": {
+   "sha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+   "size": 84051
+  },
+  "p-youtuan-v1.6.0/youtuan-1.6.0.zip": {
+   "sha256": "0b0d8e8bdbdfcc8017c4c8bb9bde90f95c9fdfc30e66188df69107dbf79ca37c",
+   "size": 3990454
   }
  },
  "revoked": [],
