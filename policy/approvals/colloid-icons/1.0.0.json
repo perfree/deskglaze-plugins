@@ -1,0 +1,13 @@
+{
+  "repositoryId": 1515369888,
+  "ownerId": 34746579,
+  "tagCommit": "589289ed85b1d4133ca06cc2007528abb14eb96e",
+  "version": "1.0.0",
+  "packageSha256": "65e6e66a6786a9945b9a6e2d115ca42a553c5daf6badc22ce434aa27cce05006",
+  "iconSha256": "23e34beb1e465d987537d706e4d8fb95bbdcdb04aca37746ffe203f2cc38ac9b",
+  "previewSha256": "81383f054e3202eb406f0e4dda5e102718619ed6444698cc2054f283e1bbc738",
+  "capabilities": [
+    "icons"
+  ],
+  "reviewedBy": "perfree"
+}
