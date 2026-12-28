@@ -1,6 +1,6 @@
 {
- "serial": 26,
- "sha": "fcc5eb902c5fda721862280a3371161cf08a940d10b088bf9928375e3040c81d",
+ "serial": 27,
+ "sha": "3f02a0a168a64cc750da09008f452490dc69e8b7a23c21f2d4e8bef8004f812c",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"949ac01da300a66c6f36bae07e29025a7e8ed855363791d0aadf5da2836d250b\""
+    "etag": "W/\"f147056f977f4671ee5404081c2df36209c9df117a5dfe32290fd8f6e87f3abd\""
    }
   },
   "youtuan": {
@@ -496,7 +496,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bad945a6750e2980a5b8ddcfc96410a99488c0f918ca9e5c296fa57477137880\""
+    "etag": "W/\"b7ead54ffd14d6f8000a2da29a89b5996a31a70915b1fa728ebe64ee4c972744\""
    }
   },
   "capybara": {
@@ -739,7 +739,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f672712ddf1d57aa770fc28d4308180c28d68d3042ef91f83c9240e7d2665c9b\""
+    "etag": "W/\"7a45d42f46057dd90eb1b19c0492f548f3e240ed70eae5d4cc0b78aa69315be6\""
    }
   },
   "paper-plane": {
@@ -977,7 +977,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"edf265a4c1dc4f796685d522514a10f9749d31b2bd84a26f6d62a236d9e993d7\""
+    "etag": "W/\"d095751d26f892580318f55d054378d1d2a5ed820345c5f8bea5fc81d8921604\""
    }
   },
   "quota-island": {
@@ -1091,7 +1091,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7ce484f9d4fdf3f472b4994e412e99df715f27648ebd576cb0330b72b00c5ea7\""
+    "etag": "W/\"28aecbc94c258937964ecac00163a15e22f92ed4660f1b5c87a26354ef722ccf\""
    }
   },
   "aquarium": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2ba2314a9df834efc0d8c678bdfe4e2414ed23d4e09a66774daf8e711b43986f\""
+    "etag": "W/\"6c7136475505630f0fb082cc0f3f5ab42c122e8250a7a1d32ba830e1bb264073\""
    }
   },
   "desk-widgets": {
@@ -1316,7 +1316,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f0d95a44585185f54f3c7651ebba78c723e718a3682dfcc60c1979918af21c6f\""
+    "etag": "W/\"a1f662160d6b7d397b56d300939f78e25e7a6e37c8243625add4a5ed00199c2d\""
    }
   },
   "colloid-icons": {
@@ -1392,7 +1392,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bc45c388f0dca5d9b49eb5f4d9666103d1717cccccdde7bee20b08efdbadd4d3\""
+    "etag": "W/\"7cc9be10a10c965a4ff5e598f9403710ca18b61e76f2dba5c9070e314c78d7b9\""
    }
   },
   "dock-pinball": {
@@ -1511,7 +1511,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0e3dc62d904b88324ac62196204032b08b2ef1ea2c3fe3cbfe7b4911a0933857\""
+    "etag": "W/\"fdd36372d86bbb2474076c9db7d4cb99f335ef5412fc9f569697b8c0bd8774e4\""
    }
   },
   "fluent-icons": {
@@ -1588,7 +1588,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5b5f52a05374866e7835f2c46378dbd3180b5011358c0926efe01ad386bcc6f7\""
+    "etag": "W/\"918ba54bf8a6c4adcbe3517edfea75cb7ac211cc40b760cff2ad72f8f478aeb7\""
    }
   },
   "seasons": {
@@ -1688,7 +1688,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"08f4712ec8f553cfcd8c2a575c573d84afd5123f10535a3515371cf996bad09b\""
+    "etag": "W/\"1a3dede4559aefd32b12c4425e3ef6e13ec62349144fad634ce431fcde569c76\""
    }
   },
   "sticky-notes": {
@@ -1796,7 +1796,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a9e2ac849f75ea94801889eacf61bb8bebf1b64d7647686ccb5f0c7dd3ab9e7e\""
+    "etag": "W/\"76aa18a277972cf8061998187832e394f7ee1cbcb9716aa1b158b2e286df39f5\""
    }
   },
   "theme-pack": {
@@ -1868,29 +1868,130 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7d88882d361e2277ac8ae9ab62fcee82491e22c191c75b2a552e058cd60fad6d\""
+    "etag": "W/\"8aa2bf8b62e14c3fec4bb506db887b1ee7ed1e197d0513592f2d6c39079dc829\""
    }
   },
   "wooden-fish": {
-   "releases": [],
-   "hold": {
-    "version": "1.0.0",
-    "why": [
-     "第一次收录"
-    ],
-    "approve": {
-     "repositoryId": 1515370440,
-     "ownerId": 34746579,
-     "tagCommit": "f76a2c879a1f22c1838f9a96495a908abb42a41a",
-     "version": "1.0.0",
-     "packageSha256": "7511a66deb9c66cc99728bd083014b515fc9a12e8223723dbff75d4fc62f1687",
-     "iconSha256": null,
-     "previewSha256": "0012ad2df962da22c3f471a341d94eff18ce9089963774f75c5ccf9123a8be56",
+   "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-wooden-fish",
+      "repositoryId": 1515370440,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "ad78bb6d016d889e95356fba0d9a91d0acb89150"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer"
+     ],
      "capabilities": [
-      "layer",
       "js"
-     ]
+     ],
+     "package": {
+      "name": "wooden-fish-1.0.1.zip",
+      "size": 2392245,
+      "sha256": "1e5d2b1576690aa3beb869581e3278012da0a9fada0fd997b7baa456f0c33513"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "gold-kit.png",
+       "size": 270968,
+       "sha256": "9f956c1afcaad1a2f62d14b4c7473bb11076a3ee8d86dab84b146b2c83820156"
+      },
+      {
+       "name": "gold.png",
+       "size": 173457,
+       "sha256": "cd4501fe1400d94cf38fac7e777aa90037a492db8fff07b886215273a1c63e45"
+      },
+      {
+       "name": "jade-kit.png",
+       "size": 277013,
+       "sha256": "554a48d6a75a1fe31e45ed1c21edcbab811625c9daef9da3ca5471943a182aeb"
+      },
+      {
+       "name": "jade.png",
+       "size": 220013,
+       "sha256": "62a122fa1ff35626fd468cbcc56d0a4c873c77deea1f69ccc8ef1a10aa4b2afd"
+      },
+      {
+       "name": "lacquer-kit.png",
+       "size": 272366,
+       "sha256": "53e86702c778e5951705bf4fcd2d05c9050e463f89594ccb1c9fabb54e1e5a6d"
+      },
+      {
+       "name": "lacquer.png",
+       "size": 138212,
+       "sha256": "ef96886f58a702e7d25538884da2c23e9685c457ab6110d23d2e8b9805823452"
+      },
+      {
+       "name": "main.js",
+       "size": 19129,
+       "sha256": "c1671a303ab139c866a39362fe8a3da76eb0b1b4edbfbe90b0f450fc0c2f7703"
+      },
+      {
+       "name": "neon-kit.png",
+       "size": 288280,
+       "sha256": "4e1f2f14181723f82b73c92faa0750637d7a8b600d98c998dbe770983aca662c"
+      },
+      {
+       "name": "neon.png",
+       "size": 232373,
+       "sha256": "de826a5b33ec6354f6b7402521367ad466a1e5d400533798b308ffe3590a96a8"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1335,
+       "sha256": "acc8dba60e38f68df6daf5c2784add2cc5a76fb117a924b5288e236e8185df44"
+      },
+      {
+       "name": "wood-kit.png",
+       "size": 272857,
+       "sha256": "687280f397a0f255542a0d1ee5f3cb765035be28372874b608ad7f752c76ad24"
+      },
+      {
+       "name": "wood.png",
+       "size": 223900,
+       "sha256": "e6c724473ab97a1f61b697a091866f3343b8cf6d38dccdaaf20eaea8b2fe9acf"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 60236,
+      "sha256": "62a83cfe1718ac1c01bb4639f6f50b9036d6d1f083bd4915cd41ebc895748cad"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 40112,
+      "sha256": "0012ad2df962da22c3f471a341d94eff18ce9089963774f75c5ccf9123a8be56"
+     }
     }
+   ],
+   "meta": {
+    "name": {
+     "zh": "电子木鱼",
+     "en": "Wooden fish"
+    },
+    "desc": {
+     "zh": "桌面上的木鱼，点一下飘起「功德 +1」。五种外观，还能自动敲",
+     "en": "A wooden fish on your desktop. Tap to knock, watch the merit float up"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"5309dea0d9df328434bb25a88ca443792836d0da4376f66e3c190ff41513b906\""
    }
   }
  },
@@ -5205,6 +5306,18 @@
   "p-theme-pack-v1.0.0/preview.jpg": {
    "sha256": "67e48a5791e193a23880f1f73fe31e1120aefef3c608751aeb6701b5df9b7e59",
    "size": 58225
+  },
+  "p-wooden-fish-v1.0.1/icon.png": {
+   "sha256": "62a83cfe1718ac1c01bb4639f6f50b9036d6d1f083bd4915cd41ebc895748cad",
+   "size": 60236
+  },
+  "p-wooden-fish-v1.0.1/preview.jpg": {
+   "sha256": "0012ad2df962da22c3f471a341d94eff18ce9089963774f75c5ccf9123a8be56",
+   "size": 40112
+  },
+  "p-wooden-fish-v1.0.1/wooden-fish-1.0.1.zip": {
+   "sha256": "1e5d2b1576690aa3beb869581e3278012da0a9fada0fd997b7baa456f0c33513",
+   "size": 2392245
   }
  },
  "revoked": [],
