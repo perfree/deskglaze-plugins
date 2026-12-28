@@ -1,6 +1,6 @@
 {
- "serial": 23,
- "sha": "28b889a6e53df06b2f091cdaaf2986562834b31251bebb89a317deca4b09031b",
+ "serial": 24,
+ "sha": "b8010cddccfc5bb62b31e26fc191cfbf29cd9c68f243f10a0b52732613d3cdfd",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0a7b0498e059d5ac4cd7d4f99511ab7d9174fbbedba456e9fd3f046603b7c467\""
+    "etag": "W/\"12a13e8fcffb3e5ca08bba28fd2d690229940f4e0b9b078efb104c211db307e7\""
    }
   },
   "youtuan": {
@@ -384,7 +384,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bb3aa99e5d19ac6f5a7fbedc3963201b4bae3013701dcd9c3631cc71f876bfe2\""
+    "etag": "W/\"080fb19eece35d85051a3152b3757aac43d93b8debd9b02170c5456040bb410c\""
    }
   },
   "desktop-icons": {
@@ -473,7 +473,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e922c75c265813017135ff78a9329d819200da550e3fdb152f45965a5274bb7c\""
+    "etag": "W/\"62967592bd7812f4ab6c668ad7ddfaf46d9b22c6d826d6902bec11139af2e5d4\""
    }
   },
   "capybara": {
@@ -639,7 +639,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3b20f9c408d1a07a3ef1cee816edd245848dc146d0c022e4d53a645661c110d4\""
+    "etag": "W/\"62c1649d6d625ef9152d18c1f69ae4a6aa849507e209f9e84cf6565c2229b048\""
    }
   },
   "paper-plane": {
@@ -769,7 +769,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2f465b4aad131d405d6cd0216f5cb9cb57aa1c625f4933ab65ae512493e31383\""
+    "etag": "W/\"531e65b1b804cb23d8bb1d426b39e128189820743a41205ba1f33942fab37e62\""
    }
   },
   "quota-island": {
@@ -883,7 +883,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1ee0254c9eb4a8293232ece112bff8cfb4612ea3b32e66d04bdb14d13d9f3516\""
+    "etag": "W/\"8042dcc82dba1c36dc03ee73ad4213099d52615a9bf03b91a3cff2dc78ab1829\""
    }
   }
  },
@@ -1689,11 +1689,11 @@
     "category": "效率"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "75a4347e64463185ccfb042549f763ce41a14037"
+     "ref": "f6539bdfe5be91ba1631adaaaf227b6e332ccc54"
     },
     "api": 7,
     "minApp": null,
@@ -1705,11 +1705,16 @@
      "js"
     ],
     "package": {
-     "name": "file-search-75a4347e64463185ccfb042549f763ce41a14037.zip",
-     "size": 40715,
-     "sha256": "4da75f6b8e9461bf328667291a1d8d24a071a8fe53665c6e2edaa19aa5b016bd"
+     "name": "file-search-f6539bdfe5be91ba1631adaaaf227b6e332ccc54.zip",
+     "size": 129642,
+     "sha256": "027c2ef4d7e84a84fa7afe35fbbf1509785b7847e9316001ebb0862aecdb6b3d"
     },
     "files": [
+     {
+      "name": "README.md",
+      "size": 3365,
+      "sha256": "5bd814488cf7f41f9b435ea1e4a8b922f181b6a9b3fc7727c2ee73eeb48f5baa"
+     },
      {
       "name": "arke.js",
       "size": 6093,
@@ -1722,13 +1727,23 @@
      },
      {
       "name": "main.js",
-      "size": 24965,
-      "sha256": "aa14a861eaa005e9cedadde59ff0f46897add803aa164433afbc626d528e69f3"
+      "size": 30369,
+      "sha256": "1c8b70f3af05081054afe484ef947ad46feb5bde0a712ea6dfd737a0d0636736"
      },
      {
       "name": "plugin.ini",
-      "size": 1839,
-      "sha256": "7aacf119e3d2d9246537e2496d9893bb4a06e64777b8dadbd3f06336dffe4758"
+      "size": 2253,
+      "sha256": "a4568876978dafe1232bbe0d65fb9b6930abaa45b5a94887f2075f2268cc928b"
+     },
+     {
+      "name": "preview.js",
+      "size": 16314,
+      "sha256": "7e0519783cc5416df996456288eb10ac2001c4357647b4fc506c009f7e2ebb7b"
+     },
+     {
+      "name": "qlite-setup.png",
+      "size": 63134,
+      "sha256": "374d3bfb4c10c58656ab48be7f1ce0c3be89fc95f54f7c6ef60920950c0b1b06"
      }
     ],
     "icon": null,
@@ -4059,6 +4074,10 @@
   "legacy-file-search-75a4347e64463185ccfb042549f763ce41a14037/file-search-75a4347e64463185ccfb042549f763ce41a14037.zip": {
    "sha256": "4da75f6b8e9461bf328667291a1d8d24a071a8fe53665c6e2edaa19aa5b016bd",
    "size": 40715
+  },
+  "legacy-file-search-f6539bdfe5be91ba1631adaaaf227b6e332ccc54/file-search-f6539bdfe5be91ba1631adaaaf227b6e332ccc54.zip": {
+   "sha256": "027c2ef4d7e84a84fa7afe35fbbf1509785b7847e9316001ebb0862aecdb6b3d",
+   "size": 129642
   }
  },
  "revoked": [],
