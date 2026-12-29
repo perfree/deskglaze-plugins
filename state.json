@@ -1,6 +1,6 @@
 {
- "serial": 35,
- "sha": "faf531e143d7b1519f3db3f3ae47873c0ec1df4b66569d46e69a39e68a80661c",
+ "serial": 36,
+ "sha": "ffb29a1ae8211715a4c4e7107fc430f07880dd763a065fe89f4cfed7152ea823",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e5bf4f5977ea96a26c2da84d9962556b4030c52b176c965c14725ec5f892ce3b\""
+    "etag": "W/\"18477fa6ed3364ac8429a7f95c6dfc9bc807422661b8fbe252cb49098874a122\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d45b5eaa002569a848f8f1de20e5d651dca5cdb5385af9e25901c034ef97bbd2\""
+    "etag": "W/\"eb0366abe211aad69f081f4ba7bdc0c04230018e845813330eb3cfde096dbbc2\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8d0be16c760099547ebd364e422ef7fca7bc5c756b6b612ec5e11de63662317e\""
+    "etag": "W/\"8d5e541055f9cd72f5b57c9dbc30b9bb51c9279de9edccc7ee60d060f45a7a10\""
    }
   },
   "capybara": {
@@ -956,7 +956,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"18cbde0f6d3943b39be86c9295e9ebfda7fcfb199fe0fe46c7d6f0779c86171a\""
+    "etag": "W/\"5d1d942fc334a3b71c569b5a94ec503aac3a80ef2e4fd679ed632f03c5bb9667\""
    }
   },
   "paper-plane": {
@@ -1194,7 +1194,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"79aca4f943b73f852deba6ad5c3ae99b6c7c40268c1f4e7874a9e97a02962904\""
+    "etag": "W/\"bb744ac1fc40fc045631fb7100ddc94603da12741e8468ecd48b1b5b1c26a32a\""
    }
   },
   "quota-island": {
@@ -1308,7 +1308,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"82b1207d3be1a99eb6a990069718941c0c15d780ece589a58946da7133392b61\""
+    "etag": "W/\"2093d5dc74860176a46bbe50928a9ec1d2212aaf9a21adee2ed1ca7f8ba5d1df\""
    }
   },
   "aquarium": {
@@ -1448,7 +1448,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f2e49ca138476ac865fa1c36de23174fb04f5958b1856b0330bbbc4717fc9b1c\""
+    "etag": "W/\"88b0142eeebc838843307264915d27e3ad6d640f414cf39318255586d34a263a\""
    }
   },
   "desk-widgets": {
@@ -1533,7 +1533,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"054be03a6e205b6267fe27769fc0d1aaf3f005747454d4663d7b5caed22bff6e\""
+    "etag": "W/\"e1f56bd66244dcb2285ff27fc94ca1a9834a39d0036986149b5269d812801d80\""
    }
   },
   "colloid-icons": {
@@ -1609,7 +1609,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c7f9f2375bb834b4039b48c435d817281c402c9099d09f1acb4698fa33eb7af5\""
+    "etag": "W/\"a9957d178fd3682cb357670ceed3e38e1d3f7f3adf39a8451458b014152200c0\""
    }
   },
   "dock-pinball": {
@@ -1728,7 +1728,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e56573fc44807572230d8760afbb0ebba06779ecb116e6b300c84fb69a07c53d\""
+    "etag": "W/\"94fa5230e108a9a15322288d4b9c0a0f6708f72e3dda486af250d9c5bd08d0b8\""
    }
   },
   "fluent-icons": {
@@ -1805,7 +1805,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"db009456a3790f16b339e788ad509a74161c06a2d4f0818d90b29fad9400d125\""
+    "etag": "W/\"e30b6cb15af5569d546084170d9aa47f6df1cfce80ba0a383085763b6c466ed8\""
    }
   },
   "seasons": {
@@ -1905,7 +1905,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d5ec5724aaa019a4ed4ba48f5aaad28bebec49001f5c1d9eec923be9a4288db8\""
+    "etag": "W/\"80ebcc7b29a4d75adccfc3fb1e13fd6abbb26a851832a1489aa5115d19d0cef3\""
    }
   },
   "sticky-notes": {
@@ -2013,7 +2013,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8f95c926209f3139ce98edbaf6786846bf08fafbecb0ee94c36c879ef6b47afa\""
+    "etag": "W/\"a9bc8050b25d3954f22ee8e953258c0932b19701ea3085d0d63530d61bc434fb\""
    }
   },
   "theme-pack": {
@@ -2085,7 +2085,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1b7eab9285d8e50c224d05cea5b1fcb506c29c58edfe274b5bea1ebdbfb5a641\""
+    "etag": "W/\"1b37ebc9838f8adbfdb9a3666178e34c02593307f62bbaca39c4ed0b46fcceac\""
    }
   },
   "wooden-fish": {
@@ -2208,7 +2208,159 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d0afa619f3d96f4e28e960695544773c4e7ce889b9a5a63309972488b80004a8\""
+    "etag": "W/\"e881d4f815833c0c5ee9731715064bf65a16c411a2bebf1453a9a47d8d01f29f\""
+   }
+  },
+  "island": {
+   "releases": [
+    {
+     "version": "1.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island",
+      "repositoryId": 1516200985,
+      "ownerId": 34746579,
+      "tag": "v1.1.0",
+      "commit": "24023ddc40fbefce4cad71dd9f753f63aeae4b45"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "island-1.1.0.zip",
+      "size": 15434,
+      "sha256": "c92cd70752132911096652a5df856ed5573ca398f58b99b76a44333895d2496e"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 9609,
+       "sha256": "44f5c9bc57be986e0d57f21b6eab855ff5aa1f3517ce8507ac04f21cdb78d653"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 4455,
+       "sha256": "c7e156fdca5d3f67cbcd10236803eac0f79cad365b5a44f4539fdbbc184cb462"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 3944,
+      "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 25687,
+      "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "灵动岛",
+     "en": "Dynamic island"
+    },
+    "desc": {
+     "zh": "音乐歌词、倒计时、下载进度、剪贴板、文件暂存",
+     "en": "Lyrics, timers, downloads, clipboard and file shelf"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"458c7ce10b1beaf5632cf468389c43d8504e34e275da6879ce9b1dc399e8cb13\""
+   }
+  },
+  "island-orbit": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island-orbit",
+      "repositoryId": 1516200898,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "0ce514ca4be3e6bace260a25256406c3cf660775"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "island-orbit-1.0.0.zip",
+      "size": 16699,
+      "sha256": "b1167dd7f9b226d1e4af4db33d29f4fc5e6f10892c8ea542894d1de0e94bb5a7"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 10784,
+       "sha256": "7ba01718e9b3d3bda2b31447af097d056c9d7b668813d2347e7a84b66b0f4c4d"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 4545,
+       "sha256": "80ed3cfa7cf572ebaecf052686d62a2974acf6139d7eca50f4e7423a6039cc55"
+      }
+     ],
+     "icon": null,
+     "preview": null
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "环轨灵动岛",
+     "en": "Orbit Island"
+    },
+    "desc": {
+     "zh": "浮动圆环、活动快捷切换、媒体和计时工具",
+     "en": "Floating rings, activity shortcuts, media and timers"
+    },
+    "author": "perfree"
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"de0a4ba0d2d3bde579d6db011184d5c253895bfdc36211c3c1bfd9e918f766b9\""
    }
   }
  },
@@ -5595,6 +5747,22 @@
   "legacy-island-c98b8ae4c821e876443eeba5eca483754f03524a/island-c98b8ae4c821e876443eeba5eca483754f03524a.zip": {
    "sha256": "a8213766d8842c4b6824a3ab1851ba828de3bff1c81e04f810ca5a8dab795ef7",
    "size": 4271
+  },
+  "p-island-v1.1.0/icon.png": {
+   "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1",
+   "size": 3944
+  },
+  "p-island-orbit-v1.0.0/island-orbit-1.0.0.zip": {
+   "sha256": "b1167dd7f9b226d1e4af4db33d29f4fc5e6f10892c8ea542894d1de0e94bb5a7",
+   "size": 16699
+  },
+  "p-island-v1.1.0/island-1.1.0.zip": {
+   "sha256": "c92cd70752132911096652a5df856ed5573ca398f58b99b76a44333895d2496e",
+   "size": 15434
+  },
+  "p-island-v1.1.0/preview.jpg": {
+   "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
+   "size": 25687
   }
  },
  "revoked": [],
