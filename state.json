@@ -1,6 +1,6 @@
 {
- "serial": 37,
- "sha": "b33750ad638b03bb7f17d55dbe8773e0b6711cd0c40ea561412557782ce613bf",
+ "serial": 38,
+ "sha": "fb5a3e7f46454d5ab0e029352f2dcea4c6f5346a55e9bd0fb4314a05f47f58ee",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4a5b6b00b387fbd479c544f592e51c3911393633f2f5e2a5ec9780371bd42734\""
+    "etag": "W/\"cf8154748f75be0af1d075bb7f52c8398ce4bdeb746f168d2244560989ed9bf1\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a572763adfb9a6d90c1a05be49bd74178b14d9c24a420c5712b9d38b0b7d9625\""
+    "etag": "W/\"3aa2631d30a71c79f76e93a6e5c8ca15cbcb4d778852c20f58b33ce847ac081f\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"481e7fe604d1981d5d0c10bb1a0ced623259e5c83080328e7563918ed631acec\""
+    "etag": "W/\"90d8106902d1898636d3747f91ab7282e4ef3ecc72abc7e659d2b68edd8d86cc\""
    }
   },
   "capybara": {
@@ -956,11 +956,119 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e6be5424ebe2fb754ff5443028b172db5892a7c7a9aa51a87d47d7c037b0a685\""
+    "etag": "W/\"6d95debeb4a494be85cf667854dbff64c3a0030cf7e28fb071242ae64e950ffb\""
    }
   },
   "paper-plane": {
    "releases": [
+    {
+     "version": "1.2.4",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-paper-plane",
+      "repositoryId": 1513696732,
+      "ownerId": 131505478,
+      "tag": "v1.2.4",
+      "commit": "eb4878ef352c4db008854170ac18d84cce065d8d"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "paper-plane-1.2.4.zip",
+      "size": 5251348,
+      "sha256": "a031053ce2795f612905d3cacb62cf64508694d0853e4657965df03c4671209a"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1069,
+       "sha256": "72740eb01b48c0e74ada761785cc0db446b6d9a7d99e16d4163b7b5c1f1d1a15"
+      },
+      {
+       "name": "fx_atlas.png",
+       "size": 349946,
+       "sha256": "e7bc851500f24b14b38a0fc1768e51a310a771da3683adc9d28c2f4c5f4b1698"
+      },
+      {
+       "name": "main.js",
+       "size": 454101,
+       "sha256": "f3f473e59a6436c01f6d5d7f07979929eb6e46f473be052a742bd5374e14940f"
+      },
+      {
+       "name": "morph_comic.png",
+       "size": 658936,
+       "sha256": "809a5d324eafccb0c218a08cf3af96adfbe7323d10e80b31f3f912304a0388b8"
+      },
+      {
+       "name": "morph_foil.png",
+       "size": 576801,
+       "sha256": "e7ff73faa71976728f57a2023a6650d3aa44314ee66e42a05840a49ef5489b4b"
+      },
+      {
+       "name": "morph_kraft.png",
+       "size": 563301,
+       "sha256": "a109b26da8d3a5c6693643f9384d10058901bd367f6a79d9a5266ddbaff1fb44"
+      },
+      {
+       "name": "morph_lined.png",
+       "size": 579195,
+       "sha256": "4ce99a603cc0815f8aee7468379745bcad74543e75aee10a15f192449a95beca"
+      },
+      {
+       "name": "morph_origami.png",
+       "size": 571104,
+       "sha256": "4133f1271940138600410555a4ce1a52b45b35f03e3d9e52bf52cd62aaf824a9"
+      },
+      {
+       "name": "plane_comic.png",
+       "size": 349950,
+       "sha256": "7e0727986a17495f5d5f2a36a7e6e48b2e4a38223c1b4d2d1b2bdaca27c56643"
+      },
+      {
+       "name": "plane_foil.png",
+       "size": 272457,
+       "sha256": "3633bf3120855dd0d76b0112aa02fcfee3ed900b32a2fa988b8d312271a18473"
+      },
+      {
+       "name": "plane_kraft.png",
+       "size": 292049,
+       "sha256": "24a4c9e63b9066c62c5dcfc8e000a426bfc5d5fd65b9c948e4274d745b5823a5"
+      },
+      {
+       "name": "plane_lined.png",
+       "size": 290880,
+       "sha256": "56dd431d3648843b4181d8379122167c7d4bc14634a4236aba64ecc3fedfd983"
+      },
+      {
+       "name": "plane_origami.png",
+       "size": 285557,
+       "sha256": "cb1d0b54f4551ab1de22b9ac9784dc9f0540fc0c944cc6246156f8f34e68ed23"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 4532,
+       "sha256": "27c859d19c0a4cdb1fb2ba801a36324f2f17dcb62ad5abee786153df2c3011d4"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 47863,
+      "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 80186,
+      "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7"
+     }
+    },
     {
      "version": "1.0.1",
      "source": {
@@ -1184,8 +1292,8 @@
      "en": "Origami Pets"
     },
     "desc": {
-     "zh": "九大百变折纸桌宠：混编变换、按压水波物理、白手套拎放、破坏贴花与桌宠联动",
-     "en": "9-form origami pets: auto-morph, glove carry, FX toggle, decals & peer link"
+     "zh": "十五大百变折纸桌宠：1–12只编队、摇团折纸换模、多实例机关与顶栏免打扰",
+     "en": "15-form origami pets: 1-12 fleet, shake-refold, multi-widgets & lively topbar"
     },
     "author": "shixiaogaoya"
    },
@@ -1194,7 +1302,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"784089719477d87fa9d639673a110647a4d8cc5942c41a663bd49714876e836a\""
+    "etag": "W/\"d710617311c4c19549582c32a2fa0fc8f144a06389340d5df846189d5374f2a0\""
    }
   },
   "quota-island": {
@@ -1308,7 +1416,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"26b06d08d202bae7f3a80c2d4082d7f2f0441f372631176150e139d5078ab8cb\""
+    "etag": "W/\"8d25a2d0574708ce2ac598601aeb099844625e0be3e8f64ada1514fd8d124f09\""
    }
   },
   "aquarium": {
@@ -1448,7 +1556,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3f8a8367e169ddbbcb5cbd671d41fd9f7347f537c7ef8431158deeb333cf2a2a\""
+    "etag": "W/\"99866988e08e84a8f78b191637798df399b42c19ce6b6dc63fdb2d8e83f9cb49\""
    }
   },
   "desk-widgets": {
@@ -1533,7 +1641,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dbdc8a4446a62fa73b0a0f7bbdd35ef9831c679b0fd7e4057c55f766e7508fb4\""
+    "etag": "W/\"1925f3743b413dfd1a41998fbed5ae5cf34985fe632e950ac5fb56e35982a982\""
    }
   },
   "colloid-icons": {
@@ -1609,7 +1717,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9dd66309cbabf1093b0e66f94b16b8f2a84ea27e314b63376a1198bff4ed0ddd\""
+    "etag": "W/\"e46fac0ddef02fcbf0ee6ca41924a1a5bb89a6e7c1edfbe640eb7a878a3500df\""
    }
   },
   "dock-pinball": {
@@ -1728,7 +1836,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0de4be0ab912d634c7acf5c1a6921534413db9059af8363bf06d81f960deb7fa\""
+    "etag": "W/\"a0fb30e23edfee2f2f38a4fb2f1a17cf13fb59b3306c6afb5405c126f335d03b\""
    }
   },
   "fluent-icons": {
@@ -1805,7 +1913,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c962fd7d0497877d1679f9f45b0daca2cb6d91c02cb80a53f04abdcdb08d0967\""
+    "etag": "W/\"ad00130f100f7bd4b1355376da39e7c7c3ffca914c3f21fd3fd7d2456aba6561\""
    }
   },
   "seasons": {
@@ -1905,7 +2013,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8dfab762b2b968606084569f5349671cbae611657a47dc59dbb79813c44e53a6\""
+    "etag": "W/\"e302f894930a34fbd51065a28d15791743c2160e20ab73b42779b6fbe45f27c9\""
    }
   },
   "sticky-notes": {
@@ -2013,7 +2121,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e9a046530be9dbe814e9478d7b8755219599111e8696aad43f99225603d2eda7\""
+    "etag": "W/\"afd2f0d134b524d1047769f8a58c60f6e14006b2eb69d0749903536047e2e503\""
    }
   },
   "theme-pack": {
@@ -2085,7 +2193,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fece21af92fff75ad8c221522da54b95b3bae5d21308454a74d6760833b3102f\""
+    "etag": "W/\"0e3155c8fc938ec8c40f4e1654122c6876a715584a18762fa4a04ab4b0b74664\""
    }
   },
   "wooden-fish": {
@@ -2208,11 +2316,69 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0691a22665e95082054e93faa2c7c3a53e1eeecdbddbabfcecf89436da8bb839\""
+    "etag": "W/\"775ca3343db210b35290e004b4e59263547cab0167710b3d10c48b09f611e835\""
    }
   },
   "island": {
    "releases": [
+    {
+     "version": "2.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island",
+      "repositoryId": 1516200985,
+      "ownerId": 34746579,
+      "tag": "v2.0.0",
+      "commit": "8fe28ca8edf8466701d17ab4663e22fcf8f20c29"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "island-2.0.0.zip",
+      "size": 31635,
+      "sha256": "29e505ac0854f3d3c5915361e5bba40174ec67e480c1adf62488e97fbc91cd43"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 23621,
+       "sha256": "0fcbf1c921c185bca494acbf0bbe3ee2c64083b3980588716d1821e143df22fe"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 6644,
+       "sha256": "b27ff0ffdd64ed0fbc0f7971f2140f8d6fa02c11d1e835fa06bce30812df96bf"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 3944,
+      "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 25687,
+      "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507"
+     }
+    },
     {
      "version": "1.1.0",
      "source": {
@@ -2278,8 +2444,8 @@
      "en": "Dynamic island"
     },
     "desc": {
-     "zh": "音乐歌词、倒计时、下载进度、剪贴板、文件暂存",
-     "en": "Lyrics, timers, downloads, clipboard and file shelf"
+     "zh": "悬停预览、活动概览、音乐歌词、计时、文件暂存与剪贴板",
+     "en": "Hover previews, activity overview, music, timers, files and clipboard"
     },
     "author": "perfree"
    },
@@ -2288,11 +2454,61 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"458c7ce10b1beaf5632cf468389c43d8504e34e275da6879ce9b1dc399e8cb13\""
+    "etag": "W/\"8710445c2d3d583f39cdc917947b425e4d4efb3129bcfd6f3d4c296fede8e144\""
    }
   },
   "island-orbit": {
    "releases": [
+    {
+     "version": "1.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island-orbit",
+      "repositoryId": 1516200898,
+      "ownerId": 34746579,
+      "tag": "v1.1.0",
+      "commit": "9b60e43506c472aa7203b6b4d8dbe7d597b5e5aa"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "island-orbit-1.1.0.zip",
+      "size": 24488,
+      "sha256": "07dac6cbbc714a885221a506774cc73e21d5e5cbd084986506c25d15f4cb04ac"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 18590,
+       "sha256": "56b19c32d2a48c55e392fc595431a506d0f5a57b552e1e01e1a4b3c4937d84ed"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 4528,
+       "sha256": "fa04f537cd6b99e29446e4d9000ad5716722044fe3537c3a6fe634deb18e27c5"
+      }
+     ],
+     "icon": null,
+     "preview": null
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -2360,7 +2576,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"de0a4ba0d2d3bde579d6db011184d5c253895bfdc36211c3c1bfd9e918f766b9\""
+    "etag": "W/\"d67620aa0933fca6ae84883bc094fb49edbb32a5b1a92624ccd0c5e5add1fd2d\""
    }
   }
  },
@@ -5763,6 +5979,34 @@
   "p-island-v1.1.0/preview.jpg": {
    "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
    "size": 25687
+  },
+  "p-island-v2.0.0/island-2.0.0.zip": {
+   "sha256": "29e505ac0854f3d3c5915361e5bba40174ec67e480c1adf62488e97fbc91cd43",
+   "size": 31635
+  },
+  "p-paper-plane-v1.2.4/icon.png": {
+   "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62",
+   "size": 47863
+  },
+  "p-paper-plane-v1.2.4/preview.jpg": {
+   "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+   "size": 80186
+  },
+  "p-island-v2.0.0/icon.png": {
+   "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1",
+   "size": 3944
+  },
+  "p-island-v2.0.0/preview.jpg": {
+   "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
+   "size": 25687
+  },
+  "p-paper-plane-v1.2.4/paper-plane-1.2.4.zip": {
+   "sha256": "a031053ce2795f612905d3cacb62cf64508694d0853e4657965df03c4671209a",
+   "size": 5251348
+  },
+  "p-island-orbit-v1.1.0/island-orbit-1.1.0.zip": {
+   "sha256": "07dac6cbbc714a885221a506774cc73e21d5e5cbd084986506c25d15f4cb04ac",
+   "size": 24488
   }
  },
  "revoked": [],
