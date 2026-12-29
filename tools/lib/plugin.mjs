@@ -53,26 +53,56 @@ export function icons(lines, files) {
   return errs.slice(0, 8);
 }
 
-/** 清单的每一行：{ k 键, lang 语言, v 值 }，规则与 plugin.rs 的 parse_in 相同 */
+/** 清单的每一行：{ k 键, lang 语言, v 值, raw 原始值 }，规则与 plugin.rs 的 parse_in 相同 */
 export function ini(b) {
   const s = new TextDecoder('utf-8', { fatal: true }).decode(b);
   return s.replace(/^\ufeff/, '').split(/\r?\n/).filter(l => !l.startsWith('#') && l.includes('=')).map(l => {
-    const i = l.indexOf('='), [k, ...c] = l.slice(0, i).trim().split('.');
-    return { k, lang: c.join('.'), v: l.slice(i + 1).trim() };
+    const i = l.indexOf('='), [k, ...c] = l.slice(0, i).trim().split('.'), raw = l.slice(i + 1);
+    return { k, lang: c.join('.'), v: raw.trim(), raw };
   });
 }
 const perms = s => PERMS.filter(p => s.split(',').map(x => x.trim()).includes(p));
+const PROSE = [
+  ['about', 8, 200, 360],
+  ['note', 6, 160, 280],
+  ['news', 6, 160, 280],
+];
+const BAD_PROSE = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/;
+const BAD_PROSE_G = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g;
+const cleanProse = s => s.replace(BAD_PROSE_G, '').trim();
 
-/** 名称、说明、作者、版本、能力版本、权限、能力 */
+/** 校验可选的多行完整简介（about）、作者备注（note）与版本更新说明（news） */
+export function proseErrors(lines, bad) {
+  for (const [k, maxLines, maxZh, maxEn] of PROSE) {
+    const zh = lines.filter(l => l.k === k && l.lang === '');
+    const en = lines.filter(l => l.k === k && l.lang === 'en');
+    if (zh.some(l => BAD_PROSE.test(l.raw ?? l.v))) bad(`${k}= 不能包含控制字符或双向文本控制符`);
+    if (en.some(l => BAD_PROSE.test(l.raw ?? l.v))) bad(`${k}.en= 不能包含控制字符或双向文本控制符`);
+    if (zh.some(l => !cleanProse(l.v))) bad(`${k}= 不能为空`);
+    if (en.some(l => !cleanProse(l.v))) bad(`${k}.en= 不能为空`);
+    if (en.length && !zh.length) bad(`写了 ${k}.en= 也要写中文的 ${k}=`);
+    if (zh.length > maxLines) bad(`${k}= 最多写 ${maxLines} 行`);
+    if (en.length > maxLines) bad(`${k}.en= 最多写 ${maxLines} 行`);
+    if (zh.some(l => [...cleanProse(l.v)].length > maxZh)) bad(`${k}= 每行最多 ${maxZh} 个字`);
+    if (en.some(l => [...cleanProse(l.v)].length > maxEn)) bad(`${k}.en= 每行最多 ${maxEn} 个字符`);
+  }
+}
+
+/** 名称、说明、简介、备注、更新内容、作者、版本、能力版本、权限、能力 */
 export function describe(lines) {
   const get = (k, lang = '') => lines.find(l => l.k === k && l.lang === lang)?.v ?? '';
   const has = k => lines.some(l => l.k === k && l.v && l.v !== '0');
+  const list = (k, lang = '') => lines.filter(l => l.k === k && l.lang === lang).map(l => cleanProse(l.v)).filter(Boolean);
+  const prose = k => {
+    const zh = list(k), en = list(k, 'en');
+    return zh.length ? { zh, ...(en.length ? { en } : {}) } : null;
+  };
   // 网址、系统设置页和内置命令之外的都算打开程序；里面有变量的说不准，也算
   const opens = lines.filter(l => ['menu', 'ui', 'island'].includes(l.k)).flatMap(l => [...l.v.matchAll(/(?:^|[\s|])open=("[^"]*"|\S+)/g)].map(m => m[1].replace(/"/g, '')));
   const risky = opens.filter(o => o && !/^(https?:\/\/|ms-settings:|:)/i.test(o));
   const on = { js: has('js'), run: has('run'), 'external-open': risky.length > 0, control: has('control') || lines.some(l => l.k === 'contribute' && l.v.startsWith('control:')), replaces: has('replaces'), search: has('search'), theme: lines.some(l => l.k.startsWith('look_')), slot: has('slot'), icons: ['icons', 'icon_app', 'icon_sys'].some(has) };
   const t = k => ({ zh: get(k), ...(get(k, 'en') ? { en: get(k, 'en') } : {}) });
-  return { name: t('name'), desc: t('desc'), author: get('author'), tag: get('tag'), version: get('version'), api: /^\d{1,4}$/.test(get('api')) ? Number(get('api')) : 0, permissions: perms(get('permissions')), capabilities: CAPS.filter(c => on[c]), entry: { js: get('js'), run: get('run') }, risky };
+  return { name: t('name'), desc: t('desc'), about: prose('about'), notes: prose('note'), news: prose('news'), author: get('author'), tag: get('tag'), version: get('version'), api: /^\d{1,4}$/.test(get('api')) ? Number(get('api')) : 0, permissions: perms(get('permissions')), capabilities: CAPS.filter(c => on[c]), entry: { js: get('js'), run: get('run') }, risky };
 }
 
 /** 目录插件、独立作者安装包共用 API 10 规则。 */
@@ -134,6 +164,7 @@ export function inspect(id, version, zip) {
   const d = describe(lines), raw = k => lines.find(l => l.k === k)?.v ?? '';
   for (const k of ['name', 'desc', 'author']) if (!raw(k)) bad(`缺少 ${k}=`);
   for (const [k, n, t] of [['name', 24, d.name.zh], ['name.en', 24, d.name.en], ['desc', 40, d.desc.zh], ['desc.en', 80, d.desc.en], ['author', 24, d.author]]) if ([...(t ?? '')].length > n) bad(`${k} 最多 ${n} 个字`);
+  proseErrors(lines, bad);
   if (!ver(d.version) || d.version.length > 16) bad('version 要写成 1.2.0 这样的三段');
   else if (d.version !== version) bad(`version=${d.version} 与标签 v${version} 不一致`);
   if (!/^[1-9]\d{0,3}$/.test(raw('api'))) bad('要写 api=，如 api=4');

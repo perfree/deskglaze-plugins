@@ -1,7 +1,7 @@
 // 旧商店的清单 index.txt：按所有已发布版本里最严格的规则读，以及导入成新目录的条目
 import { execFileSync } from 'node:child_process';
 import { NAME, HEX, COMMIT, sha, same } from './util.mjs';
-import { LIMIT, describe, ini, picture } from './plugin.mjs';
+import { LIMIT, describe, ini, picture, proseErrors } from './plugin.mjs';
 import { pack } from './zip.mjs';
 
 const MB = 1 << 20;
@@ -68,13 +68,16 @@ export function load(text, read, old = {}, each = MB) {
   const plugins = {}, blobs = new Map();
   for (const e of x.list) {
     const lines = ini(raw.get(`${e.id}/plugin.ini`)), d = describe(lines), was = old[e.id];
+    const proseBad = [];
+    proseErrors(lines, m => proseBad.push(m));
+    if (proseBad.length) throw new Error(`${e.id} 的 plugin.ini 不合规：${proseBad.join('；')}`);
     const keep = was && same([was.files, was.icon, was.preview], [e.files, e.icon, e.preview]), ref = keep ? was.source.ref : x.ref;
     const zip = pack(e.files.map(f => ({ name: f.name, data: raw.get(`${e.id}/${f.name}`) })));
     const tag = `legacy-${e.id}-${ref}`, name = `${e.id}-${ref}.zip`;
     for (const k of ['icon', 'preview']) if (e[k] && picture(k, e[k].name, raw.get(`${e.id}/${e[k].name}`))) throw new Error(`${e.id} 的 ${e[k].name} 不合规`);
     plugins[e.id] = {
-      meta: { name: { zh: e.v.name, ...(e.v['name.en'] ? { en: e.v['name.en'] } : {}) }, desc: { zh: e.v.desc, ...(e.v['desc.en'] ? { en: e.v['desc.en'] } : {}) }, author: e.v.author, category: e.v.tag },
-      release: { version: e.v.version ?? null, source: { type: 'legacy', repo: 'perfree/deskglaze-plugins', ref }, api: Number(e.v.api ?? 0), minApp: null, permissions: d.permissions, capabilities: d.capabilities, package: { name, size: zip.length, sha256: sha(zip) }, files: e.files, icon: e.icon, preview: e.preview },
+      meta: { name: { zh: e.v.name, ...(e.v['name.en'] ? { en: e.v['name.en'] } : {}) }, desc: { zh: e.v.desc, ...(e.v['desc.en'] ? { en: e.v['desc.en'] } : {}) }, ...(d.about ? { about: d.about } : {}), ...(d.notes ? { notes: d.notes } : {}), author: e.v.author, category: e.v.tag },
+      release: { version: e.v.version ?? null, source: { type: 'legacy', repo: 'perfree/deskglaze-plugins', ref }, api: Number(e.v.api ?? 0), minApp: null, permissions: d.permissions, capabilities: d.capabilities, ...(d.news ? { news: d.news } : {}), package: { name, size: zip.length, sha256: sha(zip) }, files: e.files, icon: e.icon, preview: e.preview },
     };
     blobs.set(`${tag}/${name}`, zip);
     for (const k of ['icon', 'preview']) if (e[k]) blobs.set(`${tag}/${e[k].name}`, raw.get(`${e.id}/${e[k].name}`));

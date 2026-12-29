@@ -6,6 +6,7 @@ import { sha, ver, cmp, validate, quiet, args } from '../tools/lib/util.mjs';
 import { seal, open, next, newKey, loadKey } from '../tools/lib/seal.mjs';
 import { pack, unpack } from '../tools/lib/zip.mjs';
 import { inspect, picture } from '../tools/lib/plugin.mjs';
+import { load as legacyLoad } from '../tools/lib/legacy.mjs';
 import { pull } from '../tools/lib/net.mjs';
 import { Cnb } from '../tools/lib/cnb.mjs';
 import { author, png, World } from './mock.mjs';
@@ -165,4 +166,70 @@ test('API 10 provider, capabilities and declaration validation', () => {
   assert.match(see({ api: '10', contribute: 'unknown:a' }).errs.join(), /contribute/);
   assert.match(see({ api: '10', command: 'missing-title' }).errs.join(), /command/);
   assert.ok(see({ api: '10', contribute: 'control:stats' }).meta.capabilities.includes('control'));
+});
+
+test('插件：多段简介 about、作者备注 note 与更新描述 news 解析与边界校验', () => {
+  const baseIni = 'name=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\njs=main.js\n';
+  const raw = extra => see({}, { 'plugin.ini': Buffer.from(baseIni + extra) });
+  const ok = raw('about=第一段完整介绍\nabout=第二段玩法说明\nabout.en=First paragraph\nabout.en=Second paragraph\nnote=默认关闭破坏模式\nnote.en=Destruction off by default\nnews=新增详情页展示\nnews=优化拖动性能\nnews.en=Added detail page\n');
+  assert.deepEqual(ok.errs, []);
+  assert.deepEqual(ok.meta.about, { zh: ['第一段完整介绍', '第二段玩法说明'], en: ['First paragraph', 'Second paragraph'] });
+  assert.deepEqual(ok.meta.notes, { zh: ['默认关闭破坏模式'], en: ['Destruction off by default'] });
+  assert.deepEqual(ok.meta.news, { zh: ['新增详情页展示', '优化拖动性能'], en: ['Added detail page'] });
+
+  // schema 接受带 about / notes / news 的目录载荷，并拒绝空字符串和超限数组
+  const s = JSON.parse(fs.readFileSync(at('../schemas/index-v2.json'), 'utf8'));
+  const rich = structuredClone(V.store.payload);
+  rich.plugins[0].about = ok.meta.about;
+  rich.plugins[0].notes = ok.meta.notes;
+  rich.plugins[0].releases[0].news = ok.meta.news;
+  assert.deepEqual(validate(s, rich), []);
+  const badSchema = structuredClone(rich);
+  badSchema.plugins[0].releases[0].news = { zh: ['   '] };
+  assert.notDeepEqual(validate(s, badSchema), []);
+  const badSchemaCtrl = structuredClone(rich);
+  badSchemaCtrl.plugins[0].notes = { zh: ['甲\u2028乙'] };
+  assert.notDeepEqual(validate(s, badSchemaCtrl), []);
+  for (const badStr of ['\u0000', '\u007f', '\u202e', '前\u0000后', '前\u007f后', '前\u202e后', '\t前导']) {
+    const badCase = structuredClone(rich);
+    badCase.plugins[0].about = { zh: [badStr] };
+    assert.notDeepEqual(validate(s, badCase), [], `schema must reject ${JSON.stringify(badStr)}`);
+  }
+  const badSchemaOver = structuredClone(rich);
+  badSchemaOver.plugins[0].about = { zh: Array.from({ length: 9 }, (_, i) => `第${i}段`) };
+  assert.notDeepEqual(validate(s, badSchemaOver), []);
+
+  // 各类不合规写法都能明确报错（含控制符、前导/尾随制表符与行分隔符、BiDi、emoji 边界与英文行数）
+  const has = (r, m) => assert.match(r.errs.join('\n'), m);
+  has(raw('about=\n'), /about= 不能为空/);
+  has(raw('note.en=Only English\n'), /也要写中文的 note=/);
+  has(raw('news.en=\nnews=有中文\n'), /news\.en= 不能为空/);
+  has(raw('about=甲\u2028乙\n'), /控制字符/);
+  has(raw('about=\t前导制表符\n'), /控制字符/);
+  has(raw('note=尾随分隔符\u2028\n'), /控制字符/);
+  has(raw('news=有效中文\nnews.en=\u2029leading\n'), /控制字符/);
+  has(raw('note=甲\u202E乙\n'), /控制字符/);
+  has(raw('news=甲\u0000乙\n'), /控制字符/);
+  assert.deepEqual(raw(`about=${'🎉'.repeat(200)}\n`).errs, []);
+  has(raw(`about=${'🎉'.repeat(201)}\n`), /about= 每行最多 200 个字/);
+  has(raw(`about=好\n${Array.from({ length: 9 }, (_, i) => `about.en=line ${i}\n`).join('')}`), /about\.en= 最多写 8 行/);
+  has(raw(Array.from({ length: 9 }, (_, i) => `about=第${i}段\n`).join('')), /about= 最多写 8 行/);
+  has(raw(Array.from({ length: 7 }, (_, i) => `note=第${i}条\n`).join('')), /note= 最多写 6 行/);
+  has(raw(Array.from({ length: 7 }, (_, i) => `news=第${i}条\n`).join('')), /news= 最多写 6 行/);
+  has(raw(`about=${'字'.repeat(201)}\n`), /about= 每行最多 200 个字/);
+  has(raw(`about=好\nabout.en=${'a'.repeat(361)}\n`), /about\.en= 每行最多 360 个字符/);
+  has(raw(`note=${'字'.repeat(161)}\n`), /note= 每行最多 160 个字/);
+  has(raw(`news=${'字'.repeat(161)}\n`), /news= 每行最多 160 个字/);
+
+  // legacy.load 导入同样强制校验 about / note / news 并拒绝违规清单
+  const iniOk = Buffer.from(`${baseIni}about=旧仓简介\nnote=旧仓备注\nnews=旧仓更新\n`);
+  const ref = 'a'.repeat(40);
+  const idx = `ref=${ref}\ntime=10\n[demo]\nname=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\nfile=plugin.ini|${sha(iniOk)}|${iniOk.length}\n`;
+  const loaded = legacyLoad(idx, (_r, p) => p === 'plugins/demo/plugin.ini' ? iniOk : null);
+  assert.deepEqual(loaded.plugins.demo.meta.about, { zh: ['旧仓简介'] });
+  assert.deepEqual(loaded.plugins.demo.meta.notes, { zh: ['旧仓备注'] });
+  assert.deepEqual(loaded.plugins.demo.release.news, { zh: ['旧仓更新'] });
+  const iniBad = Buffer.from(`${baseIni}note.en=Only EN\n`);
+  const idxBad = `ref=${ref}\ntime=10\n[demo]\nname=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\nfile=plugin.ini|${sha(iniBad)}|${iniBad.length}\n`;
+  assert.throws(() => legacyLoad(idxBad, (_r, p) => p === 'plugins/demo/plugin.ini' ? iniBad : null), /也要写中文的 note=/);
 });

@@ -63,8 +63,16 @@ export function reasons(reg, rel, entry, last) {
   return why;
 }
 
+const proseOf = m => ({ ...(m.about ? { about: m.about } : {}), ...(m.notes ? { notes: m.notes } : {}) });
+const buildMeta = m => ({ name: m.name, desc: m.desc, author: m.author, ...proseOf(m) });
+const buildRelease = ({ version, source, meta, files, pkg, icon, preview }) => ({
+  version, source, api: meta.api, minApp: null, permissions: meta.permissions, capabilities: meta.capabilities,
+  ...(meta.news ? { news: meta.news } : {}),
+  package: pkg, files, icon, preview,
+});
+
 /** 看一个作者仓库。返回要更新的 { state } 和 { blobs }；新版本不合适时保留原来的，只记下 hold
- *  state：{ releases, meta, entry, seen, hold } */
+ *  state：{ releases, meta, metaByPkg, entry, seen, hold } */
 export async function visit(reg, old, { gh, approvals, full, mirrored = () => true }) {
   const s = structuredClone(old ?? { releases: [] }), blobs = new Map(), last = s.releases[0] ? { release: s.releases[0], entry: s.entry } : null;
   const hold = (version, why, more = {}) => ({ state: { ...s, hold: { version, why, ...more } }, blobs: new Map(), what: 'hold' });
@@ -106,26 +114,50 @@ export async function visit(reg, old, { gh, approvals, full, mirrored = () => tr
     // 图片只是展示用的，取不到、不合规都不影响插件本身
     try { const b = await gh.asset(reg.repo, rel.tag_name, n, 512 << 10); if (!picture(kind, n, b)) { pics[kind] = { name: n, size: b.length, sha256: sha(b) }; blobs.set(`p-${reg.id}-v${version}/${n}`, b); } } catch { /* 下一个版本再说 */ }
   }
-  const m = c.meta, release = {
-    version, source: { type: 'github-release', repo: reg.repo, repositoryId: reg.repositoryId, ownerId: reg.ownerId, tag: rel.tag_name, commit }, api: m.api, minApp: null, permissions: m.permissions, capabilities: m.capabilities,
-    package: { name, size: zip.length, sha256: sum }, files: c.files.map(f => ({ name: f.name, size: f.data.length, sha256: sha(f.data) })).sort((x, y) => x.name < y.name ? -1 : 1), ...pics,
-  };
+  const m = c.meta, wantFiles = c.files.map(f => ({ name: f.name, size: f.data.length, sha256: sha(f.data) })).sort((x, y) => x.name < y.name ? -1 : 1);
+  const release = buildRelease({
+    version,
+    source: { type: 'github-release', repo: reg.repo, repositoryId: reg.repositoryId, ownerId: reg.ownerId, tag: rel.tag_name, commit },
+    meta: m,
+    files: wantFiles,
+    pkg: { name, size: zip.length, sha256: sum },
+    icon: pics.icon,
+    preview: pics.preview,
+  });
+  const meta = buildMeta(m);
+  const metaByPkg = { ...(s.metaByPkg ?? {}), [sum]: proseOf(m) };
   const why = reasons(reg, release, m.entry, last);
   if (why.length && !approved(approvals[`${reg.id}/${version}`], reg, release)) return hold(version, why, { approve: approval(reg, release) });
   blobs.set(`p-${reg.id}-v${version}/${name}`, zip);
   delete s.hold;
-  return { state: { ...s, releases: [release, ...s.releases], meta: { name: m.name, desc: m.desc, author: m.author }, entry: m.entry, seen }, blobs, what: 'new' };
+  return { state: { ...s, releases: [release, ...s.releases], meta, metaByPkg, entry: m.entry, seen }, blobs, what: 'new' };
 }
 
 /** 发布作业拿到收集结果后，不信它的结论，照同样的规则重查一遍 */
 export function recheck(reg, old, now, blob, approvals) {
   const [r, ...rest] = now.releases;
   if (!same(rest, old?.releases ?? [])) throw new Error(`${reg.id}: 以前收录的版本被改动`);
-  const zip = blob(`p-${reg.id}-v${r.version}/${r.package.name}`), c = inspect(reg.id, r.version, zip), last = rest[0] ? { release: rest[0], entry: old.entry } : null;
+  if (!r || typeof r !== 'object' || !r.source || typeof r.source !== 'object' || !r.package || typeof r.package !== 'object') throw new Error(`${reg.id}: 收集结果格式不对`);
+  const pkgName = `${reg.id}-${r.version}.zip`;
+  const zip = blob(`p-${reg.id}-v${r.version}/${pkgName}`), c = inspect(reg.id, r.version, zip), last = rest[0] ? { release: rest[0], entry: old.entry } : null;
   if (c.errs.length || sha(zip) !== r.package.sha256 || zip.length !== r.package.size) throw new Error(`${reg.id}: 安装包核对不上`);
-  if (!same(r.files, c.files.map(f => ({ name: f.name, size: f.data.length, sha256: sha(f.data) })).sort((x, y) => x.name < y.name ? -1 : 1)) || !same([r.api, r.permissions, r.capabilities, now.entry], [c.meta.api, c.meta.permissions, c.meta.capabilities, c.meta.entry]) || !same(now.meta, { name: c.meta.name, desc: c.meta.desc, author: c.meta.author })) throw new Error(`${reg.id}: 收集结果与安装包不一致`);
-  const s = r.source;
-  if (s.repo !== reg.repo || s.repositoryId !== reg.repositoryId || s.ownerId !== reg.ownerId || s.tag !== `v${r.version}` || !COMMIT.test(s.commit) || last && cmp(r.version, last.release.version) <= 0) throw new Error(`${reg.id}: 来源不对`);
+  const wantFiles = c.files.map(f => ({ name: f.name, size: f.data.length, sha256: sha(f.data) })).sort((x, y) => x.name < y.name ? -1 : 1);
+  const picCheck = (kind, f, names) => {
+    if (f === null) return null;
+    if (!f || typeof f !== 'object' || typeof f.name !== 'string' || !names.includes(f.name) || typeof f.sha256 !== 'string' || !HEX.test(f.sha256)) return undefined;
+    const bytes = blob(`p-${reg.id}-v${r.version}/${f.name}`);
+    if (picture(kind, f.name, bytes)) return undefined;
+    return { name: f.name, size: bytes.length, sha256: sha(bytes) };
+  };
+  const wantIcon = picCheck('icon', r.icon, ['icon.png']), wantPreview = picCheck('preview', r.preview, ['preview.jpg', 'preview.png']);
+  if (wantIcon === undefined || wantPreview === undefined) throw new Error(`${reg.id}: 图片元数据格式不对`);
+  const wantSource = { type: 'github-release', repo: reg.repo, repositoryId: reg.repositoryId, ownerId: reg.ownerId, tag: `v${r.version}`, commit: r.source.commit };
+  const wantPkg = { name: pkgName, size: zip.length, sha256: sha(zip) };
+  const wantRelease = buildRelease({ version: r.version, source: wantSource, meta: c.meta, files: wantFiles, pkg: wantPkg, icon: wantIcon, preview: wantPreview });
+  const wantMeta = buildMeta(c.meta);
+  const wantMetaByPkg = { ...(old?.metaByPkg ?? {}), [wantPkg.sha256]: proseOf(c.meta) };
+  if (!same(r, wantRelease) || !same(now.entry, c.meta.entry) || !same(now.meta, wantMeta) || !same(now.metaByPkg ?? null, wantMetaByPkg)) throw new Error(`${reg.id}: 收集结果与安装包不一致`);
+  if (typeof r.source.commit !== 'string' || !COMMIT.test(r.source.commit) || last && cmp(r.version, last.release.version) <= 0) throw new Error(`${reg.id}: 来源不对`);
   if (reasons(reg, r, c.meta.entry, last).length && !approved(approvals[`${reg.id}/${r.version}`], reg, r)) throw new Error(`${reg.id}: 没有批准`);
 }
 
@@ -149,7 +181,13 @@ export function compose({ legacy, regs, state, revoked, top, featured = [], inst
     const all = [...keep(own.filter(r => ready(`${tag(r)}/${r.package.name}`))), ...(l && good(l.release) ? [l.release] : [])].filter(r => ready(`${tag(r)}/${r.package.name}`));
     if (!all.length) { if ((s?.releases.length || l) && !banned(revoked, id, null) && (own.length || l && good(l.release))) lost.push(id); continue; }
     const m = all[0].source.type === 'legacy' ? l.meta : s.meta, pic = (r, k) => r[k] && ready(`${tag(r)}/${r[k].name}`) ? r[k] : null;
-    out.push({ id, category: kind(reg?.category ?? l.meta.category), author: m.author, name: m.name, desc: m.desc, releases: all.map(r => ({ ...r, icon: pic(r, 'icon'), preview: pic(r, 'preview') })) });
+    // 按实际选中的主版本匹配 about / notes，避免最新包镜像失败或被撤销回退旧版时展示新版文案
+    const prose = all[0].source.type === 'legacy'
+      ? proseOf(l.meta)
+      : (s.metaByPkg && Object.hasOwn(s.metaByPkg, all[0].package.sha256)
+        ? s.metaByPkg[all[0].package.sha256]
+        : (all[0].package.sha256 === s.releases[0]?.package.sha256 ? proseOf(s.meta) : {}));
+    out.push({ id, category: kind(reg?.category ?? l.meta.category), author: m.author, name: m.name, desc: m.desc, ...prose, releases: all.map(r => ({ ...r, icon: pic(r, 'icon'), preview: pic(r, 'preview') })) });
   }
   const has = id => out.some(p => p.id === id);
   return { content: { top: has(top) ? top : null, featured: [...new Set(featured)].filter(has), installs: Object.fromEntries(Object.entries(installs).filter(([id]) => has(id)).sort(([a], [b]) => a < b ? -1 : 1)), categories, plugins: out, revoked }, lost };

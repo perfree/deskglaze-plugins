@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { LIMIT, PERMS, extensions, icons, ini as linesOf } from './lib/plugin.mjs';
+import { LIMIT, PERMS, extensions, icons, ini as linesOf, proseErrors } from './lib/plugin.mjs';
 import { kind as renamed } from './lib/util.mjs';
 
 const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'plugins');
@@ -87,12 +87,14 @@ for (const id of fs.readdirSync(dir).sort()) {
   if (fresh && Number(api || 0) < 4) bad(`用了 ${fresh.split('=')[0]}=，要写 api=4`);
   if (/^permissions=.*\b(layer|layout)\b/m.test(ini) && Number(api || 0) < 5) bad('用了 layer 或 layout 权限，要写 api=5');
   if (get('version') && !/^\d+(\.\d+){0,3}$/.test(get('version'))) bad('version 要写成 1.0.0 这样');
-  for (const e of icons(linesOf(raw), all)) bad(e);
+  const parsedLines = linesOf(raw);
+  proseErrors(parsedLines, bad);
+  for (const e of icons(parsedLines, all)) bad(e);
   const perms = get('permissions').split(',').map(p => p.trim()).filter(Boolean), odd = perms.find(p => !PERMS.includes(p));
   if (odd) bad(`permissions 里没有 ${odd}，可用 ${PERMS.join('、')}`);
   if (perms.includes('ipc') && Number(api || 0) < 7) bad('用了 ipc 权限，要写 api=7');
   const legacyIsland = id === 'island' && get('place') === 'island' && !['api','provides','js','run','permissions'].some(get);
-  extensions(linesOf(raw), bad, { legacyIsland });
+  extensions(parsedLines, bad, { legacyIsland });
   if (big && [...get('author')].length > 24) bad('author 最多 24 个字');
   (big ? more : out).push(`[${id}]`, `name=${get('name')}`, `desc=${get('desc')}`, ...['name.en', 'desc.en'].filter(get).map(k => `${k}=${get(k)}`), `author=${get('author')}`, `tag=${kinds.get(id) ?? (renamed(get('tag')) || '其他')}`, ...(get('run') && !get('js') ? ['run=1'] : []), ...['version', 'api'].filter(get).map(k => `${k}=${get(k)}`), ...(perms.length ? [`permissions=${perms.join(',')}`] : []), ...pics, ...files, '');
 }

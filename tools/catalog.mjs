@@ -81,11 +81,13 @@ export async function collect({ repo, base, gh, only, full, budget = 100 }) {
 export async function publish({ repo, base, got, branch, cnb, keys, kid, key, now, renew, mirror, dry, count, log = console.log }) {
   check(repo);
   const state = structuredClone(base.state), regs = repo.regs.map(x => x.r), blob = k => { const b = got.blobs.get(k); if (!b) throw new Error(`没有 ${k} 的内容`); return b; };
+  const sameField = (a, b, k) => (!!a && Object.hasOwn(a, k)) === (!!b && Object.hasOwn(b, k)) && (!a || !Object.hasOwn(a, k) || same(a[k], b[k]));
   if (!renew && !mirror) for (const [id, s] of Object.entries(got.plugins)) {
     const reg = regs.find(r => r.id === id && r.status === 'active');
     if (!reg) continue;
-    if (s.releases.length > (state.plugins[id]?.releases.length ?? 0)) recheck(reg, state.plugins[id], s, blob, repo.approvals);
-    else if (!same(s.releases, state.plugins[id]?.releases ?? [])) throw new Error(`${id}: 以前收录的版本被改动`);
+    const prev = state.plugins[id];
+    if (s.releases.length > (prev?.releases.length ?? 0)) recheck(reg, prev, s, blob, repo.approvals);
+    else if (!same(s.releases, prev?.releases ?? []) || !sameField(s, prev, 'meta') || !sameField(s, prev, 'metaByPkg') || !sameField(s, prev, 'entry')) throw new Error(`${id}: 以前收录的版本或元数据被改动`);
     state.plugins[id] = s;
   }
   // 撤销只增不减，续签时也一起生效
@@ -110,7 +112,7 @@ export async function publish({ repo, base, got, branch, cnb, keys, kid, key, no
       if (!cnb) throw new Error('没有配置 CNB');
       if (used + w.f.size > FREE * 0.85) throw new Error('CNB 占用超过 85%，暂停新增');
       const i = w.k.indexOf('/'), tag = w.k.slice(0, i), name = w.k.slice(i + 1), b = all.get(w.k) ?? await cnb.read(tag, name);
-      if (!b || sha(b) !== w.f.sha256) throw new Error('手头没有这个文件，下次收集时会重取');
+      if (!b || b.length !== w.f.size || sha(b) !== w.f.sha256) throw new Error('手头没有这个文件，下次收集时会重取');
       await cnb.put(tag, name, b, { info: { name: tag, body: 'DeskGlaze 插件的官方镜像。原始来源和许可见 https://github.com/perfree/deskglaze-plugins' } });
       state.mirror[w.k] = { sha256: w.f.sha256, size: w.f.size };
       used += w.f.size;
