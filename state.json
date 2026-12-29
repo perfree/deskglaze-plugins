@@ -1,6 +1,6 @@
 {
- "serial": 38,
- "sha": "fb5a3e7f46454d5ab0e029352f2dcea4c6f5346a55e9bd0fb4314a05f47f58ee",
+ "serial": 39,
+ "sha": "3fb620f39e68b04c0e358ed43a0c0600e80c33d2830c78f108378ff67851dd5d",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cf8154748f75be0af1d075bb7f52c8398ce4bdeb746f168d2244560989ed9bf1\""
+    "etag": "W/\"583678dd7c5fa1c45151f77c7c0631966b15823053ccc1a6c979aa372341d5b2\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3aa2631d30a71c79f76e93a6e5c8ca15cbcb4d778852c20f58b33ce847ac081f\""
+    "etag": "W/\"3227acba34b626da071aa0073f810ff01fe036ba90d6dabfb3bfaaee3f2cc904\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"90d8106902d1898636d3747f91ab7282e4ef3ecc72abc7e659d2b68edd8d86cc\""
+    "etag": "W/\"03f73b100cd8c32b29be104de8266168835eff04c3a36def2fb57efa507c87ad\""
    }
   },
   "capybara": {
@@ -956,11 +956,119 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6d95debeb4a494be85cf667854dbff64c3a0030cf7e28fb071242ae64e950ffb\""
+    "etag": "W/\"05067f519a0c962e79bc9298839a1f0b7dc78d04e6ee5bb31177a71ea97bdd16\""
    }
   },
   "paper-plane": {
    "releases": [
+    {
+     "version": "1.2.5",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-paper-plane",
+      "repositoryId": 1513696732,
+      "ownerId": 131505478,
+      "tag": "v1.2.5",
+      "commit": "4018e0b5b06283ba0ba5364a8513663663eb2b5d"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "paper-plane-1.2.5.zip",
+      "size": 5254877,
+      "sha256": "2c865b73c19ab035bdb8b92e8f953a8cfcdb3dfb9a258679247ab5e939343142"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1069,
+       "sha256": "72740eb01b48c0e74ada761785cc0db446b6d9a7d99e16d4163b7b5c1f1d1a15"
+      },
+      {
+       "name": "fx_atlas.png",
+       "size": 349946,
+       "sha256": "e7bc851500f24b14b38a0fc1768e51a310a771da3683adc9d28c2f4c5f4b1698"
+      },
+      {
+       "name": "main.js",
+       "size": 454101,
+       "sha256": "f3f473e59a6436c01f6d5d7f07979929eb6e46f473be052a742bd5374e14940f"
+      },
+      {
+       "name": "morph_comic.png",
+       "size": 658936,
+       "sha256": "809a5d324eafccb0c218a08cf3af96adfbe7323d10e80b31f3f912304a0388b8"
+      },
+      {
+       "name": "morph_foil.png",
+       "size": 576801,
+       "sha256": "e7ff73faa71976728f57a2023a6650d3aa44314ee66e42a05840a49ef5489b4b"
+      },
+      {
+       "name": "morph_kraft.png",
+       "size": 563301,
+       "sha256": "a109b26da8d3a5c6693643f9384d10058901bd367f6a79d9a5266ddbaff1fb44"
+      },
+      {
+       "name": "morph_lined.png",
+       "size": 579195,
+       "sha256": "4ce99a603cc0815f8aee7468379745bcad74543e75aee10a15f192449a95beca"
+      },
+      {
+       "name": "morph_origami.png",
+       "size": 571104,
+       "sha256": "4133f1271940138600410555a4ce1a52b45b35f03e3d9e52bf52cd62aaf824a9"
+      },
+      {
+       "name": "plane_comic.png",
+       "size": 349950,
+       "sha256": "7e0727986a17495f5d5f2a36a7e6e48b2e4a38223c1b4d2d1b2bdaca27c56643"
+      },
+      {
+       "name": "plane_foil.png",
+       "size": 272457,
+       "sha256": "3633bf3120855dd0d76b0112aa02fcfee3ed900b32a2fa988b8d312271a18473"
+      },
+      {
+       "name": "plane_kraft.png",
+       "size": 292049,
+       "sha256": "24a4c9e63b9066c62c5dcfc8e000a426bfc5d5fd65b9c948e4274d745b5823a5"
+      },
+      {
+       "name": "plane_lined.png",
+       "size": 290880,
+       "sha256": "56dd431d3648843b4181d8379122167c7d4bc14634a4236aba64ecc3fedfd983"
+      },
+      {
+       "name": "plane_origami.png",
+       "size": 285557,
+       "sha256": "cb1d0b54f4551ab1de22b9ac9784dc9f0540fc0c944cc6246156f8f34e68ed23"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 8061,
+       "sha256": "9d22a15403ea525f5db6809cb207c8a63ee7e3beaaf8320aa3d3aabe436d8a82"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 47863,
+      "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 80186,
+      "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7"
+     }
+    },
     {
      "version": "1.2.4",
      "source": {
@@ -1302,7 +1410,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d710617311c4c19549582c32a2fa0fc8f144a06389340d5df846189d5374f2a0\""
+    "etag": "W/\"3679ba8e152e95116d47af94dd3357387baf92ffe0bd64de5ac8558227816529\""
    }
   },
   "quota-island": {
@@ -1416,7 +1524,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8d25a2d0574708ce2ac598601aeb099844625e0be3e8f64ada1514fd8d124f09\""
+    "etag": "W/\"2bc3929061f940852646f0f2e16ea209db65aec49e8042ea5ca9ffa59fa2c183\""
    }
   },
   "aquarium": {
@@ -1556,7 +1664,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"99866988e08e84a8f78b191637798df399b42c19ce6b6dc63fdb2d8e83f9cb49\""
+    "etag": "W/\"114fe2e9a71a4ade5a47153c376bf28d36996b96b674a90304d00b68b557101b\""
    }
   },
   "desk-widgets": {
@@ -1641,7 +1749,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1925f3743b413dfd1a41998fbed5ae5cf34985fe632e950ac5fb56e35982a982\""
+    "etag": "W/\"93d197cb0ad6d28f3097f4112ce7d6afcc0f0954b015061541ee8bf022655d4b\""
    }
   },
   "colloid-icons": {
@@ -1717,7 +1825,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e46fac0ddef02fcbf0ee6ca41924a1a5bb89a6e7c1edfbe640eb7a878a3500df\""
+    "etag": "W/\"0dba94910e9c809a98003364acb4eb0232037be1e2881ba2c2bd85c05cbcc6ec\""
    }
   },
   "dock-pinball": {
@@ -1836,7 +1944,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a0fb30e23edfee2f2f38a4fb2f1a17cf13fb59b3306c6afb5405c126f335d03b\""
+    "etag": "W/\"0ff2cc2191ede26ed8af98940a7c48d8dd10f0a767bfc33639fa39951edd3d6d\""
    }
   },
   "fluent-icons": {
@@ -1913,7 +2021,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ad00130f100f7bd4b1355376da39e7c7c3ffca914c3f21fd3fd7d2456aba6561\""
+    "etag": "W/\"dbc07548ee5c2e0021322b18c22c949bbeb652f0a66c26f53966092ac572592c\""
    }
   },
   "seasons": {
@@ -2013,7 +2121,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e302f894930a34fbd51065a28d15791743c2160e20ab73b42779b6fbe45f27c9\""
+    "etag": "W/\"d096e8096ab9fe593f63b06b7554692f183ffff2dd7fda00511972286acecfc9\""
    }
   },
   "sticky-notes": {
@@ -2121,7 +2229,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"afd2f0d134b524d1047769f8a58c60f6e14006b2eb69d0749903536047e2e503\""
+    "etag": "W/\"91d8f0e2f936fedab66b8e16b4354d26b6ca4f2ad3d7d7b1293dfdbc45e1640b\""
    }
   },
   "theme-pack": {
@@ -2193,7 +2301,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0e3155c8fc938ec8c40f4e1654122c6876a715584a18762fa4a04ab4b0b74664\""
+    "etag": "W/\"ae253188a46aba4ed53c0e6f95921a35a6eda58f543c3dcee4eb9f1f69ce2c12\""
    }
   },
   "wooden-fish": {
@@ -2316,7 +2424,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"775ca3343db210b35290e004b4e59263547cab0167710b3d10c48b09f611e835\""
+    "etag": "W/\"4986ccbf3c161604907438a7d45c803268f13e1698c4acf447d8f12da57e70ee\""
    }
   },
   "island": {
@@ -2454,7 +2562,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8710445c2d3d583f39cdc917947b425e4d4efb3129bcfd6f3d4c296fede8e144\""
+    "etag": "W/\"380ab633fcaec96c4597709e8288ddab70315fdec34334a63b56b6def71e76c9\""
    }
   },
   "island-orbit": {
@@ -2576,7 +2684,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d67620aa0933fca6ae84883bc094fb49edbb32a5b1a92624ccd0c5e5add1fd2d\""
+    "etag": "W/\"2cd5a95aea3cbbcc98ceb009585625927f275ac5f9ca75999d787d19455550a1\""
    }
   }
  },
@@ -2741,6 +2849,57 @@
      "size": 40217,
      "sha256": "f9436e71189796742c038c07ba32c56af6e74f9d71e56a26fbb5694cdc9c8dd1"
     }
+   }
+  },
+  "auto-theme": {
+   "meta": {
+    "name": {
+     "zh": "日夜模式",
+     "en": "Auto Theme"
+    },
+    "desc": {
+     "zh": "定时切换 Windows 和应用的深浅配色，支持临时切换",
+     "en": "Schedule light and dark modes for Windows and apps, with temporary overrides"
+    },
+    "author": "LionKo",
+    "category": "系统"
+   },
+   "release": {
+    "version": "1.1.1",
+    "source": {
+     "type": "legacy",
+     "repo": "perfree/deskglaze-plugins",
+     "ref": "24c2807bdb83f28431092e41dfefc09a7b74679d"
+    },
+    "api": 4,
+    "minApp": null,
+    "permissions": [],
+    "capabilities": [
+     "run"
+    ],
+    "package": {
+     "name": "auto-theme-24c2807bdb83f28431092e41dfefc09a7b74679d.zip",
+     "size": 7101,
+     "sha256": "4b4f138867164a8296b8ca6dad06c8b70dd8eb992c3cb47546d85b85659f007a"
+    },
+    "files": [
+     {
+      "name": "auto-theme.ps1",
+      "size": 6252,
+      "sha256": "856be9242882c114f0e1ac97ac9ad1b93322d444914f603e464ed1440924a78c"
+     },
+     {
+      "name": "plugin.ini",
+      "size": 627,
+      "sha256": "fa522788db3230ea8de36560406521a3d00eccc40df0ed30bee096c8d94477c3"
+     }
+    ],
+    "icon": {
+     "name": "icon.png",
+     "size": 19186,
+     "sha256": "9a129f2d8c5d2f5c193965b7e4b3e6c39eb3d307c7438390bf77530ace98727c"
+    },
+    "preview": null
    }
   },
   "caffeine": {
@@ -6007,6 +6166,26 @@
   "p-island-orbit-v1.1.0/island-orbit-1.1.0.zip": {
    "sha256": "07dac6cbbc714a885221a506774cc73e21d5e5cbd084986506c25d15f4cb04ac",
    "size": 24488
+  },
+  "legacy-auto-theme-24c2807bdb83f28431092e41dfefc09a7b74679d/auto-theme-24c2807bdb83f28431092e41dfefc09a7b74679d.zip": {
+   "sha256": "4b4f138867164a8296b8ca6dad06c8b70dd8eb992c3cb47546d85b85659f007a",
+   "size": 7101
+  },
+  "p-paper-plane-v1.2.5/icon.png": {
+   "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62",
+   "size": 47863
+  },
+  "p-paper-plane-v1.2.5/preview.jpg": {
+   "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+   "size": 80186
+  },
+  "legacy-auto-theme-24c2807bdb83f28431092e41dfefc09a7b74679d/icon.png": {
+   "sha256": "9a129f2d8c5d2f5c193965b7e4b3e6c39eb3d307c7438390bf77530ace98727c",
+   "size": 19186
+  },
+  "p-paper-plane-v1.2.5/paper-plane-1.2.5.zip": {
+   "sha256": "2c865b73c19ab035bdb8b92e8f953a8cfcdb3dfb9a258679247ab5e939343142",
+   "size": 5254877
   }
  },
  "revoked": [],
