@@ -1,6 +1,6 @@
 {
- "serial": 32,
- "sha": "4b09facda80917e6fdec1209e2b5a8850b517662a036f24a27f6ddb62b81b163",
+ "serial": 33,
+ "sha": "5322bf286b3a85ebb3a93d55981d1835fd37c6116134f946a0c7de12fc719fd0",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"94180bde6df10678700d92389768760317362e44cc97ddb33dc7e0b525d44fc7\""
+    "etag": "W/\"3cd5aa39d211963edac6f0caf5719df2dce04a3d6429db880cdb47043b862f14\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a2c2465f5f7e502550b554304af85d894819da66a70e7564b02e212c59d0da05\""
+    "etag": "W/\"5d608576003805adbbfa87a86de2186b8ec6f05871ac6f1dd5e0b8c65261a474\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"90b012389ababbe8f3127a021905651196135069dd77cbe6261f0872bf339e39\""
+    "etag": "W/\"b4c8cd58d5b6cc3dd64fc2b520939a4d909443a3591a6beb903765940ae3b387\""
    }
   },
   "capybara": {
@@ -956,7 +956,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"de8689d6cc067d6e71c9ff74acd3e584e82abd2cb1ee5e6f709e258d0486e355\""
+    "etag": "W/\"58cf0830064ef36c6444a46ff2b9b49db5906b701258e757a9f0aa3b7e138c80\""
    }
   },
   "paper-plane": {
@@ -1194,7 +1194,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ed8a9e402bd912b431ac6ce3a3507d8cbdc92d05f1103ca0e2fd123bbfb6cd20\""
+    "etag": "W/\"c1bd7692dff7d77501cd11c39f51a0a8d55eb96ad9528d072467c8735dbc7377\""
    }
   },
   "quota-island": {
@@ -1308,7 +1308,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bd818287cebf6fe18410cd5a290d5f1f3444998dddd76884affb08fe129bcc86\""
+    "etag": "W/\"3486b93cf1be58a625dd3adec81ff6098fcd27ff68a72f514f1f71a9617558f6\""
    }
   },
   "aquarium": {
@@ -1448,7 +1448,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"77be98daa3f9c13d4e551cd118f3e1e9bd9ff149d47380d7961f455a35634cb8\""
+    "etag": "W/\"4d3f8f57b08183105ec70b1cb2f14e5d2bf23fe70bd6e05e0d68051da73356bc\""
    }
   },
   "desk-widgets": {
@@ -1533,7 +1533,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6ff4f6e80f776b28f131d458e3231da1efb7bcf1b4f99c7313af969c1365d3e0\""
+    "etag": "W/\"c8f2255e08e3e23689bcf02c8d1f1fbe5e9990c6c206ff8d038eabd95254dd97\""
    }
   },
   "colloid-icons": {
@@ -1609,7 +1609,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dae4ebea95bd560475f5434bc3492d1ad0ccb68f4914c75364680317ab2c5a19\""
+    "etag": "W/\"de9c1b9a96318e7c377fb7f73d4ec48df54d5bb6d96a82e4283002434fb456d0\""
    }
   },
   "dock-pinball": {
@@ -1728,7 +1728,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c5e406f877497620a5ad99cd2dfe62cb37dff60a2b10448ba875b6547da93f03\""
+    "etag": "W/\"b5a8e3d56b8b40b6c260d46090f5ee172fcb4a9f6a3665b96d078cfc5f124d5b\""
    }
   },
   "fluent-icons": {
@@ -1805,7 +1805,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"07067ab1f60b611252e38a37154608fb4d4ac79dc5d3bc3a5dcdbba4bfc2af98\""
+    "etag": "W/\"6653143a8009a35a6029249021df21e611184f7bf03f2357fab458ac5fbd1625\""
    }
   },
   "seasons": {
@@ -1905,7 +1905,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1cc6bc390056078aa22f260a503feaf6a37ea833144d7e637ca0527f30b2acdd\""
+    "etag": "W/\"711307b7d040f9923486f0c93a060024207b9736b0b6cd69f4b5cdc6b6feb09d\""
    }
   },
   "sticky-notes": {
@@ -2013,7 +2013,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fe9484ec5bd25ec6ffa53fbea74be31647f629a58d86b1993110d7db344c8c53\""
+    "etag": "W/\"112da2078a6e9f8ba7661dc2716805cb6d16f650ac112463a020fdce299678ea\""
    }
   },
   "theme-pack": {
@@ -2085,7 +2085,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bf5c938ba5225b745ab88504da4e6824524754cdc007795d7ef6013b06900237\""
+    "etag": "W/\"06fc46c8d2d75ea3c679eec130d579216f7b3eee7dbd80868b870be9290a3991\""
    }
   },
   "wooden-fish": {
@@ -2208,7 +2208,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"19ea6815ac02090760a49706ecd61f3fbe63609cfea06f55ba7b825515b87f0c\""
+    "etag": "W/\"d0b87cf4bf994177d10c2795cc357550acc5b9202ddf389afd951548186578c2\""
    }
   }
  },
