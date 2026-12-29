@@ -43,15 +43,21 @@ bad(get('icons') && !get('icons').includes('{@') && !files.some(f => f.name === 
 const BAD_PROSE = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/;
 const iniLines = ini.replace(/^\ufeff/, '').split(/\r?\n/).filter(l => !l.startsWith('#') && l.includes('=')).map(l => {
   const i = l.indexOf('='), [k, ...c] = l.slice(0, i).trim().split('.'), raw = l.slice(i + 1);
-  return { k, lang: c.join('.'), v: raw.trim(), raw };
+  return { k, lang: c.join('.'), v: raw.trim(), raw, dot: c.length > 0 };
 });
 for (const [k, maxLines, maxZh, maxEn] of [['about', 8, 200, 360], ['note', 6, 160, 280], ['news', 6, 160, 280]]) {
-  const zh = iniLines.filter(l => l.k === k && l.lang === ''), en = iniLines.filter(l => l.k === k && l.lang === 'en');
+  const zh = [], en = [];
+  for (const line of iniLines) {
+    if (line.k !== k) continue;
+    if ((!line.dot && line.lang === '') || line.lang === 'zh') zh.push(line);
+    else if (line.lang === 'en') en.push(line);
+    else errs.push(`${k}.${line.lang}= 不支持该语言后缀，只能省略后缀或使用 .zh、.en`);
+  }
   bad(zh.some(l => BAD_PROSE.test(l.raw)), `${k}= 不能包含控制字符或双向文本控制符`);
   bad(en.some(l => BAD_PROSE.test(l.raw)), `${k}.en= 不能包含控制字符或双向文本控制符`);
   bad(zh.some(l => !l.v), `${k}= 不能为空`);
   bad(en.some(l => !l.v), `${k}.en= 不能为空`);
-  bad(en.length && !zh.length, `写了 ${k}.en= 也要写中文的 ${k}=`);
+  bad(en.length && !zh.length, `写了 ${k}.en= 也要写中文的 ${k}= 或 ${k}.zh=`);
   bad(zh.length > maxLines, `${k}= 最多写 ${maxLines} 行`);
   bad(en.length > maxLines, `${k}.en= 最多写 ${maxLines} 行`);
   bad(zh.some(l => [...l.v].length > maxZh), `${k}= 每行最多 ${maxZh} 个字`);

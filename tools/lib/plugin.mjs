@@ -53,12 +53,12 @@ export function icons(lines, files) {
   return errs.slice(0, 8);
 }
 
-/** 清单的每一行：{ k 键, lang 语言, v 值, raw 原始值 }，规则与 plugin.rs 的 parse_in 相同 */
+/** 清单的每一行：{ k 键, lang 语言, v 值, raw 原始值, dot 键中是否有点号 }，规则与 plugin.rs 的 parse_in 相同 */
 export function ini(b) {
   const s = new TextDecoder('utf-8', { fatal: true }).decode(b);
   return s.replace(/^\ufeff/, '').split(/\r?\n/).filter(l => !l.startsWith('#') && l.includes('=')).map(l => {
     const i = l.indexOf('='), [k, ...c] = l.slice(0, i).trim().split('.'), raw = l.slice(i + 1);
-    return { k, lang: c.join('.'), v: raw.trim(), raw };
+    return { k, lang: c.join('.'), v: raw.trim(), raw, dot: c.length > 0 };
   });
 }
 const perms = s => PERMS.filter(p => s.split(',').map(x => x.trim()).includes(p));
@@ -71,30 +71,39 @@ const BAD_PROSE = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2
 const BAD_PROSE_G = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g;
 const cleanProse = s => s.replace(BAD_PROSE_G, '').trim();
 
-/** 校验可选的多行完整简介（about）、作者备注（note）与版本更新说明（news） */
+/** 校验简介、备注与更新说明。返回按原顺序分组的行，供 describe 提取。 */
 export function proseErrors(lines, bad) {
+  const groups = {};
   for (const [k, maxLines, maxZh, maxEn] of PROSE) {
-    const zh = lines.filter(l => l.k === k && l.lang === '');
-    const en = lines.filter(l => l.k === k && l.lang === 'en');
+    const zh = [], en = [];
+    for (const line of lines) {
+      if (line.k !== k) continue;
+      if ((!line.dot && line.lang === '') || line.lang === 'zh') zh.push(line);
+      else if (line.lang === 'en') en.push(line);
+      else bad(`${k}.${line.lang}= 不支持该语言后缀，只能省略后缀或使用 .zh、.en`);
+    }
+    groups[k] = { zh, en };
     if (zh.some(l => BAD_PROSE.test(l.raw ?? l.v))) bad(`${k}= 不能包含控制字符或双向文本控制符`);
     if (en.some(l => BAD_PROSE.test(l.raw ?? l.v))) bad(`${k}.en= 不能包含控制字符或双向文本控制符`);
     if (zh.some(l => !cleanProse(l.v))) bad(`${k}= 不能为空`);
     if (en.some(l => !cleanProse(l.v))) bad(`${k}.en= 不能为空`);
-    if (en.length && !zh.length) bad(`写了 ${k}.en= 也要写中文的 ${k}=`);
+    if (en.length && !zh.length) bad(`写了 ${k}.en= 也要写中文的 ${k}= 或 ${k}.zh=`);
     if (zh.length > maxLines) bad(`${k}= 最多写 ${maxLines} 行`);
     if (en.length > maxLines) bad(`${k}.en= 最多写 ${maxLines} 行`);
     if (zh.some(l => [...cleanProse(l.v)].length > maxZh)) bad(`${k}= 每行最多 ${maxZh} 个字`);
     if (en.some(l => [...cleanProse(l.v)].length > maxEn)) bad(`${k}.en= 每行最多 ${maxEn} 个字符`);
   }
+  return groups;
 }
 
 /** 名称、说明、简介、备注、更新内容、作者、版本、能力版本、权限、能力 */
-export function describe(lines) {
+export function describe(lines, bad = m => { throw new Error(m); }) {
   const get = (k, lang = '') => lines.find(l => l.k === k && l.lang === lang)?.v ?? '';
   const has = k => lines.some(l => l.k === k && l.v && l.v !== '0');
-  const list = (k, lang = '') => lines.filter(l => l.k === k && l.lang === lang).map(l => cleanProse(l.v)).filter(Boolean);
+  const groups = proseErrors(lines, bad);
+  const list = rows => rows.map(l => cleanProse(l.v)).filter(Boolean);
   const prose = k => {
-    const zh = list(k), en = list(k, 'en');
+    const zh = list(groups[k].zh), en = list(groups[k].en);
     return zh.length ? { zh, ...(en.length ? { en } : {}) } : null;
   };
   // 网址、系统设置页和内置命令之外的都算打开程序；里面有变量的说不准，也算
@@ -161,10 +170,9 @@ export function inspect(id, version, zip) {
   if (!m) return { errs: [...errs, '最外层没有 plugin.ini'] };
   let lines; try { lines = ini(m.data); } catch { return { errs: [...errs, 'plugin.ini 必须是 UTF-8 编码'] }; }
   for (const k of ONCE) { const v = lines.filter(l => l.k === k); if (v.length > 1 || v.some(l => l.lang)) bad(`${k}= 只能写一次，也不能分语言写`); }
-  const d = describe(lines), raw = k => lines.find(l => l.k === k)?.v ?? '';
+  const d = describe(lines, bad), raw = k => lines.find(l => l.k === k)?.v ?? '';
   for (const k of ['name', 'desc', 'author']) if (!raw(k)) bad(`缺少 ${k}=`);
   for (const [k, n, t] of [['name', 24, d.name.zh], ['name.en', 24, d.name.en], ['desc', 40, d.desc.zh], ['desc.en', 80, d.desc.en], ['author', 24, d.author]]) if ([...(t ?? '')].length > n) bad(`${k} 最多 ${n} 个字`);
-  proseErrors(lines, bad);
   if (!ver(d.version) || d.version.length > 16) bad('version 要写成 1.2.0 这样的三段');
   else if (d.version !== version) bad(`version=${d.version} 与标签 v${version} 不一致`);
   if (!/^[1-9]\d{0,3}$/.test(raw('api'))) bad('要写 api=，如 api=4');

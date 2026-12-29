@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { deflateRawSync } from 'node:zlib';
 import { sha, ver, cmp, validate, quiet, args } from '../tools/lib/util.mjs';
 import { seal, open, next, newKey, loadKey } from '../tools/lib/seal.mjs';
 import { pack, unpack } from '../tools/lib/zip.mjs';
-import { inspect, picture } from '../tools/lib/plugin.mjs';
+import { describe, ini, inspect, picture } from '../tools/lib/plugin.mjs';
 import { load as legacyLoad } from '../tools/lib/legacy.mjs';
 import { pull } from '../tools/lib/net.mjs';
 import { Cnb } from '../tools/lib/cnb.mjs';
@@ -168,9 +171,15 @@ test('API 10 provider, capabilities and declaration validation', () => {
   assert.ok(see({ api: '10', contribute: 'control:stats' }).meta.capabilities.includes('control'));
 });
 
+const baseIni = 'name=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\njs=main.js\n';
+const raw = extra => see({}, { 'plugin.ini': Buffer.from(baseIni + extra) });
+function legacyProse(extra) {
+  const data = Buffer.from(baseIni + extra);
+  const idx = `ref=${'a'.repeat(40)}\ntime=10\n[demo]\nname=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\nfile=plugin.ini|${sha(data)}|${data.length}\n`;
+  return legacyLoad(idx, (_r, p) => p === 'plugins/demo/plugin.ini' ? data : null).plugins.demo;
+}
+
 test('插件：多段简介 about、作者备注 note 与更新描述 news 解析与边界校验', () => {
-  const baseIni = 'name=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\njs=main.js\n';
-  const raw = extra => see({}, { 'plugin.ini': Buffer.from(baseIni + extra) });
   const ok = raw('about=第一段完整介绍\nabout=第二段玩法说明\nabout.en=First paragraph\nabout.en=Second paragraph\nnote=默认关闭破坏模式\nnote.en=Destruction off by default\nnews=新增详情页展示\nnews=优化拖动性能\nnews.en=Added detail page\n');
   assert.deepEqual(ok.errs, []);
   assert.deepEqual(ok.meta.about, { zh: ['第一段完整介绍', '第二段玩法说明'], en: ['First paragraph', 'Second paragraph'] });
@@ -222,14 +231,82 @@ test('插件：多段简介 about、作者备注 note 与更新描述 news 解�
   has(raw(`news=${'字'.repeat(161)}\n`), /news= 每行最多 160 个字/);
 
   // legacy.load 导入同样强制校验 about / note / news 并拒绝违规清单
-  const iniOk = Buffer.from(`${baseIni}about=旧仓简介\nnote=旧仓备注\nnews=旧仓更新\n`);
-  const ref = 'a'.repeat(40);
-  const idx = `ref=${ref}\ntime=10\n[demo]\nname=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\nfile=plugin.ini|${sha(iniOk)}|${iniOk.length}\n`;
-  const loaded = legacyLoad(idx, (_r, p) => p === 'plugins/demo/plugin.ini' ? iniOk : null);
-  assert.deepEqual(loaded.plugins.demo.meta.about, { zh: ['旧仓简介'] });
-  assert.deepEqual(loaded.plugins.demo.meta.notes, { zh: ['旧仓备注'] });
-  assert.deepEqual(loaded.plugins.demo.release.news, { zh: ['旧仓更新'] });
-  const iniBad = Buffer.from(`${baseIni}note.en=Only EN\n`);
-  const idxBad = `ref=${ref}\ntime=10\n[demo]\nname=示例\ndesc=一句话说明\nauthor=sample\ntag=生活\nversion=1.0.0\napi=4\nfile=plugin.ini|${sha(iniBad)}|${iniBad.length}\n`;
-  assert.throws(() => legacyLoad(idxBad, (_r, p) => p === 'plugins/demo/plugin.ini' ? iniBad : null), /也要写中文的 note=/);
+  const loaded = legacyProse('about=旧仓简介\nnote=旧仓备注\nnews=旧仓更新\n');
+  assert.deepEqual(loaded.meta.about, { zh: ['旧仓简介'] });
+  assert.deepEqual(loaded.meta.notes, { zh: ['旧仓备注'] });
+  assert.deepEqual(loaded.release.news, { zh: ['旧仓更新'] });
+  assert.throws(() => legacyProse('note.en=Only EN\n'), /也要写中文的 note=/);
+});
+
+const zhOnly = 'about.zh=简介\nnote.zh=备注\nnews.zh=更新\n';
+const bilingual = zhOnly + 'about.en=About\nnote.en=Note\nnews.en=News\n';
+const unsupported = 'about.ja=\nnote.fr=texte\nnews.de=neu\nabout.zh.cn=多段后缀\n';
+const trailingDot = ['about.=文本', 'about.=', 'note.=文本', 'news.=文本'];
+const mixed = 'about=第一段\nabout.zh=第二段\nabout=第三段\n';
+const overflow = 'about=一段\n'.repeat(8) + 'about.zh=多余\n'
+  + 'note.zh=一条\n' + 'note=备注\n'.repeat(6)
+  + 'news=更新\n' + 'news.zh=一条\n'.repeat(6);
+
+test('插件与旧清单：.zh 单语、双语和混写按原顺序提取', () => {
+  for (const extra of [zhOnly, bilingual]) {
+    const { errs, meta } = raw(extra), old = legacyProse(extra);
+    assert.deepEqual(errs, []);
+    const expected = (zh, en) => ({ zh: [zh], ...(extra === bilingual ? { en: [en] } : {}) });
+    assert.deepEqual(meta.about, expected('简介', 'About'));
+    assert.deepEqual(old.meta.about, meta.about);
+    assert.deepEqual(meta.notes, expected('备注', 'Note'));
+    assert.deepEqual(meta.news, expected('更新', 'News'));
+    assert.deepEqual(old.meta.notes, meta.notes);
+    assert.deepEqual(old.release.news, meta.news);
+  }
+  const { errs, meta } = raw(mixed);
+  assert.deepEqual(errs, []);
+  assert.deepEqual(meta.about, { zh: ['第一段', '第二段', '第三段'] });
+  assert.deepEqual(legacyProse(mixed).meta.about, meta.about);
+  assert.deepEqual(describe([{ k: 'about', lang: '', v: '简介' }]).about, { zh: ['简介'] });
+});
+
+test('插件与旧清单：拒绝不支持的语言，混写共用中文上限', () => {
+  assert.throws(() => describe(ini(Buffer.from(unsupported))), /about\.ja=.*不支持/);
+  for (const extra of trailingDot) {
+    const error = `${extra.split('=')[0]}= 不支持该语言后缀，只能省略后缀或使用 .zh、.en`;
+    const { errs, meta } = raw(extra);
+    assert.deepEqual(errs, [error]);
+    assert.deepEqual([meta.about, meta.notes, meta.news], [null, null, null]);
+    assert.throws(() => legacyProse(extra), e => e.message.includes(error));
+  }
+  for (const [extra, patterns] of [
+    [unsupported, [/about\.ja=.*不支持/, /note\.fr=.*不支持/, /news\.de=.*不支持/, /about\.zh\.cn=.*不支持/]],
+    [overflow, [/about= 最多写 8 行/, /note= 最多写 6 行/, /news= 最多写 6 行/]],
+    [`about.zh=\nnote.zh=\t备注\nnews.zh=${'字'.repeat(161)}`, [/about= 不能为空/, /note= 不能包含控制字符/, /news= 每行最多 160 个字/]],
+  ]) {
+    const errors = raw(extra).errs.join('\n');
+    for (const pattern of patterns) {
+      assert.match(errors, pattern);
+      assert.throws(() => legacyProse(extra), pattern);
+    }
+  }
+});
+
+test('独立打包模板与商店校验采用相同的语言和行数规则', t => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'dg-prose-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  fs.cpSync(at('../template'), cwd, { recursive: true, filter: f => path.basename(f) !== 'dist' });
+  function run(extra) {
+    fs.writeFileSync(path.join(cwd, 'plugin.ini'), baseIni + extra);
+    return spawnSync(process.execPath, ['tools/package.mjs'], { cwd, encoding: 'utf8' });
+  }
+  for (const extra of [zhOnly, bilingual, mixed]) {
+    const { status, stderr } = run(extra);
+    assert.equal(status, 0, stderr);
+    const zip = fs.readFileSync(path.join(cwd, 'dist/sample-weather-1.0.0.zip'));
+    const { errs, meta } = inspect('sample-weather', '1.0.0', zip);
+    assert.deepEqual(errs, []);
+    assert.deepEqual(meta, raw(extra).meta);
+  }
+  for (const extra of [unsupported, ...trailingDot, overflow]) {
+    const { status, stderr } = run(extra);
+    assert.equal(status, 1, stderr);
+    for (const error of raw(extra).errs) assert.ok(stderr.includes(error), stderr);
+  }
 });

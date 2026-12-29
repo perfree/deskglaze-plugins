@@ -1,7 +1,7 @@
 // 旧商店的清单 index.txt：按所有已发布版本里最严格的规则读，以及导入成新目录的条目
 import { execFileSync } from 'node:child_process';
 import { NAME, HEX, COMMIT, sha, same } from './util.mjs';
-import { LIMIT, describe, ini, picture, proseErrors } from './plugin.mjs';
+import { LIMIT, describe, ini, picture } from './plugin.mjs';
 import { pack } from './zip.mjs';
 
 const MB = 1 << 20;
@@ -67,9 +67,8 @@ export function load(text, read, old = {}, each = MB) {
   if (bad.length) throw new Error('旧清单的文件对不上：\n' + bad.join('\n'));
   const plugins = {}, blobs = new Map();
   for (const e of x.list) {
-    const lines = ini(raw.get(`${e.id}/plugin.ini`)), d = describe(lines), was = old[e.id];
-    const proseBad = [];
-    proseErrors(lines, m => proseBad.push(m));
+    const lines = ini(raw.get(`${e.id}/plugin.ini`)), was = old[e.id];
+    const proseBad = [], d = describe(lines, m => proseBad.push(m));
     if (proseBad.length) throw new Error(`${e.id} 的 plugin.ini 不合规：${proseBad.join('；')}`);
     const keep = was && same([was.files, was.icon, was.preview], [e.files, e.icon, e.preview]), ref = keep ? was.source.ref : x.ref;
     const zip = pack(e.files.map(f => ({ name: f.name, data: raw.get(`${e.id}/${f.name}`) })));

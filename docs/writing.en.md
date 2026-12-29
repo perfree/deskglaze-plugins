@@ -159,7 +159,7 @@ If you specify both `js` and `run`, versions with JavaScript support prefer `js`
 | --- | --- | --- |
 | `author` / `tag` | Author and store category. Use one of `效率` `时间` `AI` `开发` `系统` `监控` `影音` `生活` `趣味` `主题` `其他`. |  |
 | `name` / `desc` | Name and short one-line summary shown in Settings and store cards | Folder name |
-| `about` / `note` / `news` | Repeatable store detail paragraphs (up to 8 lines), author notes (up to 6 lines), and release changelog items (up to 6 lines); supports `.en` |  |
+| `about` / `note` / `news` | Store description, author notes, and release notes. Each language allows up to 8 / 6 / 6 lines respectively. Use no suffix, `.zh`, or `.en`. |  |
 | `version` | Your plugin version, e.g. `1.0.0` |  |
 | `place` | `bar` for the top bar, `dock` for a Dock widget or `island` for the island | `bar` |
 | `island` | Show an [island](#dynamic-island) activity in addition to `place`. Set `1` to let the script decide, or supply the activity directly. | Off |
@@ -233,6 +233,8 @@ Add a language code to a key to override it in that language. The supported code
 ```ini
 name=网速
 name.en=Network speed
+about.zh=在顶栏显示实时网速
+about.en=Shows live network speed in the top bar
 menu=网络设置 | open=ms-settings:network
 menu.en=Network settings | open=ms-settings:network
 set=every | 刷新间隔 | slider 1 10 1 2 秒
@@ -240,7 +242,9 @@ set.en=every | Refresh every | slider 1 10 1 2 s
 ```
 
 - Missing translations fall back to the original key. `set.en` replaces settings by key. Adding even one `menu.en`, `ui.en`, `about.en`, `note.en` or `news.en` replaces that entire group, so include all entries for that language.
-- Store limits are 24 characters for `name.en` and 80 for `desc.en`. Per-line limits for `about` / `note` / `news` are 200 / 160 / 160 characters (360 / 280 / 280 for `.en`). Each `.en` group requires at least one Chinese line for the same key; line counts may differ and `.en` replaces the whole group.
+- Store limits are 24 characters for `name.en` and 80 for `desc.en`.
+- For `about` / `note` / `news`, use no suffix or `.zh` for Chinese. You can mix both forms for the same key. They form one group in manifest order and share the Chinese line limit. Use `.en` for English. Each key with English text needs at least one Chinese line, but the line counts can differ. Other suffixes such as `about.ja` cause a validation error even if the value is empty.
+- After trimming whitespace, each line of these three keys can contain up to 200 / 160 / 160 characters in Chinese or 360 / 280 / 280 in English, respectively. Lines cannot be empty. Raw values cannot contain control characters, bidirectional text controls, or line or paragraph separators.
 - External scripts can read `DESKGLAZE_LANG` (`zh` or `en`). Older versions may omit this environment variable.
 
 <details>
