@@ -1,6 +1,6 @@
 {
- "serial": 33,
- "sha": "5322bf286b3a85ebb3a93d55981d1835fd37c6116134f946a0c7de12fc719fd0",
+ "serial": 34,
+ "sha": "89f2bf4d331b65e7ad30e5ae3d8515c232aba82bb72a70ab5aa031b01c3afc6d",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3cd5aa39d211963edac6f0caf5719df2dce04a3d6429db880cdb47043b862f14\""
+    "etag": "W/\"2637f197a6131d6c387ca29a9ecdc1f42f9d5902754ede2458a87c62721a6abd\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5d608576003805adbbfa87a86de2186b8ec6f05871ac6f1dd5e0b8c65261a474\""
+    "etag": "W/\"27e5a8c93adb8b0d0bd2df53558065d5584643ea20e6bbffe03a11ad347b99da\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b4c8cd58d5b6cc3dd64fc2b520939a4d909443a3591a6beb903765940ae3b387\""
+    "etag": "W/\"a6c306b9d0190b6e6a5f31d199513bc57f6c524e91108a43dd14cd4f848b9703\""
    }
   },
   "capybara": {
@@ -956,7 +956,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"58cf0830064ef36c6444a46ff2b9b49db5906b701258e757a9f0aa3b7e138c80\""
+    "etag": "W/\"afe97a678dd046c65bfe636227fd6ad62b47fe9ae7487efc0e590eb4ed3e13de\""
    }
   },
   "paper-plane": {
@@ -1194,7 +1194,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c1bd7692dff7d77501cd11c39f51a0a8d55eb96ad9528d072467c8735dbc7377\""
+    "etag": "W/\"f17c8c6100ef703e7dd18b5f9dce1a800c2d75d9a82e3eb28109b1ed6676a874\""
    }
   },
   "quota-island": {
@@ -1308,7 +1308,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3486b93cf1be58a625dd3adec81ff6098fcd27ff68a72f514f1f71a9617558f6\""
+    "etag": "W/\"ebad192e1450ea840604900e9afe4803897b5de4480f586b2835c3f3f8b34a47\""
    }
   },
   "aquarium": {
@@ -1448,7 +1448,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4d3f8f57b08183105ec70b1cb2f14e5d2bf23fe70bd6e05e0d68051da73356bc\""
+    "etag": "W/\"e71854620ff8fdb4ded00a5f3a85881db65ec815f90348e1cb789d42bc0f0507\""
    }
   },
   "desk-widgets": {
@@ -1533,7 +1533,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c8f2255e08e3e23689bcf02c8d1f1fbe5e9990c6c206ff8d038eabd95254dd97\""
+    "etag": "W/\"574bbf6d51387c26a432e36e4e2c3fc22f0f668366ce40a0497a8b7725585e53\""
    }
   },
   "colloid-icons": {
@@ -1609,7 +1609,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"de9c1b9a96318e7c377fb7f73d4ec48df54d5bb6d96a82e4283002434fb456d0\""
+    "etag": "W/\"d2b241cef9360eb2a038d9787bd2dc89ed3342f930d84024d7a1502e80bf1111\""
    }
   },
   "dock-pinball": {
@@ -1728,7 +1728,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b5a8e3d56b8b40b6c260d46090f5ee172fcb4a9f6a3665b96d078cfc5f124d5b\""
+    "etag": "W/\"ed45a1b86395172111d62c7cad8302431b2f0020776e4a83ef82f6ea86b47897\""
    }
   },
   "fluent-icons": {
@@ -1805,7 +1805,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6653143a8009a35a6029249021df21e611184f7bf03f2357fab458ac5fbd1625\""
+    "etag": "W/\"310b691400e537d7400d41efb82aa0889ae58c9114300376a24a714d60b8803d\""
    }
   },
   "seasons": {
@@ -1905,7 +1905,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"711307b7d040f9923486f0c93a060024207b9736b0b6cd69f4b5cdc6b6feb09d\""
+    "etag": "W/\"fdc879f27b1e1ad5b15179fda777ceff451b2e3330077ab5c366b243f3689458\""
    }
   },
   "sticky-notes": {
@@ -2013,7 +2013,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"112da2078a6e9f8ba7661dc2716805cb6d16f650ac112463a020fdce299678ea\""
+    "etag": "W/\"33e515a8ff90084ec6cab6fddf822ee1bad62cb175d2e7bd40661d456b8f38b8\""
    }
   },
   "theme-pack": {
@@ -2085,7 +2085,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"06fc46c8d2d75ea3c679eec130d579216f7b3eee7dbd80868b870be9290a3991\""
+    "etag": "W/\"c63f3376131aaf54802385158552c3693fdf1568c9d15f227aa463e84a1f8b0b\""
    }
   },
   "wooden-fish": {
@@ -2208,7 +2208,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d0b87cf4bf994177d10c2795cc357550acc5b9202ddf389afd951548186578c2\""
+    "etag": "W/\"5afff155c2266f3a9f9736dec45e7c79871448eb34cd965b91303dab15a7f861\""
    }
   }
  },
@@ -3249,26 +3249,26 @@
     "category": "系统"
    },
    "release": {
-    "version": "1.0.0",
+    "version": null,
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "adc20d479b26dd44aca047ec15227b58b967e91b"
+     "ref": "44cd10ef2bfae2aed3a53889a9086d8869f66fee"
     },
-    "api": 10,
+    "api": 0,
     "minApp": null,
     "permissions": [],
     "capabilities": [],
     "package": {
-     "name": "island-adc20d479b26dd44aca047ec15227b58b967e91b.zip",
-     "size": 4406,
-     "sha256": "fd27bfaaba53e5931c0a9c690cd4bd8871bfc013f428937fed32ad8614659958"
+     "name": "island-44cd10ef2bfae2aed3a53889a9086d8869f66fee.zip",
+     "size": 4271,
+     "sha256": "28709424d6ad475bc9badd7eb2468e75104f95862d8dc7bced0ee99f739db476"
     },
     "files": [
      {
       "name": "plugin.ini",
-      "size": 4288,
-      "sha256": "c01ba77029c85ffb71ace94da7ae4ba5588455f6eef392acff09810b24749dba"
+      "size": 4153,
+      "sha256": "53a3f014688108ea1587fb31f2f27189c1a47f62d7319405c79625dfebd3c5a0"
      }
     ],
     "icon": {
@@ -5569,6 +5569,18 @@
    "size": 3944
   },
   "legacy-island-adc20d479b26dd44aca047ec15227b58b967e91b/preview.jpg": {
+   "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
+   "size": 25687
+  },
+  "legacy-island-44cd10ef2bfae2aed3a53889a9086d8869f66fee/icon.png": {
+   "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1",
+   "size": 3944
+  },
+  "legacy-island-44cd10ef2bfae2aed3a53889a9086d8869f66fee/island-44cd10ef2bfae2aed3a53889a9086d8869f66fee.zip": {
+   "sha256": "28709424d6ad475bc9badd7eb2468e75104f95862d8dc7bced0ee99f739db476",
+   "size": 4271
+  },
+  "legacy-island-44cd10ef2bfae2aed3a53889a9086d8869f66fee/preview.jpg": {
    "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
    "size": 25687
   }
