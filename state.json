@@ -1,6 +1,6 @@
 {
- "serial": 30,
- "sha": "b6e8f6f2ee5fe085a2db45031213fa205df19b3359f21592e256ba4db3315a69",
+ "serial": 31,
+ "sha": "1a30595a089caeac115245fe80ff550b0025d3244cae590cffe023413c97c818",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"211dcf0c575ed71cde49603fd9f76cf45fab01b59344cc09071736882101bd61\""
+    "etag": "W/\"a5fae9e23a301da9b922b8f02688e1ab864528a1fc088c4260303606a3a5375f\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"42ba699bd816b597dccd49688c6de9377e74854fe94d971e49d3610b20b8963b\""
+    "etag": "W/\"ff821271b3b201d246632362e637af322c22453b015b8f92731ed7a6dbccfa65\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5fc628353df2a0c871866552493c22bbda3c4e0b2688fce2ea3ba5846d33fb28\""
+    "etag": "W/\"e4a0f1666b8c368ebb8c896b0274df620e78ca3809405281d3c871f9556d9e2c\""
    }
   },
   "capybara": {
@@ -956,7 +956,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"47e98cf9edb28a817d87d620a2ad6abb7dff96833e4533ba94519dd1da2d717d\""
+    "etag": "W/\"a4e15acfd0ffcc56709e44f41dca9450115d82d1b1f918b0688bc97950726ee1\""
    }
   },
   "paper-plane": {
@@ -1194,7 +1194,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"239476de9de92faf2ed486443a87db89c371091aa8824d09742d6a6e79974a13\""
+    "etag": "W/\"95a6f4544eb74d320bebdddd658ab5d467813cdeebf28606bc9c3ad198ac707f\""
    }
   },
   "quota-island": {
@@ -1308,7 +1308,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a5086eb97a15be48b8eb9ae35dcb464b80fe59f85d9c4fd19a75c910d7cba141\""
+    "etag": "W/\"1446d3a9060627c694c996de59af1f8781b2cfa7e840002173992324e2709ba9\""
    }
   },
   "aquarium": {
@@ -1448,7 +1448,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cc2224b02d7911420647d25b905e8f9d7f8300a866f5cdf59320d969e3994a50\""
+    "etag": "W/\"da2ee31a06f5a638854ef0f6dc2d20129ab3954860d05865d942db33214427a3\""
    }
   },
   "desk-widgets": {
@@ -1533,7 +1533,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"31ba1a27dac503c8301b9802947d0330e5550a9211ee3ad5028c24857259faed\""
+    "etag": "W/\"66d4cc92745669925e92d0a5376d663b52c6c48f68eaa08dcaa810b2224ea783\""
    }
   },
   "colloid-icons": {
@@ -1609,7 +1609,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d87a7729af51d04c1f319261e374853fa96b3c40f296bae05e48c812987909ea\""
+    "etag": "W/\"e062cff93ddfb28cfa8afef8cdb2cf0991b3ca822606475f1cca4a79742150c8\""
    }
   },
   "dock-pinball": {
@@ -1728,7 +1728,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6ddcc1431958c4e063b8e1e83a2adf733240a1a3e38036cf5b3fda3ef62e20f6\""
+    "etag": "W/\"dfacc99d8ce9897345928fbb2ac76ee1e8d4a56a761fdf63976ca185e819b2b8\""
    }
   },
   "fluent-icons": {
@@ -1805,7 +1805,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"85d43e5c31d00a816de63869809a46d43153ef0a3354c63647ab89e2854c8e77\""
+    "etag": "W/\"66ea6bfc6a186620803e28c4540674f1acf2d50b72c38e66a0cfe0c3c1cca5ca\""
    }
   },
   "seasons": {
@@ -1905,7 +1905,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"832d733bde3a2c590108dd72dd67838a1505b0471c99fb4e6e8b78e8871017a2\""
+    "etag": "W/\"0706e769568ba7d6b990b6cf2d1db0cd7056a5509accc1866ffd742aba1722d2\""
    }
   },
   "sticky-notes": {
@@ -2013,7 +2013,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3748ac4eef978c000b9622f7d1829a6251fedb11a74891a30915411a0085f4b3\""
+    "etag": "W/\"c0f400624aa4e70ba64d8de982449c590b00b68519b3a5f4babaea7ca9ebcdec\""
    }
   },
   "theme-pack": {
@@ -2085,7 +2085,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"39113ac7dc548cb794857a01d9c53918eea7046216ba06e85df9258491828152\""
+    "etag": "W/\"220b0ac485effed74676c24a4414f1b6495dc193b9788ff77ff1cbe765f3f13f\""
    }
   },
   "wooden-fish": {
@@ -2208,7 +2208,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"74454f596921ff2aad302321081a84bf6650648bb89e817f150ad61111e32fb5\""
+    "etag": "W/\"ceb710803bd2f90e0e71077fcbeeb2e025e53ee439b0b5b3d49bc5ed69669798\""
    }
   }
  },
