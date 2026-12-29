@@ -1,6 +1,6 @@
 {
- "serial": 36,
- "sha": "ffb29a1ae8211715a4c4e7107fc430f07880dd763a065fe89f4cfed7152ea823",
+ "serial": 37,
+ "sha": "b33750ad638b03bb7f17d55dbe8773e0b6711cd0c40ea561412557782ce613bf",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"18477fa6ed3364ac8429a7f95c6dfc9bc807422661b8fbe252cb49098874a122\""
+    "etag": "W/\"a8e99df5af2a740c5f58087e5870797e7ef8887261c204726f2bb9257578e625\""
    }
   },
   "youtuan": {
@@ -624,7 +624,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"eb0366abe211aad69f081f4ba7bdc0c04230018e845813330eb3cfde096dbbc2\""
+    "etag": "W/\"011863e2686f608b96bb742a67f161544566ebbe341f11d292d2b9fa8966c7a3\""
    }
   },
   "desktop-icons": {
@@ -713,7 +713,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8d5e541055f9cd72f5b57c9dbc30b9bb51c9279de9edccc7ee60d060f45a7a10\""
+    "etag": "W/\"402b34763b328395fcdf68fe48492937398d79ee5ba13def78c424036850985d\""
    }
   },
   "capybara": {
@@ -956,7 +956,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5d1d942fc334a3b71c569b5a94ec503aac3a80ef2e4fd679ed632f03c5bb9667\""
+    "etag": "W/\"a7ab82187d74cc3b5abbf13999f82ae34e127299fe50a0c8c632a5fa3f51a483\""
    }
   },
   "paper-plane": {
@@ -1194,7 +1194,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bb744ac1fc40fc045631fb7100ddc94603da12741e8468ecd48b1b5b1c26a32a\""
+    "etag": "W/\"68292922f3e03a145cdd5484f077e8f8d827f8edf8d241d2f36d1f15f6ec3687\""
    }
   },
   "quota-island": {
@@ -1308,7 +1308,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2093d5dc74860176a46bbe50928a9ec1d2212aaf9a21adee2ed1ca7f8ba5d1df\""
+    "etag": "W/\"0d5fffd86a99b2e0538e2ca19a2502a466b21463a66558fd54dc43088d36fa45\""
    }
   },
   "aquarium": {
@@ -1448,7 +1448,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"88b0142eeebc838843307264915d27e3ad6d640f414cf39318255586d34a263a\""
+    "etag": "W/\"ea9bf2e20adc32dfbab59e0836a0b616aa691545a868383c5ee949dcacb57059\""
    }
   },
   "desk-widgets": {
@@ -1533,7 +1533,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e1f56bd66244dcb2285ff27fc94ca1a9834a39d0036986149b5269d812801d80\""
+    "etag": "W/\"2c30ce049926b7bc2039eebfd91e3856668a21b16a1becbc07ac6a7a26d581ba\""
    }
   },
   "colloid-icons": {
@@ -1609,7 +1609,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a9957d178fd3682cb357670ceed3e38e1d3f7f3adf39a8451458b014152200c0\""
+    "etag": "W/\"ced169a243730d59a9dbf59b4e1ef5663ded2586d5646d36367962a94b023d38\""
    }
   },
   "dock-pinball": {
@@ -1728,7 +1728,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"94fa5230e108a9a15322288d4b9c0a0f6708f72e3dda486af250d9c5bd08d0b8\""
+    "etag": "W/\"f0f0afc60911d27bfbe0d1d742220ca2c112e6f17e5d50d3454281e8401c39bf\""
    }
   },
   "fluent-icons": {
@@ -1805,7 +1805,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e30b6cb15af5569d546084170d9aa47f6df1cfce80ba0a383085763b6c466ed8\""
+    "etag": "W/\"7f32fc3e2b00892ae0b724e6efb319e4ff5519bf10a278989bccd4f5bf6642df\""
    }
   },
   "seasons": {
@@ -1905,7 +1905,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"80ebcc7b29a4d75adccfc3fb1e13fd6abbb26a851832a1489aa5115d19d0cef3\""
+    "etag": "W/\"5191e69fcd82b96c24d9812bd7ff5e74948be1e81f3167506078fa5461cfc1ed\""
    }
   },
   "sticky-notes": {
@@ -2013,7 +2013,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a9bc8050b25d3954f22ee8e953258c0932b19701ea3085d0d63530d61bc434fb\""
+    "etag": "W/\"00f93be6fe648debae0bae152a601583365d45e1514f6e2f6ee8ab69248e9fde\""
    }
   },
   "theme-pack": {
@@ -2085,7 +2085,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1b37ebc9838f8adbfdb9a3666178e34c02593307f62bbaca39c4ed0b46fcceac\""
+    "etag": "W/\"5f99b8ca38070f7cc484a4f0049fbb701603cde17b726eaf0afee93daa43f07e\""
    }
   },
   "wooden-fish": {
@@ -2208,7 +2208,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e881d4f815833c0c5ee9731715064bf65a16c411a2bebf1453a9a47d8d01f29f\""
+    "etag": "W/\"5cfdfc557c33e098bb1e75cd7555402069633d60d33b74c08fe3e93732b6be74\""
    }
   },
   "island": {
