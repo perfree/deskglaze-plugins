@@ -1,6 +1,6 @@
 {
- "serial": 49,
- "sha": "dddbdd4de86e091de5cc4007bba7062a45c0e553c7b62a8b06d841135848acbd",
+ "serial": 50,
+ "sha": "bef0d0e36892dac318c809df6835679c372401588b175d12ffa4aa87b8979546",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6417a1149f20642eb503cb2c953d232108417292a4517a962827da9d9dc3bca1\""
+    "etag": "W/\"6c1135921e1b59dc88cf30ce107c2528410a65958890eb468c8433e0e462e5c1\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0096ecbe251c56ed14f328a71509c49ba0dafb62add045d9761b82e4ba4cd680\""
+    "etag": "W/\"16011847f670d6ccf3399730b69a3eafc9dd3c7f217f9d9463e2b593741ea477\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c18ecf7cdc61e591f9b3de2e18252fc9417af6ce85cdf479fc6b615a41d47ccc\""
+    "etag": "W/\"4618691b499d130897a04edbf6798979add3bce4551e4b91daa31a16857d1cd3\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b06e7b6803e15f7e36cb5ad36b2dd2916f1b9e6bf3d003a6458c819823f5fe9c\""
+    "etag": "W/\"d6dc79a69361b6eb4c1568bb4677a62c69707c93a07c6a0befea9d9f2d415722\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1264,6 +1264,130 @@
   },
   "paper-plane": {
    "releases": [
+    {
+     "version": "1.3.0",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-paper-plane",
+      "repositoryId": 1513696732,
+      "ownerId": 131505478,
+      "tag": "v1.3.0",
+      "commit": "3e7fe4c2b65dd43b16393aad7b23aea79a774d75"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "新增五区固定活动（Dock、顶栏、底部、窗顶、屏边）与拖拽落点自动改区，固定顶栏时拖到桌面或 Dock 不再弹回原处。",
+       "为 15 种折纸模型定制顶栏、底部/侧栏 Dock 与屏边的专属活动姿态，并新增活跃程度、自由漫游子开关与鼠标停留自动礼让。",
+       "区分轻点互动、长按蓄力与白手套拖拽手感，消除游龙与飞碟等模型的巡航停顿和区域越界，并校准全区域贴边朝向与防裁切边界。",
+       "右键菜单与快捷面板对标卡皮巴拉全面升级，加入「取消固定 / 叫它们去 / 纸张与画风」二级级联菜单。",
+       "新增折纸叠叠乐（最多 5 层移动图腾）、投放折纸许愿星抢星加冕、折纸编队巡游、连点撸宠三连卖萌与暂离归来迎客彩蛋。"
+      ],
+      "en": [
+       "Added 5 lively pinned zones (Dock, Top bar, Bottom, Window top, Screen edge) with automatic drag-to-repin or drag-to-desktop unpinning.",
+       "Tailored lively per-model motion for all 15 origami forms across top bar, bottom/side Dock, and screen edges, plus Energy, free-roam switches, and idle-cursor dodging.",
+       "Separated light-tap tricks, long-press charging, and white-glove dragging while eliminating cruise pauses, zone escapes, and edge clipping across all pinned zones.",
+       "Upgraded the right-click menu and quick panel with cascading Send them to and Paper/Style submenus alongside one-click pin toggling.",
+       "Added 5-tier Origami Totem Stacking, Lucky Star toss-and-catch, Origami Parade, 3-tap patting combos, and welcome-back wake reactions."
+      ]
+     },
+     "package": {
+      "name": "paper-plane-1.3.0.zip",
+      "size": 5368603,
+      "sha256": "edd9f56585351c9a6e0831c151c6e649e82885213e3fa710d919766a9b673883"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1069,
+       "sha256": "72740eb01b48c0e74ada761785cc0db446b6d9a7d99e16d4163b7b5c1f1d1a15"
+      },
+      {
+       "name": "fx_atlas.png",
+       "size": 349946,
+       "sha256": "e7bc851500f24b14b38a0fc1768e51a310a771da3683adc9d28c2f4c5f4b1698"
+      },
+      {
+       "name": "main.js",
+       "size": 566570,
+       "sha256": "29bdf761741f0717ed0941af3a66d86ca0c75808a4bc9fde6e3483334add99f8"
+      },
+      {
+       "name": "morph_comic.png",
+       "size": 658936,
+       "sha256": "809a5d324eafccb0c218a08cf3af96adfbe7323d10e80b31f3f912304a0388b8"
+      },
+      {
+       "name": "morph_foil.png",
+       "size": 576801,
+       "sha256": "e7ff73faa71976728f57a2023a6650d3aa44314ee66e42a05840a49ef5489b4b"
+      },
+      {
+       "name": "morph_kraft.png",
+       "size": 563301,
+       "sha256": "a109b26da8d3a5c6693643f9384d10058901bd367f6a79d9a5266ddbaff1fb44"
+      },
+      {
+       "name": "morph_lined.png",
+       "size": 579195,
+       "sha256": "4ce99a603cc0815f8aee7468379745bcad74543e75aee10a15f192449a95beca"
+      },
+      {
+       "name": "morph_origami.png",
+       "size": 571104,
+       "sha256": "4133f1271940138600410555a4ce1a52b45b35f03e3d9e52bf52cd62aaf824a9"
+      },
+      {
+       "name": "plane_comic.png",
+       "size": 349950,
+       "sha256": "7e0727986a17495f5d5f2a36a7e6e48b2e4a38223c1b4d2d1b2bdaca27c56643"
+      },
+      {
+       "name": "plane_foil.png",
+       "size": 272457,
+       "sha256": "3633bf3120855dd0d76b0112aa02fcfee3ed900b32a2fa988b8d312271a18473"
+      },
+      {
+       "name": "plane_kraft.png",
+       "size": 292049,
+       "sha256": "24a4c9e63b9066c62c5dcfc8e000a426bfc5d5fd65b9c948e4274d745b5823a5"
+      },
+      {
+       "name": "plane_lined.png",
+       "size": 290880,
+       "sha256": "56dd431d3648843b4181d8379122167c7d4bc14634a4236aba64ecc3fedfd983"
+      },
+      {
+       "name": "plane_origami.png",
+       "size": 285557,
+       "sha256": "cb1d0b54f4551ab1de22b9ac9784dc9f0540fc0c944cc6246156f8f34e68ed23"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 9318,
+       "sha256": "399ae8c7c15c0e24bad70a68d82fa7a79e6a297ab6a6a3dc8d1b64835427267c"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 47863,
+      "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 80186,
+      "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7"
+     }
+    },
     {
      "version": "1.2.6",
      "source": {
@@ -1823,32 +1947,32 @@
      "en": "Origami Pets"
     },
     "desc": {
-     "zh": "十五大百变折纸桌宠：1–12只编队、摇团折纸换模、多实例机关与顶栏免打扰",
-     "en": "15-form origami pets: 1-12 fleet, shake-refold, multi-widgets & lively topbar"
+     "zh": "十五大百变折纸：五区灵动驻留、拖拽改区、折纸叠叠乐与许愿星互动",
+     "en": "15 origami pets: 5-zone lively roam, drag-repin, totem stack & lucky stars"
     },
     "author": "shixiaogaoya",
     "about": {
      "zh": [
       "内含天空、水陆、奇幻三大派系共 15 种百变折纸桌宠（纸飞机、千纸鹤、蝴蝶、游龙、锦鲤、火凤、飞碟等），支持 1–12 只同屏编队与派系二级折叠切换，提供立体折纸与动漫涂鸦双画风及四款纸张皮肤。",
-      "支持丰富的桌面物理互动：纸飞机可反向拉弹弓高速发射并按撞边速度弹性形变或变身，长按拖动任意折纸并快速左右摇晃即可捏成纸团盲盒重折新形态；多宠模式内置游龙捕蝶与同类警觉躲避等生态行为。",
-      "自带多实例桌面机关工坊，可同时摆放最多 6 件风车、跳板、花环、气球与双漩涡虫洞，并自动复用图层防超限；提供全屏自由、固定顶栏免打扰与仅底边三种活动区域，支持高刷屏流畅运行与跨插件桌宠联动。"
+      "全面支持自由、Dock（含底部与左右侧栏）、顶栏、底部、窗顶、屏边五区固定活动：15 种模型在每个区域都有专属微巡航、蹦跳、攀爬、倒挂或飞旋姿态；固定状态下将模型拖到桌面中央、Dock 或屏边松手会自动改区或切回自由，并支持鼠标停留自动礼让。",
+      "内置丰富创意互动：拖拽叠加最多 5 层折纸叠叠乐图腾并可整塔巡航搬家，随时抛落折纸许愿星让全员俯冲截胡争抢加冕，支持编队大巡游、连点撸宠三连卖萌、纸飞机弹弓高速变身、摇团盲盒重折与最多 6 件多实例桌面机关工坊。"
      ],
      "en": [
-      "Features 15 origami desktop pets across Sky, Shore, and Fantasy factions (paper plane, crane, butterfly, dragon, koi, phoenix, UFO, and more) with 1-12 fleet sizing, 3D Origami / Anime Sketch art styles, and 4 paper skins.",
-      "Enjoy playful desktop physics: pull back paper planes like a slingshot with velocity-scaled edge rebound, or hold-drag any pet and shake quickly to crumple and refold into a random new form. Ecosystem mode adds predator-prey chases and alert evasion.",
-      "Place up to 6 multi-instance desktop props (pinwheels, springboards, hoops, balloons, and dual vortex portals) with automatic layer-budget compositing, plus full-screen, lively top-bar focus, and bottom-only zones with peer pet linking."
+      "Features 15 origami desktop pets across Sky, Shore, and Fantasy factions with 1-12 fleet sizing, 3D Origami / Anime Sketch art styles, and 4 paper skins.",
+      "Supports Free mode plus 5 lively pinned zones (Dock including side Docks, Top bar, Bottom, Window top, and Screen edge) with tailored motion per model, drag-to-repin or drag-to-desktop unpin, and idle-cursor dodging.",
+      "Includes playful tricks: stack up to 5 pets into a moving origami totem, toss bouncing origami lucky stars for pets to chase and catch, trigger synchronized origami parades, patting combos, slingshot velocity morphing, shake-refolding, and up to 6 desktop widgets."
      ]
     },
     "notes": {
      "zh": [
-      "长按拖动折纸后快速左右摆动鼠标即可揉成纸团随机换模；纸飞机可向后拉动触发弹弓发射，速度越快撞边越容易变身。",
-      "想要办公不打扰，可在右键菜单或设置页切换「固定顶栏」活动区域，折纸会自动收束在顶栏附近保持高刷巡航。",
-      "破坏模式默认关闭；开启后可在设置页选择弹痕类型、调整留存方式，并单独开关窗口角落贴纸。"
+      "固定在顶栏或任意边栏时，直接拖住折纸放到桌面空白处、Dock 或屏边即可自动切换活动区域；右键「叫它们去」也能一键调度全员。",
+      "轻拖一只折纸放到同伴背上即可叠起折纸罗汉塔，拖动底座可整座搬家；长按拖动快速左右晃动则揉成纸团盲盒随机换模。",
+      "想要办公不打扰，可在右键菜单或设置页选择固定区域并开启「鼠标停留自动让开」，调整「爱动的程度」即可自由控制动静节奏。"
      ],
      "en": [
-      "Hold-drag any pet and shake the mouse left-right quickly to crumple and refold it into a new form; pull a paper plane backward to launch it with the slingshot.",
-      "Switch Active zone to Top bar in Settings or the context menu for a distraction-free workspace while keeping smooth high-refresh motion.",
-      "Destruction mode is off by default. Enable it in Settings to choose impact effects, adjust scar retention, and toggle window corner stickers."
+      "When pinned to the top bar or any edge, simply drag a pet onto the open desktop, Dock, or screen edge to switch zones automatically, or use the Send them to submenu.",
+      "Gently drop one pet onto another to build a moving origami totem stack, or shake while dragging to crumple and refold into a random new form.",
+      "For distraction-free work, pin pets to any zone with Dodge idle cursor enabled and tune Energy to control how lively they stay."
      ]
     }
    },
@@ -1857,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"99ab95059d22a0ff7d5f7e5ca689e8558690811bdaf5c26680db1cb9730b2058\""
+    "etag": "W/\"0cc8d99f9ec62a8aeb0a8d793c26043623d9e27058f55f84acadf223fdbbec18\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -1883,6 +2007,32 @@
        "Hold-drag any pet and shake the mouse left-right quickly to crumple and refold it into a new form; pull a paper plane backward to launch it with the slingshot.",
        "Switch Active zone to Top bar in Settings or the context menu for a distraction-free workspace while keeping smooth high-refresh motion.",
        "Destruction mode is off by default. Enable it in Settings to choose impact effects, adjust scar retention, and toggle window corner stickers."
+      ]
+     }
+    },
+    "edd9f56585351c9a6e0831c151c6e649e82885213e3fa710d919766a9b673883": {
+     "about": {
+      "zh": [
+       "内含天空、水陆、奇幻三大派系共 15 种百变折纸桌宠（纸飞机、千纸鹤、蝴蝶、游龙、锦鲤、火凤、飞碟等），支持 1–12 只同屏编队与派系二级折叠切换，提供立体折纸与动漫涂鸦双画风及四款纸张皮肤。",
+       "全面支持自由、Dock（含底部与左右侧栏）、顶栏、底部、窗顶、屏边五区固定活动：15 种模型在每个区域都有专属微巡航、蹦跳、攀爬、倒挂或飞旋姿态；固定状态下将模型拖到桌面中央、Dock 或屏边松手会自动改区或切回自由，并支持鼠标停留自动礼让。",
+       "内置丰富创意互动：拖拽叠加最多 5 层折纸叠叠乐图腾并可整塔巡航搬家，随时抛落折纸许愿星让全员俯冲截胡争抢加冕，支持编队大巡游、连点撸宠三连卖萌、纸飞机弹弓高速变身、摇团盲盒重折与最多 6 件多实例桌面机关工坊。"
+      ],
+      "en": [
+       "Features 15 origami desktop pets across Sky, Shore, and Fantasy factions with 1-12 fleet sizing, 3D Origami / Anime Sketch art styles, and 4 paper skins.",
+       "Supports Free mode plus 5 lively pinned zones (Dock including side Docks, Top bar, Bottom, Window top, and Screen edge) with tailored motion per model, drag-to-repin or drag-to-desktop unpin, and idle-cursor dodging.",
+       "Includes playful tricks: stack up to 5 pets into a moving origami totem, toss bouncing origami lucky stars for pets to chase and catch, trigger synchronized origami parades, patting combos, slingshot velocity morphing, shake-refolding, and up to 6 desktop widgets."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "固定在顶栏或任意边栏时，直接拖住折纸放到桌面空白处、Dock 或屏边即可自动切换活动区域；右键「叫它们去」也能一键调度全员。",
+       "轻拖一只折纸放到同伴背上即可叠起折纸罗汉塔，拖动底座可整座搬家；长按拖动快速左右晃动则揉成纸团盲盒随机换模。",
+       "想要办公不打扰，可在右键菜单或设置页选择固定区域并开启「鼠标停留自动让开」，调整「爱动的程度」即可自由控制动静节奏。"
+      ],
+      "en": [
+       "When pinned to the top bar or any edge, simply drag a pet onto the open desktop, Dock, or screen edge to switch zones automatically, or use the Send them to submenu.",
+       "Gently drop one pet onto another to build a moving origami totem stack, or shake while dragging to crumple and refold into a random new form.",
+       "For distraction-free work, pin pets to any zone with Dodge idle cursor enabled and tune Energy to control how lively they stay."
       ]
      }
     }
@@ -1999,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"478b09bd4daa57a67f45f5aaacb1465ead1d5fd3bfe1dc7f9749369492fc1efd\""
+    "etag": "W/\"f52d22cf08aed26dcf128b6d5bfec49c9ad516881604435a73c645961b22e40c\""
    }
   },
   "aquarium": {
@@ -2139,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"427f84d7c4b5b8db59490544be632489c39bc68d2ebc4cf019da6f484e4fdcaa\""
+    "etag": "W/\"0f74400026a0d034eec637f1cfa177e0c7df6e0e8312d460e872c239a6f1b553\""
    }
   },
   "desk-widgets": {
@@ -2224,7 +2374,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72a66dd0303cad4918e5c725e07cc840b8330212cfaa4f282ce18f630a4f6ae4\""
+    "etag": "W/\"470e7ca70613071154b2b4fc8d1c7c5529f7d1be11cdd0020ef204f0606acf96\""
    }
   },
   "colloid-icons": {
@@ -2300,7 +2450,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1dac501e6fae7706a22f8a0c39c98b51b3a8ab9a3c434c12f69921c8019c2c68\""
+    "etag": "W/\"304598b6fcad1ac389167a55a7692ecb72a17c40c254516b95bfbd9099d1e1b8\""
    }
   },
   "dock-pinball": {
@@ -2419,7 +2569,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0595cad5eda81dcb026e4a8efcbc9f1f45b3960d8b9821aa32c7b3007b4fda3f\""
+    "etag": "W/\"ca3b0ee45f9766ee8b94bb317837eb36b6ec1f0cd4f1e3907e85c171c0e1b027\""
    }
   },
   "fluent-icons": {
@@ -2496,7 +2646,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2fc707637ff85c1e5855e35e0503242d70faa02117235437cb7d9aaf6beff461\""
+    "etag": "W/\"623f05b6a61f7c85d3985f0257a74366d4768a0c02695f364e6695788ec587a8\""
    }
   },
   "seasons": {
@@ -2596,7 +2746,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"66f2dc0c05f2969e288f32ca56da04f90822f6743335f91cf260401fa7794f0c\""
+    "etag": "W/\"b895b6c461cc0053aa5a0a571126bba0bbcea21aa0e99ba989eeba9200192c8f\""
    }
   },
   "sticky-notes": {
@@ -2704,7 +2854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3280e7743ee041502bbf5adf255eff070c4799175c57c496db6db780e916978f\""
+    "etag": "W/\"ca81846e6b74ed9a193c31e040ac25b487e853dbff763d6b3b095a9536acfd11\""
    }
   },
   "theme-pack": {
@@ -2776,7 +2926,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8dcba919dbeb618714567adef560c5bfc933c2e88fedbd1c000b9e2a9aa73f26\""
+    "etag": "W/\"226c8542ce48a6753403c3f4ee38ac6e78b2fa8e2cf04a989404af66ce285436\""
    }
   },
   "wooden-fish": {
@@ -2899,7 +3049,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3ebaa6492c378653d405fe0b528dfe5e1103e33074a581e9dc0f8f354e704e6f\""
+    "etag": "W/\"7d26e8ecd0715265b8d23b4d9f3e42c44c493d420385fb578238c06bde678d89\""
    }
   },
   "island": {
@@ -3037,7 +3187,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"acafe50b198899547d2960d71a0a2239c64b8a45b0cbe4ead1c2cf81b725ab5a\""
+    "etag": "W/\"e15ec061329c95ea94f4d123d1ac4969dcfb31e7dacb8c34d3fec7144da7e908\""
    }
   },
   "island-orbit": {
@@ -3159,7 +3309,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"634626294a3657e06dcd5a68d9d3a8e4e49ea74ec8654b47a4d36f99bcd403cc\""
+    "etag": "W/\"f72d980d2a849d5465b93c1b4f4948af4cdf9dd253433bc4ad76391e32fdad40\""
    }
   }
  },
@@ -3906,8 +4056,8 @@
      "en": "Album cover"
     },
     "desc": {
-     "zh": "正在播放的封面，点击控制播放",
-     "en": "Cover of what is playing, click for controls"
+     "zh": "点击封面打开播放器，右键控制播放，可开启滚轮切歌",
+     "en": "Click for player, right-click for controls. Optional scroll to skip tracks."
     },
     "author": "perfree",
     "category": "影音"
@@ -3917,22 +4067,22 @@
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "d8ce6a30129954826b3ad445c914d2b83e636a41"
+     "ref": "a87817afbd78b452e297eba70026c4b5e5589130"
     },
     "api": 0,
     "minApp": null,
     "permissions": [],
     "capabilities": [],
     "package": {
-     "name": "dock-music-d8ce6a30129954826b3ad445c914d2b83e636a41.zip",
-     "size": 492,
-     "sha256": "485f608baa5fb1e718c1dc753eb62a40062daff1a68eb661757caed135309183"
+     "name": "dock-music-a87817afbd78b452e297eba70026c4b5e5589130.zip",
+     "size": 945,
+     "sha256": "8a81b5f529f1def2b00f4211e3d682e1c0cbd3dd3513b092174e8f043df2b1f7"
     },
     "files": [
      {
       "name": "plugin.ini",
-      "size": 374,
-      "sha256": "10b38bc86c1498bc14dae6cf32f2192d51e6b2aab7fdbc562059a056fb6df3ff"
+      "size": 827,
+      "sha256": "36329b7a466baaff952eef89eea5209bf37b4109684b91030b4dc6e34b0a0681"
      }
     ],
     "icon": {
@@ -6836,6 +6986,30 @@
   "legacy-translate-0cd05c9fef30322b689677cdc294950170015113/preview.jpg": {
    "sha256": "32c4129ce7f3ef846ed0dcc8ebe021452f9c33fc5d7a4e424041e4fa4600f0fb",
    "size": 41361
+  },
+  "legacy-dock-music-a87817afbd78b452e297eba70026c4b5e5589130/dock-music-a87817afbd78b452e297eba70026c4b5e5589130.zip": {
+   "sha256": "8a81b5f529f1def2b00f4211e3d682e1c0cbd3dd3513b092174e8f043df2b1f7",
+   "size": 945
+  },
+  "p-paper-plane-v1.3.0/icon.png": {
+   "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62",
+   "size": 47863
+  },
+  "p-paper-plane-v1.3.0/preview.jpg": {
+   "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+   "size": 80186
+  },
+  "legacy-dock-music-a87817afbd78b452e297eba70026c4b5e5589130/icon.png": {
+   "sha256": "233a4b18ff5b5f6fb19d33a6f8a6ee8091a3db681f69c0ced54a70495fa5fb05",
+   "size": 5652
+  },
+  "p-paper-plane-v1.3.0/paper-plane-1.3.0.zip": {
+   "sha256": "edd9f56585351c9a6e0831c151c6e649e82885213e3fa710d919766a9b673883",
+   "size": 5368603
+  },
+  "legacy-dock-music-a87817afbd78b452e297eba70026c4b5e5589130/preview.jpg": {
+   "sha256": "700e4e2828d8b335567a3cef9c230010619ecdd387037428016067ade60ee8db",
+   "size": 23903
   }
  },
  "revoked": [],
