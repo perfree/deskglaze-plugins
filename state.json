@@ -1,6 +1,6 @@
 {
- "serial": 41,
- "sha": "65ba6d916a91104d429484377e4431279117e164381eaaabb9ebd951c85fc98c",
+ "serial": 42,
+ "sha": "a6f4fc8df5712cf3a5df13818a2ce1421ae3e9403a2eef21b7a5c75765f995db",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,11 +70,146 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2e443e9bee1a482a32759c48250af08d90210c1ef5e4e5ca05340273f9c10f08\""
+    "etag": "W/\"217a4b2038eca4f48bea8c69e5c466d33a542ff9450cf40b9112239c8a0a3404\""
    }
   },
   "youtuan": {
    "releases": [
+    {
+     "version": "1.9.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-youtuan",
+      "repositoryId": 1513263989,
+      "ownerId": 34746579,
+      "tag": "v1.9.0",
+      "commit": "7a62bae295ec0964107e70973b1ffc24b668f466"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "net",
+      "run",
+      "media",
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "youtuan-1.9.0.zip",
+      "size": 11696027,
+      "sha256": "44d14aff7a94190f65ad9d85f1cbda2a6e2593dff22cdb72c47630db33117176"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "cat0.png",
+       "size": 898458,
+       "sha256": "0b42db3feccf8f1a3435477800919a41baca973bc639f3896ed2189524ae881c"
+      },
+      {
+       "name": "cat1.png",
+       "size": 770294,
+       "sha256": "786be9baa13dc812e71922da25fd881e88d4975e0db3986f78f7d13c94c07e01"
+      },
+      {
+       "name": "cat2.png",
+       "size": 611192,
+       "sha256": "c6cdda2d621f12c67294e393b5a58df17cbcfe5df5a0fa1458dd0fc121a7ec40"
+      },
+      {
+       "name": "cat3.png",
+       "size": 386216,
+       "sha256": "5ae6c9689a2db0a4b23a2ac7f7072d6235c029c95fcbe934fd6408577773b5b0"
+      },
+      {
+       "name": "cat4.png",
+       "size": 337378,
+       "sha256": "cff5bb676bfba1d2cf0efc54ff99f8a862dc9107161160a8a9423a42199fcaf6"
+      },
+      {
+       "name": "cat5.png",
+       "size": 435189,
+       "sha256": "43fadeeaadd084167e835abfa767ea699aaacf60d49a7b64ba7fc65032c64064"
+      },
+      {
+       "name": "cat6.png",
+       "size": 447917,
+       "sha256": "40393c3b1d20bbf6bc9b2bd5088d101b397ba51e853939bbe3930fa8e8f7eb32"
+      },
+      {
+       "name": "clips.json",
+       "size": 3726,
+       "sha256": "69bccee303f6f3bd45e44634ddcec0670ccc3719e6d5d7aaf366e0c6fa64844e"
+      },
+      {
+       "name": "dialog.ps1",
+       "size": 5917,
+       "sha256": "b99311da995e170829f657d148beecab4de1d7b97f3b30a34a6211f6021f5742"
+      },
+      {
+       "name": "fox0.png",
+       "size": 1713456,
+       "sha256": "c400bf07c742a71b3a680d967834b7915a0e1566b4800e2298417911c15f1d5d"
+      },
+      {
+       "name": "fox1.png",
+       "size": 1120938,
+       "sha256": "3e0f589458b0b5ddbeef41d836c6295cc7b6ca85fc0d78339d80af510ca278f5"
+      },
+      {
+       "name": "fox2.png",
+       "size": 1051895,
+       "sha256": "a9408e1b6c0be9d04dcfd6daba3a632c6be44a969f816b2908e85a7e86095f45"
+      },
+      {
+       "name": "main.js",
+       "size": 134236,
+       "sha256": "5eda54505a28cdf037731436c8bf7a9c09d4364e614b446b08495d4bd694b0b4"
+      },
+      {
+       "name": "midnight0.png",
+       "size": 1707181,
+       "sha256": "39b704a307ef7c2029f92479092b08a4eac68be18a9241f947476f0f16283f3a"
+      },
+      {
+       "name": "midnight1.png",
+       "size": 1040663,
+       "sha256": "190c5b771b6d6b1df03ba00fe4d2ff0a8c1937932986795a47d74609df792e3d"
+      },
+      {
+       "name": "midnight2.png",
+       "size": 1020626,
+       "sha256": "da4840cfe60cfca0b1f2f206e765803eb52dde2b87eb1b03cbbac7222d52b475"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2861,
+       "sha256": "d00dc5de82169fb3fd680b9eb8eeb349a6cbc96f2442bc5180cc80ad47d62c2b"
+      },
+      {
+       "name": "vault.ps1",
+       "size": 5002,
+       "sha256": "c4ecb36cbee6b2f6e7b5e92a0e6d3795954f089fae08c3ed78dc2baf340297ab"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 32400,
+      "sha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 84051,
+      "sha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505"
+     }
+    },
     {
      "version": "1.8.0",
      "source": {
@@ -624,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e52f6af821501b9bbdcb221036fbe853e0ef8b97594a9b6c444b849e03884ce5\""
+    "etag": "W/\"357a0e61dfb6c63dc088e91299794fee46335c3679a65333c4a4b52477b93778\""
    }
   },
   "desktop-icons": {
@@ -713,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4af33c9cae773f121321abdd0b964bcc9f3f1bb205bf589950809bffe6a8d772\""
+    "etag": "W/\"c5105c9d227be45491d1a5237343f74b45b340c0165fc2b2ad4fedec23b056c3\""
    }
   },
   "capybara": {
@@ -956,7 +1091,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dd09c4d7c28d35d6f8feb9e9aeba17fe2739c50fb8b0004e107720b9a2468ff5\""
+    "etag": "W/\"f57b847bbfb148b177d9cd630dc715aeb7843365c38a12da2f748c0d7acf1b76\""
    }
   },
   "paper-plane": {
@@ -1410,7 +1545,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b9905642e908728e8c130b73dc0ba6863f57c23526afe784905e3e4c93144b55\""
+    "etag": "W/\"bbbbc5ef5aa64755172987b9a572e8695d8e4f996ff84beb778971fc48e89edc\""
    }
   },
   "quota-island": {
@@ -1524,7 +1659,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b206a267a205c6b4b972d813fa55e2b2125ca149420735a0dbf0a84dabf0f449\""
+    "etag": "W/\"0d555b2326187d61da1449b926c68a886f8b04d53ed1322e93d73c86dad9216f\""
    }
   },
   "aquarium": {
@@ -1664,7 +1799,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"155bee3bf98cd9a08b5c8c21867df2a170025cc7d281bf7b8738287ba3170a4d\""
+    "etag": "W/\"ec4b83a058137bf2229e3c78b091edec7e2ec4693df519beae82144ef9bcbbc3\""
    }
   },
   "desk-widgets": {
@@ -1749,7 +1884,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f736b369bbc1fbf677627a180d73f5fbf7248d5b6a9edba92c7f6a6c3a70754d\""
+    "etag": "W/\"8f30d328b5ef83aa7454f2f81aed574f69d7b7122bba693a1208ca883bad4e77\""
    }
   },
   "colloid-icons": {
@@ -1825,7 +1960,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3fef7db3247a946fa98207d28cb9219b3266bf66b2d7d20274ee2e709eb199e5\""
+    "etag": "W/\"97dfa0b70d95bfe8eb4c061572c1bdcb7a48ae28748b2f6fada9dc2d6444179c\""
    }
   },
   "dock-pinball": {
@@ -1944,7 +2079,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"39861300eed81883290a21c8ccffa26fbf54ac6ba4818e823390f8db85816aad\""
+    "etag": "W/\"0513ad11cd956a0016c06ca5ec1c0b9977caa647899c678c108a96cc351687f2\""
    }
   },
   "fluent-icons": {
@@ -2021,7 +2156,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dc82c70ef3dbba2b9cbf73ae221f0b6c0d6bfbd6baec30a5409892e0e6d98248\""
+    "etag": "W/\"18c12cc74312180131aad226f4921ff277b41b8da40fcddd96c4cf6552535ce4\""
    }
   },
   "seasons": {
@@ -2121,7 +2256,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"acecf125d1ca8aec02ea251fbd48803ba3df32d892a2334cd061eb166939992e\""
+    "etag": "W/\"3cc039aa78abac45497c4623a5160344ad4ad7e828ed6449c1e5054e33393d26\""
    }
   },
   "sticky-notes": {
@@ -2229,7 +2364,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d3dae341bafe14114b27b75c11da122fcdfda28275ad0c8ec78187be48c4be77\""
+    "etag": "W/\"afb7f28351019ad8617cf75a132b36a49390f12718993250792df97d376c5f5d\""
    }
   },
   "theme-pack": {
@@ -2301,7 +2436,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"837c1347a6139a51ee2441268873c00601e7d104cd8b68c58410268d91b72d66\""
+    "etag": "W/\"4fcf5ce65dec72c2f2693736c54d355b54fe582c7062321e30a69fe340f2ab91\""
    }
   },
   "wooden-fish": {
@@ -2424,7 +2559,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8292bcc2a76bc9cbf1132588df254075c91cec5436aec7bac8e63ea4aaafb3fb\""
+    "etag": "W/\"973792f8ee1382a1d510f34b5150398f40a25d1d17c3271d5770d121481dbbb9\""
    }
   },
   "island": {
@@ -2562,7 +2697,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b73b5e40e3724746549765cc98118212ff12c81d9daa2727d85c86965ac889d7\""
+    "etag": "W/\"e50e70cac05488dc57d647d2ace7b09d45f7601007df29007058a23822869bef\""
    }
   },
   "island-orbit": {
@@ -2684,7 +2819,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"09e43dba1920a7bcc25634996c71186a7e4b5b75ed7c58a154688b4f283d2a8b\""
+    "etag": "W/\"aacb439831d13e9a5372692316e8d6789da707d9d5189084c99bda9b2e67dab1\""
    }
   }
  },
@@ -6186,6 +6321,18 @@
   "p-paper-plane-v1.2.5/paper-plane-1.2.5.zip": {
    "sha256": "2c865b73c19ab035bdb8b92e8f953a8cfcdb3dfb9a258679247ab5e939343142",
    "size": 5254877
+  },
+  "p-youtuan-v1.9.0/icon.png": {
+   "sha256": "adc98f8bd0330a0fa795bc7884c71706747260152695ea248ade8ed4887df67f",
+   "size": 32400
+  },
+  "p-youtuan-v1.9.0/preview.jpg": {
+   "sha256": "d3bad318a950be240b812807f0ec6f2dd9bdb86a969148baddcb553fab6a2505",
+   "size": 84051
+  },
+  "p-youtuan-v1.9.0/youtuan-1.9.0.zip": {
+   "sha256": "44d14aff7a94190f65ad9d85f1cbda2a6e2593dff22cdb72c47630db33117176",
+   "size": 11696027
   }
  },
  "revoked": [],
