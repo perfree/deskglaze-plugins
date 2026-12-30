@@ -1,6 +1,6 @@
 {
- "serial": 47,
- "sha": "79db8b4e3e4d5d3f461bc79e97f425d7518600488d9c7ebbcfdda9e529b8a5b3",
+ "serial": 48,
+ "sha": "8628702866da327061efd3c37b425e9f7bc346095ca74c3dcd700102dffb710c",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"56838fa3cb8dc57c392924f6738a37f152e2db2041b27a74ce3e444443a8014b\""
+    "etag": "W/\"c16d885d70b890e7c066838801cf45a684c8096190241f6376fa9711b12ce1a9\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bd3b5c3142e229bb0a870e9fd6c14d3dc481c421067b0e1a88fcefb88610497f\""
+    "etag": "W/\"f0854bddbe9da24f36513f1a6a82daf06c82eab5a0feb0ab4e65cf202ff6c150\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2c6fc441c926ee400faca0add067bbd76a56c6fc7aff063feeac35c37466fc36\""
+    "etag": "W/\"4d01a8856511429bdbf709b9950738183a775f4ee9bc1be4a6c240eba8b949f6\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a29e4ede18b87c103224e8ef2202e40a95625afc56d0459dcad4568aca15d29e\""
+    "etag": "W/\"199817496a3d4dd9724d9141bdbcd98f246473e1356dc31b8a51d60dafbc2ad4\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1857,7 +1857,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0fb0636740e71bc64ef395e206c54e914eabc74cefabcec5d79dd8f5da4de90f\""
+    "etag": "W/\"79e13acf6e75bfdc39b162a17052dc1b7457489a2472390ff6bc34d5d38e3971\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -1999,7 +1999,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0f42efc39b327600eb70dae28c3a9f38f640ffa927b5d4c8f78d21de853bf724\""
+    "etag": "W/\"406124c873f844c9b79a74c8b60fcdd77a4c83218871fc4ceca6cb5a314bd8df\""
    }
   },
   "aquarium": {
@@ -2139,7 +2139,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"df1539f45fa14e628d20bdc05bc62fc902795e0f36674cd64c35bf9aea1f95dc\""
+    "etag": "W/\"fe6fbd0882989de50c8288a8afad254319e7b07becc8e4463b7b11ab27c53967\""
    }
   },
   "desk-widgets": {
@@ -2224,7 +2224,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0a5135799c6dfec53093088804d1f1710c8f808f5c52eee80be7b46ac259fc62\""
+    "etag": "W/\"dc62ac5f49655cbdda7ffd60e1411fdc4db11699ab4b6999b7f7b0955126a3d1\""
    }
   },
   "colloid-icons": {
@@ -2300,7 +2300,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fd6b86c4512c685f5d500073c427c7bb41f3fc385f91dc8c08acd2a6007e9667\""
+    "etag": "W/\"1c794cf58f6621f1765139e75ace96fc8fcf4fe5bec70842a4f28441efec8881\""
    }
   },
   "dock-pinball": {
@@ -2419,7 +2419,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5701b18ff01ea4f9a942db023e0ee99cf3bd69b03f6844051268754c5025d728\""
+    "etag": "W/\"64c3dc79380cfbc190ec094d0a9ae67d83919a8649bbc16fbbbbb151b8a885cd\""
    }
   },
   "fluent-icons": {
@@ -2496,7 +2496,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6c70e82d4e6757927b163dbac663dc10a3a107164e88c09b920b6ce60f374a39\""
+    "etag": "W/\"697365aa792d16739d8df834377115c21f9131a21476187692da7410d61294a3\""
    }
   },
   "seasons": {
@@ -2596,7 +2596,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"85da2c90b7e8c5ac9344d3864da8033baf2ba33accf6fa1ceb9cd03621744bc3\""
+    "etag": "W/\"e123cd583c1fd24b27bba82f445e8140da2589b3c84f4f1b137861070a310e38\""
    }
   },
   "sticky-notes": {
@@ -2704,7 +2704,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"95b37ab0eff4dd4ffbb704c99e2be1e4081fcc980012a85c8bd0c550b8021a80\""
+    "etag": "W/\"2591a88039c7695233cba318fb85c88ddf9aefbe4862878797e9b3f9318f2119\""
    }
   },
   "theme-pack": {
@@ -2776,7 +2776,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"24c4aaefd3ccf8103a2334220acd216523545a32994f52f85aa228899d634b23\""
+    "etag": "W/\"8cf15e13b93a1a4ce8428ccf30f44e74adb7c4bcb8479208ca63b6e9e1f7f79c\""
    }
   },
   "wooden-fish": {
@@ -2899,7 +2899,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"161685675f2b874da56b88f758c44eb1417a634a4880452624b990feb4570888\""
+    "etag": "W/\"8c6eecbf74c983c7aea50e593b7c88b49408f27657d14bbee92656caf7a2b2df\""
    }
   },
   "island": {
@@ -3037,7 +3037,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f70fea991abff632c9534389dbf25cdec0d145677ca646d58cb3afb7aa8c14bf\""
+    "etag": "W/\"180ec0e9433090f52538349c9fa2ce7a97c6b11cf71238482e9c590b4ff099ce\""
    }
   },
   "island-orbit": {
@@ -3159,7 +3159,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c0e4092fc48920baf48a8ae2ea5db7770a13f22f00c6da8b56012520817b83de\""
+    "etag": "W/\"efaaa8a458e65bdff0b602f3aa9a246152eeb10c121add01d45ff857e232e6df\""
    }
   }
  },
@@ -5285,6 +5285,98 @@
     }
    }
   },
+  "translate": {
+   "meta": {
+    "name": {
+     "zh": "翻译",
+     "en": "Translate"
+    },
+    "desc": {
+     "zh": "联网调百度/有道/阿里云/谷歌/火山引擎翻译接口，需自备 Key",
+     "en": "Baidu, Youdao, Aliyun, Google & Volcano Engine translation APIs. Own key"
+    },
+    "about": {
+     "zh": [
+      "无顶栏按钮：按快捷键（或应用面板输入「fy 文字」）打开/收起居中的「输入翻译」面板；再按一次快捷键即收起。",
+      "顶上是输入框，输入或粘贴后按回车、或点「翻译」按钮才会发送翻译（不再边打边翻）；结果用 18px 大字号显示。",
+      "输入框下面有「翻译」按钮和「源 / 目标」两个语言选择器，点一下出菜单（面板里不再切换引擎，引擎在插件设置页里选）。",
+      "有结果后有「复制译文」「清空」（还没结果时有「剪贴板」可把剪贴板文字拿来翻译）；右上角的 ✕ 直接收起面板（Esc 先清空输入，再按一次才关）。复制成功会在面板里短暂提示「已复制」并闪一下灵动岛。",
+      "快捷键就是设置页底部「打开翻译」那一行：点右侧下拉即可选主程序自带的预设组合键（双击 Ctrl / Alt / Shift、Alt+Space、Ctrl+Alt+K 等）或关闭，选完立即生效；组合键被占用时该行下方会提示「快捷键不可用」。不支持自定义任意组合键。",
+      "凭据项跟着「翻译引擎」走：选中哪家引擎，设置页就只出现哪家的 AppID / Key / Secret，其他家的不再铺在页面上（已填的值仍保存在本机，切回去还在）。",
+      "内置百度、有道、阿里云、谷歌、火山引擎五家机器翻译接口，Key 在插件设置里填写，只保存在本机。会联网，文本只发送给当前选中的引擎：fanyi-api.baidu.com、openapi.youdao.com、mt.cn-hangzhou.aliyuncs.com、translation.googleapis.com、translate.volcengineapi.com。",
+      "各家的免费额度、开通方式和语言支持以官网为准；阿里云需开通机器翻译，火山引擎需在「机器翻译」控制台开通文本翻译。"
+     ],
+     "en": [
+      "No top bar button: press the hotkey (or type \"fy text\" in app search) to open or close the centered input panel; press the hotkey again to close it.",
+      "The input at the top sends the text only when you press Enter or click Translate (no longer translates while typing); the result is shown at 18px.",
+      "Below the input are a Translate button and From / To language pickers (click for a menu; the engine is not switchable in the panel - set it in the plugin settings).",
+      "After a result there are Copy and Clear (plus Clipboard before there is a result, to translate the clipboard text). The ✕ at the top right closes the panel at once (Esc clears the input first, a second Esc closes). Copying shows a brief \"Copied\" note in the panel and flashes the island.",
+      "The hotkey is the \"Open translator\" row at the bottom of this page: click its dropdown to choose one of the presets provided by DeskGlaze or turn it off - it applies at once, and a note appears below the row when the combo is unavailable. Custom combinations are not supported.",
+      "Credential fields follow the selected Engine: only the chosen provider's AppID / Key / Secret are shown in the settings page, the others are hidden (their saved values stay local and come back when you switch back).",
+      "Five machine translation APIs: Baidu, Youdao, Aliyun, Google and Volcano Engine. Keys go in the plugin settings and stay in the local config.ini. Text is sent only to the selected engine: fanyi-api.baidu.com, openapi.youdao.com, mt.cn-hangzhou.aliyuncs.com, translation.googleapis.com, translate.volcengineapi.com.",
+      "Free tiers and language support follow each provider's own terms. Aliyun needs the Machine Translation service enabled; Volcano Engine needs Text Translation activated in its console."
+     ]
+    },
+    "author": "zhangzishen9",
+    "category": "效率"
+   },
+   "release": {
+    "version": "1.7.1",
+    "source": {
+     "type": "legacy",
+     "repo": "perfree/deskglaze-plugins",
+     "ref": "a7487984bdbe728157e32e29cd39d56843d9b22c"
+    },
+    "api": 10,
+    "minApp": null,
+    "permissions": [
+     "net",
+     "run",
+     "clipboard"
+    ],
+    "capabilities": [
+     "js",
+     "search"
+    ],
+    "package": {
+     "name": "translate-a7487984bdbe728157e32e29cd39d56843d9b22c.zip",
+     "size": 56867,
+     "sha256": "22ae59c7261fa402076f09fa4bb186aec687fe62b64ccd9d42d00a1b983b350c"
+    },
+    "files": [
+     {
+      "name": "README.md",
+      "size": 7826,
+      "sha256": "9ffb9da2efd560beeff44b2284880c7db2e4a9d27f9ca125d6fdb819abbe55bc"
+     },
+     {
+      "name": "main.js",
+      "size": 35973,
+      "sha256": "b2f7ccdb4a245ff6e5d6a925548205460206fa95db690beecef85811a4d4b009"
+     },
+     {
+      "name": "plugin.ini",
+      "size": 5910,
+      "sha256": "ad69e318077af752902674718c85ca72042dcd99fff1e3fbd215cf5adaaf0f5f"
+     },
+     {
+      "name": "plugin.tpl.txt",
+      "size": 6752,
+      "sha256": "bb7f4dfe7a5084e89e19e817c83c37c551a943652f222f94a3912b348e2b9f80"
+     }
+    ],
+    "icon": {
+     "name": "icon.png",
+     "size": 21450,
+     "sha256": "c98226c1e72beeedd059e0fb3f1ed06f8624cfbe1ed634108abd6c0e58f11d1c"
+    },
+    "preview": {
+     "name": "preview.jpg",
+     "size": 41361,
+     "sha256": "32c4129ce7f3ef846ed0dcc8ebe021452f9c33fc5d7a4e424041e4fa4600f0fb"
+    }
+   }
+  },
   "uptime": {
    "meta": {
     "name": {
@@ -6725,6 +6817,18 @@
   "legacy-argus-3d99492a6896abe68690359efaf7c254afc6ae8f/argus-3d99492a6896abe68690359efaf7c254afc6ae8f.zip": {
    "sha256": "82f331ed97f13df3b69152ba0963a141988bb3e6d8cdcfddb88a60adbf784b85",
    "size": 12085
+  },
+  "legacy-translate-a7487984bdbe728157e32e29cd39d56843d9b22c/icon.png": {
+   "sha256": "c98226c1e72beeedd059e0fb3f1ed06f8624cfbe1ed634108abd6c0e58f11d1c",
+   "size": 21450
+  },
+  "legacy-translate-a7487984bdbe728157e32e29cd39d56843d9b22c/preview.jpg": {
+   "sha256": "32c4129ce7f3ef846ed0dcc8ebe021452f9c33fc5d7a4e424041e4fa4600f0fb",
+   "size": 41361
+  },
+  "legacy-translate-a7487984bdbe728157e32e29cd39d56843d9b22c/translate-a7487984bdbe728157e32e29cd39d56843d9b22c.zip": {
+   "sha256": "22ae59c7261fa402076f09fa4bb186aec687fe62b64ccd9d42d00a1b983b350c",
+   "size": 56867
   }
  },
  "revoked": [],
