@@ -1,6 +1,6 @@
 {
- "serial": 44,
- "sha": "91d55c6389084d85a293d9aa898ffcd68c5e711eb61987151fbd7265a5e6d8be",
+ "serial": 45,
+ "sha": "0eb92fbcbe79ca0663a8f1d1daa302428c06d22c92c752136a7472a7377533e7",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"da0c72974a673b089bc9d0e3434727e42b208e22d00d011f4b843616c40a9cab\""
+    "etag": "W/\"311bbf0899ddd5cb42c5830c5fb0cdb179df6935aec00bcc33ddd9835748abf6\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ef8a6ebd59d4de238d1d087e7d146469c323157beb47cc8c4e21d722fd17b943\""
+    "etag": "W/\"29e86ca57a4a493f06cb6db0554410744646796b4783e089a41b4565223e7e7e\""
    }
   },
   "desktop-icons": {
@@ -848,11 +848,127 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3883194f1bfa3134632f3a63ad5b01d1b750b3202096d5707e494ac98aecd509\""
+    "etag": "W/\"275e7e56979cc34d30292ce747e87e623d0f3c4cf24d84aafba1e1fcb8ba7241\""
    }
   },
   "capybara": {
    "releases": [
+    {
+     "version": "1.4.1",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-capybara",
+      "repositoryId": 1513625874,
+      "ownerId": 131505478,
+      "tag": "v1.4.1",
+      "commit": "c8a9ef7f1e5ca5d31c7a91ce6b0c310d895344e6"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "将 4K 动作图切分为 2048px 以内的高清子图集（带橘子 capy0a–e 为 2x 无损、无橘子 capy2a–c 为 1.5x 等比精切），在官方 2048px 上限下恢复原生清晰度并降低单次解码显存占用。",
+       "升级右键菜单为原生二级级联子菜单（支持直选目标区域与 6 款头顶装扮），并在设置页为「自由漫游」子开关补充条件折叠（when=）。",
+       "补齐拖拽释放的左键按钮守卫以对齐主程序拖拽中断补发逻辑，同时清理已无用的图层光标字段减少帧传输开销。",
+       "接入商店详情页多段落简介（about）、作者备注（note）与版本更新说明（news），并同步打包脚本严格校验。"
+      ],
+      "en": [
+       "Split the 4K sprite sheets into <=2048px sub-atlases (lossless 2x capy0a-e with orange, exact-aspect 1.5x capy2a-c bare) to preserve native sharpness under the host 2048px cap while lowering per-sheet VRAM usage.",
+       "Upgraded the context menu with native cascading submenus for zone navigation and headwear, and added conditional folding (when=) for free-roam settings.",
+       "Guarded left-button drag release against right-click events for clean interrupted-drag handling, and removed unused layer cursor fields.",
+       "Added store detail introductions (about), author notes (note), release notes (news), and strict store-aligned packaging checks."
+      ]
+     },
+     "package": {
+      "name": "capybara-1.4.1.zip",
+      "size": 11679089,
+      "sha256": "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1078,
+       "sha256": "ecc28c445622b67c6c26b9305a1756c12af643be157588a3bb2a13b7f193bd84"
+      },
+      {
+       "name": "capy0a.png",
+       "size": 1819243,
+       "sha256": "fee4196b62a9319e2d8961176207a62a851856c009c1b05011f8753ca362ec89"
+      },
+      {
+       "name": "capy0b.png",
+       "size": 1536835,
+       "sha256": "f02422d44bb2e9ae9106e70c85bb42d6c0d8d8331ee81e6aecf20bd62b7351ac"
+      },
+      {
+       "name": "capy0c.png",
+       "size": 1619370,
+       "sha256": "ff0e5ed648cd71b6093c5a820422faa7b23e9b731345ecb6d5500722a0bd40ff"
+      },
+      {
+       "name": "capy0d.png",
+       "size": 1543509,
+       "sha256": "0e2c1d28b5728035a7d41874fc88ef17e9805d76556ef42ca0fa7a9b23a56eb1"
+      },
+      {
+       "name": "capy0e.png",
+       "size": 318504,
+       "sha256": "f654f9e3207ff27a0b9512715a14b2a0ba9f9288acd4be414a9122f7af7ea63c"
+      },
+      {
+       "name": "capy2a.png",
+       "size": 1967570,
+       "sha256": "644de9c429a8937106c6fa548fcde8f329b87b11433a3954ab298fb5cd47dfb4"
+      },
+      {
+       "name": "capy2b.png",
+       "size": 1752325,
+       "sha256": "b2d693422bd691236b479b89dbac9c6dec8a3b2eae0f715da7defad0ec2b6cf2"
+      },
+      {
+       "name": "capy2c.png",
+       "size": 701476,
+       "sha256": "1d0d1b6318f6d6a751a16226b13cbb53b74ec834b82e3ccb30da3164a7767429"
+      },
+      {
+       "name": "glove.png",
+       "size": 20079,
+       "sha256": "c9afdb073b3b7481ea575d0d33b2e0527714e4312d1ce05127cdd27c1f9bf751"
+      },
+      {
+       "name": "main.js",
+       "size": 371855,
+       "sha256": "c970b752a968a49b79caa2f0e072bd54fb7f3ee31652fb7728c8233582344b09"
+      },
+      {
+       "name": "orange.png",
+       "size": 19684,
+       "sha256": "7662d68ce9e09250b1e491011f53533d9e469c0367a82f25d55f11688fe0df43"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 6297,
+       "sha256": "2ab46bb05fefc0439b81b8d5414106cb578abbdb678f1b57a4227bb0f481f827"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 22700,
+      "sha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 20891,
+      "sha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d"
+     }
+    },
     {
      "version": "1.4.0",
      "source": {
@@ -1084,18 +1200,190 @@
      "zh": "拖拽叠五层罗汉与整塔搬家，空中接人、拎橘逗引、传球颠球与六款头饰",
      "en": "Stack 5 capys, rescue falling pals, carry towers, play catch & wear cute hats"
     },
-    "author": "perfree, shixiaogaoya"
+    "author": "perfree, shixiaogaoya",
+    "about": {
+     "zh": [
+      "最多可养 5 只不同体型的 2x 高清卡皮巴拉，它们会在顶栏、Dock、屏幕底部、窗口顶与左右屏壁自由巡游，并支持手动或自主叠起最多五层罗汉塔、顶栏倒挂风铃、左右屏壁横向叠塔与轻拖底座整座搬家。",
+      "内置丰富的桌面物理与互动彩蛋：抛起同伴时下方伙伴会三档速度空中接人救援；支持拎起橘子空中逗引、滚轮拨橘传球颠球、叠起多层橘子皇冠、白手套转圈蓄力香蕉球，以及草芽、樱花、毛巾、王冠等 6 款头饰与 6 种特效风格。",
+      "支持高刷流畅动画、鼠标停留自动让开与单区固定防打扰，还能与「百变折纸」跨插件联动，触发呼叫空投橘子、戴折纸帽、吹穿堂风与青蛙伴跳等彩蛋互动。"
+     ],
+     "en": [
+      "Adopt up to 5 crisp 2x HiDPI capybaras that roam freely across the top bar, Dock, desktop floor, window tops, and screen edges, with 5-high tower stacking, top-bar hanging chains, side-wall stacks, and gentle whole-tower carrying.",
+      "Packed with playful physics and tricks: pals dash to catch falling friends mid-air, chase tossed or rolled oranges, juggle and stack multi-orange crowns, curve spinning golden oranges, and wear 6 headwear styles with 6 effect themes.",
+      "Runs smoothly on high-refresh displays with idle-cursor dodging and single-zone pinning, plus cross-plugin peer linking with Origami Pets for orange airdrops, paper hats, cross-wind gusts, and playful reactions."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "按住一只卡皮巴拉拖到同伴头顶即可叠罗汉；轻拖最底层可整座搬家，快速左右摇晃或猛甩则会抖落橘子或离心散架。",
+      "想要办公不打扰，可在右键菜单或设置页把活动区域固定到顶栏、Dock 或屏边；选择「自由」时可单独开关顶栏、窗顶与底部置顶行为。",
+      "右键卡皮巴拉可直接通过二级级联菜单快速切换目标区域与头顶装扮；拎起落地的橘子还能在空中逗引大家追着看。"
+     ],
+     "en": [
+      "Drag one capybara onto another to stack a tower; drag the base gently to move the whole tower, or shake and fling fast to pop oranges or scatter the stack.",
+      "Pin capybaras to the top bar, Dock, or screen edge in Settings or the context menu for a quieter workspace; switch back to Free to toggle individual roam switches.",
+      "Right-click any capybara to open cascading submenus for sending them to zones or switching headwear, or grab a dropped orange to lure the herd."
+     ]
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e3b9a8807d3220d26e6e3fdf9dec985740a3434a4692d26eeb82e3d1516bda8c\""
+    "etag": "W/\"833833d046647d7ae31be4cc3e815ad8c3cbcdae6b7fa77c17493bbc0003f5da\""
+   },
+   "metaByPkg": {
+    "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
+     "about": {
+      "zh": [
+       "最多可养 5 只不同体型的 2x 高清卡皮巴拉，它们会在顶栏、Dock、屏幕底部、窗口顶与左右屏壁自由巡游，并支持手动或自主叠起最多五层罗汉塔、顶栏倒挂风铃、左右屏壁横向叠塔与轻拖底座整座搬家。",
+       "内置丰富的桌面物理与互动彩蛋：抛起同伴时下方伙伴会三档速度空中接人救援；支持拎起橘子空中逗引、滚轮拨橘传球颠球、叠起多层橘子皇冠、白手套转圈蓄力香蕉球，以及草芽、樱花、毛巾、王冠等 6 款头饰与 6 种特效风格。",
+       "支持高刷流畅动画、鼠标停留自动让开与单区固定防打扰，还能与「百变折纸」跨插件联动，触发呼叫空投橘子、戴折纸帽、吹穿堂风与青蛙伴跳等彩蛋互动。"
+      ],
+      "en": [
+       "Adopt up to 5 crisp 2x HiDPI capybaras that roam freely across the top bar, Dock, desktop floor, window tops, and screen edges, with 5-high tower stacking, top-bar hanging chains, side-wall stacks, and gentle whole-tower carrying.",
+       "Packed with playful physics and tricks: pals dash to catch falling friends mid-air, chase tossed or rolled oranges, juggle and stack multi-orange crowns, curve spinning golden oranges, and wear 6 headwear styles with 6 effect themes.",
+       "Runs smoothly on high-refresh displays with idle-cursor dodging and single-zone pinning, plus cross-plugin peer linking with Origami Pets for orange airdrops, paper hats, cross-wind gusts, and playful reactions."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "按住一只卡皮巴拉拖到同伴头顶即可叠罗汉；轻拖最底层可整座搬家，快速左右摇晃或猛甩则会抖落橘子或离心散架。",
+       "想要办公不打扰，可在右键菜单或设置页把活动区域固定到顶栏、Dock 或屏边；选择「自由」时可单独开关顶栏、窗顶与底部置顶行为。",
+       "右键卡皮巴拉可直接通过二级级联菜单快速切换目标区域与头顶装扮；拎起落地的橘子还能在空中逗引大家追着看。"
+      ],
+      "en": [
+       "Drag one capybara onto another to stack a tower; drag the base gently to move the whole tower, or shake and fling fast to pop oranges or scatter the stack.",
+       "Pin capybaras to the top bar, Dock, or screen edge in Settings or the context menu for a quieter workspace; switch back to Free to toggle individual roam switches.",
+       "Right-click any capybara to open cascading submenus for sending them to zones or switching headwear, or grab a dropped orange to lure the herd."
+      ]
+     }
+    }
    }
   },
   "paper-plane": {
    "releases": [
+    {
+     "version": "1.2.6",
+     "source": {
+      "type": "github-release",
+      "repo": "shixiaogaoya/deskglaze-paper-plane",
+      "repositoryId": 1513696732,
+      "ownerId": 131505478,
+      "tag": "v1.2.6",
+      "commit": "eb0b95345dd0715f1e58bd92ed707106d0dc203f"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "隔离右键菜单松开事件与左键拖拽/弹弓释放，避免误触右键打断拖曳并完整兼容主程序拖拽中断补发逻辑。",
+       "同步插件商店最终版元数据校验规则（严格区分裸键与 .zh/.en 后缀），确保详情简介、备注与更新日志合规入库。",
+       "保留完整多段落商店简介（about）与作者使用备注（note），便于发布新版本后在商店详情页与更新提示中完整展示。"
+      ],
+      "en": [
+       "Isolated right-click release events from left-button drag and slingshot release while staying fully compatible with host interrupted-drag completion.",
+       "Aligned local packaging checks with the merged store metadata validator (strict bare/.zh/.en prose suffix validation).",
+       "Preserved complete store detail introductions (about) and author notes (note) so new releases populate full store metadata automatically."
+      ]
+     },
+     "package": {
+      "name": "paper-plane-1.2.6.zip",
+      "size": 5254864,
+      "sha256": "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1069,
+       "sha256": "72740eb01b48c0e74ada761785cc0db446b6d9a7d99e16d4163b7b5c1f1d1a15"
+      },
+      {
+       "name": "fx_atlas.png",
+       "size": 349946,
+       "sha256": "e7bc851500f24b14b38a0fc1768e51a310a771da3683adc9d28c2f4c5f4b1698"
+      },
+      {
+       "name": "main.js",
+       "size": 454220,
+       "sha256": "bc1988bb90b893fa49a1fea1cdfa0b32abdf0678ac968658a36b3d756d3f11a2"
+      },
+      {
+       "name": "morph_comic.png",
+       "size": 658936,
+       "sha256": "809a5d324eafccb0c218a08cf3af96adfbe7323d10e80b31f3f912304a0388b8"
+      },
+      {
+       "name": "morph_foil.png",
+       "size": 576801,
+       "sha256": "e7ff73faa71976728f57a2023a6650d3aa44314ee66e42a05840a49ef5489b4b"
+      },
+      {
+       "name": "morph_kraft.png",
+       "size": 563301,
+       "sha256": "a109b26da8d3a5c6693643f9384d10058901bd367f6a79d9a5266ddbaff1fb44"
+      },
+      {
+       "name": "morph_lined.png",
+       "size": 579195,
+       "sha256": "4ce99a603cc0815f8aee7468379745bcad74543e75aee10a15f192449a95beca"
+      },
+      {
+       "name": "morph_origami.png",
+       "size": 571104,
+       "sha256": "4133f1271940138600410555a4ce1a52b45b35f03e3d9e52bf52cd62aaf824a9"
+      },
+      {
+       "name": "plane_comic.png",
+       "size": 349950,
+       "sha256": "7e0727986a17495f5d5f2a36a7e6e48b2e4a38223c1b4d2d1b2bdaca27c56643"
+      },
+      {
+       "name": "plane_foil.png",
+       "size": 272457,
+       "sha256": "3633bf3120855dd0d76b0112aa02fcfee3ed900b32a2fa988b8d312271a18473"
+      },
+      {
+       "name": "plane_kraft.png",
+       "size": 292049,
+       "sha256": "24a4c9e63b9066c62c5dcfc8e000a426bfc5d5fd65b9c948e4274d745b5823a5"
+      },
+      {
+       "name": "plane_lined.png",
+       "size": 290880,
+       "sha256": "56dd431d3648843b4181d8379122167c7d4bc14634a4236aba64ecc3fedfd983"
+      },
+      {
+       "name": "plane_origami.png",
+       "size": 285557,
+       "sha256": "cb1d0b54f4551ab1de22b9ac9784dc9f0540fc0c944cc6246156f8f34e68ed23"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 7929,
+       "sha256": "1fae4ab00091d02913b8fbccfa4d2cff1bdf6351da954b3f7355cf66525a2b6a"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 47863,
+      "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 80186,
+      "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7"
+     }
+    },
     {
      "version": "1.2.5",
      "source": {
@@ -1538,14 +1826,66 @@
      "zh": "十五大百变折纸桌宠：1–12只编队、摇团折纸换模、多实例机关与顶栏免打扰",
      "en": "15-form origami pets: 1-12 fleet, shake-refold, multi-widgets & lively topbar"
     },
-    "author": "shixiaogaoya"
+    "author": "shixiaogaoya",
+    "about": {
+     "zh": [
+      "内含天空、水陆、奇幻三大派系共 15 种百变折纸桌宠（纸飞机、千纸鹤、蝴蝶、游龙、锦鲤、火凤、飞碟等），支持 1–12 只同屏编队与派系二级折叠切换，提供立体折纸与动漫涂鸦双画风及四款纸张皮肤。",
+      "支持丰富的桌面物理互动：纸飞机可反向拉弹弓高速发射并按撞边速度弹性形变或变身，长按拖动任意折纸并快速左右摇晃即可捏成纸团盲盒重折新形态；多宠模式内置游龙捕蝶与同类警觉躲避等生态行为。",
+      "自带多实例桌面机关工坊，可同时摆放最多 6 件风车、跳板、花环、气球与双漩涡虫洞，并自动复用图层防超限；提供全屏自由、固定顶栏免打扰与仅底边三种活动区域，支持高刷屏流畅运行与跨插件桌宠联动。"
+     ],
+     "en": [
+      "Features 15 origami desktop pets across Sky, Shore, and Fantasy factions (paper plane, crane, butterfly, dragon, koi, phoenix, UFO, and more) with 1-12 fleet sizing, 3D Origami / Anime Sketch art styles, and 4 paper skins.",
+      "Enjoy playful desktop physics: pull back paper planes like a slingshot with velocity-scaled edge rebound, or hold-drag any pet and shake quickly to crumple and refold into a random new form. Ecosystem mode adds predator-prey chases and alert evasion.",
+      "Place up to 6 multi-instance desktop props (pinwheels, springboards, hoops, balloons, and dual vortex portals) with automatic layer-budget compositing, plus full-screen, lively top-bar focus, and bottom-only zones with peer pet linking."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "长按拖动折纸后快速左右摆动鼠标即可揉成纸团随机换模；纸飞机可向后拉动触发弹弓发射，速度越快撞边越容易变身。",
+      "想要办公不打扰，可在右键菜单或设置页切换「固定顶栏」活动区域，折纸会自动收束在顶栏附近保持高刷巡航。",
+      "破坏模式默认关闭；开启后可在设置页选择弹痕类型、调整留存方式，并单独开关窗口角落贴纸。"
+     ],
+     "en": [
+      "Hold-drag any pet and shake the mouse left-right quickly to crumple and refold it into a new form; pull a paper plane backward to launch it with the slingshot.",
+      "Switch Active zone to Top bar in Settings or the context menu for a distraction-free workspace while keeping smooth high-refresh motion.",
+      "Destruction mode is off by default. Enable it in Settings to choose impact effects, adjust scar retention, and toggle window corner stickers."
+     ]
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"87c44ea9fd8a2d812c37d5d0c57b2b4dadc46c45e6613d0747f738b022d1f596\""
+    "etag": "W/\"767ee25eaa16f2ebd7c9e86dacbb7354af21b7b83662563bf5f19ca496833c91\""
+   },
+   "metaByPkg": {
+    "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
+     "about": {
+      "zh": [
+       "内含天空、水陆、奇幻三大派系共 15 种百变折纸桌宠（纸飞机、千纸鹤、蝴蝶、游龙、锦鲤、火凤、飞碟等），支持 1–12 只同屏编队与派系二级折叠切换，提供立体折纸与动漫涂鸦双画风及四款纸张皮肤。",
+       "支持丰富的桌面物理互动：纸飞机可反向拉弹弓高速发射并按撞边速度弹性形变或变身，长按拖动任意折纸并快速左右摇晃即可捏成纸团盲盒重折新形态；多宠模式内置游龙捕蝶与同类警觉躲避等生态行为。",
+       "自带多实例桌面机关工坊，可同时摆放最多 6 件风车、跳板、花环、气球与双漩涡虫洞，并自动复用图层防超限；提供全屏自由、固定顶栏免打扰与仅底边三种活动区域，支持高刷屏流畅运行与跨插件桌宠联动。"
+      ],
+      "en": [
+       "Features 15 origami desktop pets across Sky, Shore, and Fantasy factions (paper plane, crane, butterfly, dragon, koi, phoenix, UFO, and more) with 1-12 fleet sizing, 3D Origami / Anime Sketch art styles, and 4 paper skins.",
+       "Enjoy playful desktop physics: pull back paper planes like a slingshot with velocity-scaled edge rebound, or hold-drag any pet and shake quickly to crumple and refold into a random new form. Ecosystem mode adds predator-prey chases and alert evasion.",
+       "Place up to 6 multi-instance desktop props (pinwheels, springboards, hoops, balloons, and dual vortex portals) with automatic layer-budget compositing, plus full-screen, lively top-bar focus, and bottom-only zones with peer pet linking."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "长按拖动折纸后快速左右摆动鼠标即可揉成纸团随机换模；纸飞机可向后拉动触发弹弓发射，速度越快撞边越容易变身。",
+       "想要办公不打扰，可在右键菜单或设置页切换「固定顶栏」活动区域，折纸会自动收束在顶栏附近保持高刷巡航。",
+       "破坏模式默认关闭；开启后可在设置页选择弹痕类型、调整留存方式，并单独开关窗口角落贴纸。"
+      ],
+      "en": [
+       "Hold-drag any pet and shake the mouse left-right quickly to crumple and refold it into a new form; pull a paper plane backward to launch it with the slingshot.",
+       "Switch Active zone to Top bar in Settings or the context menu for a distraction-free workspace while keeping smooth high-refresh motion.",
+       "Destruction mode is off by default. Enable it in Settings to choose impact effects, adjust scar retention, and toggle window corner stickers."
+      ]
+     }
+    }
    }
   },
   "quota-island": {
@@ -1659,7 +1999,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d57815782e120152418aeafe9d21f72662c547f147fd1eea38162f7df3fef6d1\""
+    "etag": "W/\"5c6542c643f0c04419179a715686d7bf7c5c34231c41480be36334bd7a0f444b\""
    }
   },
   "aquarium": {
@@ -1799,7 +2139,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f3e465b1a38d9741f08dda12ab2bafee3bddab3b0e05488a7863d76b65f18aab\""
+    "etag": "W/\"da745ef9b771709388d1d2636f54ae9f45444951fd19281e9b2a2700491b8ac4\""
    }
   },
   "desk-widgets": {
@@ -1884,7 +2224,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"acffb0ded96d5cc0d5246b1c59e5be153b016dffaa8aa956a1d230299937fc73\""
+    "etag": "W/\"02355ab78ed494153f5fed380eecc9955e34f3a77d2b53ac9e50344b54ec287a\""
    }
   },
   "colloid-icons": {
@@ -1960,7 +2300,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d12d512d3f259bd69f199beb5d2a04fe5880fa9b1eb7baaa4ebcb405df8cb6cc\""
+    "etag": "W/\"974c0b8c33206b07e07ce4734e50078c8c8f808d946e0c9924d2e4846cf8870e\""
    }
   },
   "dock-pinball": {
@@ -2079,7 +2419,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"861cb1a7446f9536632512e2047a0be43cf52902e3e4a2931844f516aa863c5d\""
+    "etag": "W/\"2fc9f20ffb2f40c5e4756c15febdcb259156abb5a965f58569bcad22f206e96e\""
    }
   },
   "fluent-icons": {
@@ -2156,7 +2496,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f0f893130ef533888ff98f27b6e955cb84d2dc98bcee5222dc7231e06db8b9bd\""
+    "etag": "W/\"4a5101e0b9bd173a23c1089d4215b1283117730b367083a457eec6909abbe9a3\""
    }
   },
   "seasons": {
@@ -2256,7 +2596,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6e8840048c59b0bf09da2716d4eb6df45c44d188c64ce24abc901ad0904506e1\""
+    "etag": "W/\"17cbc745609b817d7697228fcc9a9c379e5f0f3813662fbf9124f0f22778719f\""
    }
   },
   "sticky-notes": {
@@ -2364,7 +2704,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"34c473184898e0d17bd24cad41d5005bb9a0aea7af5f66d914ff8b55dbc1cc64\""
+    "etag": "W/\"9a6ba1e318c7be408b610e98236eae3c398d4853e5d2147db7af0db15cffb06b\""
    }
   },
   "theme-pack": {
@@ -2436,7 +2776,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1ceb6e1ff1f338f836ee0d84bd386458a22a1a657200e53596c6cbfed4e13fc9\""
+    "etag": "W/\"3b0a5bc6de07bdfb6ab51775d9e46ca48974c67cfcf34e6e32d1ffd2b9ddd856\""
    }
   },
   "wooden-fish": {
@@ -2559,7 +2899,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bb6c2b20490103e35976eeba07f08db17a9576bd8cc613763ec02807d1017468\""
+    "etag": "W/\"28b0eca28447370f3d4f8f48ea55879f3a3f4b07ea895f2e2c8e73194806d45b\""
    }
   },
   "island": {
@@ -2697,7 +3037,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"49758fbc81835cb9f0ef8b4acc0373bc44f4a2c90b03f6f4dea49c31fd4fdb64\""
+    "etag": "W/\"61f345a38e453b41bab67dfb207b9508a89d9c313627d43b4ba494cd173e9362\""
    }
   },
   "island-orbit": {
@@ -2819,7 +3159,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"40e129ac21c71370bfcdb232a4ab865325a3844b8bbb9947c54a24dbf2339006\""
+    "etag": "W/\"4d45119509cd81c6418f92d53fd05d79d5a80872d0e8901f414e636283621106\""
    }
   }
  },
@@ -6353,6 +6693,30 @@
   "legacy-weather-d62322224e5eda127a505c35c4d621374ec64507/preview.jpg": {
    "sha256": "d0c9ed9118d0d88f682c3c2b32c95d6e77a949a407971167e4d10d4da8fda9e7",
    "size": 28911
+  },
+  "p-capybara-v1.4.1/icon.png": {
+   "sha256": "d73cc36478ef36ef42724b956e05c36f92052b70d69dd92f577246661a17f01f",
+   "size": 22700
+  },
+  "p-capybara-v1.4.1/preview.jpg": {
+   "sha256": "55cf8d943ffca89d09562fa9e5e3422e44ff6737e082856f57f9db8384d63d5d",
+   "size": 20891
+  },
+  "p-paper-plane-v1.2.6/paper-plane-1.2.6.zip": {
+   "sha256": "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41",
+   "size": 5254864
+  },
+  "p-paper-plane-v1.2.6/icon.png": {
+   "sha256": "df03b4c438b1defe42c51ff2efd0d8ebd035380211bfbbaffb5b7bca4e7a2f62",
+   "size": 47863
+  },
+  "p-paper-plane-v1.2.6/preview.jpg": {
+   "sha256": "4a66f9d8a73a3edb62b120618ac472d204b27627388888861f2d92baaf6f4bc7",
+   "size": 80186
+  },
+  "p-capybara-v1.4.1/capybara-1.4.1.zip": {
+   "sha256": "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf",
+   "size": 11679089
   }
  },
  "revoked": [],
