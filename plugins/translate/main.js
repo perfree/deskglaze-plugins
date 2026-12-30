@@ -407,7 +407,7 @@ const curProv = cfg('provider');
 const state = {
   provider: NAME[curProv] ? curProv : (ORDER.find(p => !missing(p).length) || ORDER[0]),
   from: cfg('source') || 'auto',
-  to: cfg('target') || 'zh',
+  to: (cfg('target') && cfg('target') !== 'auto') ? cfg('target') : 'zh',
   busy: false, q: '', r: '', err: '', ms: 0, tip: '', tipOk: true, hid: '',
   pUsed: '', fromUsed: '', toUsed: '',
 };
@@ -442,7 +442,7 @@ function chunks(text, size) {
   return out;
 }
 
-// 只用原生面板：面板带实时输入框，打字即翻译；快捷键打开/收起面板
+// 只用原生面板：面板带实时输入框，按回车或点「翻译」才发送；快捷键打开/收起面板
 const HAS_PANEL = true;
 
 function draw() {
@@ -498,15 +498,19 @@ function closePanel() {
 }
 
 async function pick(kind) {
-  const items = [{ title: T('自动检测', 'Auto detect'), value: 'auto' }].concat(LANGS.map(l => ({ title: zh ? l[1] : l[2], value: l[0] })));
+  // 只有「源语言」可以自动检测；「目标语言」必须是具体语言
+  const items = (kind === 'f' ? [{ title: T('自动检测', 'Auto detect'), value: 'auto' }] : [])
+    .concat(LANGS.map(l => ({ title: zh ? l[1] : l[2], value: l[0] })));
   const cur = kind === 'f' ? state.from : state.to;
   let v = null;
   try {
     v = await desk.ui.contextMenu(items.map(i => ({ title: (i.value === cur ? '● ' : '') + i.title, value: i.value })));
   } catch (e) { v = null; }
   if (v == null || v === '') return;
-  if (kind === 'f') { state.from = v; try { desk.set('source', v); } catch (e) {} }
-  else { state.to = v; try { desk.set('target', v); } catch (e) {} }
+  if (kind === 'f') { if (v === state.from) return; state.from = v; try { desk.set('source', v); } catch (e) {} }
+  else { if (v === state.to) return; state.to = v; try { desk.set('target', v); } catch (e) {} }
+  // 换了语言：当前这段原文直接按新语言重译，不被「同一段原文」的去重挡住
+  if (state.q) { run(state.q, false); return; }
   draw();
 }
 
@@ -622,71 +626,15 @@ function commandOpen() {
   openPanel();
   draw();
 }
-/* ================= 设置页按引擎精简：只显示当前引擎的凭据项 ================= */
-
-// DeskGlaze 0.2.7 的设置页会把 plugin.ini 里的 set= 全部平铺出来。这里在切换「翻译引擎」后，
-// 由同目录 plugin.tpl.txt 重新生成 plugin.ini，只留下选中引擎的凭据字段；主程序监听到 plugin.ini
-// 变化会自动重新载入插件并重画设置页，所以设置页上只出现那一家引擎的 AppID / Key。
-let pageProv = '';
-let pageWant = '';
-let pageBusy = false;
-
-function pagePs(id, prov) {
-  return [
-    "$ErrorActionPreference = 'Stop'",
-    "$ProgressPreference = 'SilentlyContinue'",
-    "$id = '" + id + "'",
-    "$prov = '" + prov + "'",
-    "$dir = Join-Path $env:APPDATA ('DeskGlaze\\plugins\\' + $id)",
-    "$tpl = Join-Path $dir 'plugin.tpl.txt'",
-    "$dst = Join-Path $dir 'plugin.ini'",
-    "if (-not (Test-Path -LiteralPath $tpl)) { Write-Output 'NOSRC'; exit 0 }",
-    "$lines = [IO.File]::ReadAllLines($tpl, [Text.Encoding]::UTF8)",
-    "$out = New-Object System.Collections.ArrayList",
-    "$stack = New-Object System.Collections.ArrayList",
-    "$all = $true",
-    "foreach ($l in $lines) {",
-    "  if ($l -match '^\\s*#@if\\s+([a-z0-9_]+)=([a-z0-9_,]+)\\s*$') {",
-    "    [void]$stack.Add($all)",
-    "    $k = $Matches[1]; $vals = $Matches[2].Split(',')",
-    "    if ($k -eq 'provider') { $all = $all -and ($vals -contains $prov) } else { $all = $false }",
-    "    continue",
-    "  }",
-    "  if ($l -match '^\\s*#@endif\\s*$') { if ($stack.Count -gt 0) { $all = $stack[$stack.Count - 1]; $stack.RemoveAt($stack.Count - 1) }; continue }",
-    "  if ($all) { [void]$out.Add($l) }",
-    "}",
-    "$text = ($out -join \"`r`n\") + \"`r`n\"",
-    "$old = ''",
-    "if (Test-Path -LiteralPath $dst) { $old = [IO.File]::ReadAllText($dst, [Text.Encoding]::UTF8) }",
-    "if ($old -ne $text) { [IO.File]::WriteAllText($dst, $text, (New-Object Text.UTF8Encoding($false))); Write-Output 'UPDATED' } else { Write-Output 'SAME' }",
-  ].join('\n');
-}
-
-// 一次只跑一个 PowerShell，连续切换引擎时只保留最后一次
-function pageSync(prov) {
-  const p = ORDER.indexOf(prov) >= 0 ? prov : 'baidu';
-  pageProv = p;
-  pageWant = p;
-  if (pageBusy) return;
-  pageBusy = true;
-  (async () => {
-    while (pageWant) {
-      const cur = pageWant; pageWant = '';
-      try {
-        await desk.run('powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand ' + utf16b64(pagePs(desk.id || 'translate', cur)), { timeout: 20 });
-      } catch (e) {}
-    }
-    pageBusy = false;
-  })();
-}
-
 /* ================= 事件与命令 ================= */
 
 // 面板输入框不实时翻译：按回车或点「翻译」按钮才发送
 function submitTyped(text) {
   text = String(text == null ? '' : text).trim();
   if (!text) { draw(); return; }
-  if (text === state.q && (state.busy || (state.r && !state.err))) { if (!state.busy) draw(); return; }
+  // 同一段原文、同一组「引擎 / 源 / 目标」且已翻好（或正在翻）才跳过；换了任一条件都重新翻译
+  const same = text === state.q && state.pUsed === state.provider && state.fromUsed === state.from && state.toUsed === state.to;
+  if (same && (state.busy || (state.r && !state.err))) { if (!state.busy) draw(); return; }
   run(text, false);
 }
 
@@ -714,12 +662,12 @@ desk.on('act', async (e) => {
 
 desk.on('set', () => {
   const p = cfg('provider'), f = cfg('source'), t = cfg('target');
-  if (NAME[p]) state.provider = p;
-  // 换了引擎：重新生成 plugin.ini，让设置页只留当前引擎的凭据项
-  const wantProv = ORDER.indexOf(p) >= 0 ? p : 'baidu';
-  if (wantProv !== pageProv) pageSync(wantProv);
-  if (f) state.from = f;
-  if (t) state.to = t;
+  const nextP = NAME[p] ? p : state.provider;
+  const nextF = f || 'auto';
+  const nextT = (t && t !== 'auto') ? t : 'zh';
+  const changed = nextP !== state.provider || nextF !== state.from || nextT !== state.to;
+  state.provider = nextP; state.from = nextF; state.to = nextT;
+  if (changed && state.q) { run(state.q, false); return; }
   draw();
 });
 
@@ -761,4 +709,3 @@ if (desk.commands && desk.commands.register) {
 }
 
 draw();
-pageSync(cfg('provider'));
