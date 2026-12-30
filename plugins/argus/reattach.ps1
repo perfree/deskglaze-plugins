@@ -69,6 +69,19 @@ public static class DgSlotProbe {
     [DllImport("user32.dll")]
     public static extern int GetWindowLongW(IntPtr hWnd, int nIndex);
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Margins { public int left, right, top, bottom; }
+
+    [DllImport("dwmapi.dll", ExactSpelling = true)]
+    private static extern int DwmExtendFrameIntoClientArea(IntPtr hWnd, ref Margins margins);
+
+    // Restore the transparent client area used by DeskGlaze's tray host.
+    public static void RefreshGlass(IntPtr tray) {
+        var margins = new Margins { left = -1, right = -1, top = -1, bottom = -1 };
+        int hr = DwmExtendFrameIntoClientArea(tray, ref margins);
+        if (hr < 0) Console.Error.WriteLine("DeskGlaze tray glass: HRESULT 0x{0:X8}", hr);
+    }
+
     private const int GWL_STYLE = -16;
     private const int WS_VISIBLE = 0x10000000;
 
@@ -125,6 +138,7 @@ for ($i = 0; $i -lt 40; $i++) {
     $top = [DgSlotProbe]::FindWindowW('Shell_TrayWnd', $null)
     if ($top -ne [IntPtr]::Zero -and ($dgPids -contains [DgSlotProbe]::PidOf($top))) {
         $dgTray = $top
+        [DgSlotProbe]::RefreshGlass($dgTray)
         break
     }
     Start-Sleep -Milliseconds 200
