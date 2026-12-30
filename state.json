@@ -1,6 +1,6 @@
 {
- "serial": 50,
- "sha": "bef0d0e36892dac318c809df6835679c372401588b175d12ffa4aa87b8979546",
+ "serial": 51,
+ "sha": "7120c798271be95981ed948d417edd95f0660ed4b8ddd62122356f695f29374e",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6c1135921e1b59dc88cf30ce107c2528410a65958890eb468c8433e0e462e5c1\""
+    "etag": "W/\"745d9f8399e1ba3e762c89e85fabfecc30371c10e64ef32337c575a787420a58\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"16011847f670d6ccf3399730b69a3eafc9dd3c7f217f9d9463e2b593741ea477\""
+    "etag": "W/\"9538489440b7393a02f9813f5470a2442195f9d3a595d462f77a571722b02290\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4618691b499d130897a04edbf6798979add3bce4551e4b91daa31a16857d1cd3\""
+    "etag": "W/\"0bd3c563b9059d022667ebf1b0e262f44f03df1f373881d6940d79526c1ddcf7\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d6dc79a69361b6eb4c1568bb4677a62c69707c93a07c6a0befea9d9f2d415722\""
+    "etag": "W/\"54afcb06fdac19519c402190a8ab4030a159453767e9739c0dd2ca19e6fed044\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0cc8d99f9ec62a8aeb0a8d793c26043623d9e27058f55f84acadf223fdbbec18\""
+    "etag": "W/\"2aec8ff0051359276f43b7f32c6922de013f6279fbc530cae0e6b077bcfd6661\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f52d22cf08aed26dcf128b6d5bfec49c9ad516881604435a73c645961b22e40c\""
+    "etag": "W/\"1ca2bdf7b2d4135e3e7b477ddba0e44e1711c7fa794fa00cc02ac361d5472583\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0f74400026a0d034eec637f1cfa177e0c7df6e0e8312d460e872c239a6f1b553\""
+    "etag": "W/\"914c410cfff30b41b42efd2daf213c504c68ac6ad1104289e2d2e9d489040fe2\""
    }
   },
   "desk-widgets": {
@@ -2374,7 +2374,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"470e7ca70613071154b2b4fc8d1c7c5529f7d1be11cdd0020ef204f0606acf96\""
+    "etag": "W/\"b7b4390a9643b30c16f51bb32d66a94e00f008f967aaeaaab3e19e5b5c11a03a\""
    }
   },
   "colloid-icons": {
@@ -2450,7 +2450,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"304598b6fcad1ac389167a55a7692ecb72a17c40c254516b95bfbd9099d1e1b8\""
+    "etag": "W/\"2505cc44186dc8e1f5ecc1870aeb3be5b1553e293494cdae7f0fbcfd7f48ac8a\""
    }
   },
   "dock-pinball": {
@@ -2569,7 +2569,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ca3b0ee45f9766ee8b94bb317837eb36b6ec1f0cd4f1e3907e85c171c0e1b027\""
+    "etag": "W/\"54335cc9ff39bf618e60796789b2fb9b91f135df0c0d52e994df013a8e9159e2\""
    }
   },
   "fluent-icons": {
@@ -2646,7 +2646,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"623f05b6a61f7c85d3985f0257a74366d4768a0c02695f364e6695788ec587a8\""
+    "etag": "W/\"8bb2413c864d31b03ef210f20d4a5d75892701ef1eea337acc3beb40cee779b7\""
    }
   },
   "seasons": {
@@ -2746,7 +2746,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b895b6c461cc0053aa5a0a571126bba0bbcea21aa0e99ba989eeba9200192c8f\""
+    "etag": "W/\"fc01e11ce6061722e23627a24b86c10db37b21fa984616c99ea9d761d5935a2c\""
    }
   },
   "sticky-notes": {
@@ -2854,7 +2854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ca81846e6b74ed9a193c31e040ac25b487e853dbff763d6b3b095a9536acfd11\""
+    "etag": "W/\"97673481f1ffdeb640c7080f6ca2186c4968b628937904cc4439502ba71eebf9\""
    }
   },
   "theme-pack": {
@@ -2926,7 +2926,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"226c8542ce48a6753403c3f4ee38ac6e78b2fa8e2cf04a989404af66ce285436\""
+    "etag": "W/\"31aea728926696cd42f2120c5cb103fb393a67f1dffde989869d41d813b80d44\""
    }
   },
   "wooden-fish": {
@@ -3049,11 +3049,81 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7d26e8ecd0715265b8d23b4d9f3e42c44c493d420385fb578238c06bde678d89\""
+    "etag": "W/\"89cb72b91f196a889dd07fcafc48e2771fe5ecabf93ac870b42963b907b2cf58\""
    }
   },
   "island": {
    "releases": [
+    {
+     "version": "2.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island",
+      "repositoryId": 1516200985,
+      "ownerId": 34746579,
+      "tag": "v2.1.0",
+      "commit": "688af593f44c9afcd1e4ac1f637733abd844eca2"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "可分开显示日期和星期，天气页新增实况和三天预报。启用文字记录后可为剪贴板历史设置快捷键。",
+       "通知可堆叠、按会话合并或逐条播放。支持悬停暂停、手动收起，以及查看左右耳和充电盒电量。",
+       "细线的长短、粗细、颜色和透明度可以单独调整。支持双行歌词、封面取色及点击封面返回播放器。"
+      ],
+      "en": [
+       "Separate date and weekday slots, current weather, a three-day forecast and an optional clipboard history shortcut.",
+       "Stack, group or queue notifications. Pause on hover, dismiss manually and see individual earbud and case batteries on supported devices.",
+       "Customize the indicator and try two-line lyrics, cover colors and click-to-return player controls."
+      ]
+     },
+     "package": {
+      "name": "island-2.1.0.zip",
+      "size": 41191,
+      "sha256": "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 29808,
+       "sha256": "b2fe11ed2d18e69c76bcce7d6097867a98eb35b23e1edcf2cb2937feeebfc730"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 10013,
+       "sha256": "851e2025a78ed1e0030b1ba46b814178592f2d644008350bb17076b2182817f4"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 3944,
+      "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 25687,
+      "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507"
+     }
+    },
     {
      "version": "2.0.0",
      "source": {
@@ -3180,18 +3250,100 @@
      "zh": "悬停预览、活动概览、音乐歌词、计时、文件暂存与剪贴板",
      "en": "Hover previews, activity overview, music, timers, files and clipboard"
     },
-    "author": "perfree"
+    "author": "perfree",
+    "notes": {
+     "zh": [
+      "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
+     ],
+     "en": [
+      "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
+     ]
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e15ec061329c95ea94f4d123d1ac4969dcfb31e7dacb8c34d3fec7144da7e908\""
+    "etag": "W/\"c46f05779c43a8313aff58666ff2b92d4ec48faa2e89ad3950e6ecfd5f1536d2\""
+   },
+   "metaByPkg": {
+    "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
+     "notes": {
+      "zh": [
+       "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
+      ],
+      "en": [
+       "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
+      ]
+     }
+    }
    }
   },
   "island-orbit": {
    "releases": [
+    {
+     "version": "1.2.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island-orbit",
+      "repositoryId": 1516200898,
+      "ownerId": 34746579,
+      "tag": "v1.2.0",
+      "commit": "d1dfafe9078c7f7259c95daa5077868175b71f21"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "可分开显示日期和星期，天气页新增实况和三天预报。启用文字记录后可为剪贴板历史设置快捷键。",
+       "通知可堆叠、按会话合并或逐条播放。支持悬停暂停、手动收起，以及查看左右耳和充电盒电量。",
+       "细线的长短、粗细、颜色和透明度可以单独调整。支持双行歌词、封面取色及点击封面返回播放器。"
+      ],
+      "en": [
+       "Separate date and weekday slots, current weather, a three-day forecast and an optional clipboard history shortcut.",
+       "Stack, group or queue notifications. Pause on hover, dismiss manually and see individual earbud and case batteries on supported devices.",
+       "Customize the indicator and try two-line lyrics, cover colors and click-to-return player controls."
+      ]
+     },
+     "package": {
+      "name": "island-orbit-1.2.0.zip",
+      "size": 33905,
+      "sha256": "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 24477,
+       "sha256": "ef00a6ffb2d61b7116ae0e14d532e3daaefefe5cb56c0ecf4d7d1de9e111a7e4"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 8058,
+       "sha256": "0b6b3f6f915888517b628d8c2015799ab6028032864e278820610f4c72faef10"
+      }
+     ],
+     "icon": null,
+     "preview": null
+    },
     {
      "version": "1.1.0",
      "source": {
@@ -3302,14 +3454,337 @@
      "zh": "浮动圆环、活动快捷切换、媒体和计时工具",
      "en": "Floating rings, activity shortcuts, media and timers"
     },
-    "author": "perfree"
+    "author": "perfree",
+    "notes": {
+     "zh": [
+      "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
+     ],
+     "en": [
+      "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
+     ]
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f72d980d2a849d5465b93c1b4f4948af4cdf9dd253433bc4ad76391e32fdad40\""
+    "etag": "W/\"f2e5999bc14daaea9a738720e46f7873094d426df4321f6c2069769c6b27f140\""
+   },
+   "metaByPkg": {
+    "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
+     "notes": {
+      "zh": [
+       "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
+      ],
+      "en": [
+       "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
+      ]
+     }
+    }
+   }
+  },
+  "dock-beats": {
+   "releases": [
+    {
+     "version": "1.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-dock-beats",
+      "repositoryId": 1518191430,
+      "ownerId": 34746579,
+      "tag": "v1.1.0",
+      "commit": "df692b367ffb389a7c6467b8f42f66fb9e9f4312"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "media",
+      "layer",
+      "spectrum"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "dock-beats-1.1.0.zip",
+      "size": 33418,
+      "sha256": "a024038214daf4738e246abc3c9be38e3020d7aeea74b74ba445a443b20063b3"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 28265,
+       "sha256": "d4395d57ee096189a0bd4772f2e1b4f45c27404b78bea29539f995a231901385"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 3783,
+       "sha256": "7dc99e544ca82015d5c054ab761a37a38af1ec37c69f03f9c72b6f6aced34999"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 34274,
+      "sha256": "e9c1fef877f28097d9eb8817ce72c737fa8e62956d6cbaa35dcf5f74ff0d9dee"
+     },
+     "preview": {
+      "name": "preview.png",
+      "size": 117156,
+      "sha256": "a334e5ebdcd8831a13e9b67e903c5d0ea9440746d6cfef8c612c5b468798930b"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "Dock 律动",
+     "en": "Dock Beats"
+    },
+    "desc": {
+     "zh": "让 Dock 图标随鼓点跳动，两侧与上下沿显示实时频谱，支持专辑配色。",
+     "en": "Bouncing Dock icons, live spectrum bars, cover colors and beat sparks."
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点顶栏的律动图标切换预设，或用无声演示试效果。鼠标靠近 Dock 时暂停新的图标跳动。",
+      "读取系统混音的五段强度值。只在本机取封面配色，无需联网。"
+     ],
+     "en": [
+      "Choose a preset or run the silent demo from the bar. Icons settle as the pointer approaches.",
+      "Uses five bands from the system mix and samples cover colors locally. Works offline."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "a024038214daf4738e246abc3c9be38e3020d7aeea74b74ba445a443b20063b3": {
+     "about": {
+      "zh": [
+       "点顶栏的律动图标切换预设，或用无声演示试效果。鼠标靠近 Dock 时暂停新的图标跳动。",
+       "读取系统混音的五段强度值。只在本机取封面配色，无需联网。"
+      ],
+      "en": [
+       "Choose a preset or run the silent demo from the bar. Icons settle as the pointer approaches.",
+       "Uses five bands from the system mix and samples cover colors locally. Works offline."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"839bd0b4f05c8850ac486d4de3b96a646da2f960f2d8e10b9b2bbf630937dfaf\""
+   }
+  },
+  "let-it-boom": {
+   "releases": [
+    {
+     "version": "1.2.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-let-it-boom",
+      "repositoryId": 1518191177,
+      "ownerId": 34746579,
+      "tag": "v1.2.0",
+      "commit": "1c4e7280424b7a0a747ebf0b84e95a4c886f699e"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "sound"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "冲击波吹得两只兔耳一前一后往后飘，风停了还会弹几下。兔子照常比耶。"
+      ],
+      "en": [
+       "The blast sweeps the bunny’s ears back one after the other. They flutter and spring upright while the bunny keeps posing."
+      ]
+     },
+     "package": {
+      "name": "let-it-boom-1.2.0.zip",
+      "size": 9653494,
+      "sha256": "c14931eabbb8fb7655d6835a200b4c98eb4775c68bcc15a1e8d26e22306e3103"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "boom.wav",
+       "size": 710478,
+       "sha256": "f1451e6ccec84ea17e5dc2eef70e4727785dd35d9af8ba211cfa327d3b2def05"
+      },
+      {
+       "name": "bunny.png",
+       "size": 1472741,
+       "sha256": "5b8e204fff5d756d5fa3999f6712f4a263b56b2354ea63c6b91eb07f3ee57b3e"
+      },
+      {
+       "name": "camera.wav",
+       "size": 115470,
+       "sha256": "2e1e98b909f26f53557659721a4b9dd8f32b0c1a1cc458ed08ba1f0d380984c7"
+      },
+      {
+       "name": "click.wav",
+       "size": 78222,
+       "sha256": "de935408885bf4423e22d1fd03fcc9483a83640619759fec38c369bf20d1f1fc"
+      },
+      {
+       "name": "cloud00.jpg",
+       "size": 329260,
+       "sha256": "e0a1fcfd4209a7dfc69583f30d06fb2d0641e42763221d70ec5fb88f20e5ada8"
+      },
+      {
+       "name": "cloud01.jpg",
+       "size": 492315,
+       "sha256": "f7fa69109767d5deff4a404c0e2a1e2b0a0ccd6435c3150665be3ae96ed41b2d"
+      },
+      {
+       "name": "cloud02.jpg",
+       "size": 550393,
+       "sha256": "867c9bda80f1434f3d1cdc4abc7a6bb21a6af4fa1f8a2e2c3711ce6cd097b482"
+      },
+      {
+       "name": "cloud03.jpg",
+       "size": 601115,
+       "sha256": "3330b0a7fb4ef09281190f65afcc3b7f176ad6dc44da26211f43655862e75927"
+      },
+      {
+       "name": "cloud04.jpg",
+       "size": 604811,
+       "sha256": "64a99dcafc48b25c218f8ee232e044d0cab766a7eae672f363a8fa07bd8ea395"
+      },
+      {
+       "name": "cloud05.jpg",
+       "size": 607210,
+       "sha256": "ac02d2c18523f213d9de882e93853c86b3069cd9ea696ca8471d68c151a28058"
+      },
+      {
+       "name": "cloud06.jpg",
+       "size": 572866,
+       "sha256": "12d7655c385785151d3bfae456c3588ec2787a460edb7accfadd1a683f9932de"
+      },
+      {
+       "name": "cloud07.jpg",
+       "size": 534926,
+       "sha256": "711ca5725a164ec94ffd01c15f855ecefee197af134b01b41f438c64c96272de"
+      },
+      {
+       "name": "cloud08.jpg",
+       "size": 495568,
+       "sha256": "55e684b010efac267de1e7ab7dc92827cfbe7c824333265bae845cddd444ac04"
+      },
+      {
+       "name": "cloud09.jpg",
+       "size": 433638,
+       "sha256": "4921a5c22b6a0ec83b0224b1ef453575783737bf974c49149c1f8af01133dab8"
+      },
+      {
+       "name": "cloud10.jpg",
+       "size": 386882,
+       "sha256": "5213bf4aa605a1a05acd466ccfe7c42215218dc551452f606ff275e48f365640"
+      },
+      {
+       "name": "gust.png",
+       "size": 974212,
+       "sha256": "eb1d1f463d0c96163fc94f4b5144b98bddd7649a937c5ca73ae329694a114492"
+      },
+      {
+       "name": "main.js",
+       "size": 16706,
+       "sha256": "bac4180b74c97cd06bced81038d8b0a3a173e969dfc30aefe619c9f3455034f4"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1591,
+       "sha256": "25843a8c8ffdd89f904eb09f80e073e335b7c598ab219027a70d11e789d176f8"
+      },
+      {
+       "name": "rumble.wav",
+       "size": 672078,
+       "sha256": "fa13c1e33fd82230a84df5ec81208acab7d6a836322fdb2f65eb6777ea140637"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 63086,
+      "sha256": "f19b77af3725aabe33db2f601007e8fb67719a71d107ea620176b0ee7351ade1"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 133415,
+      "sha256": "bcde74c6adab18eeae52e16dd921840514429bd47b6ad2d7085ac39d4916d0a9"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "毁灭吧",
+     "en": "Let It Boom"
+    },
+    "desc": {
+     "zh": "点击小兔子引爆整个桌面。世界在燃烧，它在比耶。",
+     "en": "One click, a desktop inferno and a very calm bunny posing for a photo."
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点顶栏或 Dock 上的小兔子，等它按下红色按钮。火光退去，桌面照旧。播放时再次触发可提前结束。"
+     ],
+     "en": [
+      "Click the bunny in the bar or Dock. Click again to end the scene early."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "含闪光、画面晃动及爆炸声。可在设置中减弱闪光和晃动，或将音量调至零。特效允许鼠标穿透，请留意下方窗口。"
+     ],
+     "en": [
+      "Contains flashes, motion and a loud impact. Reduce motion or set volume to zero in settings. Clicks pass through to apps."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "c14931eabbb8fb7655d6835a200b4c98eb4775c68bcc15a1e8d26e22306e3103": {
+     "about": {
+      "zh": [
+       "点顶栏或 Dock 上的小兔子，等它按下红色按钮。火光退去，桌面照旧。播放时再次触发可提前结束。"
+      ],
+      "en": [
+       "Click the bunny in the bar or Dock. Click again to end the scene early."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "含闪光、画面晃动及爆炸声。可在设置中减弱闪光和晃动，或将音量调至零。特效允许鼠标穿透，请留意下方窗口。"
+      ],
+      "en": [
+       "Contains flashes, motion and a loud impact. Reduce motion or set volume to zero in settings. Clicks pass through to apps."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"2a6f7a7a0dbe82a9f20917dabe53705c470cdcf15e43ba0240cddfe14e11a3b9\""
    }
   }
  },
@@ -7010,6 +7485,46 @@
   "legacy-dock-music-a87817afbd78b452e297eba70026c4b5e5589130/preview.jpg": {
    "sha256": "700e4e2828d8b335567a3cef9c230010619ecdd387037428016067ade60ee8db",
    "size": 23903
+  },
+  "p-island-v2.1.0/icon.png": {
+   "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1",
+   "size": 3944
+  },
+  "p-island-orbit-v1.2.0/island-orbit-1.2.0.zip": {
+   "sha256": "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664",
+   "size": 33905
+  },
+  "p-island-v2.1.0/island-2.1.0.zip": {
+   "sha256": "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544",
+   "size": 41191
+  },
+  "p-island-v2.1.0/preview.jpg": {
+   "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
+   "size": 25687
+  },
+  "p-dock-beats-v1.1.0/dock-beats-1.1.0.zip": {
+   "sha256": "a024038214daf4738e246abc3c9be38e3020d7aeea74b74ba445a443b20063b3",
+   "size": 33418
+  },
+  "p-dock-beats-v1.1.0/icon.png": {
+   "sha256": "e9c1fef877f28097d9eb8817ce72c737fa8e62956d6cbaa35dcf5f74ff0d9dee",
+   "size": 34274
+  },
+  "p-dock-beats-v1.1.0/preview.png": {
+   "sha256": "a334e5ebdcd8831a13e9b67e903c5d0ea9440746d6cfef8c612c5b468798930b",
+   "size": 117156
+  },
+  "p-let-it-boom-v1.2.0/icon.png": {
+   "sha256": "f19b77af3725aabe33db2f601007e8fb67719a71d107ea620176b0ee7351ade1",
+   "size": 63086
+  },
+  "p-let-it-boom-v1.2.0/preview.jpg": {
+   "sha256": "bcde74c6adab18eeae52e16dd921840514429bd47b6ad2d7085ac39d4916d0a9",
+   "size": 133415
+  },
+  "p-let-it-boom-v1.2.0/let-it-boom-1.2.0.zip": {
+   "sha256": "c14931eabbb8fb7655d6835a200b4c98eb4775c68bcc15a1e8d26e22306e3103",
+   "size": 9653494
   }
  },
  "revoked": [],
