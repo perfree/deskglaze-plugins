@@ -1,6 +1,6 @@
 {
- "serial": 74,
- "sha": "4ca8c5ca234e1f58663ccf257dc39249f3e893a404ebbc610be14f2ae5789734",
+ "serial": 75,
+ "sha": "8af42e94fc340c89c7cf5000afa5f7a412366e6cfda6d3badd4a09adb975465b",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"58924661d51ed22fd13fa13a1b0d411de79ffa82cbb55f951e31cb039debc835\""
+    "etag": "W/\"239acbab146af2e50d44881a039c589284a59985b6c702583a2c1cf9a2407007\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72250f6f4058ed126b787075bc60770f1290e848de29e9cf308941043e773188\""
+    "etag": "W/\"4c8c63a6caaf8531a6ea2cfb8d0ea0d1f8ede74910ce435c3617b82f38a1f672\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e9639773d53dc624cc689798b512f574ca29518d83fce08014a398eb15b0d048\""
+    "etag": "W/\"d5be743c347db16afec35ff72d31a6831097edee356920d7dfffee98494c77d5\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b31a49c7139a102fdd4910d284233a442d5f12d6584dd09c3893ee15aa082745\""
+    "etag": "W/\"173fe9aa908663cb25284bb18fd64e1463852dbdd6245bc5facb9c291a0cce5a\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c7f34e190332f04107d99bb7dcf77f9018ce17988fe601a2a9a06d1c813566ec\""
+    "etag": "W/\"b627b61ac654c35f8fd3b2eb1de0dd218cf1745626510048af59dcf6b437f7d8\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3badb83e5112f6d06e0e0385173b32a1aa713556dd05538b33f176e220b060ac\""
+    "etag": "W/\"2f07083270ec00ee9fdd509c34a9962d5fd276d5a3bf7a088628c7de1a4fcdeb\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c328782b51c19c68ef63a76daff3e51c4f35d78a05c6f660176f20ec5c717fe7\""
+    "etag": "W/\"09096551fb70a34ce1050388269f6be1777ed06334c19c46303681098bbdc6e7\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c69df0b915fb7ddfc289ee07cf34eabb5bfe3ffce69a6b9f49c0fa0b2fa73d05\""
+    "etag": "W/\"e602bed48226de2cd52d0f44514ffab59fa65944c26d5a528e8cb87644a1ca18\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"adea376b7f582a6108519407e6019cdd96ab712116d80563115b27e79db02b23\""
+    "etag": "W/\"0781cdf6f375486efa328a1cff06fe30d68fde789c8038b3e70454eedf631f0a\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"552f4a8518e3b402e08cc3f49757cb5f969f284312c07f40727765b7ee2efc18\""
+    "etag": "W/\"985ff2fc658061cfc376e99a855ca247c17571420779ad5176b5870c31496ea4\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0d463a6f35f85234e419ebe9f9b6e2b8833ac33d3156c779294b40dc2780ff06\""
+    "etag": "W/\"01c45fb786571c662a8a0b88a3a808386b9bf86029bc9a4dafcad8924cbfd8d5\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"21aabb02bd2421e0df852f0ec50cc6f1bce86e426fc956aef73350d3a66fbab4\""
+    "etag": "W/\"a73d1fb514b58955c16201ec2f6b6cf4f875cfd71f909d8fe8bcd5ad6e267884\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0084d922f2573216faf483518f4b82cc2b5ac7bfdafafe0d620e5bac76b50dbd\""
+    "etag": "W/\"9db8e461aba62bce79a5a0f34097e29d141676f18be2228757637a3f9175df00\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b3617401e148fd10740a9112c8acb7fa7efe036376e0a40ff7e7a2ab453d9ae5\""
+    "etag": "W/\"5497c9a1cd615a5bd6460e4e2f9e885b666f6bc206ba9429a3a70b7be7fc8877\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"58891c45b704abcd57e6dfd2dc20b8d5899aa23e43cd7567160044e3d9efeee1\""
+    "etag": "W/\"95dd3038e75ee47247af8e7e8d8de0e5d2cf4f3b468bc39fd377c69306ed0dfb\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8e09da82b73cb1cc31ef4a0a437d2a201acccfe59f2d55b821ede030dfeae585\""
+    "etag": "W/\"4540327d28be080bb44f95e9bcfc6df8a8820be7be008300f0c0683309f527d8\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"013c9234acbe7e85519ec1c9842fa60b42ebfbf5ef389763f41ac0c1745fa202\""
+    "etag": "W/\"65cea3a15db8e676b88dd70f6e0295cf7d1d86cd66289766209cc284d6e8b8c5\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7ce33224508d103e485cbca28be83c1126544eda316460aee369b668e97aebfe\""
+    "etag": "W/\"6724627fc238b1505979cd6124d1809492dbac669569dabe8fba1f019b3ec0f4\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72f3da60433a5e1c130c0cde916ce2a00ddee98c5ddb1187b70064a28f929ad1\""
+    "etag": "W/\"6527613c3d9ae95cff593faa66524524dd582201df87430edf54ff13b0e9508e\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ddf88a88dfcb247523874deb6f93e8489311cba63e255810d7768542778c42aa\""
+    "etag": "W/\"0d1723bf24856750cd24043029007acb9a265e49c125911d562018188b205808\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5ed23668156fb2ebc353f3c0964cc41ccd17e776e995f0d4f381b4c9db2f0edc\""
+    "etag": "W/\"bca613b1e8be3583c246553afb25b29ce5ed988e88af575e650091009268a3fc\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7a5a5a01e6dc709372641d2c767094164082eb21e7cf80cf86161f6d0903efc7\""
+    "etag": "W/\"1aab06b2f7cc78df3b1988258564aaedf097bc17e21c631df4b6ede4dad16b0d\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"248955a62fe910e6e778ba5654449d2f9ff42c55bb6f337fd5834878d28edb0f\""
+    "etag": "W/\"ceb6969f3e7bc85164ea041a1347eae77cdd55f8e94a0633e17e089fb0ab8dcb\""
    }
   },
   "dock-train": {
@@ -4997,7 +4997,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"87c23b60fef12ed6a2e64651dd5f69fb40db9c4e8cad962c8c779b662fe5db69\""
+    "etag": "W/\"f8d173e8ec1fedfbf8aa8619324b4f019b49e45ab401c315cc6a8f27fc97cff6\""
    }
   },
   "eco-island": {
@@ -5126,7 +5126,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e93d86710527dcfd734d2b500e437d7f71d0bd3bad3be7e983f28f8b5b8d80ce\""
+    "etag": "W/\"e64e5e6be6350804f5d872d29c229692bfdba45154964e43fdad6412824eafe7\""
    }
   },
   "mochi-park": {
@@ -5260,7 +5260,244 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7a7fd060a41b1b7f35f4decd2c9013adf5c472cca59d9474e93b6013f31868e3\""
+    "etag": "W/\"a51c25c1b025723f8e07eb45fd0921567343692cb032922f9d8cbb0b01f7df54\""
+   }
+  },
+  "anniversary-island": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-anniversary-island",
+      "repositoryId": 1519450171,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "f902daeb047cde01b05e1dd4211b4f97e56539e4"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "anniversary-island-1.0.0.zip",
+      "size": 33453,
+      "sha256": "769eb1e9340017fc9a752ed3b2a14232d34988c193eac27c8edf7d8dcb362d54"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "icon.png",
+       "size": 24957,
+       "sha256": "208caa6dc35e0914d5df7686545218d4a9d09f27ca48438474f76c765bdff2e4"
+      },
+      {
+       "name": "main.js",
+       "size": 6728,
+       "sha256": "e82c63185b8e7f9a322813654d5450c355e37aad963427ddd70f557d23413724"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 306,
+       "sha256": "72543b623562a707c55378bce2316b7ba1fa0d0d15cc38f1e330ec785ec4e0d8"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 24957,
+      "sha256": "208caa6dc35e0914d5df7686545218d4a9d09f27ca48438474f76c765bdff2e4"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 51862,
+      "sha256": "658de6ef4599f364086e4b2ca8ae1d4b2915485d10502d123c342ed7061a009c"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "纪念岛",
+     "en": "Anniversary Island"
+    },
+    "desc": {
+     "zh": "正数纪念日、倒数生日，在岛上查看重要日子，只存本机",
+     "en": "Track milestones, birthdays and upcoming dates on your island. Local only."
+    },
+    "author": "perfree"
+   },
+   "metaByPkg": {
+    "769eb1e9340017fc9a752ed3b2a14232d34988c193eac27c8edf7d8dcb362d54": {}
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"72d71ee3d555e287883179eb6b369a5dc9739c60352a5525635bf809f1ff2cc1\""
+   }
+  },
+  "class-island": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-class-island",
+      "repositoryId": 1519450092,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "28cc0346daf968809baaabab5429b402235d7243"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "class-island-1.0.0.zip",
+      "size": 32654,
+      "sha256": "47afe5823d15eec1ff95ad12c8535ed4fde5b90d369511715dd2981743ad12ea"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "icon.png",
+       "size": 22965,
+       "sha256": "28c1a239c508bf6d4b750a072083eaf45ba4217fe1988cd3d22d038b2be38ccb"
+      },
+      {
+       "name": "main.js",
+       "size": 7908,
+       "sha256": "1c137767189450e77122a8551c0633570f662e897b56a3a0706fd6b5aed8c3c9"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 319,
+       "sha256": "d40166d07d9a59eea7662a09ac56764b57b7c3181723227059e6fa387d3be73b"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 22965,
+      "sha256": "28c1a239c508bf6d4b750a072083eaf45ba4217fe1988cd3d22d038b2be38ccb"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 60413,
+      "sha256": "72f6f1edac1f8878011757ca8b4530e4241e429aae20d753aff2a73c831316d8"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "课表岛",
+     "en": "Class Island"
+    },
+    "desc": {
+     "zh": "显示本节课、教室、下课进度和下一节课，按星期排课，数据只存本机",
+     "en": "See your current class, room and next lesson on the island. Stored locally."
+    },
+    "author": "perfree"
+   },
+   "metaByPkg": {
+    "47afe5823d15eec1ff95ad12c8535ed4fde5b90d369511715dd2981743ad12ea": {}
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"c77e791aa8fe376e7c11c83e27255870bbf7a31849260936ecd791ebb39a8650\""
+   }
+  },
+  "salary-island": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-salary-island",
+      "repositoryId": 1519450247,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "6f0c76a4146fa8ba2c77dd30f00ac34217332329"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "salary-island-1.0.0.zip",
+      "size": 29923,
+      "sha256": "6d3f23a399b7790c7cbfd7fd298c352fc1d81be280d4280311ae162b2a357024"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "icon.png",
+       "size": 21931,
+       "sha256": "46c0579775f581eb12e7daf57fdfc4dcbe73bce9cc659599bcf1a8603dfe6b6e"
+      },
+      {
+       "name": "main.js",
+       "size": 6211,
+       "sha256": "be92f7df4ab6f7a0dd778e572117b22dde31f42aae5cee6ebd5cdd7e4bdee592"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 319,
+       "sha256": "7ac616356bce50ec6855961d825ce47f98b77551b08e54cfb015477af24c48be"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 21931,
+      "sha256": "46c0579775f581eb12e7daf57fdfc4dcbe73bce9cc659599bcf1a8603dfe6b6e"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 63298,
+      "sha256": "f3d66ef45829c82aa3992b7142120ed8283032a7539908fb58a0e249fdaa71a8"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "摸鱼岛",
+     "en": "Payday Island"
+    },
+    "desc": {
+     "zh": "按工作时段估算今日收入，看看还有多久下班。离线计算，可隐藏金额",
+     "en": "Estimate daily pay and count down to clock-out. Hide earnings at any time."
+    },
+    "author": "perfree"
+   },
+   "metaByPkg": {
+    "6d3f23a399b7790c7cbfd7fd298c352fc1d81be280d4280311ae162b2a357024": {}
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"696ddad365bc53fcf472243a8ac3157cd9e6e83f0e37ccf7423c17aa2f8ebf25\""
    }
   }
  },
@@ -9370,6 +9607,42 @@
   "p-mochi-park-v1.0.0/mochi-park-1.0.0.zip": {
    "sha256": "4eeda48b08879f77ac97f502b5a74a976157fe2c5e6eae98fcefe64844d1283f",
    "size": 925287
+  },
+  "p-anniversary-island-v1.0.0/icon.png": {
+   "sha256": "208caa6dc35e0914d5df7686545218d4a9d09f27ca48438474f76c765bdff2e4",
+   "size": 24957
+  },
+  "p-anniversary-island-v1.0.0/anniversary-island-1.0.0.zip": {
+   "sha256": "769eb1e9340017fc9a752ed3b2a14232d34988c193eac27c8edf7d8dcb362d54",
+   "size": 33453
+  },
+  "p-anniversary-island-v1.0.0/preview.jpg": {
+   "sha256": "658de6ef4599f364086e4b2ca8ae1d4b2915485d10502d123c342ed7061a009c",
+   "size": 51862
+  },
+  "p-class-island-v1.0.0/class-island-1.0.0.zip": {
+   "sha256": "47afe5823d15eec1ff95ad12c8535ed4fde5b90d369511715dd2981743ad12ea",
+   "size": 32654
+  },
+  "p-class-island-v1.0.0/icon.png": {
+   "sha256": "28c1a239c508bf6d4b750a072083eaf45ba4217fe1988cd3d22d038b2be38ccb",
+   "size": 22965
+  },
+  "p-class-island-v1.0.0/preview.jpg": {
+   "sha256": "72f6f1edac1f8878011757ca8b4530e4241e429aae20d753aff2a73c831316d8",
+   "size": 60413
+  },
+  "p-salary-island-v1.0.0/salary-island-1.0.0.zip": {
+   "sha256": "6d3f23a399b7790c7cbfd7fd298c352fc1d81be280d4280311ae162b2a357024",
+   "size": 29923
+  },
+  "p-salary-island-v1.0.0/icon.png": {
+   "sha256": "46c0579775f581eb12e7daf57fdfc4dcbe73bce9cc659599bcf1a8603dfe6b6e",
+   "size": 21931
+  },
+  "p-salary-island-v1.0.0/preview.jpg": {
+   "sha256": "f3d66ef45829c82aa3992b7142120ed8283032a7539908fb58a0e249fdaa71a8",
+   "size": 63298
   }
  },
  "revoked": [],
