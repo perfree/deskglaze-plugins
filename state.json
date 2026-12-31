@@ -1,6 +1,6 @@
 {
- "serial": 78,
- "sha": "823a21a3423b5b154c6a404f927ee98171f875ec20c2fb5f158326c16163f995",
+ "serial": 79,
+ "sha": "4cd7387c48a15e7f0078c46f383f522c0c66918842294e0952a2e8d9436f2641",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ace9919cfe83885900e84d2b48b5c35cf8f97b5dd9cf90671097a02cb78359f9\""
+    "etag": "W/\"21e3ef026e5de3eb60938273a9556b41d01a2c5261c6a0d3a7660543852eb3a7\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"17b042c57561fb029bfb0e976c6f6eed55ae3f51c230dde49432f788169c5582\""
+    "etag": "W/\"41a7aff0661c578e4c9a323abf33764ae744e90dd2f59589295d74744d967870\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4127c441d8cfa3bee1c9bbf5b083fab0352f1b563899b1d765566c914ab2618c\""
+    "etag": "W/\"861bc5ebef95e24ab7577b94c1507dbc7b179f64d1ef282a5b7b2d3be065b69f\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e544a472e991c9358bd0c75c1f38a43d114f6fd4ecc50ba35ca67e6052b97c14\""
+    "etag": "W/\"4d7d43b23bd7ef4517e80e5fe710fa5ff4e3d17dee0e04fda93dada82fb7e218\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4a54849362f0eab13e040c41d27da103cca283f6892dabd9e0d411de7fc5b998\""
+    "etag": "W/\"9c7f7c17407ae9dba9326aa54c4ab12465333ddee2c5eec6cd7f956bf51b2e9b\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cc260a5cac463b48af58070fcefe284cf20cbd5c6bc55ea0839e1fbd6ff6685a\""
+    "etag": "W/\"145bddf59f4a90148a62ab86360c859f05a622fc46badb224dbd70e6e9f81347\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"83c4295e4986b6ef07f323ef032021ba8426291b8189bad13c1e27c2ccabddc5\""
+    "etag": "W/\"3af93f4fe4e92da020fcc28b70c22471a14003eb3905707699c6e239144660e3\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2299758b260172bf4f3ca42137fbdd832fc879c58fa685da35c674917bc9d8db\""
+    "etag": "W/\"11b64e5e609936c7654ebe5509bfbad21445c041ac0e77b05373e76872b9ae60\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"909f94b3c0204efd1c3ef423d2c2b72cb8498aedf5d55f08fe4318a9c2b203f5\""
+    "etag": "W/\"0cb15558329fc3539d680350bfb8f9ca48b292d3c696ca32a964a311d6662dbf\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b9c4fea8c1ae7090c87254275481504b8387274449bc92bb74efb14bc3828e6b\""
+    "etag": "W/\"e9fe3a12f921cfa027a92726279e78bcd7884ffcab85a8d3caf922e9984991fa\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ac555245aa5399dcc54387da6a44eba4fe390b5df2ec1e03998dc9f148ca6a3e\""
+    "etag": "W/\"f94de91e368fab3ebd690be4c5dffb4d7864e18dbdeb25561b2ab918aee4702f\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"994c210c66b7425464227f7c456bc78e566f440eb5a38567ff20a9168695d39b\""
+    "etag": "W/\"a498c7c69d77156bf1991805803e746ea080b472b6d8c50beb34eaf440dc798c\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"35a963a94b6423ceadde4234a2551668049cc39dcf5632e51b633cd94744a86b\""
+    "etag": "W/\"1da77635e1efb0cc97db0aca16d5565bf3d886701d614ebd34315f217c219c26\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f09b6a236b8b7ea785fae32dbf3aee32adf19d07a95340055fe7c0a879bfd299\""
+    "etag": "W/\"ee9e1c590f3e6e8e2f036570c874afa503818c0a31ea5d2d42fa15a39cab7025\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"82fb289c5a6a61c03a1ad354cd9933d04e347c77c35278050f5e133499b1073c\""
+    "etag": "W/\"db2b4dc2dbdd8866d91505e85e9aaf207e0a2e5353cab3f06239679dcc1c1d69\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2c16f8c4196909b87ddca0a5cc3d5f2bb9ef26a9dfd934fa56bfe31ed04f890e\""
+    "etag": "W/\"e2b571b9e242fabc16df6e58b830281181677885b028a20a0674cf5d7ee2fab3\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"78fc64c9ba5652fbbd4ceba512578d51eca7cd073dcbe34f146cfebe6a7bc6bf\""
+    "etag": "W/\"61fb88137566b2bcb4c6640e79efd47f509a6265146b10dc42c9f282b3954f1d\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a90e25ac10c85b2e244122aa4f1dd0ed6383d5ab792a382d09750952fe2c8420\""
+    "etag": "W/\"7c03c9045a2196adb6b524eab7c8b8e3ed8f2d58fe28c9283e2c5b3c6e1c32e4\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"678fc09adec648efcf6e7969f74f02cf94719420ef9458fc2798cb85216a6ae5\""
+    "etag": "W/\"bdfcd6a9704ae90db29d49a9518d451e96599677269ae172c867218fd1694c83\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"29990d1c82384eea86b5fd0e00c5883d5364b223f12072cf4bca85224a06b985\""
+    "etag": "W/\"1da19eadd137ab02322a423320ede6e396caa986c40f2e09a8f312a0f362f954\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"03946273955ffeff200dc9ad8d1271ac4b70f1eb1a2985cf6347d9a9e860a913\""
+    "etag": "W/\"ef6e917433457d7f68b2b794e9f2a911d631a9438011f18c604036add57f0ac6\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"95704eb145c0d613b734e0632cb232f2fd1a7ee91c2c2ddb85fa54d4522cbf39\""
+    "etag": "W/\"a84f03c1da62dd9128dd42d820f630a4c1009b13e6c8fb114fe56c939056c6a4\""
    }
   },
   "mochi-icons": {
@@ -4863,11 +4863,91 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8eb5618f8d960a21d61336bb2b23df05adceaf6dc81029e494e8c64935b9e0d8\""
+    "etag": "W/\"e935274baecf51a3e7b0f612fdc9d3503c0efe60697f423453c421894f8cb615\""
    }
   },
   "dock-train": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-dock-train",
+      "repositoryId": 1519449760,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "5f25d961ecedc707d51e627b0c2fab0b57e6a4e9"
+     },
+     "api": 9,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "列车到站掉头，车头、车厢、车轮和蒸汽随行进方向调整。"
+      ],
+      "en": [
+       "The train now turns at both ends. The engine leads in both directions, with matching wheels and steam."
+      ]
+     },
+     "package": {
+      "name": "dock-train-1.0.1.zip",
+      "size": 392770,
+      "sha256": "ecdac35b430cb40456f9066d8b55e85147e863899700397b6a2080926d5644bf"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "amber.png",
+       "size": 97857,
+       "sha256": "39d352b96944bb4dee2515c51c5b27cfb0e98dffaf6a42bd8673bdb1eadd4657"
+      },
+      {
+       "name": "driver.png",
+       "size": 27235,
+       "sha256": "e4d4c52008629edc5caa814a314f2b7f121d49c0fccc95f90f0dcff41e4d8691"
+      },
+      {
+       "name": "engine.png",
+       "size": 150373,
+       "sha256": "c1919c34541ebdd2b9f16f256a16ea2cb5d35618bf84a5550838873ce8415687"
+      },
+      {
+       "name": "main.js",
+       "size": 16897,
+       "sha256": "3ab5e680da0920704e531c3f8871c6045e2e2e3055a63ae11d52dbc11d24836d"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1896,
+       "sha256": "e7e719d9d790faf8ca802bd6626bb625f66a9320802a3cfe2b797c87639df205"
+      },
+      {
+       "name": "teal.png",
+       "size": 96764,
+       "sha256": "5874f3f48dea385f2ce24a946309493d41ab16e3d3158d9367181d490681564c"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 54572,
+      "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 95579,
+      "sha256": "4e5aeb9b6baffecefa6655c9fa2d74c583f967251b0ee0785ccb1e3236317cea"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -4953,11 +5033,11 @@
     "author": "Perfree",
     "about": {
      "zh": [
-      "车轮和连杆跟着行程转动，红灯前减速停车，绿灯亮起后倒车返回。",
+      "车轮和连杆跟着行程转动。火车在两端减速停稳后掉头，始终由车头牵引。",
       "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
      ],
      "en": [
-      "The little connecting rod moves with the wheels. The engine brakes at red and backs up when the light turns green.",
+      "The connecting rod moves with the wheels. The train stops and turns at each end, with the engine always in front.",
       "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
      ]
     },
@@ -4990,6 +5070,26 @@
        "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
       ]
      }
+    },
+    "ecdac35b430cb40456f9066d8b55e85147e863899700397b6a2080926d5644bf": {
+     "about": {
+      "zh": [
+       "车轮和连杆跟着行程转动。火车在两端减速停稳后掉头，始终由车头牵引。",
+       "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
+      ],
+      "en": [
+       "The connecting rod moves with the wheels. The train stops and turns at each end, with the engine always in front.",
+       "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "所有图层均可点击穿透。轨道较短时会自动减少车厢，喷汽不播放声音。"
+      ],
+      "en": [
+       "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
+      ]
+     }
     }
    },
    "entry": {
@@ -4997,7 +5097,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"75b9b8d33d936b6f9bff64e1727353e6b1ceab135034af2c06497c14649ecc90\""
+    "etag": "W/\"e02b144ef0e886788bfa8705219f48c75aca8d94a16df28ca9dad26d73efd233\""
    }
   },
   "eco-island": {
@@ -5126,11 +5226,87 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"50edc69a4032ff062bb62935bf9cd4c209cb5d88c6768683b58a1382d37c4bdc\""
+    "etag": "W/\"35b5b6d7467b7ebe02df1611a0257940119765435cba203ed7f107eef4fbef23\""
    }
   },
   "mochi-park": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-mochi-park",
+      "repositoryId": 1519449680,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "256757cd9b7c2e14b58fe3cc7402325a2b1dd4dd"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "修复小动物被 Dock 底板和图标挡住的问题。点脑袋可互动，落在 Dock 上的爪子和尾巴不拦截点击。"
+      ],
+      "en": [
+       "Companions now perch above the Dock and nearby icons. Tap their heads or click through paws and tails to reach your icons."
+      ]
+     },
+     "package": {
+      "name": "mochi-park-1.0.1.zip",
+      "size": 926261,
+      "sha256": "98d786ec8f988c4f67c7f273451143cf27530b335cfe970fc34e3ef2e64391f2"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "bunny.png",
+       "size": 344420,
+       "sha256": "fa12074812c1e956446f1c2b1cedd4dc85915e98ae276d752b3e345cac09cf85"
+      },
+      {
+       "name": "cat.png",
+       "size": 282116,
+       "sha256": "d19caa5469557ed28bb86ea48f1fea16e6d879790780d5698a2ff9d4238ba30f"
+      },
+      {
+       "name": "hamster.png",
+       "size": 282420,
+       "sha256": "fa3cc8633cf611521d230fb4d7dd9dc467e78c5d6a76e67e7196987c175a4a6d"
+      },
+      {
+       "name": "main.js",
+       "size": 13738,
+       "sha256": "2231b52534fe98c47dc502bfd998e83408cbec6262c133f48d85f1d41a4300b9"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1915,
+       "sha256": "1e5d219e59eb20c2640056bd6bfa548202d96dcda4e862d06d8bfb4dd7258a9e"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 50271,
+      "sha256": "579466e5877b0c49d9023abf4d155cf60686dbfee15d63cf9ef81a0223cac3b9"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 105358,
+      "sha256": "81d80aff53bb3155490c55b7668bdc96ab667233078c72fb12e1ef57335e088a"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -5253,6 +5429,24 @@
        "The preview shows the optional Mochi icons. The plugin keeps your existing wallpaper and icons."
       ]
      }
+    },
+    "98d786ec8f988c4f67c7f273451143cf27530b335cfe970fc34e3ef2e64391f2": {
+     "about": {
+      "zh": [
+       "橘猫边打哈欠边伸爪，兔子把耳朵藏起来，仓鼠爬上图标剥瓜子。鼠标靠近时它们也会回应。"
+      ],
+      "en": [
+       "The cat yawns and stretches, the bunny plays peekaboo, and the hamster climbs up for a sunflower seed. Move the pointer close to catch their attention."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "搭配糯叽叽图标包效果接近预览图。图标包可选，插件沿用你当前的图标和壁纸。"
+      ],
+      "en": [
+       "The preview shows the optional Mochi icons. The plugin keeps your existing wallpaper and icons."
+      ]
+     }
     }
    },
    "entry": {
@@ -5260,7 +5454,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9af69ff8cebde7a10c5288d3eb7681dcf58431ca42a92544c6b80e92246eef7a\""
+    "etag": "W/\"0e043788129a74ec55308e2bef75b7bfedad64a67e1f9f4c0b3b0cfa750c5d10\""
    }
   },
   "anniversary-island": {
@@ -5635,7 +5829,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5a60c583ffedc22c2f1881853f001fb6af5f4656bdc3a49fc91754c25ecda255\""
+    "etag": "W/\"f43d6c98f953f9a9c5f7c7a2eae70301746f484cfe23569810e1a15d875ae9e8\""
    }
   },
   "market-island": {
@@ -5891,11 +6085,73 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"448125f9c3148be5946ea1fc83c552db793c0619df1dc2994c8cec31d76049e6\""
+    "etag": "W/\"a9eefbf1c8166d8a4d169d6f8f99117790c0e6671d3a08252786ff3af2e4050a\""
    }
   },
   "ambient-light": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-ambient-light",
+      "repositoryId": 1519449939,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "a345ad4d2a0fa1a4e256782660cc6790a7587740"
+     },
+     "api": 12,
+     "minApp": null,
+     "permissions": [
+      "media",
+      "layer",
+      "spectrum"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "各频段分别改变光带轮廓，听歌时键鼠闲置也能跳动。保留原有宽度和亮度。"
+      ],
+      "en": [
+       "Each band shapes the glow even when input is idle. Width and brightness settings carry over."
+      ]
+     },
+     "package": {
+      "name": "ambient-light-1.0.1.zip",
+      "size": 15744,
+      "sha256": "bb94f15918e0fe64d5f72e9f474058546c03e17e0726339c0c8762d357b278cd"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 13298,
+       "sha256": "554ab43607bfa3190687c040f4251e39190c0cf3ded16b44b6e638351fd65671"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1076,
+       "sha256": "72b2844f8eb9fb1cb7542476bec7abe91344b9a56bddb04f92c2fd1c50295bda"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 56598,
+      "sha256": "68541e791cae24e94cc006c378ba8ecd630ecb46bafcd1f98d6278d070b66cb4"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 151109,
+      "sha256": "b5b062c3b2a385a0f95412b5a779bcde55f7f1102c30927c9baf6e7cc96120a0"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -5965,8 +6221,8 @@
      "en": "Ambient Light"
     },
     "desc": {
-     "zh": "屏幕四边随音乐泛起微光。宽度、亮度可调，配色跟随专辑封面。",
-     "en": "Music lights up the edges of your screen. Adjust width, brightness and colors."
+     "zh": "四边光带随 24 段音乐频谱起伏。宽度、亮度可调，配色跟随专辑封面。",
+     "en": "Audio pulses across four edges in 24 bands. Adjust width, brightness and colors."
     },
     "author": "perfree",
     "about": {
@@ -6004,6 +6260,24 @@
        "Uses the local system mix. The glow dims in silence, lets clicks through and hides on fullscreen displays."
       ]
      }
+    },
+    "bb94f15918e0fe64d5f72e9f474058546c03e17e0726339c0c8762d357b278cd": {
+     "about": {
+      "zh": [
+       "点顶栏灯泡调节光带，右键选择专辑配色或冰蓝、紫红与暖橙渐变。控制中心也能一键开关。"
+      ],
+      "en": [
+       "Click the lightbulb to adjust the glow. Right-click for album colors or the ice, violet and apricot gradient. Toggle it in Control Center."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "使用本机系统混音频谱。静音时保留微光，光带可穿透点击，全屏时收起。"
+      ],
+      "en": [
+       "Uses the local system mix. The glow dims in silence, lets clicks through and hides on fullscreen displays."
+      ]
+     }
     }
    },
    "entry": {
@@ -6011,11 +6285,70 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8a1c1c204177617ddadd2fea57c745a77bc1b87cf428934183cf9d3bc9491c86\""
+    "etag": "W/\"87ff3e4b7ed0566d3f956eb119bde25d7c8a56da1e2ae5a40aa6717c53b7399f\""
    }
   },
   "github-workbench": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-github-workbench",
+      "repositoryId": 1519450325,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "a315a864126a30baf18bb3ebf4ff62c13da5f6ba"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "net"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "移除工作台的固定深色底。下拉面板沿用 DeskGlaze 材质，文字、控件和构建状态色随主题更新。"
+      ],
+      "en": [
+       "The transparent canvas keeps the DeskGlaze panel material visible. Text, controls and build colors follow theme changes."
+      ]
+     },
+     "package": {
+      "name": "github-workbench-1.0.1.zip",
+      "size": 19395,
+      "sha256": "cb9f33e786a39bba050cc9500ca3d780d5c163a6a2b66a74405888bd162a3470"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 16029,
+       "sha256": "cf2bbac334fc52b440048b1e95c5e6e67dd12d124c456ff52aa6c33cfb22eb19"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1996,
+       "sha256": "571c81f8d1f26c9df550e947babe44be0eb2d14e94496bd602206d564a6bed53"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 18807,
+      "sha256": "2021a6c41dd2c15a4ecb4a11b053a643ee4810742108f77f3c5a79d29b4ace53"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 106310,
+      "sha256": "90dc3f8d741af05354d6bae6c30fffc94d127e3d75587aa0bfce6999ba7d6822"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -6117,6 +6450,26 @@
        "Anonymous, read-only access to api.github.com for public repositories. Results are cached locally. Refresh pauses on rate limits. Preview uses sample data."
       ]
      }
+    },
+    "cb9f33e786a39bba050cc9500ca3d780d5c163a6a2b66a74405888bd162a3470": {
+     "about": {
+      "zh": [
+       "点击仓库名切换项目，点击条目在浏览器打开详情。PR 和 Issues 页面底部显示最近一次工作流运行及近期结果。",
+       "可选填 GitHub 用户名。直接邀请该用户审核的 PR 会有单独标记，团队邀请除外。"
+      ],
+      "en": [
+       "Switch projects from the repository selector. Click any item to open it in your browser. Pull requests and issues include the latest workflow run and recent results.",
+       "Optionally enter a GitHub username to highlight direct review requests. Team requests are excluded."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "匿名只读访问 api.github.com，无需令牌，仅支持公开仓库。结果缓存在本机，限流后暂停刷新。预览为示例数据。"
+      ],
+      "en": [
+       "Anonymous, read-only access to api.github.com for public repositories. Results are cached locally. Refresh pauses on rate limits. Preview uses sample data."
+      ]
+     }
     }
    },
    "entry": {
@@ -6124,7 +6477,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6e1fc14fa67ee77a4e1da3cd4aa238ac02fb7203c76625899aa0cd7e6b03f4b5\""
+    "etag": "W/\"0c0ea60d3f79af6b2e2a245b05222aa13447c9c4e9812ee20679391010fcf639\""
    }
   },
   "screen-time": {
@@ -6237,7 +6590,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9877359b5ae135e05997c140c2c4a890ae3a2f65a08d5af4cf0061da5c330357\""
+    "etag": "W/\"7ca3a32f61eb4bc3d51815a90a60f4cc401b81e1dba7cd087316d1675c4bc985\""
    }
   }
  },
@@ -10455,6 +10808,54 @@
   "p-screen-time-v1.0.0/preview.jpg": {
    "sha256": "b226a435757d68deec25d8fd00dfb1358c718b62bb5824d9bb943dc05c9740dc",
    "size": 145642
+  },
+  "p-dock-train-v1.0.1/icon.png": {
+   "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe",
+   "size": 54572
+  },
+  "p-dock-train-v1.0.1/preview.jpg": {
+   "sha256": "4e5aeb9b6baffecefa6655c9fa2d74c583f967251b0ee0785ccb1e3236317cea",
+   "size": 95579
+  },
+  "p-dock-train-v1.0.1/dock-train-1.0.1.zip": {
+   "sha256": "ecdac35b430cb40456f9066d8b55e85147e863899700397b6a2080926d5644bf",
+   "size": 392770
+  },
+  "p-mochi-park-v1.0.1/mochi-park-1.0.1.zip": {
+   "sha256": "98d786ec8f988c4f67c7f273451143cf27530b335cfe970fc34e3ef2e64391f2",
+   "size": 926261
+  },
+  "p-mochi-park-v1.0.1/icon.png": {
+   "sha256": "579466e5877b0c49d9023abf4d155cf60686dbfee15d63cf9ef81a0223cac3b9",
+   "size": 50271
+  },
+  "p-mochi-park-v1.0.1/preview.jpg": {
+   "sha256": "81d80aff53bb3155490c55b7668bdc96ab667233078c72fb12e1ef57335e088a",
+   "size": 105358
+  },
+  "p-ambient-light-v1.0.1/ambient-light-1.0.1.zip": {
+   "sha256": "bb94f15918e0fe64d5f72e9f474058546c03e17e0726339c0c8762d357b278cd",
+   "size": 15744
+  },
+  "p-ambient-light-v1.0.1/icon.png": {
+   "sha256": "68541e791cae24e94cc006c378ba8ecd630ecb46bafcd1f98d6278d070b66cb4",
+   "size": 56598
+  },
+  "p-ambient-light-v1.0.1/preview.jpg": {
+   "sha256": "b5b062c3b2a385a0f95412b5a779bcde55f7f1102c30927c9baf6e7cc96120a0",
+   "size": 151109
+  },
+  "p-github-workbench-v1.0.1/icon.png": {
+   "sha256": "2021a6c41dd2c15a4ecb4a11b053a643ee4810742108f77f3c5a79d29b4ace53",
+   "size": 18807
+  },
+  "p-github-workbench-v1.0.1/github-workbench-1.0.1.zip": {
+   "sha256": "cb9f33e786a39bba050cc9500ca3d780d5c163a6a2b66a74405888bd162a3470",
+   "size": 19395
+  },
+  "p-github-workbench-v1.0.1/preview.jpg": {
+   "sha256": "90dc3f8d741af05354d6bae6c30fffc94d127e3d75587aa0bfce6999ba7d6822",
+   "size": 106310
   }
  },
  "revoked": [],
