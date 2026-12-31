@@ -1,6 +1,6 @@
 {
- "serial": 73,
- "sha": "bc15375c79889ccea5386cb338ea734348d38310f9d87ddf12891e2281601c18",
+ "serial": 74,
+ "sha": "4ca8c5ca234e1f58663ccf257dc39249f3e893a404ebbc610be14f2ae5789734",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f52a8cfb4e85f81e5b3f42a9dae724875dcb39315f8af4a004b1bee6790b30d5\""
+    "etag": "W/\"58924661d51ed22fd13fa13a1b0d411de79ffa82cbb55f951e31cb039debc835\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b3bfd7b444d12bb34f5ef1e72c942521e1701c30964c11dcd76f86de237f56aa\""
+    "etag": "W/\"72250f6f4058ed126b787075bc60770f1290e848de29e9cf308941043e773188\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6a61efced15c012e335f571a9bd512d12b7e6f95c2562c80b7abd87409fe9472\""
+    "etag": "W/\"e9639773d53dc624cc689798b512f574ca29518d83fce08014a398eb15b0d048\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3b73f61d104af8b2765bd6eab94a594786c455202fbd4090e5de73f80e3a87ac\""
+    "etag": "W/\"b31a49c7139a102fdd4910d284233a442d5f12d6584dd09c3893ee15aa082745\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e3ec452765a4e2c58624f840f670c4ab9f0b4d6b85f346bae45ea3a401abcc87\""
+    "etag": "W/\"c7f34e190332f04107d99bb7dcf77f9018ce17988fe601a2a9a06d1c813566ec\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5a8ce83b0266f2b0adb065204c5112a0eabbdd7a2c5865dcdb97703f84584b88\""
+    "etag": "W/\"3badb83e5112f6d06e0e0385173b32a1aa713556dd05538b33f176e220b060ac\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"084101b3b961487de75e4de0256dd4a8b950e1ad8d52654352121ad0ccfb67ed\""
+    "etag": "W/\"c328782b51c19c68ef63a76daff3e51c4f35d78a05c6f660176f20ec5c717fe7\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b78dd0e3df1546aec7cae7730c0cedae29431bab4eeaa395534c0dde42577e82\""
+    "etag": "W/\"c69df0b915fb7ddfc289ee07cf34eabb5bfe3ffce69a6b9f49c0fa0b2fa73d05\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72f25a6d957215dd77ad59363f9b4c50153b33f31af2654c665c94e024e5e04e\""
+    "etag": "W/\"adea376b7f582a6108519407e6019cdd96ab712116d80563115b27e79db02b23\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8a18b6dbd84c2d3bdff2d7bf6de3817491df1a2e1a96e6e07bf9285f3fb28d60\""
+    "etag": "W/\"552f4a8518e3b402e08cc3f49757cb5f969f284312c07f40727765b7ee2efc18\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fda017b5986b171a3edc767a5108767ea985a655a2a8f32b89359a87edce5cb1\""
+    "etag": "W/\"0d463a6f35f85234e419ebe9f9b6e2b8833ac33d3156c779294b40dc2780ff06\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6891a12969047806ed74d1499b9699e55246b9f7445abb02fb11389480dbc95d\""
+    "etag": "W/\"21aabb02bd2421e0df852f0ec50cc6f1bce86e426fc956aef73350d3a66fbab4\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72867f81be3bccd4e9498ae67ad684e0312c695c5473351464f178b043ea2ab9\""
+    "etag": "W/\"0084d922f2573216faf483518f4b82cc2b5ac7bfdafafe0d620e5bac76b50dbd\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"947abe8d5b38028a43c4c74e999de3312c413d60521fcaf697e80493aae21ed2\""
+    "etag": "W/\"b3617401e148fd10740a9112c8acb7fa7efe036376e0a40ff7e7a2ab453d9ae5\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"678e374daef2413139dd6f684310f197392beef0841f420095119d818f856463\""
+    "etag": "W/\"58891c45b704abcd57e6dfd2dc20b8d5899aa23e43cd7567160044e3d9efeee1\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c557b297b6a74cb437aba4244e7e8bf94fdf4150c76fb9863f39310dbd108299\""
+    "etag": "W/\"8e09da82b73cb1cc31ef4a0a437d2a201acccfe59f2d55b821ede030dfeae585\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7d9e531fd8b3c0e0934296aad166b9cb49f2237a2b0b464ea62f9cf519cc63b9\""
+    "etag": "W/\"013c9234acbe7e85519ec1c9842fa60b42ebfbf5ef389763f41ac0c1745fa202\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"786b09d41acbb2f4533abd2477c855f7c66daae921a0d08352bb34314d001271\""
+    "etag": "W/\"7ce33224508d103e485cbca28be83c1126544eda316460aee369b668e97aebfe\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ccaf71c6039cb706c6722268c3d6d68bee051a0bacd838541155dc096f6e4036\""
+    "etag": "W/\"72f3da60433a5e1c130c0cde916ce2a00ddee98c5ddb1187b70064a28f929ad1\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fd1931296426ceb0b542e2c73e9e6fcc33cbab24a9c6e192c1d62f2e618c27b3\""
+    "etag": "W/\"ddf88a88dfcb247523874deb6f93e8489311cba63e255810d7768542778c42aa\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4a58774b2a2cac7a4a52e494ef1361b74a16f84bb94c61b817b216aea2ad7072\""
+    "etag": "W/\"5ed23668156fb2ebc353f3c0964cc41ccd17e776e995f0d4f381b4c9db2f0edc\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c618398d7b4c102d79758a6ef93308eac1f9f6115e04bb0c2d85c3adb7af2c97\""
+    "etag": "W/\"7a5a5a01e6dc709372641d2c767094164082eb21e7cf80cf86161f6d0903efc7\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,404 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"799a4eb18b350e2e86f6a785b63381cc182c7dc058bd16c987b733b1fdade208\""
+    "etag": "W/\"248955a62fe910e6e778ba5654449d2f9ff42c55bb6f337fd5834878d28edb0f\""
+   }
+  },
+  "dock-train": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-dock-train",
+      "repositoryId": 1519449760,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "a6a65c45e654c116666e27e6840e25ba5f9b51ee"
+     },
+     "api": 9,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "dock-train-1.0.0.zip",
+      "size": 391863,
+      "sha256": "60aac57747e0eefc6e1e5755e37539616d6e2aba3814657e41b9444fde28b70f"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "amber.png",
+       "size": 97857,
+       "sha256": "39d352b96944bb4dee2515c51c5b27cfb0e98dffaf6a42bd8673bdb1eadd4657"
+      },
+      {
+       "name": "driver.png",
+       "size": 27235,
+       "sha256": "e4d4c52008629edc5caa814a314f2b7f121d49c0fccc95f90f0dcff41e4d8691"
+      },
+      {
+       "name": "engine.png",
+       "size": 150373,
+       "sha256": "c1919c34541ebdd2b9f16f256a16ea2cb5d35618bf84a5550838873ce8415687"
+      },
+      {
+       "name": "main.js",
+       "size": 16193,
+       "sha256": "b530e8e36bb7074398dda6e218a976a36f1421edc40009edf3f4736204029440"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1693,
+       "sha256": "a01d13b05a5dccb93612655caa44dd43319ab769ea5a5a4ed5ff9f40f935690c"
+      },
+      {
+       "name": "teal.png",
+       "size": 96764,
+       "sha256": "5874f3f48dea385f2ce24a946309493d41ab16e3d3158d9367181d490681564c"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 54572,
+      "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 95579,
+      "sha256": "4e5aeb9b6baffecefa6655c9fa2d74c583f967251b0ee0785ccb1e3236317cea"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "Dock 小火车",
+     "en": "Dock Train"
+    },
+    "desc": {
+     "zh": "一列复古蒸汽小火车沿 Dock 往返，遇红灯停车，靠近车头会喷汽",
+     "en": "A tiny steam train rides the Dock. Hover over the engine for a puff of steam."
+    },
+    "author": "Perfree",
+    "about": {
+     "zh": [
+      "车轮和连杆跟着行程转动，红灯前减速停车，绿灯亮起后倒车返回。",
+      "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
+     ],
+     "en": [
+      "The little connecting rod moves with the wheels. The engine brakes at red and backs up when the light turns green.",
+      "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "所有图层均可点击穿透。轨道较短时会自动减少车厢，喷汽不播放声音。"
+     ],
+     "en": [
+      "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "60aac57747e0eefc6e1e5755e37539616d6e2aba3814657e41b9444fde28b70f": {
+     "about": {
+      "zh": [
+       "车轮和连杆跟着行程转动，红灯前减速停车，绿灯亮起后倒车返回。",
+       "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
+      ],
+      "en": [
+       "The little connecting rod moves with the wheels. The engine brakes at red and backs up when the light turns green.",
+       "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "所有图层均可点击穿透。轨道较短时会自动减少车厢，喷汽不播放声音。"
+      ],
+      "en": [
+       "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"87c23b60fef12ed6a2e64651dd5f69fb40db9c4e8cad962c8c779b662fe5db69\""
+   }
+  },
+  "eco-island": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-eco-island",
+      "repositoryId": 1519449601,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "4bbc7eff7dd7a229fd303964b87b3ff2ebc336c5"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "eco-island-1.0.0.zip",
+      "size": 2658902,
+      "sha256": "1fc05c6656034b5f21be404219d1d360f6bb57e881bdec8726bcd8ad301ebec9"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "friends.png",
+       "size": 590841,
+       "sha256": "c8005ceca4ced2c5a30ecab13fa3823becf0083da1b6d24d1477a71be5194d51"
+      },
+      {
+       "name": "garden.png",
+       "size": 1009642,
+       "sha256": "83b6c914f8374b96ec6dea354dd4e409e65642f7170ca2286f653bb334af0772"
+      },
+      {
+       "name": "ivy.png",
+       "size": 1043597,
+       "sha256": "b04bdd109494367a176a028bc0d4ace2eb2a7f1fdfb1034259476ae558c8ac2c"
+      },
+      {
+       "name": "main.js",
+       "size": 11091,
+       "sha256": "a6add1b1ec25dd1e6ebaef88520a0d1381cd4869e1eab79bc314ffb690d9168b"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2077,
+       "sha256": "9dc1b02406d6ff48f5456ad0a65daba3f92d2ecd2662a4da590052324ab699fb"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 49121,
+      "sha256": "ee32f7f51101402b38a7132706cf9ad2c4f16e8c0468ec721173be03748573cf"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 180769,
+      "sha256": "884057a8285f2d821d7e0f04c0d3ec2a693afd0443abc59c28f5d50a7218af6d"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "桌面生态岛",
+     "en": "Desktop Eco Island"
+    },
+    "desc": {
+     "zh": "让 Dock 长出一片小花园，蓝鸟停在枝头，两只蝴蝶在花间翻飞",
+     "en": "A tiny Dock garden with a perching bluebird and two fluttering butterflies"
+    },
+    "author": "Perfree",
+    "about": {
+     "zh": [
+      "底部 Dock 上沿有青苔、小树和野花，藤蔓从两端垂下。把 Dock 移到顶部或侧边时，会换成一帘垂藤。",
+      "蓝鸟偶尔飞下枝头，在草地上啄几下。橙蝶和蓝蝶各自绕着花朵飞行。可调花园大小、动效和窗口避让方式。"
+     ],
+     "en": [
+      "Moss, tiny trees and meadow flowers grow along the Dock. Hanging ivy takes their place when the Dock moves to the top or sides.",
+      "The bluebird leaves its branch to peck at the moss. Two butterflies follow separate paths over the flowers. Adjust size, motion and how the garden avoids windows."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "默认贴在桌面上，窗口会盖住花园。打开“始终置顶”可在普通窗口前显示。所有装饰均可点击穿透。"
+     ],
+     "en": [
+      "The garden sits behind windows by default. Enable “Always on top” to show it over ordinary windows. Clicks always pass through."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "1fc05c6656034b5f21be404219d1d360f6bb57e881bdec8726bcd8ad301ebec9": {
+     "about": {
+      "zh": [
+       "底部 Dock 上沿有青苔、小树和野花，藤蔓从两端垂下。把 Dock 移到顶部或侧边时，会换成一帘垂藤。",
+       "蓝鸟偶尔飞下枝头，在草地上啄几下。橙蝶和蓝蝶各自绕着花朵飞行。可调花园大小、动效和窗口避让方式。"
+      ],
+      "en": [
+       "Moss, tiny trees and meadow flowers grow along the Dock. Hanging ivy takes their place when the Dock moves to the top or sides.",
+       "The bluebird leaves its branch to peck at the moss. Two butterflies follow separate paths over the flowers. Adjust size, motion and how the garden avoids windows."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "默认贴在桌面上，窗口会盖住花园。打开“始终置顶”可在普通窗口前显示。所有装饰均可点击穿透。"
+      ],
+      "en": [
+       "The garden sits behind windows by default. Enable “Always on top” to show it over ordinary windows. Clicks always pass through."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"e93d86710527dcfd734d2b500e437d7f71d0bd3bad3be7e983f28f8b5b8d80ce\""
+   }
+  },
+  "mochi-park": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-mochi-park",
+      "repositoryId": 1519449680,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "b5880f543f7af94f0882a01cbf260d9b4b504dbb"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "首次发布。支持多屏、四个 Dock 方向、单独隐藏动物和静态模式。"
+      ],
+      "en": [
+       "First release with multiple displays, four Dock edges, individual companions and a still mode."
+      ]
+     },
+     "package": {
+      "name": "mochi-park-1.0.0.zip",
+      "size": 925287,
+      "sha256": "4eeda48b08879f77ac97f502b5a74a976157fe2c5e6eae98fcefe64844d1283f"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "bunny.png",
+       "size": 344420,
+       "sha256": "fa12074812c1e956446f1c2b1cedd4dc85915e98ae276d752b3e345cac09cf85"
+      },
+      {
+       "name": "cat.png",
+       "size": 282116,
+       "sha256": "d19caa5469557ed28bb86ea48f1fea16e6d879790780d5698a2ff9d4238ba30f"
+      },
+      {
+       "name": "hamster.png",
+       "size": 282420,
+       "sha256": "fa3cc8633cf611521d230fb4d7dd9dc467e78c5d6a76e67e7196987c175a4a6d"
+      },
+      {
+       "name": "main.js",
+       "size": 12834,
+       "sha256": "181115cb63f6de31a0f71758e95969cb4df08d587de21627024e1f6d912f280b"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1845,
+       "sha256": "b047c367e48f69be3c99b0faf2e7151d1a774835b16d7a2f7a85d016bf77961a"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 50271,
+      "sha256": "579466e5877b0c49d9023abf4d155cf60686dbfee15d63cf9ef81a0223cac3b9"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 105358,
+      "sha256": "81d80aff53bb3155490c55b7668bdc96ab667233078c72fb12e1ef57335e088a"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "糯叽叽乐园",
+     "en": "Mochi Park"
+    },
+    "desc": {
+     "zh": "橘猫打盹、兔子探头、仓鼠爬上 Dock，点点脑袋和它们打招呼",
+     "en": "Three little clay friends live on your Dock. Tap their heads to say hello."
+    },
+    "author": "Perfree",
+    "about": {
+     "zh": [
+      "橘猫边打哈欠边伸爪，兔子把耳朵藏起来，仓鼠爬上图标剥瓜子。鼠标靠近时它们也会回应。"
+     ],
+     "en": [
+      "The cat yawns and stretches, the bunny plays peekaboo, and the hamster climbs up for a sunflower seed. Move the pointer close to catch their attention."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "搭配糯叽叽图标包效果接近预览图。图标包可选，插件沿用你当前的图标和壁纸。"
+     ],
+     "en": [
+      "The preview shows the optional Mochi icons. The plugin keeps your existing wallpaper and icons."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "4eeda48b08879f77ac97f502b5a74a976157fe2c5e6eae98fcefe64844d1283f": {
+     "about": {
+      "zh": [
+       "橘猫边打哈欠边伸爪，兔子把耳朵藏起来，仓鼠爬上图标剥瓜子。鼠标靠近时它们也会回应。"
+      ],
+      "en": [
+       "The cat yawns and stretches, the bunny plays peekaboo, and the hamster climbs up for a sunflower seed. Move the pointer close to catch their attention."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "搭配糯叽叽图标包效果接近预览图。图标包可选，插件沿用你当前的图标和壁纸。"
+      ],
+      "en": [
+       "The preview shows the optional Mochi icons. The plugin keeps your existing wallpaper and icons."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"7a7fd060a41b1b7f35f4decd2c9013adf5c472cca59d9474e93b6013f31868e3\""
    }
   }
  },
@@ -8937,6 +9334,42 @@
   "legacy-volume-mixer-22937e16e540377b40b761a1530da539cdd1ae0e/volume-mixer-22937e16e540377b40b761a1530da539cdd1ae0e.zip": {
    "sha256": "4d159bc89c13865d430c44e0ff2dd963fef152fafb7e9eb7dc01eb6c9686fa1b",
    "size": 102755
+  },
+  "p-dock-train-v1.0.0/icon.png": {
+   "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe",
+   "size": 54572
+  },
+  "p-dock-train-v1.0.0/preview.jpg": {
+   "sha256": "4e5aeb9b6baffecefa6655c9fa2d74c583f967251b0ee0785ccb1e3236317cea",
+   "size": 95579
+  },
+  "p-dock-train-v1.0.0/dock-train-1.0.0.zip": {
+   "sha256": "60aac57747e0eefc6e1e5755e37539616d6e2aba3814657e41b9444fde28b70f",
+   "size": 391863
+  },
+  "p-eco-island-v1.0.0/eco-island-1.0.0.zip": {
+   "sha256": "1fc05c6656034b5f21be404219d1d360f6bb57e881bdec8726bcd8ad301ebec9",
+   "size": 2658902
+  },
+  "p-eco-island-v1.0.0/icon.png": {
+   "sha256": "ee32f7f51101402b38a7132706cf9ad2c4f16e8c0468ec721173be03748573cf",
+   "size": 49121
+  },
+  "p-eco-island-v1.0.0/preview.jpg": {
+   "sha256": "884057a8285f2d821d7e0f04c0d3ec2a693afd0443abc59c28f5d50a7218af6d",
+   "size": 180769
+  },
+  "p-mochi-park-v1.0.0/icon.png": {
+   "sha256": "579466e5877b0c49d9023abf4d155cf60686dbfee15d63cf9ef81a0223cac3b9",
+   "size": 50271
+  },
+  "p-mochi-park-v1.0.0/preview.jpg": {
+   "sha256": "81d80aff53bb3155490c55b7668bdc96ab667233078c72fb12e1ef57335e088a",
+   "size": 105358
+  },
+  "p-mochi-park-v1.0.0/mochi-park-1.0.0.zip": {
+   "sha256": "4eeda48b08879f77ac97f502b5a74a976157fe2c5e6eae98fcefe64844d1283f",
+   "size": 925287
   }
  },
  "revoked": [],
