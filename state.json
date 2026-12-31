@@ -1,6 +1,6 @@
 {
- "serial": 75,
- "sha": "8af42e94fc340c89c7cf5000afa5f7a412366e6cfda6d3badd4a09adb975465b",
+ "serial": 76,
+ "sha": "3218d74df59931d391f487d204973050991dbf5ca3a3a595cfa1b06caa3a5297",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"239acbab146af2e50d44881a039c589284a59985b6c702583a2c1cf9a2407007\""
+    "etag": "W/\"bbb0a65b1b3e1da6271299b65e980b97578913f24f61023f166f3ca55d538cbe\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4c8c63a6caaf8531a6ea2cfb8d0ea0d1f8ede74910ce435c3617b82f38a1f672\""
+    "etag": "W/\"c34542f7ae04dedec3492503b80876b5dd1b2d585faf2acc19fac641140b2b10\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d5be743c347db16afec35ff72d31a6831097edee356920d7dfffee98494c77d5\""
+    "etag": "W/\"d693c2796435b7e773037b0369185ed0e057bee2aabe4d0c2da603e8eaa3486e\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"173fe9aa908663cb25284bb18fd64e1463852dbdd6245bc5facb9c291a0cce5a\""
+    "etag": "W/\"5ee270663b63d6e27b0d692b3d6150ca0a378ad798f01b8d063650f566132228\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b627b61ac654c35f8fd3b2eb1de0dd218cf1745626510048af59dcf6b437f7d8\""
+    "etag": "W/\"f8455171c4ba55c16a8da97006e15c187ee4d48e8e2a06f053300718192d671a\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2f07083270ec00ee9fdd509c34a9962d5fd276d5a3bf7a088628c7de1a4fcdeb\""
+    "etag": "W/\"cb31808fb8dd95aa756c2f7771c9d441b6760163fffe9de8fe43824d75390c1d\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"09096551fb70a34ce1050388269f6be1777ed06334c19c46303681098bbdc6e7\""
+    "etag": "W/\"674ca4845367334bbb26e90dad210ed7020797257d2cc139a0e6c47cd6f35ea0\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e602bed48226de2cd52d0f44514ffab59fa65944c26d5a528e8cb87644a1ca18\""
+    "etag": "W/\"11afbb4616e493842ec2e3977b2fbcc915da273c24b4f4ca05935c88c7794e5e\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0781cdf6f375486efa328a1cff06fe30d68fde789c8038b3e70454eedf631f0a\""
+    "etag": "W/\"2fd0194edadee34eb0edb2204ab266db9f9c1b3c9671a8ea11e367cf082e4933\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"985ff2fc658061cfc376e99a855ca247c17571420779ad5176b5870c31496ea4\""
+    "etag": "W/\"5b790d26224e5f385d0363c122bab90fd89ad775a3d997a2283ef389b0b8c518\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"01c45fb786571c662a8a0b88a3a808386b9bf86029bc9a4dafcad8924cbfd8d5\""
+    "etag": "W/\"6f40b289d0c02142d084d23c986fbc5c31c4f7ef435d6243f2f6346d3ca084ae\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a73d1fb514b58955c16201ec2f6b6cf4f875cfd71f909d8fe8bcd5ad6e267884\""
+    "etag": "W/\"caa3a35ce6b9cff6c039b861d8d89fc9476098d9f85ebbc2d08e6732e11577d4\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9db8e461aba62bce79a5a0f34097e29d141676f18be2228757637a3f9175df00\""
+    "etag": "W/\"7546ac55b8eb1309e944a1e6a3fec197f1b5b85e44fe502d1f0f3a6d8f6c1cd1\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5497c9a1cd615a5bd6460e4e2f9e885b666f6bc206ba9429a3a70b7be7fc8877\""
+    "etag": "W/\"a2b65c0294eeedbb021abb5aea9bfb29ebe2273affcf18f5ac0c4fe5599af862\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"95dd3038e75ee47247af8e7e8d8de0e5d2cf4f3b468bc39fd377c69306ed0dfb\""
+    "etag": "W/\"464825912e74dd9bfe0e957df76361bd2c037bc8dd0bb3121084a91afeeede52\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4540327d28be080bb44f95e9bcfc6df8a8820be7be008300f0c0683309f527d8\""
+    "etag": "W/\"8c573e6655cd6bc94fcfafb3ee53c0d22a792c3fb40ae30790f8ace7e4890acf\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"65cea3a15db8e676b88dd70f6e0295cf7d1d86cd66289766209cc284d6e8b8c5\""
+    "etag": "W/\"552f2f60305914b2c971b4ab7299b9935b5e69be38d26dd5c1b19ae4def0118f\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6724627fc238b1505979cd6124d1809492dbac669569dabe8fba1f019b3ec0f4\""
+    "etag": "W/\"e9e25d639a8f4fadc2790dbfc25e50e21ae124a43bb550070dc0e12733bd7810\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6527613c3d9ae95cff593faa66524524dd582201df87430edf54ff13b0e9508e\""
+    "etag": "W/\"98948c212d6577241efe3f970fad7d8b298457124320df5cb51e8e52d5b3d1c0\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0d1723bf24856750cd24043029007acb9a265e49c125911d562018188b205808\""
+    "etag": "W/\"ec35a697db4d02b345ff3df7f5a9b1671dd660e89a2ab1670cfa0b9beec3d399\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bca613b1e8be3583c246553afb25b29ce5ed988e88af575e650091009268a3fc\""
+    "etag": "W/\"99bac6afe5672176110c61f747be2b53af9bd3c2879ed4dcb631f145eaf2b7bf\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1aab06b2f7cc78df3b1988258564aaedf097bc17e21c631df4b6ede4dad16b0d\""
+    "etag": "W/\"ac3d36ee45e332d06f44630da9b322ca67902718b1095bb4206b406749d35a5c\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ceb6969f3e7bc85164ea041a1347eae77cdd55f8e94a0633e17e089fb0ab8dcb\""
+    "etag": "W/\"41726141c6651c91afd37303e197a5374ace04bce848135a6e8bfc204dc82934\""
    }
   },
   "dock-train": {
@@ -4997,7 +4997,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f8d173e8ec1fedfbf8aa8619324b4f019b49e45ab401c315cc6a8f27fc97cff6\""
+    "etag": "W/\"833b35afa503bda90f083f47f413ccc70b07dd0ee61fec9847c5f5bc51a21922\""
    }
   },
   "eco-island": {
@@ -5126,7 +5126,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e64e5e6be6350804f5d872d29c229692bfdba45154964e43fdad6412824eafe7\""
+    "etag": "W/\"7aea5895f7df6622dfa08480d1ee95ff413d4845ba360c3c20cc57b63199a819\""
    }
   },
   "mochi-park": {
@@ -5260,7 +5260,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a51c25c1b025723f8e07eb45fd0921567343692cb032922f9d8cbb0b01f7df54\""
+    "etag": "W/\"949cef3c01c0f8109649f522f81cd32022922480ef5e5e52edd9b1352f848139\""
    }
   },
   "anniversary-island": {
@@ -5339,7 +5339,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"72d71ee3d555e287883179eb6b369a5dc9739c60352a5525635bf809f1ff2cc1\""
+    "etag": "W/\"9fc77ba3850cb7f84affb5ba17f59fd852c020dfbbcc58b4accab9a747df0956\""
    }
   },
   "class-island": {
@@ -5418,7 +5418,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c77e791aa8fe376e7c11c83e27255870bbf7a31849260936ecd791ebb39a8650\""
+    "etag": "W/\"d12c0b5f6d9f65cb0c1a333686c6f98cc82d91e7a8a2fff85461cf6ffb6fd50c\""
    }
   },
   "salary-island": {
@@ -5497,7 +5497,401 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"696ddad365bc53fcf472243a8ac3157cd9e6e83f0e37ccf7423c17aa2f8ebf25\""
+    "etag": "W/\"85b1fc1696acce82ed831c8d38917087db0cf1ac1bcfb0559f76853ec33fdc6c\""
+   }
+  },
+  "desktop-fishing": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-desktop-fishing",
+      "repositoryId": 1519450400,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "696ddb9d6014fa9d4cda763b43c874c369554cf6"
+     },
+     "api": 9,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "首版提供三种鱼饵、三档咬钩时长、六种鱼、连钓纪录和多屏切换。"
+      ],
+      "en": [
+       "First release with three baits, three bite windows, six species, catch streaks and a display selector."
+      ]
+     },
+     "package": {
+      "name": "desktop-fishing-1.0.0.zip",
+      "size": 1235313,
+      "sha256": "4d1e03563a285ca9a07d800e60eedd8965615ab34fdb3845de8ba0f3c3a19145"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "cat.png",
+       "size": 302715,
+       "sha256": "55c24c8c49c93e3c4854acf8c59367f7a69243fea076afea6f514e545773bb21"
+      },
+      {
+       "name": "fish.png",
+       "size": 370210,
+       "sha256": "9712a8fd382d078a9e5044f8edef49edb5fa99a6d2b7f6346ac07ac69e72a4de"
+      },
+      {
+       "name": "main.js",
+       "size": 20898,
+       "sha256": "8c037fa843a218052599cfe8063c209208ab527760187b7b7ddee6ece99aab27"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1927,
+       "sha256": "2b55063fae0004c42de0d8bc8f77ed3d60084a60423b2f4e7b99306552427251"
+      },
+      {
+       "name": "water.png",
+       "size": 537917,
+       "sha256": "6be1a5860f637574a810e20e59cb144a7c7760cc5b50abd631ec4bff64117229"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 44977,
+      "sha256": "37a7cdc72f0f639a1a1a1b507d2eac301f09c0bc1cc56baff75ca43436c47c72"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 163598,
+      "sha256": "6e9e6920f036656ea963018bf8ed15cf191d3abddee46f24c3b4cd9cd43b8e2f"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "桌面钓鱼",
+     "en": "Desktop Fishing"
+    },
+    "desc": {
+     "zh": "陪草帽橘猫抛竿，等鱼漂下沉再收线，收集六种鱼和体长纪录",
+     "en": "Cast with a tabby, reel in on a bite and collect six species of fish."
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点击小猫抛竿，鱼漂晃动时耐心等一等。看到「收竿！」再点一下。反应快能钓到更大的鱼。",
+      "从顶栏打开鱼图鉴，挑选鱼饵，查看每种鱼的数量和最长纪录。试试用花蜜吸引紫金兰寿。"
+     ],
+     "en": [
+      "Click the cat to cast. Ignore small ripples. Click again when you see “Reel in!” for a catch. Quick reactions earn bigger fish.",
+      "Open the journal from the bar to change bait and check your records. Try nectar to attract a violet ranchu."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "预览为效果示意。实际鱼塘适应你的桌面和 Dock。置顶时鼠标穿透整个场景，可从面板或控制中心收竿。"
+     ],
+     "en": [
+      "The artwork shows the concept. The pond adapts to your desktop and Dock. In always-on-top mode, click through the whole scene and fish from the panel or Control Center."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "4d1e03563a285ca9a07d800e60eedd8965615ab34fdb3845de8ba0f3c3a19145": {
+     "about": {
+      "zh": [
+       "点击小猫抛竿，鱼漂晃动时耐心等一等。看到「收竿！」再点一下。反应快能钓到更大的鱼。",
+       "从顶栏打开鱼图鉴，挑选鱼饵，查看每种鱼的数量和最长纪录。试试用花蜜吸引紫金兰寿。"
+      ],
+      "en": [
+       "Click the cat to cast. Ignore small ripples. Click again when you see “Reel in!” for a catch. Quick reactions earn bigger fish.",
+       "Open the journal from the bar to change bait and check your records. Try nectar to attract a violet ranchu."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "预览为效果示意。实际鱼塘适应你的桌面和 Dock。置顶时鼠标穿透整个场景，可从面板或控制中心收竿。"
+      ],
+      "en": [
+       "The artwork shows the concept. The pond adapts to your desktop and Dock. In always-on-top mode, click through the whole scene and fish from the panel or Control Center."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"40c2efcbf9a064659a76927306d3324095222d210d4b23e41789b5b2100eef76\""
+   }
+  },
+  "market-island": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-market-island",
+      "repositoryId": 1519450012,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "b3da49d79ca0b18e532acd9cb3d14cf9d2763e53"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "net"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "market-island-1.0.0.zip",
+      "size": 15908,
+      "sha256": "b7d125fdd1db390f32bc18455bd4fc5767968145be60ed693a5d6f46e8f24c93"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 12533,
+       "sha256": "ae9d1c7c8d9aed365286123c9be3cb15503652c4bfb1781e0df8edd131adeb8a"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2005,
+       "sha256": "b8581c6082ff9bb3b63c616f5f35b0e5ae56699f51240e47c6b3da71be1962ba"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 46440,
+      "sha256": "2e5b77a431d08aee3845448a0285e74db0639b5b52bf5d5c027f8847a265eaea"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 109156,
+      "sha256": "7aae1b9fbfea806fd6d46421fb80f7d4a18195ebfe33e8bc8da8f623b0d3aea0"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "行情岛",
+     "en": "Market Island"
+    },
+    "desc": {
+     "zh": "在灵动岛查看沪深自选行情、涨跌幅和分时走势，支持离线缓存",
+     "en": "Shanghai and Shenzhen watchlist with intraday charts and offline quotes"
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "收起看涨跌，展开看分时。点击右侧自选切换主图，点击底部刷新。红色表示上涨，绿色表示下跌。",
+      "默认跟踪上证指数、深证成指和创业板指。在插件设置中输入 sh 或 sz 加六位数字，例如 sh000300。"
+     ],
+     "en": [
+      "See percentage changes at a glance. Expand the island for intraday charts, click a row to focus it, or use Refresh. Gains are red, losses green.",
+      "Defaults to SSE Composite, Shenzhen Component and ChiNext. Enter sh or sz plus six digits in plugin settings, e.g. sh000300."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "仅向腾讯证券 web.ifzq.gtimg.cn 查询所选代码。时间为源端北京时间。行情可能延迟或中断，缓存单独标记。预览数据为示意，仅供参考，不构成投资建议。",
+      "需启用任一灵动岛提供者才能上岛。未启用时仍可点击顶栏图标查看。"
+     ],
+     "en": [
+      "Only selected symbols are queried at web.ifzq.gtimg.cn (Tencent). Quote times use UTC+8. Quotes may be delayed or unavailable. Cached quotes are marked. Preview figures are illustrative. For information only.",
+      "Enable an island provider to see this activity. The top bar panel also works on its own."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "b7d125fdd1db390f32bc18455bd4fc5767968145be60ed693a5d6f46e8f24c93": {
+     "about": {
+      "zh": [
+       "收起看涨跌，展开看分时。点击右侧自选切换主图，点击底部刷新。红色表示上涨，绿色表示下跌。",
+       "默认跟踪上证指数、深证成指和创业板指。在插件设置中输入 sh 或 sz 加六位数字，例如 sh000300。"
+      ],
+      "en": [
+       "See percentage changes at a glance. Expand the island for intraday charts, click a row to focus it, or use Refresh. Gains are red, losses green.",
+       "Defaults to SSE Composite, Shenzhen Component and ChiNext. Enter sh or sz plus six digits in plugin settings, e.g. sh000300."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "仅向腾讯证券 web.ifzq.gtimg.cn 查询所选代码。时间为源端北京时间。行情可能延迟或中断，缓存单独标记。预览数据为示意，仅供参考，不构成投资建议。",
+       "需启用任一灵动岛提供者才能上岛。未启用时仍可点击顶栏图标查看。"
+      ],
+      "en": [
+       "Only selected symbols are queried at web.ifzq.gtimg.cn (Tencent). Quote times use UTC+8. Quotes may be delayed or unavailable. Cached quotes are marked. Preview figures are illustrative. For information only.",
+       "Enable an island provider to see this activity. The top bar panel also works on its own."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"6fa8e8955724f9b97879c4b9b40910bab9ee4c80339d4e6b2b7944a55270304c\""
+   }
+  },
+  "pixel-town": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-pixel-town",
+      "repositoryId": 1519450492,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "4c13f3e7eaa9c3b7e83e4bc3239ed05a15d5ba9d"
+     },
+     "api": 8,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "pixel-town-1.0.0.zip",
+      "size": 116477,
+      "sha256": "6dca2f29b456ab8ae6395aa7364f2c7a47308f91d53c3ea07028041e1e27505e"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "beacon.png",
+       "size": 5064,
+       "sha256": "724421011d77698f7da4c7c764b6603128c2a2a2a003719bcc50dcdb48f27986"
+      },
+      {
+       "name": "day.png",
+       "size": 26031,
+       "sha256": "da3380afcb9156d2db421e9fff71cc4bd66509c09bcb9e6f681b325e0ea90686"
+      },
+      {
+       "name": "main.js",
+       "size": 8118,
+       "sha256": "5f610d5fa7a06c2a006abca0908ce7ef4948d93aa1ae49e49ed1344ae397e220"
+      },
+      {
+       "name": "night.png",
+       "size": 62069,
+       "sha256": "9f58fcba25e246dbb640175deff0ee6954a70586559e3e1f0e6a93b8a1bd16e5"
+      },
+      {
+       "name": "people.png",
+       "size": 9098,
+       "sha256": "143d106c83a4ebaa6a37e6768d1dc5247e024907a132bce3f3a3f2ac416f930a"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2149,
+       "sha256": "b51d5a1fb2f1364e00df902cbf44369d3b30628eb2236ca7c41c0b1c2e64a354"
+      },
+      {
+       "name": "tram.png",
+       "size": 2110,
+       "sha256": "eb8f2da9e053dc00fed7ec18a066f3ff5f6151d8706732025349ac9451c4ecc4"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 9534,
+      "sha256": "ba7f65e65da0474223f9018a0048a5ee0de7ede0a9543198251fb3f6e0962ae6"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 210153,
+      "sha256": "687ab7cc8b2b11480f6c27b13b384206f4bdc20ee98552c44e513b61e4d9f847"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "像素小镇",
+     "en": "Pixel Town"
+    },
+    "desc": {
+     "zh": "沿 Dock 散步的行人和小狗，穿过街区的电车，还有入夜亮起的灯塔",
+     "en": "A Dockside town with a passing tram, dog walkers and a lighthouse at night"
+    },
+    "author": "Perfree",
+    "about": {
+     "zh": [
+      "海边的高架桥穿过面馆、花店和面包房。黄色电车从楼后驶出，行人带着小狗走过街口。",
+      "街景默认随本地时间变化，早上七点切到日景，傍晚六点亮灯。可固定日景或夜景，调整尺寸、速度和显示屏幕。"
+     ],
+     "en": [
+      "A yellow tram crosses the viaduct behind a noodle shop, florist and bakery. Pedestrians and a little dog pass by.",
+      "Daylight starts at 7 am and the lamps come on at 6 pm local time. Set a fixed look or change size, motion and displays."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "默认在窗口后显示。打开“始终置顶”后，整座小镇显示在普通窗口前。点击和拖动均可穿透。"
+     ],
+     "en": [
+      "The town sits behind windows by default. “Always on top” brings it above ordinary windows. Clicks and drags pass through."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "6dca2f29b456ab8ae6395aa7364f2c7a47308f91d53c3ea07028041e1e27505e": {
+     "about": {
+      "zh": [
+       "海边的高架桥穿过面馆、花店和面包房。黄色电车从楼后驶出，行人带着小狗走过街口。",
+       "街景默认随本地时间变化，早上七点切到日景，傍晚六点亮灯。可固定日景或夜景，调整尺寸、速度和显示屏幕。"
+      ],
+      "en": [
+       "A yellow tram crosses the viaduct behind a noodle shop, florist and bakery. Pedestrians and a little dog pass by.",
+       "Daylight starts at 7 am and the lamps come on at 6 pm local time. Set a fixed look or change size, motion and displays."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "默认在窗口后显示。打开“始终置顶”后，整座小镇显示在普通窗口前。点击和拖动均可穿透。"
+      ],
+      "en": [
+       "The town sits behind windows by default. “Always on top” brings it above ordinary windows. Clicks and drags pass through."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"bf77b591e95ce05fa4ba83822213d1ea3426236869f8f7cb0729eb19421bd4d7\""
    }
   }
  },
@@ -9643,6 +10037,42 @@
   "p-salary-island-v1.0.0/preview.jpg": {
    "sha256": "f3d66ef45829c82aa3992b7142120ed8283032a7539908fb58a0e249fdaa71a8",
    "size": 63298
+  },
+  "p-market-island-v1.0.0/market-island-1.0.0.zip": {
+   "sha256": "b7d125fdd1db390f32bc18455bd4fc5767968145be60ed693a5d6f46e8f24c93",
+   "size": 15908
+  },
+  "p-desktop-fishing-v1.0.0/icon.png": {
+   "sha256": "37a7cdc72f0f639a1a1a1b507d2eac301f09c0bc1cc56baff75ca43436c47c72",
+   "size": 44977
+  },
+  "p-desktop-fishing-v1.0.0/preview.jpg": {
+   "sha256": "6e9e6920f036656ea963018bf8ed15cf191d3abddee46f24c3b4cd9cd43b8e2f",
+   "size": 163598
+  },
+  "p-desktop-fishing-v1.0.0/desktop-fishing-1.0.0.zip": {
+   "sha256": "4d1e03563a285ca9a07d800e60eedd8965615ab34fdb3845de8ba0f3c3a19145",
+   "size": 1235313
+  },
+  "p-market-island-v1.0.0/icon.png": {
+   "sha256": "2e5b77a431d08aee3845448a0285e74db0639b5b52bf5d5c027f8847a265eaea",
+   "size": 46440
+  },
+  "p-market-island-v1.0.0/preview.jpg": {
+   "sha256": "7aae1b9fbfea806fd6d46421fb80f7d4a18195ebfe33e8bc8da8f623b0d3aea0",
+   "size": 109156
+  },
+  "p-pixel-town-v1.0.0/icon.png": {
+   "sha256": "ba7f65e65da0474223f9018a0048a5ee0de7ede0a9543198251fb3f6e0962ae6",
+   "size": 9534
+  },
+  "p-pixel-town-v1.0.0/pixel-town-1.0.0.zip": {
+   "sha256": "6dca2f29b456ab8ae6395aa7364f2c7a47308f91d53c3ea07028041e1e27505e",
+   "size": 116477
+  },
+  "p-pixel-town-v1.0.0/preview.jpg": {
+   "sha256": "687ab7cc8b2b11480f6c27b13b384206f4bdc20ee98552c44e513b61e4d9f847",
+   "size": 210153
   }
  },
  "revoked": [],
