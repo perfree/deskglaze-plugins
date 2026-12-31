@@ -1,6 +1,6 @@
 {
- "serial": 79,
- "sha": "4cd7387c48a15e7f0078c46f383f522c0c66918842294e0952a2e8d9436f2641",
+ "serial": 80,
+ "sha": "2a4b651fa15584259abc2fa898de64f7f5dde8fe211407ad97e94026d1797c62",
  "plugins": {
   "offwork": {
    "releases": [
@@ -4869,6 +4869,86 @@
   "dock-train": {
    "releases": [
     {
+     "version": "1.0.2",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-dock-train",
+      "repositoryId": 1519449760,
+      "ownerId": 34746579,
+      "tag": "v1.0.2",
+      "commit": "cd6e2666daec244b8ed9162cee7fb2e970d13c5c"
+     },
+     "api": 9,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "新增环绕整圈路线。车厢依次过弯，车轮沿轨道转动。仍可切换到沿边往返。"
+      ],
+      "en": [
+       "New full circuit with coaches following around bends. Shuttle mode remains available."
+      ]
+     },
+     "package": {
+      "name": "dock-train-1.0.2.zip",
+      "size": 401606,
+      "sha256": "6817610336e238ca564cb222f3b826d67d352af997803c3af53a5adf85562503"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "amber.png",
+       "size": 97857,
+       "sha256": "39d352b96944bb4dee2515c51c5b27cfb0e98dffaf6a42bd8673bdb1eadd4657"
+      },
+      {
+       "name": "driver.png",
+       "size": 27235,
+       "sha256": "e4d4c52008629edc5caa814a314f2b7f121d49c0fccc95f90f0dcff41e4d8691"
+      },
+      {
+       "name": "engine.png",
+       "size": 150373,
+       "sha256": "c1919c34541ebdd2b9f16f256a16ea2cb5d35618bf84a5550838873ce8415687"
+      },
+      {
+       "name": "main.js",
+       "size": 25555,
+       "sha256": "2c799fe7e72d6764626548e75fc21ef65561a5b48ab16efc8816095d4fd90cb4"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2074,
+       "sha256": "0ca1e3afeb4e4d3a0bd824bf5b6a6e86087dfb24a6dd170f3ae7fdaed0d8df3f"
+      },
+      {
+       "name": "teal.png",
+       "size": 96764,
+       "sha256": "5874f3f48dea385f2ce24a946309493d41ab16e3d3158d9367181d490681564c"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 54572,
+      "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 95579,
+      "sha256": "4e5aeb9b6baffecefa6655c9fa2d74c583f967251b0ee0785ccb1e3236317cea"
+     }
+    },
+    {
      "version": "1.0.1",
      "source": {
       "type": "github-release",
@@ -5027,17 +5107,17 @@
      "en": "Dock Train"
     },
     "desc": {
-     "zh": "一列复古蒸汽小火车沿 Dock 往返，遇红灯停车，靠近车头会喷汽",
-     "en": "A tiny steam train rides the Dock. Hover over the engine for a puff of steam."
+     "zh": "蒸汽小火车绕 Dock 整圈行驶，车厢跟随车头转弯，靠近车头会喷汽",
+     "en": "A steam train circles your Dock. Hover over the engine for a puff of steam."
     },
     "author": "Perfree",
     "about": {
      "zh": [
-      "车轮和连杆跟着行程转动。火车在两端减速停稳后掉头，始终由车头牵引。",
+      "默认沿 Dock 外围绕圈。靠近屏幕边缘时只露出放得下的部分，列车继续过弯。也可选沿边往返。",
       "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
      ],
      "en": [
-      "The connecting rod moves with the wheels. The train stops and turns at each end, with the engine always in front.",
+      "The train circles the Dock by default. The screen edge clips the outer section. Choose Shuttle to run along one edge.",
       "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
      ]
     },
@@ -5090,6 +5170,26 @@
        "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
       ]
      }
+    },
+    "6817610336e238ca564cb222f3b826d67d352af997803c3af53a5adf85562503": {
+     "about": {
+      "zh": [
+       "默认沿 Dock 外围绕圈。靠近屏幕边缘时只露出放得下的部分，列车继续过弯。也可选沿边往返。",
+       "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
+      ],
+      "en": [
+       "The train circles the Dock by default. The screen edge clips the outer section. Choose Shuttle to run along one edge.",
+       "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "所有图层均可点击穿透。轨道较短时会自动减少车厢，喷汽不播放声音。"
+      ],
+      "en": [
+       "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
+      ]
+     }
     }
    },
    "entry": {
@@ -5097,7 +5197,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e02b144ef0e886788bfa8705219f48c75aca8d94a16df28ca9dad26d73efd233\""
+    "etag": "W/\"d8a600f83b95cb5bc625cc9a84acf435e23774a1e326ed9b4332cf4d307ef065\""
    }
   },
   "eco-island": {
@@ -10856,6 +10956,18 @@
   "p-github-workbench-v1.0.1/preview.jpg": {
    "sha256": "90dc3f8d741af05354d6bae6c30fffc94d127e3d75587aa0bfce6999ba7d6822",
    "size": 106310
+  },
+  "p-dock-train-v1.0.2/icon.png": {
+   "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe",
+   "size": 54572
+  },
+  "p-dock-train-v1.0.2/preview.jpg": {
+   "sha256": "4e5aeb9b6baffecefa6655c9fa2d74c583f967251b0ee0785ccb1e3236317cea",
+   "size": 95579
+  },
+  "p-dock-train-v1.0.2/dock-train-1.0.2.zip": {
+   "sha256": "6817610336e238ca564cb222f3b826d67d352af997803c3af53a5adf85562503",
+   "size": 401606
   }
  },
  "revoked": [],
