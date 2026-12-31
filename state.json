@@ -1,6 +1,6 @@
 {
- "serial": 70,
- "sha": "82ab6f05a25a2e3fec1cc29c8927feec6580511281971fe8659a7be1b3780743",
+ "serial": 71,
+ "sha": "003c098131cf48da243034869e9c031bd45a5224f0d044d3040fb5d6f3febfd7",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e7b81e37babf9bb2471206efa32a842ed763eb2c281ed7cd97b7476369a243e3\""
+    "etag": "W/\"b6ca3487da3e9a421c2053048e9b27772b06ac92bdcc37d44658e4cf188fb0d6\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ff1f9c5ebb0ae27a8b2f8c517cc6a87224eb35a0c974d0908be13dba4ed531e0\""
+    "etag": "W/\"308c93bd8e491a007491c354691bd8be6c6a36afa815e465b944654dc6aae234\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a5248bc11e62c5329047772a946318f11615acd4f2746ab5b732f34a48acfa64\""
+    "etag": "W/\"0d2d3ab6c7846c8c9c3fa74f9efea124bc4b56f9c302df5d72faa55fed22b9b8\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2757b76f6d70e1e788c8404e7921e1df78704e1f722db62b337289f5ecfebd16\""
+    "etag": "W/\"0f6d408f6964f21bb7f90bb0036f9d14bcdcb6c295f778f851cadfc5f475ef16\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"659a00b514bb520bdfe84089adf778f047e667a42035146545619557a7941d89\""
+    "etag": "W/\"25d4fbc65587a1de5ac81e6263422ec9b3a567c16659efeddb34296933355b66\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a2b228fa32e019c96514d74cdf5c9295e87ca8c3bb38df5af894706fc124e55d\""
+    "etag": "W/\"8d90e8e7b4c104dd69f57fecc432692fdb1a53fa32d5a2096a52ddc59da89e8d\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e43ec9a324732b95a9a2117d33733c6588305a38ca79643ea8b5959a55266be9\""
+    "etag": "W/\"8f603fd6bf78545547c9ffea590e3b5beba5f04df29ce9795eddc5269a6e7731\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d7522c03b8183d582b7f3af8604a8954439471878ff2ed8c712e9eaa3fd9c72a\""
+    "etag": "W/\"7c05eaafb2907782374f4426a8d31de09f514b870e3679bd011c5cef53850cd0\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"73ad851cae2743bcfefddefad75eca405296e9baef54bd7f395342c96b5e6015\""
+    "etag": "W/\"0cf68dbce1cd3c624670abe117ca878e16d85c383b844fdd0f18d6872b92b46e\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"08175a1a3c19c1a2cda457cc15d4951f7b50279901a0ddee3db8f46af6ab9d98\""
+    "etag": "W/\"68d3bacf40c4db185b8968a98fa66444cee5bb8cdf478182698a5878fd90df4a\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"834463ff8b50cb533cdad5a52ed2e96c3d6e2bd77c6f0c3f1be2b583960803c3\""
+    "etag": "W/\"17b46b0be2a0eff73cee126b6200416631e8b88a50f9cdb7d5402189ee407326\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4932e4980e25d08817a73a3267c8488c00c5cbc049d3903cf3e1a24e0f15fc61\""
+    "etag": "W/\"995bc6dba1b6785ca0cb444cd3c01770fbc65d20ff6192ea07fdea57e727242a\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2e4d0ade0dc338a29f580479b0418601f2bb29d39a7affa7abae64a0cad6ba54\""
+    "etag": "W/\"b70f8d11ccbce8878bb9dc1f99a34766008538c0ad5f1990e51975e44f3b584f\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1790f6a22ee27624d5a836f470cffd8066f67bdb85e610dc490ed9e4afc99f84\""
+    "etag": "W/\"57cb36d78961d412e13835693e9c01630691cd1e16b667efd2cebc3d4a2fd7a9\""
    }
   },
   "wooden-fish": {
@@ -3255,11 +3255,87 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fed3e8ab7dd63a3259ab28ae7d0711f4701183e7d35b32780ec9938d58676c5d\""
+    "etag": "W/\"3cd4616de2f3228ce66f08c1c6f01779ecb7c95e94828834f603f3e7ff4b8431\""
    }
   },
   "island": {
    "releases": [
+    {
+     "version": "2.1.6",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island",
+      "repositoryId": 1516200985,
+      "ownerId": 34746579,
+      "tag": "v2.1.6",
+      "commit": "bc2035bbb82cec98a1345fd23d8747a21bec78e6"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "配合新版主程序可调整水平位置、歌词胶囊宽度和上岛模块，首页与空闲胶囊共用布局。新增毛玻璃、背景颜色与不透明度设置。通知页可删除单条通知或清空本页。",
+       "收起时可选双行歌词、仅歌词或歌词与歌手同行。同行放不下时优先显示歌词。新样式需要 DeskGlaze 0.2.9 或更高版本。",
+       "支持图片历史和 Win+V 的主程序可显示缩略图、双行文字、色块和数字快选角标。图片历史默认关闭。DeskGlaze 0.2.8 保留原来的文字列表。",
+       "细线新增常驻灰白样式。音乐页歌词、进度条和音柱跟随封面配色，队列里的封面填满圆形图标。",
+       "纯黑外观使用不透明背景，逐字歌词跟随强调色。未提供时长的播放器会显示提示。",
+       "可分开显示日期和星期，天气页新增实况和三天预报。启用文字记录后可为剪贴板历史设置快捷键。"
+      ],
+      "en": [
+       "Adjust position, lyric width, modules and Home slots with the updated app. Set the background color, opacity and frosted style. Dismiss one notification or clear the current page.",
+       "Choose stacked lyrics, lyrics only, or lyrics with the artist on the right. Long lines hide the artist. New styles require DeskGlaze 0.2.9 or later.",
+       "On supported hosts, clipboard history shows thumbnails, two-line text, color swatches and Win+V number badges. Image history is off by default. DeskGlaze 0.2.8 keeps its original text list.",
+       "Choose a constant gray indicator. Lyrics, progress and meters use cover colors when available. Artwork fills the circular queue icon.",
+       "Use an opaque black background, accent-colored word highlights and a hint when the player provides no duration.",
+       "Separate date and weekday slots, current weather, a three-day forecast and an optional clipboard history shortcut."
+      ]
+     },
+     "package": {
+      "name": "island-2.1.6.zip",
+      "size": 50318,
+      "sha256": "871524462445e6698c6475190a2f26b1a4f94475c0e781a8e6d831ded8232544"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 35533,
+       "sha256": "becf614a3c6726f48771a14e1d1fddee7174fab5f82156bb59487431e4b7ee1c"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 13415,
+       "sha256": "a29dee11ed835ff1824f96772f7b87ee44d068123e20b6bc88cae7f54d06068e"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 3944,
+      "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 25687,
+      "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507"
+     }
+    },
     {
      "version": "2.1.4",
      "source": {
@@ -3769,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d268bb3e8452ae9ed9dbd263cb406ee5a5e95089388bafbe77d5a3c028666ac7\""
+    "etag": "W/\"b7a56d26c97263433a03461bab910aa9e73efade07f8b8eb5c7fb18fee633c31\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3821,15 +3897,17 @@
        "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
       ]
      }
+    },
+    "871524462445e6698c6475190a2f26b1a4f94475c0e781a8e6d831ded8232544": {
+     "notes": {
+      "zh": [
+       "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
+      ],
+      "en": [
+       "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
+      ]
+     }
     }
-   },
-   "hold": {
-    "version": "2.1.5",
-    "why": [
-     "news= 最多写 6 行",
-     "news.en= 最多写 6 行"
-    ],
-    "packageSha256": "f7acf285973d5e82ae10140db28b52b5ccbd8f6a4c7b4f881783911bc1d53295"
    }
   },
   "island-orbit": {
@@ -4021,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8e751222fe770064e74bf470a41481e6e877a57293d3898c9eca24bd5591b073\""
+    "etag": "W/\"3aa1fec3a9c19e9b3c51ef978f66e7e0f1c5912dbf549f56398381756ae57514\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4133,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"83ad047effe99b83d8c8355cf794e6876c3e371270ae8b9a3957353615b17b61\""
+    "etag": "W/\"2aa5d1d5000357836ee65b636f5ab823a186c1edfc4b65d4e5d2991310006514\""
    }
   },
   "let-it-boom": {
@@ -4336,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"28e12c5653914f7b15ddd022c48a93531af52e6912ea13bb01b36fedd7a45a9e\""
+    "etag": "W/\"8bf5e970250ad81646f369724f5612ae1d2acc8f595d827961c3fafbefcfb4e9\""
    }
   },
   "scheduled-mute": {
@@ -4465,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"58b612e476a0810a1e05c09f04626d7ca95d4cebd83c073e2e99cf8e8540b239\""
+    "etag": "W/\"fecbd46acde9d9d8959926f8b67f51763f4501620209bdee3df1e0f52e51c27c\""
    }
   },
   "happy-new-year": {
@@ -4598,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"866742da8e5c2831beae66d2004baedb7b86a408c6de484ba24d7b80a4a8c9a2\""
+    "etag": "W/\"d529fb6f07a1ec394052656b3fbf2cc61633a85808063d022bdd6698f80a0290\""
    }
   },
   "show-desktop": {
@@ -4705,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d4cd50ba0d59cf09b0a10992f8bb005508522ff621f17cacd58074b21b2840e8\""
+    "etag": "W/\"54d462446633425b07bd4a723f712e9a8fcbe6fded26ecd1c496145bb9fb5a4d\""
    }
   },
   "mochi-icons": {
@@ -4785,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b0b92733c98a054c303f40acca6c513d20b2e2df7721a5504b667d894db5b6fd\""
+    "etag": "W/\"d639e230c79412c980e88617e0ddbf40339f9553376c11fc151f2281f3be0276\""
    }
   }
  },
@@ -8828,6 +8906,18 @@
   "legacy-audio-visualizer-a5daf7c371f73913aea9bb7682040c18d7007a8f/audio-visualizer-a5daf7c371f73913aea9bb7682040c18d7007a8f.zip": {
    "sha256": "19f3900baa4d9bcc8fbaf49c972a2bf9e00167218653be681354209eb57515bf",
    "size": 46540
+  },
+  "p-island-v2.1.6/icon.png": {
+   "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1",
+   "size": 3944
+  },
+  "p-island-v2.1.6/island-2.1.6.zip": {
+   "sha256": "871524462445e6698c6475190a2f26b1a4f94475c0e781a8e6d831ded8232544",
+   "size": 50318
+  },
+  "p-island-v2.1.6/preview.jpg": {
+   "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
+   "size": 25687
   }
  },
  "revoked": [],
