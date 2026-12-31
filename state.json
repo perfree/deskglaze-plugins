@@ -1,6 +1,6 @@
 {
- "serial": 69,
- "sha": "ff84284595659a81432caf55a01fa31bfacda9ce539cb42f48572108e2273960",
+ "serial": 70,
+ "sha": "82ab6f05a25a2e3fec1cc29c8927feec6580511281971fe8659a7be1b3780743",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4e67bbefc3b4b8428641f613754d9582bcfce1fa76d6e4197b8daba477b785bd\""
+    "etag": "W/\"e7b81e37babf9bb2471206efa32a842ed763eb2c281ed7cd97b7476369a243e3\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6eaad4ae0df7d293c03868496d68361e08e162d9007ac761e4dead477b69aa48\""
+    "etag": "W/\"ff1f9c5ebb0ae27a8b2f8c517cc6a87224eb35a0c974d0908be13dba4ed531e0\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f62098d99ca8f7fdd7fba5932cfd1ab4d522dbfae30526bcd5376463e23d0587\""
+    "etag": "W/\"a5248bc11e62c5329047772a946318f11615acd4f2746ab5b732f34a48acfa64\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"99f242069b34bfc09a315101761936846b4f04729af89225c1ecd7c963f21251\""
+    "etag": "W/\"2757b76f6d70e1e788c8404e7921e1df78704e1f722db62b337289f5ecfebd16\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1caf570c336ba30c70151917c4644115e3576d1b0976fa873d9713f200d48288\""
+    "etag": "W/\"659a00b514bb520bdfe84089adf778f047e667a42035146545619557a7941d89\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dae19433da2484d4ae24ef57331f9de78cae19a3d9ecf4e61fddb77a84681539\""
+    "etag": "W/\"a2b228fa32e019c96514d74cdf5c9295e87ca8c3bb38df5af894706fc124e55d\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"36d7dc8fcd06587744bedc34cc2d93bad6fe2c5254b17623e0a650ed5b56961b\""
+    "etag": "W/\"e43ec9a324732b95a9a2117d33733c6588305a38ca79643ea8b5959a55266be9\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"de3682fd309f73170e0a5e267ac283cccd6807003dc7593794c27113c0a99683\""
+    "etag": "W/\"d7522c03b8183d582b7f3af8604a8954439471878ff2ed8c712e9eaa3fd9c72a\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"114abd0e1735f4f4d8656c3c1a21cce0b5b6f38f76f12facb042daf81f686ef2\""
+    "etag": "W/\"73ad851cae2743bcfefddefad75eca405296e9baef54bd7f395342c96b5e6015\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"045b7f24f10ee38f59547efefed46fa391c973dcdf64157f37d31865f757f58c\""
+    "etag": "W/\"08175a1a3c19c1a2cda457cc15d4951f7b50279901a0ddee3db8f46af6ab9d98\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ead6869b60a401690719a41abf10982d6173836f0741832e7674b7ffc23c22f2\""
+    "etag": "W/\"834463ff8b50cb533cdad5a52ed2e96c3d6e2bd77c6f0c3f1be2b583960803c3\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3766030c65e41c679adb9b0548ab5e50c231cf585d7420276819c945e1aaa4ef\""
+    "etag": "W/\"4932e4980e25d08817a73a3267c8488c00c5cbc049d3903cf3e1a24e0f15fc61\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cdbe70251356e48faa86ce7144c72e31e544cd2ffa4538fdd92344bd6e314d55\""
+    "etag": "W/\"2e4d0ade0dc338a29f580479b0418601f2bb29d39a7affa7abae64a0cad6ba54\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c969f29b03924fca0ba516a1ead0d13354330530e10301fdda43600dc9146722\""
+    "etag": "W/\"1790f6a22ee27624d5a836f470cffd8066f67bdb85e610dc490ed9e4afc99f84\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6bf815a7bfec074e3567e1f4306d885824d68aa5c6a0813ecf246b2d450350dc\""
+    "etag": "W/\"fed3e8ab7dd63a3259ab28ae7d0711f4701183e7d35b32780ec9938d58676c5d\""
    }
   },
   "island": {
@@ -4021,7 +4021,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1c20199001ef7b2c6b74f27b66b4b0becd51a75930ba6c80d69f139c087fbae3\""
+    "etag": "W/\"8e751222fe770064e74bf470a41481e6e877a57293d3898c9eca24bd5591b073\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4133,7 +4133,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7d89ca7482f66018b064a2f94ae887c74576838008708e81da74d570ce9103f2\""
+    "etag": "W/\"83ad047effe99b83d8c8355cf794e6876c3e371270ae8b9a3957353615b17b61\""
    }
   },
   "let-it-boom": {
@@ -4336,7 +4336,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ae908dc85af23859827697823779874f69087a0321d29b5c642588b577cfe7d5\""
+    "etag": "W/\"28e12c5653914f7b15ddd022c48a93531af52e6912ea13bb01b36fedd7a45a9e\""
    }
   },
   "scheduled-mute": {
@@ -4465,7 +4465,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7e98126634ad1e207676d51e36d41506e7e9ae98b4d8c7439056cee215ae4040\""
+    "etag": "W/\"58b612e476a0810a1e05c09f04626d7ca95d4cebd83c073e2e99cf8e8540b239\""
    }
   },
   "happy-new-year": {
@@ -4598,7 +4598,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0e408a6c6f9f63343288daac64c7c8a78797375af82968f7ee2f8158386e05fa\""
+    "etag": "W/\"866742da8e5c2831beae66d2004baedb7b86a408c6de484ba24d7b80a4a8c9a2\""
    }
   },
   "show-desktop": {
@@ -4705,7 +4705,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cee8c395361097789fd3e8dd5682ccf628705cc369f8b986a0e281f5111d0e6b\""
+    "etag": "W/\"d4cd50ba0d59cf09b0a10992f8bb005508522ff621f17cacd58074b21b2840e8\""
    }
   },
   "mochi-icons": {
@@ -4785,7 +4785,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f5d409fd56a131face8e3489fc1d8ba5d00ca03e3cf16b5c96dac59e863a959f\""
+    "etag": "W/\"b0b92733c98a054c303f40acca6c513d20b2e2df7721a5504b667d894db5b6fd\""
    }
   }
  },
@@ -4950,6 +4950,65 @@
      "size": 40217,
      "sha256": "f9436e71189796742c038c07ba32c56af6e74f9d71e56a26fbb5694cdc9c8dd1"
     }
+   }
+  },
+  "audio-visualizer": {
+   "meta": {
+    "name": {
+     "zh": "音频可视化",
+     "en": "Audio Visualizer"
+    },
+    "desc": {
+     "zh": "监听系统音频频谱，7 种可视化（需 0.3.0+ / API 12）",
+     "en": "7 desktop audio visualizers (requires DeskGlaze 0.3.0+ / API 12)"
+    },
+    "notes": {
+     "zh": [
+      "需要支持 API 12 的 DeskGlaze（0.3.0 及以上）。旧版本不支持此插件，请先升级主程序。"
+     ],
+     "en": [
+      "Requires DeskGlaze with API 12 support (0.3.0 or newer). Older versions do not support this plugin; please upgrade DeskGlaze first."
+     ]
+    },
+    "author": "AhYi8",
+    "category": "影音"
+   },
+   "release": {
+    "version": "1.0.0",
+    "source": {
+     "type": "legacy",
+     "repo": "perfree/deskglaze-plugins",
+     "ref": "a5daf7c371f73913aea9bb7682040c18d7007a8f"
+    },
+    "api": 12,
+    "minApp": null,
+    "permissions": [
+     "media",
+     "layer",
+     "spectrum"
+    ],
+    "capabilities": [
+     "js"
+    ],
+    "package": {
+     "name": "audio-visualizer-a5daf7c371f73913aea9bb7682040c18d7007a8f.zip",
+     "size": 46540,
+     "sha256": "19f3900baa4d9bcc8fbaf49c972a2bf9e00167218653be681354209eb57515bf"
+    },
+    "files": [
+     {
+      "name": "main.js",
+      "size": 43056,
+      "sha256": "ff7fb6d5e126d7b49a653141c57680b26fc57f0145088b3c86e00f303e1fd716"
+     },
+     {
+      "name": "plugin.ini",
+      "size": 3276,
+      "sha256": "0558dc18fa00631fd3cfe44e11c43e43aeea700c93b4c92e3332f1236afc5935"
+     }
+    ],
+    "icon": null,
+    "preview": null
    }
   },
   "auto-theme": {
@@ -8765,6 +8824,10 @@
   "p-mochi-icons-v1.0.0/mochi-icons-1.0.0.zip": {
    "sha256": "460537c10584450da0fbb18af023d3210649243252f611a2d41fa8a0f46efe2e",
    "size": 8148411
+  },
+  "legacy-audio-visualizer-a5daf7c371f73913aea9bb7682040c18d7007a8f/audio-visualizer-a5daf7c371f73913aea9bb7682040c18d7007a8f.zip": {
+   "sha256": "19f3900baa4d9bcc8fbaf49c972a2bf9e00167218653be681354209eb57515bf",
+   "size": 46540
   }
  },
  "revoked": [],
