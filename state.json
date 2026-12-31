@@ -1,6 +1,6 @@
 {
- "serial": 81,
- "sha": "898621e90427617717df6c09cbfb7728034269415010886772a7d7c5cf69e999",
+ "serial": 82,
+ "sha": "45265a407eead046d4e5a7f12d4b301a0adcb287be72a8d053aa5d1ea164080a",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"21e3ef026e5de3eb60938273a9556b41d01a2c5261c6a0d3a7660543852eb3a7\""
+    "etag": "W/\"27f8aa1c259beab0e441b095761b3ee0145122e7e72d863faeb992a84a0434de\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"41a7aff0661c578e4c9a323abf33764ae744e90dd2f59589295d74744d967870\""
+    "etag": "W/\"b605f6b4541d83e4cef00d67095e0950ea5879dc5be55dca5b2ed991a2111478\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"861bc5ebef95e24ab7577b94c1507dbc7b179f64d1ef282a5b7b2d3be065b69f\""
+    "etag": "W/\"455e03f6efb5b0a99d86d08981da5db13681308bdfb6a5a085e266cb2fc1fa19\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4d7d43b23bd7ef4517e80e5fe710fa5ff4e3d17dee0e04fda93dada82fb7e218\""
+    "etag": "W/\"0293b7e73e5b868b67f64826c8d2e4f7ba9159c5267b152f9f4606f7e86763f9\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9c7f7c17407ae9dba9326aa54c4ab12465333ddee2c5eec6cd7f956bf51b2e9b\""
+    "etag": "W/\"7f5fd9dc65194158538f5f9583f38d4a22af35ea8fb978e9b5fdfa9ba6802666\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"145bddf59f4a90148a62ab86360c859f05a622fc46badb224dbd70e6e9f81347\""
+    "etag": "W/\"e6c6f22da2f5e70b59b5a93dba032586101c265ddbf82f415cb4e25eb302cd88\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3af93f4fe4e92da020fcc28b70c22471a14003eb3905707699c6e239144660e3\""
+    "etag": "W/\"ee0e29ec7a3380eb123f655bda2aae4feaa23f92eb8e8161cc3592b3a88f3291\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"11b64e5e609936c7654ebe5509bfbad21445c041ac0e77b05373e76872b9ae60\""
+    "etag": "W/\"23f9506ea10f0bc8cedef899f6416711e099b6f32fc2c07f0d1853352a203437\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0cb15558329fc3539d680350bfb8f9ca48b292d3c696ca32a964a311d6662dbf\""
+    "etag": "W/\"21d738dadaa65c47f00bb666beaf2b1ebcc468e3687e6f86c3c39f2d7365359f\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e9fe3a12f921cfa027a92726279e78bcd7884ffcab85a8d3caf922e9984991fa\""
+    "etag": "W/\"acc37074e49f6aa338a43d40422287635bd4b4215b974139cbb761eea224be37\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f94de91e368fab3ebd690be4c5dffb4d7864e18dbdeb25561b2ab918aee4702f\""
+    "etag": "W/\"9d848aa3119c9aa02e6acd54f92095a5160a3ba80b245a5e4b625e24fa6ae258\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a498c7c69d77156bf1991805803e746ea080b472b6d8c50beb34eaf440dc798c\""
+    "etag": "W/\"245de67d5a2511fb52e48217d81e0f58f6472b1802b0d52e6196b7299f643907\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1da77635e1efb0cc97db0aca16d5565bf3d886701d614ebd34315f217c219c26\""
+    "etag": "W/\"4ae91c45aeebb6771e97c9b47d68bddd7ef014c8b83abc1b62cb4e3c82bc48a6\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ee9e1c590f3e6e8e2f036570c874afa503818c0a31ea5d2d42fa15a39cab7025\""
+    "etag": "W/\"cdf7ad87ed7a2ade77f8bd12e54e2dccb2deb9f21c957072197dfb4277f8b8c6\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"db2b4dc2dbdd8866d91505e85e9aaf207e0a2e5353cab3f06239679dcc1c1d69\""
+    "etag": "W/\"b162404576f89d73dc082ea22c10fda69812036cf146a57acf7ae0432c681c07\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e2b571b9e242fabc16df6e58b830281181677885b028a20a0674cf5d7ee2fab3\""
+    "etag": "W/\"f5c52e8005d60f7e87a28c9b4e4a3bd47e4dc874b5a080c6146a27dc194e41f5\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"61fb88137566b2bcb4c6640e79efd47f509a6265146b10dc42c9f282b3954f1d\""
+    "etag": "W/\"836cd05364bd7777e17b9bf5490ab4bb6ccaa53ba8ba5b1366a1cf355e4f2cd5\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7c03c9045a2196adb6b524eab7c8b8e3ed8f2d58fe28c9283e2c5b3c6e1c32e4\""
+    "etag": "W/\"9e7206fc3ccba681005dfcb70c7603324fdaa8e2621338e0bf8b26b20d94e03e\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bdfcd6a9704ae90db29d49a9518d451e96599677269ae172c867218fd1694c83\""
+    "etag": "W/\"4a124a2d41c77e63edbead3e9eedc61396c5cc6c4acc6b10626bb2f299a22344\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1da19eadd137ab02322a423320ede6e396caa986c40f2e09a8f312a0f362f954\""
+    "etag": "W/\"5cc90c961251c07754012579ee835e7e0430586b78e931c504a3b10387f81345\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ef6e917433457d7f68b2b794e9f2a911d631a9438011f18c604036add57f0ac6\""
+    "etag": "W/\"9503486fd3e056c190ab1b23108d05886340dd6062170f9ed2e1ba048cd07ef0\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a84f03c1da62dd9128dd42d820f630a4c1009b13e6c8fb114fe56c939056c6a4\""
+    "etag": "W/\"01c33fd89503370b47377dc5b07f22dbac50adc73d30e11d0ae14954bb7d0474\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e935274baecf51a3e7b0f612fdc9d3503c0efe60697f423453c421894f8cb615\""
+    "etag": "W/\"9d37c5138086c0e9cdbbc7660ce3bd22db43721d4cc2f6d152b6af4957b363b0\""
    }
   },
   "dock-train": {
@@ -5297,7 +5297,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dcfd01efb89a13bfc9b981c0364d397666bd8ee9a0083934475214249e9ebe21\""
+    "etag": "W/\"ba3ea3069d0351db777361b244f5a6dded6228bcfa1e5ceed3858c2825298593\""
    }
   },
   "eco-island": {
@@ -5426,7 +5426,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"35b5b6d7467b7ebe02df1611a0257940119765435cba203ed7f107eef4fbef23\""
+    "etag": "W/\"8a7ae96a6e330845d0762b377577a447732ddcfaeb7d585945157476f6a00264\""
    }
   },
   "mochi-park": {
@@ -5654,7 +5654,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0e043788129a74ec55308e2bef75b7bfedad64a67e1f9f4c0b3b0cfa750c5d10\""
+    "etag": "W/\"e9ad64c292ba02fc8333993fe58dc5c43702778b43a6d871e17122f00bc2c056\""
    }
   },
   "anniversary-island": {
@@ -6029,7 +6029,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f43d6c98f953f9a9c5f7c7a2eae70301746f484cfe23569810e1a15d875ae9e8\""
+    "etag": "W/\"ef51f65c6f1f340920bf800df77db33a8dde17ddf042ff9c960d901fc3760d95\""
    }
   },
   "market-island": {
@@ -6285,7 +6285,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a9eefbf1c8166d8a4d169d6f8f99117790c0e6671d3a08252786ff3af2e4050a\""
+    "etag": "W/\"d15a2ed4b64c52eb6a2970b1420a3085deb23a985636091db9985f914b3bccbb\""
    }
   },
   "ambient-light": {
@@ -6485,7 +6485,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"87ff3e4b7ed0566d3f956eb119bde25d7c8a56da1e2ae5a40aa6717c53b7399f\""
+    "etag": "W/\"1c9545899998dbe98a8dcb2a85634e68af0ef47502090bb6bdd03f92c2a0a22e\""
    }
   },
   "github-workbench": {
@@ -6677,7 +6677,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0c0ea60d3f79af6b2e2a245b05222aa13447c9c4e9812ee20679391010fcf639\""
+    "etag": "W/\"cd60b61feda148ecde641de51278f9853907c03eb41e52afe6a971221d186631\""
    }
   },
   "screen-time": {
@@ -6790,7 +6790,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7ca3a32f61eb4bc3d51815a90a60f4cc401b81e1dba7cd087316d1675c4bc985\""
+    "etag": "W/\"3e9a7563e2a61791869af0c32ddf8bbbdd5b6f02d8dc9584f0e95bc891a75cae\""
    }
   }
  },
@@ -6864,11 +6864,11 @@
     "category": "监控"
    },
    "release": {
-    "version": "1.0.2",
+    "version": "1.0.3",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "3d99492a6896abe68690359efaf7c254afc6ae8f"
+     "ref": "ab6271a9dc625e4ced83315019db16337ecb23b8"
     },
     "api": 6,
     "minApp": null,
@@ -6878,15 +6878,15 @@
      "slot"
     ],
     "package": {
-     "name": "argus-3d99492a6896abe68690359efaf7c254afc6ae8f.zip",
+     "name": "argus-ab6271a9dc625e4ced83315019db16337ecb23b8.zip",
      "size": 12085,
-     "sha256": "82f331ed97f13df3b69152ba0963a141988bb3e6d8cdcfddb88a60adbf784b85"
+     "sha256": "8995fa905f595c4575f13b4ca5a8f40ff69f6c897365479eaca168a56699b36c"
     },
     "files": [
      {
       "name": "plugin.ini",
       "size": 433,
-      "sha256": "0933f703b51a0304a2db0d771223e554861411084aa9979661e87a16c0594af6"
+      "sha256": "909fcf6b611fe1050ab5716dc3284ee8acba4e4a8c5e5ddaf6b86944bf934f88"
      },
      {
       "name": "reattach.ps1",
@@ -6899,7 +6899,11 @@
      "size": 14383,
      "sha256": "7fdd8b313c24d62a0c3a187a9b2f50450a04eaab8e33bcb5dad76e5592259d4f"
     },
-    "preview": null
+    "preview": {
+     "name": "preview.jpg",
+     "size": 144267,
+     "sha256": "e8a772816bfd4862a58d7a0d86fc7b770a9b7102f371653f4d86cc58da1ba11a"
+    }
    }
   },
   "ask-ai": {
@@ -6960,8 +6964,8 @@
   "audio-visualizer": {
    "meta": {
     "name": {
-     "zh": "音频可视化",
-     "en": "Audio Visualizer"
+     "zh": "音乐律动",
+     "en": "Music Rhythm"
     },
     "desc": {
      "zh": "监听系统音频频谱，7 种可视化（需 0.3.0+ / API 12）",
@@ -6979,11 +6983,11 @@
     "category": "影音"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "a5daf7c371f73913aea9bb7682040c18d7007a8f"
+     "ref": "ab6271a9dc625e4ced83315019db16337ecb23b8"
     },
     "api": 12,
     "minApp": null,
@@ -6996,24 +7000,32 @@
      "js"
     ],
     "package": {
-     "name": "audio-visualizer-a5daf7c371f73913aea9bb7682040c18d7007a8f.zip",
+     "name": "audio-visualizer-ab6271a9dc625e4ced83315019db16337ecb23b8.zip",
      "size": 46540,
-     "sha256": "19f3900baa4d9bcc8fbaf49c972a2bf9e00167218653be681354209eb57515bf"
+     "sha256": "92b0f72dcf2d1aeefbb93a5e2b50659acc1e954c4ce554e17a97351356df21f8"
     },
     "files": [
      {
       "name": "main.js",
-      "size": 43056,
-      "sha256": "ff7fb6d5e126d7b49a653141c57680b26fc57f0145088b3c86e00f303e1fd716"
+      "size": 43063,
+      "sha256": "4f59cbb97d66f25a86715ec2b8d4300803676e06f30607e55dfe505151c6cc1e"
      },
      {
       "name": "plugin.ini",
-      "size": 3276,
-      "sha256": "0558dc18fa00631fd3cfe44e11c43e43aeea700c93b4c92e3332f1236afc5935"
+      "size": 3269,
+      "sha256": "25fce1729e596b83afc4970876d475d564aa32ffd8bd5956b23de02233330c6a"
      }
     ],
-    "icon": null,
-    "preview": null
+    "icon": {
+     "name": "icon.png",
+     "size": 56244,
+     "sha256": "72add713b2a38caafd7ea6328afc205128d87909a96f8818c0073b9b7ebf9759"
+    },
+    "preview": {
+     "name": "preview.jpg",
+     "size": 213748,
+     "sha256": "cf1a4ca4219098bc03d56d7fb2250bd9a5d1a9273d1e36fd62f9476f62ca9c74"
+    }
    }
   },
   "auto-theme": {
@@ -7706,11 +7718,11 @@
     "category": "效率"
    },
    "release": {
-    "version": "1.1.0",
+    "version": "1.1.1",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "f6539bdfe5be91ba1631adaaaf227b6e332ccc54"
+     "ref": "ab6271a9dc625e4ced83315019db16337ecb23b8"
     },
     "api": 7,
     "minApp": null,
@@ -7722,9 +7734,9 @@
      "js"
     ],
     "package": {
-     "name": "file-search-f6539bdfe5be91ba1631adaaaf227b6e332ccc54.zip",
+     "name": "file-search-ab6271a9dc625e4ced83315019db16337ecb23b8.zip",
      "size": 129642,
-     "sha256": "027c2ef4d7e84a84fa7afe35fbbf1509785b7847e9316001ebb0862aecdb6b3d"
+     "sha256": "dbf17f3d6ddb95a32162994d3e16de609946050dbe63591006a1c7ac72c6b8cb"
     },
     "files": [
      {
@@ -7750,7 +7762,7 @@
      {
       "name": "plugin.ini",
       "size": 2253,
-      "sha256": "a4568876978dafe1232bbe0d65fb9b6930abaa45b5a94887f2075f2268cc928b"
+      "sha256": "f3b5984c2a5c1cb17f7c6ca4e1c1ac6b2c1e84247189786219246cb671bf27e2"
      },
      {
       "name": "preview.js",
@@ -7763,8 +7775,16 @@
       "sha256": "374d3bfb4c10c58656ab48be7f1ce0c3be89fc95f54f7c6ef60920950c0b1b06"
      }
     ],
-    "icon": null,
-    "preview": null
+    "icon": {
+     "name": "icon.png",
+     "size": 52743,
+     "sha256": "7a79c3c8a60fa2e5c2b6be479137179a0e75ddbed87bef1e0d194d3b8adc22c8"
+    },
+    "preview": {
+     "name": "preview.jpg",
+     "size": 126498,
+     "sha256": "1732bbe56924a1dcef31e6ad17ccc6551d481a879dd5dcff9577f4d255738a07"
+    }
    }
   },
   "github": {
@@ -11080,6 +11100,42 @@
   "p-dock-train-v1.0.3/preview.jpg": {
    "sha256": "d0d7070c05482f5f18b4878c53e5a51de00b2a8d17d2a5dd2504caf0929348ee",
    "size": 115139
+  },
+  "legacy-argus-ab6271a9dc625e4ced83315019db16337ecb23b8/argus-ab6271a9dc625e4ced83315019db16337ecb23b8.zip": {
+   "sha256": "8995fa905f595c4575f13b4ca5a8f40ff69f6c897365479eaca168a56699b36c",
+   "size": 12085
+  },
+  "legacy-argus-ab6271a9dc625e4ced83315019db16337ecb23b8/icon.png": {
+   "sha256": "7fdd8b313c24d62a0c3a187a9b2f50450a04eaab8e33bcb5dad76e5592259d4f",
+   "size": 14383
+  },
+  "legacy-audio-visualizer-ab6271a9dc625e4ced83315019db16337ecb23b8/audio-visualizer-ab6271a9dc625e4ced83315019db16337ecb23b8.zip": {
+   "sha256": "92b0f72dcf2d1aeefbb93a5e2b50659acc1e954c4ce554e17a97351356df21f8",
+   "size": 46540
+  },
+  "legacy-argus-ab6271a9dc625e4ced83315019db16337ecb23b8/preview.jpg": {
+   "sha256": "e8a772816bfd4862a58d7a0d86fc7b770a9b7102f371653f4d86cc58da1ba11a",
+   "size": 144267
+  },
+  "legacy-audio-visualizer-ab6271a9dc625e4ced83315019db16337ecb23b8/icon.png": {
+   "sha256": "72add713b2a38caafd7ea6328afc205128d87909a96f8818c0073b9b7ebf9759",
+   "size": 56244
+  },
+  "legacy-audio-visualizer-ab6271a9dc625e4ced83315019db16337ecb23b8/preview.jpg": {
+   "sha256": "cf1a4ca4219098bc03d56d7fb2250bd9a5d1a9273d1e36fd62f9476f62ca9c74",
+   "size": 213748
+  },
+  "legacy-file-search-ab6271a9dc625e4ced83315019db16337ecb23b8/icon.png": {
+   "sha256": "7a79c3c8a60fa2e5c2b6be479137179a0e75ddbed87bef1e0d194d3b8adc22c8",
+   "size": 52743
+  },
+  "legacy-file-search-ab6271a9dc625e4ced83315019db16337ecb23b8/file-search-ab6271a9dc625e4ced83315019db16337ecb23b8.zip": {
+   "sha256": "dbf17f3d6ddb95a32162994d3e16de609946050dbe63591006a1c7ac72c6b8cb",
+   "size": 129642
+  },
+  "legacy-file-search-ab6271a9dc625e4ced83315019db16337ecb23b8/preview.jpg": {
+   "sha256": "1732bbe56924a1dcef31e6ad17ccc6551d481a879dd5dcff9577f4d255738a07",
+   "size": 126498
   }
  },
  "revoked": [],
