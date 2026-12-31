@@ -1,6 +1,6 @@
 {
- "serial": 77,
- "sha": "a7899cf0dcbe85d894734900efec4ec53e73f1ee989a6869ded6f30c191a2ff7",
+ "serial": 78,
+ "sha": "823a21a3423b5b154c6a404f927ee98171f875ec20c2fb5f158326c16163f995",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b90f327b3f64c9727db394cba3cc368129118949541797b815cbc6c1688a70b2\""
+    "etag": "W/\"ace9919cfe83885900e84d2b48b5c35cf8f97b5dd9cf90671097a02cb78359f9\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ff674bf8e46e6886da8e0eb40852dd669bacbc83651912cf2c1233123ba2dfdd\""
+    "etag": "W/\"17b042c57561fb029bfb0e976c6f6eed55ae3f51c230dde49432f788169c5582\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"31c5e79eecf78082538ef0971c4acfc18fc3475e81b00ae397b140e3c181486e\""
+    "etag": "W/\"4127c441d8cfa3bee1c9bbf5b083fab0352f1b563899b1d765566c914ab2618c\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4667f329ed66b4025f363569dbaac42910f69f371097bac1cecb2c9fcc28e0f4\""
+    "etag": "W/\"e544a472e991c9358bd0c75c1f38a43d114f6fd4ecc50ba35ca67e6052b97c14\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"54a0e625c41fc3db2e25e7c45dcc7d43773325c2b48e50567542a3dd22309c50\""
+    "etag": "W/\"4a54849362f0eab13e040c41d27da103cca283f6892dabd9e0d411de7fc5b998\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"95f948b5d3e1db739a1fb1c9c6f9939e4d5e1f1e749a76c32de92092a89e9877\""
+    "etag": "W/\"cc260a5cac463b48af58070fcefe284cf20cbd5c6bc55ea0839e1fbd6ff6685a\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ea84aca966556751c762d8b5835cc6de1ab5cf2be91808bd459f32b24fe6b6aa\""
+    "etag": "W/\"83c4295e4986b6ef07f323ef032021ba8426291b8189bad13c1e27c2ccabddc5\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7c96a00876e74aa30e591b46b2f5fb606dd963f3d4ad5434ac0b7fdb86a6b191\""
+    "etag": "W/\"2299758b260172bf4f3ca42137fbdd832fc879c58fa685da35c674917bc9d8db\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b41f1e7814ac0bfb5ed4c05653b52f0d4e61f4b1d507bd92c570f0574d25e270\""
+    "etag": "W/\"909f94b3c0204efd1c3ef423d2c2b72cb8498aedf5d55f08fe4318a9c2b203f5\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"638b4bba89b3b45f998dc4a017d84d9d71282a16f59fbc1413df0941c9a9dbb9\""
+    "etag": "W/\"b9c4fea8c1ae7090c87254275481504b8387274449bc92bb74efb14bc3828e6b\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"61659110270cb0dea3195c9eb5b27c933e5919b9cfe638ffb2aa4e9cb309c420\""
+    "etag": "W/\"ac555245aa5399dcc54387da6a44eba4fe390b5df2ec1e03998dc9f148ca6a3e\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c6e441f1ae9ba1bd4f32652dfdc07afb0ef7ddc6c4a026bc19497656da748d90\""
+    "etag": "W/\"994c210c66b7425464227f7c456bc78e566f440eb5a38567ff20a9168695d39b\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"743623de9696d7d1901d568026f9e66d793a9add083a024ad2702d7f87581878\""
+    "etag": "W/\"35a963a94b6423ceadde4234a2551668049cc39dcf5632e51b633cd94744a86b\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d0b8d9a047832dcbc549b328b6b3a756d558f0817923d1d46d8793be1d5d4c28\""
+    "etag": "W/\"f09b6a236b8b7ea785fae32dbf3aee32adf19d07a95340055fe7c0a879bfd299\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fea56d7dba8ac341060e63e1b63d96dcad7ae7240024d2e0f8e64f333b1660ef\""
+    "etag": "W/\"82fb289c5a6a61c03a1ad354cd9933d04e347c77c35278050f5e133499b1073c\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1b0bf7061b3fa8ccb9899ad5268d470de3959d84569bafb3d391c2cf09f20d5d\""
+    "etag": "W/\"2c16f8c4196909b87ddca0a5cc3d5f2bb9ef26a9dfd934fa56bfe31ed04f890e\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d4c9d468f04cb3b2309b38957d568782aaee28082f333b3aeab460a2ed6c8fd7\""
+    "etag": "W/\"78fc64c9ba5652fbbd4ceba512578d51eca7cd073dcbe34f146cfebe6a7bc6bf\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"24650f4e37b36b2c5477ef92ab7482c2370b33781c76e0a0f78266154180ced7\""
+    "etag": "W/\"a90e25ac10c85b2e244122aa4f1dd0ed6383d5ab792a382d09750952fe2c8420\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f9221cb4168427e136736f16cd2ecbda678935018307180df9740e8a573b20af\""
+    "etag": "W/\"678fc09adec648efcf6e7969f74f02cf94719420ef9458fc2798cb85216a6ae5\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0f08520eb51838f68e429448a3c6a5b3a4c34ad0abf503fc0b39be32b0dd1353\""
+    "etag": "W/\"29990d1c82384eea86b5fd0e00c5883d5364b223f12072cf4bca85224a06b985\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"185671d72c7e9bf7537f4eb986cab5aee739ac4ad919a287fd2be85924d4659c\""
+    "etag": "W/\"03946273955ffeff200dc9ad8d1271ac4b70f1eb1a2985cf6347d9a9e860a913\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"730e1da78b6ffdf82113889bba796d63301f1269a16bea0c46c26dc69797b7ac\""
+    "etag": "W/\"95704eb145c0d613b734e0632cb232f2fd1a7ee91c2c2ddb85fa54d4522cbf39\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"42cf88150e3e3639b8d9033cb05692e4088572fc06155cb19f44f3d1a43c0a22\""
+    "etag": "W/\"8eb5618f8d960a21d61336bb2b23df05adceaf6dc81029e494e8c64935b9e0d8\""
    }
   },
   "dock-train": {
@@ -4997,7 +4997,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fa454d60216e11a4080b1e8606e2dd1d55accfd71d5702015cf3d1679db7b6a1\""
+    "etag": "W/\"75b9b8d33d936b6f9bff64e1727353e6b1ceab135034af2c06497c14649ecc90\""
    }
   },
   "eco-island": {
@@ -5126,7 +5126,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"10667a277f5919fa138ee3c89cd1d1b6c06c59fb6de8487c6802e0ad2f41c03e\""
+    "etag": "W/\"50edc69a4032ff062bb62935bf9cd4c209cb5d88c6768683b58a1382d37c4bdc\""
    }
   },
   "mochi-park": {
@@ -5260,7 +5260,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c553f0dc39260f1460766cb8b3bd8e496730f05a801205ff09c6fc7301589807\""
+    "etag": "W/\"9af69ff8cebde7a10c5288d3eb7681dcf58431ca42a92544c6b80e92246eef7a\""
    }
   },
   "anniversary-island": {
@@ -5635,7 +5635,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ecc046456892b19cff54647c56ab4505d9c40fcbc0675c521a1b1d11e181b378\""
+    "etag": "W/\"5a60c583ffedc22c2f1881853f001fb6af5f4656bdc3a49fc91754c25ecda255\""
    }
   },
   "market-island": {
@@ -5891,7 +5891,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"333faf0af0f938c8c9b1ed87a7cfaa82f8d566f5e5d16f4c6a7c914a7b239192\""
+    "etag": "W/\"448125f9c3148be5946ea1fc83c552db793c0619df1dc2994c8cec31d76049e6\""
    }
   },
   "ambient-light": {
@@ -6011,7 +6011,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ba6e91c5c4208fea321a91ac634cf03dc77f4cbeeda2bd97dc7592d605b52af2\""
+    "etag": "W/\"8a1c1c204177617ddadd2fea57c745a77bc1b87cf428934183cf9d3bc9491c86\""
    }
   },
   "github-workbench": {
@@ -6124,7 +6124,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cace0a769713c6c00f49e9839b40501dc88aa5394ea68dfba2db75309f02c55c\""
+    "etag": "W/\"6e1fc14fa67ee77a4e1da3cd4aa238ac02fb7203c76625899aa0cd7e6b03f4b5\""
    }
   },
   "screen-time": {
@@ -6237,7 +6237,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"caac311bb4bc38360307555bcfeb73cb20d7ecd69f278d9450b7cf77fb4848b4\""
+    "etag": "W/\"9877359b5ae135e05997c140c2c4a890ae3a2f65a08d5af4cf0061da5c330357\""
    }
   }
  },
