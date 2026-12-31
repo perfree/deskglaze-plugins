@@ -1,6 +1,6 @@
 {
- "serial": 56,
- "sha": "75a250ce20ae40ac0d1d2450937d9f09fe7f5dfbfcdce2aa297acb509caaa032",
+ "serial": 57,
+ "sha": "240279c92b03b00e8c8938271b32684130091a8406c4174a71efaf6b25832093",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6083521f30117a3d9bfff8afec31ef342d1f4eec47c99d909256896a186cba57\""
+    "etag": "W/\"247da9c0b4bcdae9f240eed43fef25571f91d9d3c7c19067ac37bbd431293d3e\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6701b994ff9e190ca07614fbb7a476cd3cecaff73afb0d5e94b6c6f92fd80f53\""
+    "etag": "W/\"80947008c7e8dafff878a4ea03fbd5061cbdf5c591169a834c761aafb3ea7992\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1fb15f7fd36a7c4f3b47882b31e544357fb3a8b7081c40f692993179699af40e\""
+    "etag": "W/\"ad6cfe2184d64a963a14f8eef18467cc27be96284a590fc697010b47e09aa30d\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9cd22650adff465e5d91f5b00dcce552db1c3f64d7ad0a8aa6ef731e578894a0\""
+    "etag": "W/\"c11bbe8c7d36c144fc4cdaf0864e5c00c77b8f709c1c13c7dc324f3fa4d9649b\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ca0f313dbf384da3263b3e7153e74bd491f736e83bf8c9d1223b3175e5441954\""
+    "etag": "W/\"243bcb40de105cd8ea9694969216a86ed8fde59f78ca68762856a3dde7289daf\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"74e078a92151aa0b6b8f09a932a2551c036a09fe1b7842bbe1694b25a517d86b\""
+    "etag": "W/\"1897f12c2ee5eb75b518d405372dd0f689b07235d12829de40c493c945f249b8\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1cdb66eca6805549c444d66c83a8035d102618535f3696170d7b5b5e3c5d847d\""
+    "etag": "W/\"a4947f8b45c881e787447bcc35db6f85fad1f29aa8aa1faacbf2964e63ce7df0\""
    }
   },
   "desk-widgets": {
@@ -2374,7 +2374,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0107be8d5a55a78604f2cfd46ee6b893b25d9560df86e27e69b4048d912d817b\""
+    "etag": "W/\"f28e2af5cf03575f0db0ab1bb16e4d54cf7614d517a49a17ad6d50b66c437e79\""
    }
   },
   "colloid-icons": {
@@ -2450,7 +2450,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b4024217774aa632e45392751b267bb9150a491d1745355e1df12924f20e6130\""
+    "etag": "W/\"b30136f0e80b1a813b8434c9f696cceca0f98ac688bda7512ba1be66c5c9b273\""
    }
   },
   "dock-pinball": {
@@ -2569,7 +2569,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b68b71643728aefeb4571c0fb5ed4642db625319b3096a366832dd7c5a2057fc\""
+    "etag": "W/\"cde540c4ec66dc74c8c845545142b87b45454d921fe3bf8872b9dc560dffeb53\""
    }
   },
   "fluent-icons": {
@@ -2646,7 +2646,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"85fdddaebd982f4af697f486731ccac55db6975064fed04a1648e1d7b1ddf6ac\""
+    "etag": "W/\"67cbc370bcedc11a968568b10e24b1fee0037d17eed497267b800eb830fc46a7\""
    }
   },
   "seasons": {
@@ -2746,7 +2746,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ddde8804552e1ea453f2e0b961042a0d1807e8ef2b67a50392699804085a9887\""
+    "etag": "W/\"9fc390f07a5a0b2980dfe8173daf1cf04997c0a60d7fd1e34bd4e767888dfb1c\""
    }
   },
   "sticky-notes": {
@@ -2854,7 +2854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"45a2a6a1931c5e0741e741c58d38b21a72648c4e6033509a211660bbd87e30dd\""
+    "etag": "W/\"1db418f3e0c8f5100f1a5c8403f7223f94175d5fdfc9b7a2173aadcb312220ae\""
    }
   },
   "theme-pack": {
@@ -2926,7 +2926,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"805db1e1d2db9f4bb9851ed6a8eef5627fe6c8176539e148b360ca5c458b6278\""
+    "etag": "W/\"cd38f5cee64885a90dd4bc5f903d77447babd9cae21f748e4508a5f93a211cc6\""
    }
   },
   "wooden-fish": {
@@ -3049,7 +3049,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c356f574b99e58b1dad0cb9bcb055d0e2dbe48f9a6eb0b6f2f599df09747ceb4\""
+    "etag": "W/\"6e940cae0ca4269dce8b26862256d480023132c144fbab0e2106883a7ab00783\""
    }
   },
   "island": {
@@ -3265,7 +3265,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e6c1a795d8b34552934c0cab97b490194a429db2809d4e7257623804539a4bf5\""
+    "etag": "W/\"d72bfa4e04c918e9516608eb2c9ab084ecd5dca0f7dd5a92f51e5c991a015a0a\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3469,7 +3469,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3853033045709fda6f117288241820b7030ca7f5f57d56462d39e974e843788c\""
+    "etag": "W/\"80cbdcecee19af3895af7609b744ad005326ea3f9fe8e5bab2347d98781680c1\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -3581,7 +3581,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6555d1244ddd0599c6a7d147d4ef8f78a3278675012c6fc7b86b7ef3cd78dfd6\""
+    "etag": "W/\"f4aff0f5e260269c42928c0b95f4607d5602cfc04fe82ab948600bb3eac1e0bd\""
    }
   },
   "let-it-boom": {
@@ -3784,7 +3784,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8b19fdb402e8d790b1413d7e8f02b97d87f15f89450a156a12ecc66d960e4883\""
+    "etag": "W/\"307be495323cb59ece12fbbd49c53253ad5c9366ba386f6ecd0532ca3b16406b\""
    }
   },
   "scheduled-mute": {
@@ -3913,7 +3913,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c13799b8b4ecd2d36f201e5142a87cb577a0d54d80a5fafdb048404b817466cf\""
+    "etag": "W/\"37d323fe1361817a0eab52a42495e93ee3d3cf1dad27f43ef2302d1d410d3d1e\""
    }
   }
  },
@@ -6380,11 +6380,11 @@
     "category": "生活"
    },
    "release": {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "d62322224e5eda127a505c35c4d621374ec64507"
+     "ref": "dcdb3b7ca050369c7464a35fdf921d7678968089"
     },
     "api": 0,
     "minApp": null,
@@ -6392,21 +6392,29 @@
     "capabilities": [
      "run"
     ],
+    "news": {
+     "zh": [
+      "顶栏可显示天气图标和温度，晴天和多云会区分昼夜。可在设置里切回文字。"
+     ],
+     "en": [
+      "Show the weather icon and temperature in the bar, with a text option in settings."
+     ]
+    },
     "package": {
-     "name": "weather-d62322224e5eda127a505c35c4d621374ec64507.zip",
-     "size": 6242,
-     "sha256": "82935935feb3ff55b8520271fbaa812c67321fd368cb889f2c0ac29d8a922d19"
+     "name": "weather-dcdb3b7ca050369c7464a35fdf921d7678968089.zip",
+     "size": 7262,
+     "sha256": "c05bfb8593efcf5f37286dbc6d5d6c69e59b56585703f3b3939c50d1b72e7ab2"
     },
     "files": [
      {
       "name": "plugin.ini",
-      "size": 771,
-      "sha256": "377d4fb381bad5ffbec948bfc203ca98b8f6cb941c8d624bed5695f090aaeb25"
+      "size": 1152,
+      "sha256": "aada20416408f9a357f35488031f5caa65463b1f7f55a0596539f5780d696540"
      },
      {
       "name": "weather.ps1",
-      "size": 5255,
-      "sha256": "29679f6778176d806e7674bd7deab0066f73fc70e94df6d8ed11dfd233a3e2b7"
+      "size": 5894,
+      "sha256": "03d94f6c3635c8b6e9d5878051cb3c5b402a093ab0bec30d9c488a5477a1eaa3"
      }
     ],
     "icon": {
@@ -7745,6 +7753,18 @@
   "legacy-virtual-keyboard-ec90674e6d16ba6a19e240a1937d6b3faba3f5b4/preview.jpg": {
    "sha256": "1896edd163bacc464e19530ee1c0eef9c31a6618c5fa7cb007a3c91a6dc10be1",
    "size": 20207
+  },
+  "legacy-weather-dcdb3b7ca050369c7464a35fdf921d7678968089/icon.png": {
+   "sha256": "6406814fa0339ad298468cea30b65146912cc7aa0a66fc086a8b9dd298d945e4",
+   "size": 4020
+  },
+  "legacy-weather-dcdb3b7ca050369c7464a35fdf921d7678968089/weather-dcdb3b7ca050369c7464a35fdf921d7678968089.zip": {
+   "sha256": "c05bfb8593efcf5f37286dbc6d5d6c69e59b56585703f3b3939c50d1b72e7ab2",
+   "size": 7262
+  },
+  "legacy-weather-dcdb3b7ca050369c7464a35fdf921d7678968089/preview.jpg": {
+   "sha256": "d0c9ed9118d0d88f682c3c2b32c95d6e77a949a407971167e4d10d4da8fda9e7",
+   "size": 28911
   }
  },
  "revoked": [],
