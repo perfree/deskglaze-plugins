@@ -1,6 +1,6 @@
 {
- "serial": 80,
- "sha": "2a4b651fa15584259abc2fa898de64f7f5dde8fe211407ad97e94026d1797c62",
+ "serial": 81,
+ "sha": "898621e90427617717df6c09cbfb7728034269415010886772a7d7c5cf69e999",
  "plugins": {
   "offwork": {
    "releases": [
@@ -4869,6 +4869,86 @@
   "dock-train": {
    "releases": [
     {
+     "version": "1.0.3",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-dock-train",
+      "repositoryId": 1519449760,
+      "ownerId": 34746579,
+      "tag": "v1.0.3",
+      "commit": "29a74ff32bb990cd6d5229337a097c8c7a40c765"
+     },
+     "api": 9,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "layout"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "取消外围轨道、枕木和信号灯。车轮贴着 Dock 行驶，在支持的宿主上跟随实际底板和自定义圆角。"
+      ],
+      "en": [
+       "Removed the rails, sleepers and signal. Wheels follow the Dock edge and use the actual plate and corner radius when available."
+      ]
+     },
+     "package": {
+      "name": "dock-train-1.0.3.zip",
+      "size": 399196,
+      "sha256": "9e0352e9669c77fff1d997527302b3ca4c770fcf1ab81313d21a9d28bcb59892"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "amber.png",
+       "size": 97857,
+       "sha256": "39d352b96944bb4dee2515c51c5b27cfb0e98dffaf6a42bd8673bdb1eadd4657"
+      },
+      {
+       "name": "driver.png",
+       "size": 27235,
+       "sha256": "e4d4c52008629edc5caa814a314f2b7f121d49c0fccc95f90f0dcff41e4d8691"
+      },
+      {
+       "name": "engine.png",
+       "size": 150373,
+       "sha256": "c1919c34541ebdd2b9f16f256a16ea2cb5d35618bf84a5550838873ce8415687"
+      },
+      {
+       "name": "main.js",
+       "size": 23081,
+       "sha256": "4fb354e17cc47bc3177cac852ad1cb269bb258917e359b07d5f6628355ee4f40"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2138,
+       "sha256": "364795078e0c0fbf9236361266b1ea46cca03854926672834c210620cc7cc391"
+      },
+      {
+       "name": "teal.png",
+       "size": 96764,
+       "sha256": "5874f3f48dea385f2ce24a946309493d41ab16e3d3158d9367181d490681564c"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 54572,
+      "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 115139,
+      "sha256": "d0d7070c05482f5f18b4878c53e5a51de00b2a8d17d2a5dd2504caf0929348ee"
+     }
+    },
+    {
      "version": "1.0.2",
      "source": {
       "type": "github-release",
@@ -5113,20 +5193,20 @@
     "author": "Perfree",
     "about": {
      "zh": [
-      "默认沿 Dock 外围绕圈。靠近屏幕边缘时只露出放得下的部分，列车继续过弯。也可选沿边往返。",
-      "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起整条铁路。"
+      "默认贴着 Dock 边缘绕圈。靠近屏幕边缘时只露出放得下的部分，列车继续过弯。也可选沿边往返。",
+      "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起小火车。"
      ],
      "en": [
       "The train circles the Dock by default. The screen edge clips the outer section. Choose Shuttle to run along one edge.",
-      "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the railway."
+      "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the train."
      ]
     },
     "notes": {
      "zh": [
-      "所有图层均可点击穿透。轨道较短时会自动减少车厢，喷汽不播放声音。"
+      "所有图层均可点击穿透。Dock 较短时会自动减少车厢，喷汽不播放声音。"
      ],
      "en": [
-      "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
+      "Clicks pass through every layer. Short Docks use fewer coaches. Steam is silent."
      ]
     }
    },
@@ -5190,6 +5270,26 @@
        "Clicks pass through every layer. Short tracks use fewer coaches. Steam is silent."
       ]
      }
+    },
+    "9e0352e9669c77fff1d997527302b3ca4c770fcf1ab81313d21a9d28bcb59892": {
+     "about": {
+      "zh": [
+       "默认贴着 Dock 边缘绕圈。靠近屏幕边缘时只露出放得下的部分，列车继续过弯。也可选沿边往返。",
+       "点顶栏的火车暂停或继续。右键菜单可以喷汽，也可以收起小火车。"
+      ],
+      "en": [
+       "The train circles the Dock by default. The screen edge clips the outer section. Choose Shuttle to run along one edge.",
+       "Click the train in the top bar to pause or resume. Right-click for a burst of steam or to hide the train."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "所有图层均可点击穿透。Dock 较短时会自动减少车厢，喷汽不播放声音。"
+      ],
+      "en": [
+       "Clicks pass through every layer. Short Docks use fewer coaches. Steam is silent."
+      ]
+     }
     }
    },
    "entry": {
@@ -5197,7 +5297,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d8a600f83b95cb5bc625cc9a84acf435e23774a1e326ed9b4332cf4d307ef065\""
+    "etag": "W/\"dcfd01efb89a13bfc9b981c0364d397666bd8ee9a0083934475214249e9ebe21\""
    }
   },
   "eco-island": {
@@ -10968,6 +11068,18 @@
   "p-dock-train-v1.0.2/dock-train-1.0.2.zip": {
    "sha256": "6817610336e238ca564cb222f3b826d67d352af997803c3af53a5adf85562503",
    "size": 401606
+  },
+  "p-dock-train-v1.0.3/icon.png": {
+   "sha256": "821acf4616895a55982d724d436a231cadf37850f0a9f1bb86d22cbef1d6babe",
+   "size": 54572
+  },
+  "p-dock-train-v1.0.3/dock-train-1.0.3.zip": {
+   "sha256": "9e0352e9669c77fff1d997527302b3ca4c770fcf1ab81313d21a9d28bcb59892",
+   "size": 399196
+  },
+  "p-dock-train-v1.0.3/preview.jpg": {
+   "sha256": "d0d7070c05482f5f18b4878c53e5a51de00b2a8d17d2a5dd2504caf0929348ee",
+   "size": 115139
   }
  },
  "revoked": [],
