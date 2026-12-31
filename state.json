@@ -1,6 +1,6 @@
 {
- "serial": 55,
- "sha": "7b66ab1ca310be68ca8e6cfcb037dc95fd56e6c520813457c18b7d499ebae5a3",
+ "serial": 56,
+ "sha": "75a250ce20ae40ac0d1d2450937d9f09fe7f5dfbfcdce2aa297acb509caaa032",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e0694a4958b88e055e0b4870b1370304e854617fbc2ed35593e3a261ceeee6d2\""
+    "etag": "W/\"6083521f30117a3d9bfff8afec31ef342d1f4eec47c99d909256896a186cba57\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b0170efd6addcb89f862de555a24a450937826684631bcd74a7c52aca405e81f\""
+    "etag": "W/\"6701b994ff9e190ca07614fbb7a476cd3cecaff73afb0d5e94b6c6f92fd80f53\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8a116d670af769c046581aad3033932e9c66fb63cd06fab050ddcd811bda513d\""
+    "etag": "W/\"1fb15f7fd36a7c4f3b47882b31e544357fb3a8b7081c40f692993179699af40e\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1edbdb15c5ec92f440a6a8ecee6238655753bd5419aa350e35af6c2735d98970\""
+    "etag": "W/\"9cd22650adff465e5d91f5b00dcce552db1c3f64d7ad0a8aa6ef731e578894a0\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"45adb2ca036d8fdf1a4dd14e3714a5bdf6be3041644f242881e919cd32cf5e99\""
+    "etag": "W/\"ca0f313dbf384da3263b3e7153e74bd491f736e83bf8c9d1223b3175e5441954\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5bb1494744863989f2338bd58d10a8fae0fb5342d3508bc2a6734d9ec8410f4e\""
+    "etag": "W/\"74e078a92151aa0b6b8f09a932a2551c036a09fe1b7842bbe1694b25a517d86b\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d113b00fa36e4878ed7dcccd4d500aaf439adc7738e56987ab55c08bd19f77be\""
+    "etag": "W/\"1cdb66eca6805549c444d66c83a8035d102618535f3696170d7b5b5e3c5d847d\""
    }
   },
   "desk-widgets": {
@@ -2374,7 +2374,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"df504e3d6d0b4c9deea26add03e25d80d46531ee3209dad13443b313fe184a24\""
+    "etag": "W/\"0107be8d5a55a78604f2cfd46ee6b893b25d9560df86e27e69b4048d912d817b\""
    }
   },
   "colloid-icons": {
@@ -2450,7 +2450,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"464696b3aa1e5f6ce36b18ce4a8564f97fc31287044fc6f24c26bde9e4957e96\""
+    "etag": "W/\"b4024217774aa632e45392751b267bb9150a491d1745355e1df12924f20e6130\""
    }
   },
   "dock-pinball": {
@@ -2569,7 +2569,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2384977a58140204c91476fcb0885409320668e404aebe605be999fc1f1ddd94\""
+    "etag": "W/\"b68b71643728aefeb4571c0fb5ed4642db625319b3096a366832dd7c5a2057fc\""
    }
   },
   "fluent-icons": {
@@ -2646,7 +2646,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3da3d40af87a575d6e69fbb626f968e05f0a0e3d3d09c64197302a4df9099f0d\""
+    "etag": "W/\"85fdddaebd982f4af697f486731ccac55db6975064fed04a1648e1d7b1ddf6ac\""
    }
   },
   "seasons": {
@@ -2746,7 +2746,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"35e6b8cfb4586026adc44cba4e69c4f70d587d6b9b9e38f22691e2efb6c07d63\""
+    "etag": "W/\"ddde8804552e1ea453f2e0b961042a0d1807e8ef2b67a50392699804085a9887\""
    }
   },
   "sticky-notes": {
@@ -2854,7 +2854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f0ed24ac9fe616d00932e92c8cc44d42ab71cc0667431b2b970adc3e9985f501\""
+    "etag": "W/\"45a2a6a1931c5e0741e741c58d38b21a72648c4e6033509a211660bbd87e30dd\""
    }
   },
   "theme-pack": {
@@ -2926,7 +2926,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"42b670a1f2b14cbcbf15c49eb7027c9cf1b03297f675e16a32da3217829d5bab\""
+    "etag": "W/\"805db1e1d2db9f4bb9851ed6a8eef5627fe6c8176539e148b360ca5c458b6278\""
    }
   },
   "wooden-fish": {
@@ -3049,7 +3049,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4b084a01ced12019dcf06f8b8c3d1d60198bcca714245b01a1adcc569aeccb53\""
+    "etag": "W/\"c356f574b99e58b1dad0cb9bcb055d0e2dbe48f9a6eb0b6f2f599df09747ceb4\""
    }
   },
   "island": {
@@ -3265,7 +3265,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"da75f7e2144133bbd42f03c91674bee13f59e0011998e3c0bc6fffdf59104a37\""
+    "etag": "W/\"e6c1a795d8b34552934c0cab97b490194a429db2809d4e7257623804539a4bf5\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3469,7 +3469,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c616471e11b327b2aa40baa55223d56db23cdd9bc41af65dae405d95820dd8c0\""
+    "etag": "W/\"3853033045709fda6f117288241820b7030ca7f5f57d56462d39e974e843788c\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -3581,7 +3581,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8439a0e8b2b26884ea79e07c697b2cec2b37387460a9fb1e02ceed78b75c29af\""
+    "etag": "W/\"6555d1244ddd0599c6a7d147d4ef8f78a3278675012c6fc7b86b7ef3cd78dfd6\""
    }
   },
   "let-it-boom": {
@@ -3784,7 +3784,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"19f8c2380439044b37cc9b89bf55fc3a5f617f0f077289380a0646d706a56da5\""
+    "etag": "W/\"8b19fdb402e8d790b1413d7e8f02b97d87f15f89450a156a12ecc66d960e4883\""
    }
   },
   "scheduled-mute": {
@@ -3913,7 +3913,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"99adf2dffa394a4e1cbfeaa2bade757e8d4bca75b3a190253b2655c05a771198\""
+    "etag": "W/\"c13799b8b4ecd2d36f201e5142a87cb577a0d54d80a5fafdb048404b817466cf\""
    }
   }
  },
@@ -6176,6 +6176,73 @@
     }
    }
   },
+  "virtual-keyboard": {
+   "meta": {
+    "name": {
+     "zh": "虚拟键盘",
+     "en": "Virtual Keyboard"
+    },
+    "desc": {
+     "zh": "点击顶栏按钮打开 Windows 11 触摸键盘，不联网",
+     "en": "Open the Windows 11 touch keyboard from the top bar, offline"
+    },
+    "author": "YG",
+    "category": "系统"
+   },
+   "release": {
+    "version": "1.1.0",
+    "source": {
+     "type": "legacy",
+     "repo": "perfree/deskglaze-plugins",
+     "ref": "ec90674e6d16ba6a19e240a1937d6b3faba3f5b4"
+    },
+    "api": 4,
+    "minApp": null,
+    "permissions": [
+     "run"
+    ],
+    "capabilities": [
+     "js"
+    ],
+    "package": {
+     "name": "virtual-keyboard-ec90674e6d16ba6a19e240a1937d6b3faba3f5b4.zip",
+     "size": 5687,
+     "sha256": "60a1e291f0e304db5fa0c3eb13642b2c71353316fb549ed859b5ed4a4a4b18fe"
+    },
+    "files": [
+     {
+      "name": "README.md",
+      "size": 1050,
+      "sha256": "232c53edb0acd021b6b8c184f04332513907f21001d238df33f3118156a6a099"
+     },
+     {
+      "name": "main.js",
+      "size": 1136,
+      "sha256": "420ed0d38924681069867d05309f6e324c825f6e9c56dbb1a213b465103d4fe1"
+     },
+     {
+      "name": "plugin.ini",
+      "size": 665,
+      "sha256": "fa1f684dbf170c5516c074e2df7310a94d2e4cbca4d1d8f046632dc45e500569"
+     },
+     {
+      "name": "touch-keyboard.ps1",
+      "size": 2422,
+      "sha256": "ba8c175fe85925cf00d1459cc1eab60d8d323c8135ce8d3e05642631634c53f4"
+     }
+    ],
+    "icon": {
+     "name": "icon.png",
+     "size": 7788,
+     "sha256": "9971394c37d3afc0e17f526f9f4bd02eea45aaa802e3118984d3f5e1dcfd13d0"
+    },
+    "preview": {
+     "name": "preview.jpg",
+     "size": 20207,
+     "sha256": "1896edd163bacc464e19530ee1c0eef9c31a6618c5fa7cb007a3c91a6dc10be1"
+    }
+   }
+  },
   "volume-mixer": {
    "meta": {
     "name": {
@@ -7666,6 +7733,18 @@
   "p-scheduled-mute-v1.0.0/preview.jpg": {
    "sha256": "839f1b13eb28e208461bb2f313ab2d72ca2cca8e2e8c9aa92d15bcded24645ea",
    "size": 67405
+  },
+  "legacy-virtual-keyboard-ec90674e6d16ba6a19e240a1937d6b3faba3f5b4/icon.png": {
+   "sha256": "9971394c37d3afc0e17f526f9f4bd02eea45aaa802e3118984d3f5e1dcfd13d0",
+   "size": 7788
+  },
+  "legacy-virtual-keyboard-ec90674e6d16ba6a19e240a1937d6b3faba3f5b4/virtual-keyboard-ec90674e6d16ba6a19e240a1937d6b3faba3f5b4.zip": {
+   "sha256": "60a1e291f0e304db5fa0c3eb13642b2c71353316fb549ed859b5ed4a4a4b18fe",
+   "size": 5687
+  },
+  "legacy-virtual-keyboard-ec90674e6d16ba6a19e240a1937d6b3faba3f5b4/preview.jpg": {
+   "sha256": "1896edd163bacc464e19530ee1c0eef9c31a6618c5fa7cb007a3c91a6dc10be1",
+   "size": 20207
   }
  },
  "revoked": [],
