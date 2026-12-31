@@ -1,6 +1,6 @@
 {
- "serial": 64,
- "sha": "2a61019bb3e8912a0cc48d2a4898e349aff8b4d3a84c178f5757f3a23e1f62f4",
+ "serial": 65,
+ "sha": "c84b20180eba9330082d14d0ccffc70aef343691666824db308fa34220bf64e9",
  "plugins": {
   "offwork": {
    "releases": [
@@ -2295,6 +2295,82 @@
   "desk-widgets": {
    "releases": [
     {
+     "version": "2.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-desk-widgets",
+      "repositoryId": 1515370174,
+      "ownerId": 34746579,
+      "tag": "v2.1.0",
+      "commit": "7f84b34281f2f2f26e7afbadf40e00d99b088cf4"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "net",
+      "media",
+      "layer",
+      "clipboard",
+      "calendar",
+      "spectrum"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "右键数字时钟，选择「只留数字」即可隐藏背景、翻牌、日期和秒。再点「恢复完整表盘」找回原来的设置。",
+       "外观、背景和布局分开设置。可调整数字大小、粗细和时分间距，单独开关冒号、翻牌底板和未亮笔画。"
+      ],
+      "en": [
+       "Right-click a digital clock and choose Digits only to hide the background, tiles, date and seconds. Restore clock brings back your settings.",
+       "Style, backdrop and layout now have separate controls. Customize digit size, weight and spacing, and toggle the colon, flip tiles and unlit segments."
+      ]
+     },
+     "package": {
+      "name": "desk-widgets-2.1.0.zip",
+      "size": 331588,
+      "sha256": "83b1fad18b08e7242d8e69ef9642221a895c5fc927573887f769b33a1cf35f32"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "covers.png",
+       "size": 182225,
+       "sha256": "5d5f009eb4ebf2a51322add5a2399084ccaa901cb3085dff357c25b95eb56224"
+      },
+      {
+       "name": "main.js",
+       "size": 92512,
+       "sha256": "c848d5df296721036451bf2e7378f7cbfbdba8d93aa2f3477d65a3b2272d554c"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2216,
+       "sha256": "29962652a08b9b2a21d5ffdce92d64917d9708b7f78147cdcb6f204f88462d98"
+      },
+      {
+       "name": "sky.png",
+       "size": 53079,
+       "sha256": "82333dc5d2b6a0c0cee1757ce9683699ab4025de0f6e04eb10279b0ebda7ef6a"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 7958,
+      "sha256": "9aa6734426b125f09335a40d7f85e0d461c29744e18f14caa4749280ff251f24"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 160011,
+      "sha256": "861726aa5a584b3dfe262966cd234c31dd5c4a7e45604d792b5b1f5b8fe1bd49"
+     }
+    },
+    {
      "version": "2.0.0",
      "source": {
       "type": "github-release",
@@ -2466,10 +2542,28 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fa2ce1f20cf29844074cc1c9c9f47454ca0a2dfd2206af60d4582d97968320c0\""
+    "etag": "W/\"16163d8cd6df38e47b8b0af21f26d39f70240fd0f5a5063a26e32e6b1394d3cf\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
+     "about": {
+      "zh": [
+       "时钟、频谱、倒数日、月历、日程、天气和播放控制均可单独添加、跨屏拖动和更换背景。同一类型也能添加多份。"
+      ],
+      "en": [
+       "Add clocks, visualizers, countdowns, calendars, agendas, weather and playback controls. Give each widget its own background and drag it between displays."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "需要支持插件 API 11 的 DeskGlaze。日程和独立频谱默认关闭，可在「管理小组件」中开启。仅在导入或复制主题时使用剪贴板。"
+      ],
+      "en": [
+       "Requires DeskGlaze plugin API 11. Enable the agenda and standalone visualizer in the widget manager. Clipboard access is used only to import or copy themes."
+      ]
+     }
+    },
+    "83b1fad18b08e7242d8e69ef9642221a895c5fc927573887f769b33a1cf35f32": {
      "about": {
       "zh": [
        "时钟、频谱、倒数日、月历、日程、天气和播放控制均可单独添加、跨屏拖动和更换背景。同一类型也能添加多份。"
@@ -8342,6 +8436,18 @@
   "p-desk-widgets-v2.0.0/desk-widgets-2.0.0.zip": {
    "sha256": "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473",
    "size": 327838
+  },
+  "p-desk-widgets-v2.1.0/icon.png": {
+   "sha256": "9aa6734426b125f09335a40d7f85e0d461c29744e18f14caa4749280ff251f24",
+   "size": 7958
+  },
+  "p-desk-widgets-v2.1.0/desk-widgets-2.1.0.zip": {
+   "sha256": "83b1fad18b08e7242d8e69ef9642221a895c5fc927573887f769b33a1cf35f32",
+   "size": 331588
+  },
+  "p-desk-widgets-v2.1.0/preview.jpg": {
+   "sha256": "861726aa5a584b3dfe262966cd234c31dd5c4a7e45604d792b5b1f5b8fe1bd49",
+   "size": 160011
   }
  },
  "revoked": [],
