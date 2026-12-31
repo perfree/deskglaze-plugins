@@ -1,6 +1,6 @@
 {
- "serial": 65,
- "sha": "c84b20180eba9330082d14d0ccffc70aef343691666824db308fa34220bf64e9",
+ "serial": 66,
+ "sha": "5210d09199d65cf7b043681197a8ee3f7259683d9f16927fd0db4c99f9c4fb34",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b5b5944b5c4c571f846348693e0ed879c19bba46e4ec9bfda359691cec768f7a\""
+    "etag": "W/\"729c9c6321c21b332c3c7cc0eaa4760024cfd9e00f013980ab5f58d1134a7086\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9a477f11d92c09471076e9797b52b87a0b4ed2b231b4a5a44ec0b559d89a47b0\""
+    "etag": "W/\"90464ce9dce442efa90736a04ea15152ce075fe8b330f71cec2f8b3d14ba3abc\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a4e31431fc6d7b187309860c093726d806df0dc7a45f956a7c560922b0ca32f6\""
+    "etag": "W/\"da392e885af7d32cd20baeea55143ace203f0d178837b7c3ea9414648f151af1\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d086919f9131b9aaa47f64e8d4b09f310912e34b06a1ceb2422ea5efac3b8502\""
+    "etag": "W/\"4ea5ed2d277d61e1c597a6cf9206a4c77ec282a7dae9c584be52aed593cf8815\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c2d8002460c3a4b8391ea3f6f38e9080e1fd57c6a2d1295627b5f19f3ae12594\""
+    "etag": "W/\"b44e955d72f0fb5d555dd3744b6ef7d72a1d65dc637cc030fa87652eee362464\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"730acdfaa04e2baba8ac80de84b9384760a09cbbb12ce0219d3433e3c35b7652\""
+    "etag": "W/\"2ae8c60a27f5ce69c0f390b3979f826b0c8c7d8e023fc4fb7e0cf2f8d59c9346\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d712e7e85b93652ee3d377b2ec6a741a7632f44502281268fdf94cf9dada9e34\""
+    "etag": "W/\"c114eea338c1948dd126a769fa0439bc08bac360d55aae0d143d2bb9dd3dff9d\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"16163d8cd6df38e47b8b0af21f26d39f70240fd0f5a5063a26e32e6b1394d3cf\""
+    "etag": "W/\"13469ea0ae01ab0c59bc3c481b38bbc679f01a8b970caba2d2be6134afe88567\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cfed62e216141767cc26aa4aa085e64ed620060b23c27f1793978bf2e93d215e\""
+    "etag": "W/\"a47e780f29b5efb7f4c2aba9fe680ce84186dd9d4c9cc0f940dde57412548b96\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"13bddc26d5fdabe7aa28759d3e1fadb4a9de019af9ac7a0a6a00ca03ade96821\""
+    "etag": "W/\"b7cef10fa31af0ac8ce1fe465a4dcb8cdbd1fdd7f3cb44f18afea606de4811fe\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"49ea03ec27f8083700625c415b60a6989a7417f7b7312b22b38119307f7b74ab\""
+    "etag": "W/\"ab41eb0ce466243ce218f1f75199e99fa7f22d058cc9112515e39887adab433a\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"01a1e4f8dc563f471383bf58985958ac8e515dcbb8b374d62f730a428074a8fb\""
+    "etag": "W/\"ba3928163a03ae5081986286b5f42f87c985b0e0745cefcaa4e5f4d66975a2f8\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"10d6f94689b4e7e9a8af81e9b3757277a47b1cbbfdc431a41df515c1245e5df2\""
+    "etag": "W/\"e872eb0c175fc1f99bfe077e259db8a1acd0638119e8a52d1c120e18519c6a06\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"00f196eea1f0d3b435cd0c6f53d4640722a277b23ffc03008891967509dc70da\""
+    "etag": "W/\"2db05eb6b1f66c52b979dc899f77d776c7f02c777a8cfb9402c40453ec488e4d\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ff1995e10b4affeccf69064a4da89ea75a59fb2b54be99b3f07c2bf7c35879b4\""
+    "etag": "W/\"147547fd171e846ba95b3686ad6dcf4421d16cfd126eefa4fd399b263b2b9586\""
    }
   },
   "island": {
@@ -3693,7 +3693,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fe0146e11c481e4b4528ab4ab177a998d2e1044bbc75ebb6e0c9920560c0c50d\""
+    "etag": "W/\"eb9d9b872c72572a3f850ffd0c036430eb2879ef8696b5f91cfc6f75cab6b9d6\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3927,7 +3927,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"eee880f178f44419146d6406824dcf4cc2abb07144fdb6d2f9a30deac2a422e1\""
+    "etag": "W/\"c5ba56d9a313489bd5dcb34f29d9c92b4d12176e42f1d1f65b862a22affe1fae\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4039,7 +4039,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"40374fcbec0d123827898b102c60df524c84f5d92b69f6c0b5c6120877784384\""
+    "etag": "W/\"052e8feb7ee2dff6b7d83a9a60b5bb85247c523f2915a6939e10d8dba7835b97\""
    }
   },
   "let-it-boom": {
@@ -4242,7 +4242,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1eec6b7144ac3c4c1d6fc74e5974c6c0663c92966b5e8ac7e29988d84b8fe9ec\""
+    "etag": "W/\"9075ddea9b874d8ae2fb14c5f723e8a7a90c19ebbcc68fb4fc466b6ad5961041\""
    }
   },
   "scheduled-mute": {
@@ -4371,7 +4371,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"77dd4160ed1f82745c6191f63bd4607f0ae097941a3fe463acbca8a17033747d\""
+    "etag": "W/\"bd09bd278ee299982ce233b0cd64adb4e2e86c807a8fe151593bd50bb9d7d25d\""
    }
   },
   "happy-new-year": {
@@ -4504,7 +4504,114 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"655f91b77884ced402aacf8ad0faf1caf2becdabd5ab6eeb1d00572dd821ad65\""
+    "etag": "W/\"6440d547b745774b3e52ef437ce05e7d4386909f0cd091b26ccac1afe44f585a\""
+   }
+  },
+  "show-desktop": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-show-desktop",
+      "repositoryId": 1519103878,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "4854867fa0f02537f6d2cff9656aee76280acc0d"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "show-desktop-1.0.0.zip",
+      "size": 2298,
+      "sha256": "a9901e25a0ca620874830bcaf79ed21cc37697a11327d7137ee0bda764b3be2f"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 194,
+       "sha256": "0e5004cb383f108757527014f2c5e7e97f95ea5e87594e0674132cf1dc9b5dbb"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 734,
+       "sha256": "638f0d157f46c71538d8a7471c4678baa5fda31398b273218683be582b9059b1"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 13202,
+      "sha256": "8fc76ac0c22038839b493db8501f2a920fa8a044fef995e31a28d88183407612"
+     },
+     "preview": {
+      "name": "preview.png",
+      "size": 80053,
+      "sha256": "720b56bb630e9f47f8297f3e912c76c6f8973e4706771a8f09fad65b1bf80667"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "显示桌面",
+     "en": "Show Desktop"
+    },
+    "desc": {
+     "zh": "单击顶栏或 Dock 图标显示桌面，再次单击恢复窗口",
+     "en": "Show the desktop or restore your windows from the top bar or Dock."
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "使用 Windows 的显示桌面功能，效果与 Win+D 相同。可单独关闭顶栏或 Dock 入口。"
+     ],
+     "en": [
+      "Uses the Windows Show Desktop action (Win+D). You can hide either shortcut in the plugin settings."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "若 Dock 接管顶栏插件后出现两个按钮，请关闭本插件的「在顶栏显示」。"
+     ],
+     "en": [
+      "If the Dock also hosts top bar plugins and shows two buttons, turn off this plugin’s top bar shortcut."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "a9901e25a0ca620874830bcaf79ed21cc37697a11327d7137ee0bda764b3be2f": {
+     "about": {
+      "zh": [
+       "使用 Windows 的显示桌面功能，效果与 Win+D 相同。可单独关闭顶栏或 Dock 入口。"
+      ],
+      "en": [
+       "Uses the Windows Show Desktop action (Win+D). You can hide either shortcut in the plugin settings."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "若 Dock 接管顶栏插件后出现两个按钮，请关闭本插件的「在顶栏显示」。"
+      ],
+      "en": [
+       "If the Dock also hosts top bar plugins and shows two buttons, turn off this plugin’s top bar shortcut."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"e1260cfee92cd945a8aacd24cf1eeaa396c5fc5e6c37e169be0fd98c36e536a2\""
    }
   }
  },
@@ -8448,6 +8555,18 @@
   "p-desk-widgets-v2.1.0/preview.jpg": {
    "sha256": "861726aa5a584b3dfe262966cd234c31dd5c4a7e45604d792b5b1f5b8fe1bd49",
    "size": 160011
+  },
+  "p-show-desktop-v1.0.0/show-desktop-1.0.0.zip": {
+   "sha256": "a9901e25a0ca620874830bcaf79ed21cc37697a11327d7137ee0bda764b3be2f",
+   "size": 2298
+  },
+  "p-show-desktop-v1.0.0/icon.png": {
+   "sha256": "8fc76ac0c22038839b493db8501f2a920fa8a044fef995e31a28d88183407612",
+   "size": 13202
+  },
+  "p-show-desktop-v1.0.0/preview.png": {
+   "sha256": "720b56bb630e9f47f8297f3e912c76c6f8973e4706771a8f09fad65b1bf80667",
+   "size": 80053
   }
  },
  "revoked": [],
