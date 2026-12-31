@@ -1,6 +1,6 @@
 {
- "serial": 54,
- "sha": "19a0db88dbb5c607393e1d13847214a7896ac259a1771c0f17fedf2e80dfca79",
+ "serial": 55,
+ "sha": "7b66ab1ca310be68ca8e6cfcb037dc95fd56e6c520813457c18b7d499ebae5a3",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"edcb739cdfd4676b8da0b7fe1635fe5cc26d5f0d8521407785344f3a2416d87b\""
+    "etag": "W/\"e0694a4958b88e055e0b4870b1370304e854617fbc2ed35593e3a261ceeee6d2\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"08cda5528a72622de6d814d87adfec487925037cc7bd48e4208073751d29f01a\""
+    "etag": "W/\"b0170efd6addcb89f862de555a24a450937826684631bcd74a7c52aca405e81f\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"110160d1b635a5eaf905e84b9a2f9ca7ed025855d95bc6e60df3422ee5018020\""
+    "etag": "W/\"8a116d670af769c046581aad3033932e9c66fb63cd06fab050ddcd811bda513d\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4084009d9bb2339e13758dbcf7bfa1b026f6744b7fe814fae04dcb0417e56d0d\""
+    "etag": "W/\"1edbdb15c5ec92f440a6a8ecee6238655753bd5419aa350e35af6c2735d98970\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f0f28b801eaf594d4f7eee303242346f4782ee9c787231cfcbc56a499abeca5e\""
+    "etag": "W/\"45adb2ca036d8fdf1a4dd14e3714a5bdf6be3041644f242881e919cd32cf5e99\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a04022fcc1816fe43917320597b21d8061b71e71ede3a014d641b91639149cca\""
+    "etag": "W/\"5bb1494744863989f2338bd58d10a8fae0fb5342d3508bc2a6734d9ec8410f4e\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"442ff06ba1f551aaecc53b8bc14ba90c436517e8e48adfa15cd665526a3564e7\""
+    "etag": "W/\"d113b00fa36e4878ed7dcccd4d500aaf439adc7738e56987ab55c08bd19f77be\""
    }
   },
   "desk-widgets": {
@@ -2374,7 +2374,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6f1833d989c8db8db7bdae7f9b0981b6e858f01e06eb465a12e9f36b7bea6a7f\""
+    "etag": "W/\"df504e3d6d0b4c9deea26add03e25d80d46531ee3209dad13443b313fe184a24\""
    }
   },
   "colloid-icons": {
@@ -2450,7 +2450,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"432728617a1d661a71531b5ed429a5488e7c3c56318616137c9d09cdf62d92a6\""
+    "etag": "W/\"464696b3aa1e5f6ce36b18ce4a8564f97fc31287044fc6f24c26bde9e4957e96\""
    }
   },
   "dock-pinball": {
@@ -2569,7 +2569,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a28179e3c6fd4276e5a0dd1dc740ebb26e76c2bb06b707890dc6c9350cc15093\""
+    "etag": "W/\"2384977a58140204c91476fcb0885409320668e404aebe605be999fc1f1ddd94\""
    }
   },
   "fluent-icons": {
@@ -2646,7 +2646,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"90575ea2139664c353169812f01822898e4d6fb4ebe5aea7507cf2d993b6edaf\""
+    "etag": "W/\"3da3d40af87a575d6e69fbb626f968e05f0a0e3d3d09c64197302a4df9099f0d\""
    }
   },
   "seasons": {
@@ -2746,7 +2746,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dca8d4ba04e6cda475dd69874838985fe249b3c73fa31320a3f6ce36a14cf026\""
+    "etag": "W/\"35e6b8cfb4586026adc44cba4e69c4f70d587d6b9b9e38f22691e2efb6c07d63\""
    }
   },
   "sticky-notes": {
@@ -2854,7 +2854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bc190b9e0bd56ce642fb24cbe2370368f90858cec2c6486d49405a6d0519dddd\""
+    "etag": "W/\"f0ed24ac9fe616d00932e92c8cc44d42ab71cc0667431b2b970adc3e9985f501\""
    }
   },
   "theme-pack": {
@@ -2926,7 +2926,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"737a636968d2299c37f667903d1068d27d8f964d12206080af9a01409bb446be\""
+    "etag": "W/\"42b670a1f2b14cbcbf15c49eb7027c9cf1b03297f675e16a32da3217829d5bab\""
    }
   },
   "wooden-fish": {
@@ -3049,7 +3049,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f3935f520d72ab95f83700614a3ba22414b2d44b6f8cd58b6a615f33c473306a\""
+    "etag": "W/\"4b084a01ced12019dcf06f8b8c3d1d60198bcca714245b01a1adcc569aeccb53\""
    }
   },
   "island": {
@@ -3265,7 +3265,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"234859e5cd801c48f89b130f5a9535966d1bd7b75b9196a72bf8c3bd142fbd9d\""
+    "etag": "W/\"da75f7e2144133bbd42f03c91674bee13f59e0011998e3c0bc6fffdf59104a37\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3469,7 +3469,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6b4075b75459524569d87acfccdbf2142130a66f450bbd511a7dca0bace7747e\""
+    "etag": "W/\"c616471e11b327b2aa40baa55223d56db23cdd9bc41af65dae405d95820dd8c0\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -3581,7 +3581,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"03e2945321f37e69c1a3d2ce3e39d6667d3a096c56fa9152a4d2b8bb42a7cefe\""
+    "etag": "W/\"8439a0e8b2b26884ea79e07c697b2cec2b37387460a9fb1e02ceed78b75c29af\""
    }
   },
   "let-it-boom": {
@@ -3784,29 +3784,136 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3fc354c6dac09192166aebd5b606553de4d37fc269dc292405766786ce0fd3f1\""
+    "etag": "W/\"19f8c2380439044b37cc9b89bf55fc3a5f617f0f077289380a0646d706a56da5\""
    }
   },
   "scheduled-mute": {
-   "releases": [],
-   "hold": {
-    "version": "1.0.0",
-    "why": [
-     "第一次收录"
-    ],
-    "approve": {
-     "repositoryId": 1518428288,
-     "ownerId": 43266574,
-     "tagCommit": "fb294fbc40e8d86d7904b845cbce6d15ff5d775f",
+   "releases": [
+    {
      "version": "1.0.0",
-     "packageSha256": "eefb018aa013b7aa3dcd61fc1b1e0fc64b9460022b46b5327977bacf55cea434",
-     "iconSha256": "5ed078180733277bdf4f32bc6b1cd362a5fefb9c9c1cfe2f1436df897254dd06",
-     "previewSha256": "839f1b13eb28e208461bb2f313ab2d72ca2cca8e2e8c9aa92d15bcded24645ea",
+     "source": {
+      "type": "github-release",
+      "repo": "TanCan1998/deskglaze-scheduled-mute",
+      "repositoryId": 1518428288,
+      "ownerId": 43266574,
+      "tag": "v1.0.0",
+      "commit": "fb294fbc40e8d86d7904b845cbce6d15ff5d775f"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [
+      "audio"
+     ],
      "capabilities": [
-      "audio",
       "js"
+     ],
+     "news": {
+      "zh": [
+       "首次发布：多组定时规则、跨午夜、规则叠加、应用静音与临时跳过一次。"
+      ],
+      "en": [
+       "First release: multiple rules, overnight windows, stacking, per-app mute and skip-next."
+      ]
+     },
+     "package": {
+      "name": "scheduled-mute-1.0.0.zip",
+      "size": 67292,
+      "sha256": "eefb018aa013b7aa3dcd61fc1b1e0fc64b9460022b46b5327977bacf55cea434"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1067,
+       "sha256": "5a88ddbe049ebfdef97cbe317115235c6fcbba5b87bd910dd7206dda0341a40a"
+      },
+      {
+       "name": "main.js",
+       "size": 64393,
+       "sha256": "ad5c7b88af314d615c73d833987da5fc361a40b7a4ca3054bd829895223f1855"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1526,
+       "sha256": "38dc72a8be2b4f2a3cb265a22848876fc8130b6d0b26729ae278754d6a418083"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 49666,
+      "sha256": "5ed078180733277bdf4f32bc6b1cd362a5fefb9c9c1cfe2f1436df897254dd06"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 67405,
+      "sha256": "839f1b13eb28e208461bb2f313ab2d72ca2cca8e2e8c9aa92d15bcded24645ea"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "定时开关静音",
+     "en": "Scheduled Mute"
+    },
+    "desc": {
+     "zh": "按时间表自动静音，支持跨午夜、多规则叠加与应用静音",
+     "en": "Mute on schedule with overnight, stacked rules and per-app targets"
+    },
+    "author": "TanCan1998",
+    "about": {
+     "zh": [
+      "按星期与时间段自动设置系统或指定应用的静音状态，不改变音量。",
+      "支持多组规则、跨午夜时段、规则叠加、临时跳过一次和手动覆盖。",
+      "使用绝对静音值（mute: true/false），应用目标可手动填写或从音频会话中选择。"
+     ],
+     "en": [
+      "Automatically mutes the system or selected apps on a weekly schedule without changing volume.",
+      "Supports multiple rules, overnight windows, stacked rules, skip-next and manual override.",
+      "Uses absolute mute values (true/false); app targets can be typed or picked from audio sessions."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "应用目标按 DeskGlaze 音频会话名称匹配，不依赖音量百分比或切换逻辑。",
+      "手动静音或取消静音仅作用于系统全局，并在下一次定时状态变化时恢复自动判定。"
+     ],
+     "en": [
+      "App targets match DeskGlaze audio session names; volume levels are never changed.",
+      "Manual mute/unmute applies to the system only and yields at the next scheduled state change."
      ]
     }
+   },
+   "metaByPkg": {
+    "eefb018aa013b7aa3dcd61fc1b1e0fc64b9460022b46b5327977bacf55cea434": {
+     "about": {
+      "zh": [
+       "按星期与时间段自动设置系统或指定应用的静音状态，不改变音量。",
+       "支持多组规则、跨午夜时段、规则叠加、临时跳过一次和手动覆盖。",
+       "使用绝对静音值（mute: true/false），应用目标可手动填写或从音频会话中选择。"
+      ],
+      "en": [
+       "Automatically mutes the system or selected apps on a weekly schedule without changing volume.",
+       "Supports multiple rules, overnight windows, stacked rules, skip-next and manual override.",
+       "Uses absolute mute values (true/false); app targets can be typed or picked from audio sessions."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "应用目标按 DeskGlaze 音频会话名称匹配，不依赖音量百分比或切换逻辑。",
+       "手动静音或取消静音仅作用于系统全局，并在下一次定时状态变化时恢复自动判定。"
+      ],
+      "en": [
+       "App targets match DeskGlaze audio session names; volume levels are never changed.",
+       "Manual mute/unmute applies to the system only and yields at the next scheduled state change."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"99adf2dffa394a4e1cbfeaa2bade757e8d4bca75b3a190253b2655c05a771198\""
    }
   }
  },
@@ -7547,6 +7654,18 @@
   "p-let-it-boom-v1.2.0/let-it-boom-1.2.0.zip": {
    "sha256": "c14931eabbb8fb7655d6835a200b4c98eb4775c68bcc15a1e8d26e22306e3103",
    "size": 9653494
+  },
+  "p-scheduled-mute-v1.0.0/icon.png": {
+   "sha256": "5ed078180733277bdf4f32bc6b1cd362a5fefb9c9c1cfe2f1436df897254dd06",
+   "size": 49666
+  },
+  "p-scheduled-mute-v1.0.0/scheduled-mute-1.0.0.zip": {
+   "sha256": "eefb018aa013b7aa3dcd61fc1b1e0fc64b9460022b46b5327977bacf55cea434",
+   "size": 67292
+  },
+  "p-scheduled-mute-v1.0.0/preview.jpg": {
+   "sha256": "839f1b13eb28e208461bb2f313ab2d72ca2cca8e2e8c9aa92d15bcded24645ea",
+   "size": 67405
   }
  },
  "revoked": [],
