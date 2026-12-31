@@ -1,6 +1,6 @@
 {
- "serial": 62,
- "sha": "3efd33bcf3adc8571aa76cb3a399f28793861b85ef2edde4a8857d11abdf123e",
+ "serial": 63,
+ "sha": "9d64e4d4e433539c6897fa4c0f8cea8668fe931a8870b310b2c064535c07eb71",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"46dd0164885af5dcb4f64e5f84ecb9c0aeb46e6205fdb85792d69ee89dfb3f18\""
+    "etag": "W/\"b0e4d3667417cad053bf47736e31ebece6e515e5e66dbd3eab3c642b4fcdd833\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3ef25a9b55127a8f5f58d1b589dfc556a19ea6a01a8d45fd1a53caf173c95a9f\""
+    "etag": "W/\"9ef75f3d817ebb6ecab92de7cfe553c081091c46603840c4abf1a908ae4e5627\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c0d0805e171a3ca9b2097f8e1257ed475ba08100d6ab7325ee2f2902cd888e88\""
+    "etag": "W/\"4978e1263cac3882548f7860932f8da34c0cb09328bfc6777a195266f2f6eaf1\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fbbcb6dea3c65c9f512052ee3090b011ff0d07a3c84d91718289623b528470b2\""
+    "etag": "W/\"ee520c44790b32fa2b2b23ef459e8b12947473fc9d6d87d49b7901475ea86109\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5992db92e1491fd0648c98f4cabeab5b4bcebdc70b3e4cf7d0b2f990f8cf2171\""
+    "etag": "W/\"f3de35fbfef791b24cd5cf7a41837a366dcb953dee7281d39f7d4dd073a6bab3\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"046fda6ccc9a86e7dd113673daa1e4d28c4837aab40662185e6d57791ddd76fc\""
+    "etag": "W/\"0babe083db68cc0b4e5890a2a944cbddc18fa8634ac571fe1ea37996b29af8c3\""
    }
   },
   "aquarium": {
@@ -2289,11 +2289,87 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f595e5a2fb8df5e4dd1d3d8aa8a0fdcd5ed76a423188abf08dd014eed7de72ea\""
+    "etag": "W/\"bdfd15fde0d672e990697a67050d6c18fbd00e6af89abc85f51a0dfb4e997e3e\""
    }
   },
   "desk-widgets": {
    "releases": [
+    {
+     "version": "2.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-desk-widgets",
+      "repositoryId": 1515370174,
+      "ownerId": 34746579,
+      "tag": "v2.0.0",
+      "commit": "42eeb551ff8ac665d5d8c8faf9569f1818281e34"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "net",
+      "media",
+      "layer",
+      "clipboard",
+      "calendar",
+      "spectrum"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "新增翻页、点阵、霓虹等数字表盘。独立频谱支持音柱、镜像、波形和环形，可单独放在 Dock 上方。",
+       "新增今明日程、渐变和本地图片背景，支持分享主题、锁定位置和鼠标穿透。"
+      ],
+      "en": [
+       "New digital faces include flip, dot matrix and neon. Place the standalone visualizer above the Dock and choose bars, mirror, wave or ring.",
+       "View today's and tomorrow's events, set gradients or local images, share themes, lock positions and enable click-through."
+      ]
+     },
+     "package": {
+      "name": "desk-widgets-2.0.0.zip",
+      "size": 327838,
+      "sha256": "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "covers.png",
+       "size": 182225,
+       "sha256": "5d5f009eb4ebf2a51322add5a2399084ccaa901cb3085dff357c25b95eb56224"
+      },
+      {
+       "name": "main.js",
+       "size": 88840,
+       "sha256": "dd324d672616a829c5ae0711d4b1fc2f5993230515087ca0cdd249f24e540738"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2138,
+       "sha256": "2f1d93e1427ddfb99ac31087583058bda68056683e7a665179c1bf121b1a2d29"
+      },
+      {
+       "name": "sky.png",
+       "size": 53079,
+       "sha256": "82333dc5d2b6a0c0cee1757ce9683699ab4025de0f6e04eb10279b0ebda7ef6a"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 7958,
+      "sha256": "9aa6734426b125f09335a40d7f85e0d461c29744e18f14caa4749280ff251f24"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 160011,
+      "sha256": "861726aa5a584b3dfe262966cd234c31dd5c4a7e45604d792b5b1f5b8fe1bd49"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -2364,17 +2440,53 @@
      "en": "Desktop widgets"
     },
     "desc": {
-     "zh": "时钟、农历、天气、倒数日、正在播放。城市名会发给 open-meteo.com",
-     "en": "Glass clock, calendar, weather (open-meteo.com, once a city is set), music"
+     "zh": "翻页时钟、独立频谱和日程等，天气查询会将城市名发给 open-meteo.com",
+     "en": "Flip clock, spectrum and agenda. Weather sends your city to open-meteo.com."
     },
-    "author": "perfree"
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "时钟、频谱、倒数日、月历、日程、天气和播放控制均可单独添加、跨屏拖动和更换背景。同一类型也能添加多份。"
+     ],
+     "en": [
+      "Add clocks, visualizers, countdowns, calendars, agendas, weather and playback controls. Give each widget its own background and drag it between displays."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "需要支持插件 API 11 的 DeskGlaze。日程和独立频谱默认关闭，可在「管理小组件」中开启。仅在导入或复制主题时使用剪贴板。"
+     ],
+     "en": [
+      "Requires DeskGlaze plugin API 11. Enable the agenda and standalone visualizer in the widget manager. Clipboard access is used only to import or copy themes."
+     ]
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8aa51709ec38e3e4608c385909c160ece102be3f5fc8591ae4e540c4d2a355a1\""
+    "etag": "W/\"4de7bf8127430654dc1ebc8964dd13b02ce67e1ed04f29306dfc5947e4791ce3\""
+   },
+   "metaByPkg": {
+    "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
+     "about": {
+      "zh": [
+       "时钟、频谱、倒数日、月历、日程、天气和播放控制均可单独添加、跨屏拖动和更换背景。同一类型也能添加多份。"
+      ],
+      "en": [
+       "Add clocks, visualizers, countdowns, calendars, agendas, weather and playback controls. Give each widget its own background and drag it between displays."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "需要支持插件 API 11 的 DeskGlaze。日程和独立频谱默认关闭，可在「管理小组件」中开启。仅在导入或复制主题时使用剪贴板。"
+      ],
+      "en": [
+       "Requires DeskGlaze plugin API 11. Enable the agenda and standalone visualizer in the widget manager. Clipboard access is used only to import or copy themes."
+      ]
+     }
+    }
    }
   },
   "colloid-icons": {
@@ -2450,7 +2562,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cb14666fcc88a150527f6d5aec9d8f4e7764b2dca75ec1bf3727dda726c089d9\""
+    "etag": "W/\"2136c67e2514d160f5b71cff73c2f89047024d196fd47384139ad33eb373d40f\""
    }
   },
   "dock-pinball": {
@@ -2569,7 +2681,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"80d65ad48977f6320019ba1aa676ee0fdd8ef28f0b7d61660d4561f5b43da36d\""
+    "etag": "W/\"719d192b2b8ddf342ac2ea2c608563a3283ddfd37b59c43994cc4625c48892f6\""
    }
   },
   "fluent-icons": {
@@ -2646,7 +2758,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c9986c0644645214ab9d90bb86cae23713e45bba8a80d8ddedf5ef95b99f8688\""
+    "etag": "W/\"2938c37737c91a2860c43d1b9d9a6a2c38c2417c536af49d153ea9570c43060d\""
    }
   },
   "seasons": {
@@ -2746,7 +2858,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"15f5b35743dbf427d65a2b5c54d60e4e7515d427fa17469bcc85a5f3332f84d0\""
+    "etag": "W/\"21dac47cf4addbd08230b292153ecf41f438eb267e5e040df7711030b57dfcfd\""
    }
   },
   "sticky-notes": {
@@ -2854,7 +2966,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"78ed734ccb91a07025fadbae2feb03a5744b301a8259658ee174d059bf7c3ac1\""
+    "etag": "W/\"66f3d0b021403be61f04e5906434cd034a07cb024297c29f3f393057ea8baf2f\""
    }
   },
   "theme-pack": {
@@ -2926,7 +3038,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e5993aa16321401ff90b364466cdf5aa1dc2a3ec61317be0c12978830dd4f48c\""
+    "etag": "W/\"1cb5774a4276bfaab8672baed746aa13e0133fa4fc2d4ed30263fee066c9f5df\""
    }
   },
   "wooden-fish": {
@@ -3049,7 +3161,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8a8d3de1a79f6c862278eb778fee1e2033e6ea360ba699d9f8f2fc0f45532e23\""
+    "etag": "W/\"bc68dab3ce15ca70a4e72a1ff034f551008d6e18cfd6c84abdcb4ef0725ce428\""
    }
   },
   "island": {
@@ -3487,7 +3599,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"88125bfd56a649ad628d236f25a062df3cbc076e661de50b6d1949c4aff2d585\""
+    "etag": "W/\"ee36ce0c06666999ab29ee020945c66a47e859a91500a60cce2e98d54b88a3b8\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3721,7 +3833,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"891f8c8223613251802b96757f317452a4991f6cc57a96af8c097ea119d139e2\""
+    "etag": "W/\"bf274db129e3384de907dccc80394af216a55a8324cf4d74481b039a80c02676\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -3833,7 +3945,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4d526b456b6538fb60fa24158a30ae05302e0e31248f132c818e1a199bd92763\""
+    "etag": "W/\"c962454eeaad4c1ea50ae759c75f8db8803edc0e44b1a39134c4aaf04ee3f1e8\""
    }
   },
   "let-it-boom": {
@@ -4036,7 +4148,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1f934460f61c0196e043d09576c82e9f0b9828b1bbb42996e6b3cb4b6612ab60\""
+    "etag": "W/\"2fc197a6bb234d9f2a4574f9ee7917d1208a34882881129040dd79689678dad1\""
    }
   },
   "scheduled-mute": {
@@ -4165,7 +4277,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"79483d74b63c49111f5e8ca62c33be196dc1a42d064520e198477d382029a98f\""
+    "etag": "W/\"1094996676bacb524484f33f4c4308e5b1d0cf4257b3de565e704f644d59e41b\""
    }
   },
   "happy-new-year": {
@@ -4298,7 +4410,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"386b8d51b3f5bb6261e7d4336fa0b6265ef9d84f9876b647ca5d6a376a5c7527\""
+    "etag": "W/\"b499c659642f136afb5a0c36be302277cee8ff1409ca7bd564dbc0b4eefb9908\""
    }
   }
  },
@@ -8218,6 +8330,18 @@
   "p-happy-new-year-v1.1.0/happy-new-year-1.1.0.zip": {
    "sha256": "90f0fa5a114424cd5d8113627bfe401aa1bebed6c5331166fcca15daee37a3f5",
    "size": 920004
+  },
+  "p-desk-widgets-v2.0.0/icon.png": {
+   "sha256": "9aa6734426b125f09335a40d7f85e0d461c29744e18f14caa4749280ff251f24",
+   "size": 7958
+  },
+  "p-desk-widgets-v2.0.0/preview.jpg": {
+   "sha256": "861726aa5a584b3dfe262966cd234c31dd5c4a7e45604d792b5b1f5b8fe1bd49",
+   "size": 160011
+  },
+  "p-desk-widgets-v2.0.0/desk-widgets-2.0.0.zip": {
+   "sha256": "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473",
+   "size": 327838
   }
  },
  "revoked": [],
