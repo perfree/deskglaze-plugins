@@ -1,6 +1,6 @@
 {
- "serial": 61,
- "sha": "a2cd78a62a29898311325d6daa7b59e6b67b7ab3962e0247302088fbeae0ff14",
+ "serial": 62,
+ "sha": "3efd33bcf3adc8571aa76cb3a399f28793861b85ef2edde4a8857d11abdf123e",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a2584d19342b8910d1a19c7be0501dd6c4d1b2e74e68f771cf4bc6c2d6c77dfd\""
+    "etag": "W/\"46dd0164885af5dcb4f64e5f84ecb9c0aeb46e6205fdb85792d69ee89dfb3f18\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dacec756d33f55c6d67b29519d457709fbb9779b72b774a00f10a3313b0ad019\""
+    "etag": "W/\"3ef25a9b55127a8f5f58d1b589dfc556a19ea6a01a8d45fd1a53caf173c95a9f\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"558545a69f7917fe65e307d53690b00ebd6510fde08eac47cd9615d17dcb6223\""
+    "etag": "W/\"c0d0805e171a3ca9b2097f8e1257ed475ba08100d6ab7325ee2f2902cd888e88\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"13c855bc8912c2efce9b7661a00e40940d7a2542e49b1701d00b12204261eafd\""
+    "etag": "W/\"fbbcb6dea3c65c9f512052ee3090b011ff0d07a3c84d91718289623b528470b2\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"abd74910678c3487d7dbba945c0b3d2be3acef3baf80bbb689914e11e6f2c7a5\""
+    "etag": "W/\"5992db92e1491fd0648c98f4cabeab5b4bcebdc70b3e4cf7d0b2f990f8cf2171\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"39d9c2039f29b121e5079908c3a4f34f43315b6854675c7db7c0e372ce2775cd\""
+    "etag": "W/\"046fda6ccc9a86e7dd113673daa1e4d28c4837aab40662185e6d57791ddd76fc\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c5d256e3a7c19d8f6bb1af08b3f0533802dd0eec75201eb8e072fc0a8d817cdd\""
+    "etag": "W/\"f595e5a2fb8df5e4dd1d3d8aa8a0fdcd5ed76a423188abf08dd014eed7de72ea\""
    }
   },
   "desk-widgets": {
@@ -2374,7 +2374,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4bf7a7e438748618a6db9f91569b170920e7f78a5ed7720b8b76f4fa54c069a8\""
+    "etag": "W/\"8aa51709ec38e3e4608c385909c160ece102be3f5fc8591ae4e540c4d2a355a1\""
    }
   },
   "colloid-icons": {
@@ -2450,7 +2450,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8cc30a19c16e67b461fadbd0fa6ded2789c7636120b231f8205f8b661a4fbbe5\""
+    "etag": "W/\"cb14666fcc88a150527f6d5aec9d8f4e7764b2dca75ec1bf3727dda726c089d9\""
    }
   },
   "dock-pinball": {
@@ -2569,7 +2569,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"43c8c8d88023ce97804e481f3a4302938a95228a2210ed2295b7fa58ab10aef6\""
+    "etag": "W/\"80d65ad48977f6320019ba1aa676ee0fdd8ef28f0b7d61660d4561f5b43da36d\""
    }
   },
   "fluent-icons": {
@@ -2646,7 +2646,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"36809db55909e3be224a3612ad75ba885c838899fe673f8df21c55331b296b1f\""
+    "etag": "W/\"c9986c0644645214ab9d90bb86cae23713e45bba8a80d8ddedf5ef95b99f8688\""
    }
   },
   "seasons": {
@@ -2746,7 +2746,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ea12f2593722005faed8badd93cb3faae1693ec3b2f2a69a372b4c919509cd86\""
+    "etag": "W/\"15f5b35743dbf427d65a2b5c54d60e4e7515d427fa17469bcc85a5f3332f84d0\""
    }
   },
   "sticky-notes": {
@@ -2854,7 +2854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a84fa100484ed97f8a5f8739acfe93d6a9c1458b7f33543214029b92ae800e18\""
+    "etag": "W/\"78ed734ccb91a07025fadbae2feb03a5744b301a8259658ee174d059bf7c3ac1\""
    }
   },
   "theme-pack": {
@@ -2926,7 +2926,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2647c5d05b3b4fdbe7bf2514180be9129d789a9f90653a77c46b4d558ba55256\""
+    "etag": "W/\"e5993aa16321401ff90b364466cdf5aa1dc2a3ec61317be0c12978830dd4f48c\""
    }
   },
   "wooden-fish": {
@@ -3049,7 +3049,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b21adbc6784d4b8e685745977c1428fa0226968a3f0ce14f4c870b4d4764e5d4\""
+    "etag": "W/\"8a8d3de1a79f6c862278eb778fee1e2033e6ea360ba699d9f8f2fc0f45532e23\""
    }
   },
   "island": {
@@ -3487,7 +3487,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bde1f8890484e49cbc597c1143e438e5497935743795e9df0963a34c71ed7226\""
+    "etag": "W/\"88125bfd56a649ad628d236f25a062df3cbc076e661de50b6d1949c4aff2d585\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3721,7 +3721,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4e129371ee0c80e684a796dba2d4299517edea690eb5f4ce243950d3627070da\""
+    "etag": "W/\"891f8c8223613251802b96757f317452a4991f6cc57a96af8c097ea119d139e2\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -3833,7 +3833,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"911e9e93041e430aea935a16693dc2ac4da8f9d4330d16dafe35aa2ec512936c\""
+    "etag": "W/\"4d526b456b6538fb60fa24158a30ae05302e0e31248f132c818e1a199bd92763\""
    }
   },
   "let-it-boom": {
@@ -4036,7 +4036,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3bb86e933a46683f4d3a30bf3fc4ee420cab823a003b58305cc17354cbae0ba7\""
+    "etag": "W/\"1f934460f61c0196e043d09576c82e9f0b9828b1bbb42996e6b3cb4b6612ab60\""
    }
   },
   "scheduled-mute": {
@@ -4165,7 +4165,140 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5937d02ffc8ff461d8e47bd89a591291047911d19bd77e182d85757a319c9708\""
+    "etag": "W/\"79483d74b63c49111f5e8ca62c33be196dc1a42d064520e198477d382029a98f\""
+   }
+  },
+  "happy-new-year": {
+   "releases": [
+    {
+     "version": "1.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-happy-new-year",
+      "repositoryId": 1518957760,
+      "ownerId": 34746579,
+      "tag": "v1.1.0",
+      "commit": "70bb7204f5174dada20a7415a039d3d51d634b80"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "layer",
+      "sound"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "左键一键播放整场，八种语言依次登场，无需连续点击。"
+      ],
+      "en": [
+       "Click once to see all eight greetings and the grand finale."
+      ]
+     },
+     "package": {
+      "name": "happy-new-year-1.1.0.zip",
+      "size": 920004,
+      "sha256": "90f0fa5a114424cd5d8113627bfe401aa1bebed6c5331166fcca15daee37a3f5"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "burst.wav",
+       "size": 105644,
+       "sha256": "cfbdf0f6b1e9cfe9341b8c85631cf642c75c905e425fe8571bd1db77d1770ac6"
+      },
+      {
+       "name": "digits.png",
+       "size": 403382,
+       "sha256": "1c27cc051da134b38eab36180c69267541931912ddd8f15b1ad26243a2ab717a"
+      },
+      {
+       "name": "light.png",
+       "size": 387453,
+       "sha256": "9aea57d3242631c391782c037645eaddc658370771e9f9f37fe8e5ed6f8d7be7"
+      },
+      {
+       "name": "main.js",
+       "size": 16356,
+       "sha256": "65e5b437bfbe06affee6529e0bf868107f590d21dc1d9acf258ad899ccff24dc"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 5515,
+       "sha256": "b6e4b2b79403dda7c5ab75239b9fced5415db601be05bc111cb50d878d4344f3"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 48597,
+      "sha256": "471ea647c56d2e0116dcae7816932c223460a1bd2afd2f3f0d4255594bb4be28"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 121315,
+      "sha256": "c8bf90958fb26cc673410ce26d20ef660f72bf4395492d29b84805f70f769712"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "新年快乐",
+     "en": "Happy New Year"
+    },
+    "desc": {
+     "zh": "点一下播放跨年倒计时，八种语言的祝福随烟花依次绽放，最后欣赏烟花秀",
+     "en": "One click for a countdown, eight greetings and a fireworks finale"
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "左键点击顶栏烟花即可播放完整跨年动画。倒数三秒后，八语祝福随烟花轮流出现，最后是两轮烟花秀。右键可单放一朵或停止。自动跨年在当地时间 12 月 31 日 23:59:50 开始。"
+     ],
+     "en": [
+      "Click the fireworks in the bar for a three-second countdown, eight greetings and two closing volleys. Right-click for a single rocket or to stop. Automatic playback starts at 23:59:50 on 31 December, local time."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "画面有亮度变化，鼠标可穿透。默认静音，可开启减弱动态效果。全屏和勿扰时不启动。"
+     ],
+     "en": [
+      "Changes in brightness. Clicks pass through to apps. Sound is off by default. Full screen and Do Not Disturb prevent playback."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "90f0fa5a114424cd5d8113627bfe401aa1bebed6c5331166fcca15daee37a3f5": {
+     "about": {
+      "zh": [
+       "左键点击顶栏烟花即可播放完整跨年动画。倒数三秒后，八语祝福随烟花轮流出现，最后是两轮烟花秀。右键可单放一朵或停止。自动跨年在当地时间 12 月 31 日 23:59:50 开始。"
+      ],
+      "en": [
+       "Click the fireworks in the bar for a three-second countdown, eight greetings and two closing volleys. Right-click for a single rocket or to stop. Automatic playback starts at 23:59:50 on 31 December, local time."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "画面有亮度变化，鼠标可穿透。默认静音，可开启减弱动态效果。全屏和勿扰时不启动。"
+      ],
+      "en": [
+       "Changes in brightness. Clicks pass through to apps. Sound is off by default. Full screen and Do Not Disturb prevent playback."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"386b8d51b3f5bb6261e7d4336fa0b6265ef9d84f9876b647ca5d6a376a5c7527\""
    }
   }
  },
@@ -8073,6 +8206,18 @@
   "p-island-v2.1.3/island-2.1.3.zip": {
    "sha256": "4d988760bf3d3b11eebbb55cb59d6fe4a4b6b4dc0d4a14f7c5cc5d1954d03ad1",
    "size": 45117
+  },
+  "p-happy-new-year-v1.1.0/icon.png": {
+   "sha256": "471ea647c56d2e0116dcae7816932c223460a1bd2afd2f3f0d4255594bb4be28",
+   "size": 48597
+  },
+  "p-happy-new-year-v1.1.0/preview.jpg": {
+   "sha256": "c8bf90958fb26cc673410ce26d20ef660f72bf4395492d29b84805f70f769712",
+   "size": 121315
+  },
+  "p-happy-new-year-v1.1.0/happy-new-year-1.1.0.zip": {
+   "sha256": "90f0fa5a114424cd5d8113627bfe401aa1bebed6c5331166fcca15daee37a3f5",
+   "size": 920004
   }
  },
  "revoked": [],
