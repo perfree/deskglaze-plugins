@@ -1,6 +1,6 @@
 {
- "serial": 76,
- "sha": "3218d74df59931d391f487d204973050991dbf5ca3a3a595cfa1b06caa3a5297",
+ "serial": 77,
+ "sha": "a7899cf0dcbe85d894734900efec4ec53e73f1ee989a6869ded6f30c191a2ff7",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bbb0a65b1b3e1da6271299b65e980b97578913f24f61023f166f3ca55d538cbe\""
+    "etag": "W/\"b90f327b3f64c9727db394cba3cc368129118949541797b815cbc6c1688a70b2\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c34542f7ae04dedec3492503b80876b5dd1b2d585faf2acc19fac641140b2b10\""
+    "etag": "W/\"ff674bf8e46e6886da8e0eb40852dd669bacbc83651912cf2c1233123ba2dfdd\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d693c2796435b7e773037b0369185ed0e057bee2aabe4d0c2da603e8eaa3486e\""
+    "etag": "W/\"31c5e79eecf78082538ef0971c4acfc18fc3475e81b00ae397b140e3c181486e\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5ee270663b63d6e27b0d692b3d6150ca0a378ad798f01b8d063650f566132228\""
+    "etag": "W/\"4667f329ed66b4025f363569dbaac42910f69f371097bac1cecb2c9fcc28e0f4\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f8455171c4ba55c16a8da97006e15c187ee4d48e8e2a06f053300718192d671a\""
+    "etag": "W/\"54a0e625c41fc3db2e25e7c45dcc7d43773325c2b48e50567542a3dd22309c50\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cb31808fb8dd95aa756c2f7771c9d441b6760163fffe9de8fe43824d75390c1d\""
+    "etag": "W/\"95f948b5d3e1db739a1fb1c9c6f9939e4d5e1f1e749a76c32de92092a89e9877\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"674ca4845367334bbb26e90dad210ed7020797257d2cc139a0e6c47cd6f35ea0\""
+    "etag": "W/\"ea84aca966556751c762d8b5835cc6de1ab5cf2be91808bd459f32b24fe6b6aa\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"11afbb4616e493842ec2e3977b2fbcc915da273c24b4f4ca05935c88c7794e5e\""
+    "etag": "W/\"7c96a00876e74aa30e591b46b2f5fb606dd963f3d4ad5434ac0b7fdb86a6b191\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2fd0194edadee34eb0edb2204ab266db9f9c1b3c9671a8ea11e367cf082e4933\""
+    "etag": "W/\"b41f1e7814ac0bfb5ed4c05653b52f0d4e61f4b1d507bd92c570f0574d25e270\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5b790d26224e5f385d0363c122bab90fd89ad775a3d997a2283ef389b0b8c518\""
+    "etag": "W/\"638b4bba89b3b45f998dc4a017d84d9d71282a16f59fbc1413df0941c9a9dbb9\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6f40b289d0c02142d084d23c986fbc5c31c4f7ef435d6243f2f6346d3ca084ae\""
+    "etag": "W/\"61659110270cb0dea3195c9eb5b27c933e5919b9cfe638ffb2aa4e9cb309c420\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"caa3a35ce6b9cff6c039b861d8d89fc9476098d9f85ebbc2d08e6732e11577d4\""
+    "etag": "W/\"c6e441f1ae9ba1bd4f32652dfdc07afb0ef7ddc6c4a026bc19497656da748d90\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7546ac55b8eb1309e944a1e6a3fec197f1b5b85e44fe502d1f0f3a6d8f6c1cd1\""
+    "etag": "W/\"743623de9696d7d1901d568026f9e66d793a9add083a024ad2702d7f87581878\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a2b65c0294eeedbb021abb5aea9bfb29ebe2273affcf18f5ac0c4fe5599af862\""
+    "etag": "W/\"d0b8d9a047832dcbc549b328b6b3a756d558f0817923d1d46d8793be1d5d4c28\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"464825912e74dd9bfe0e957df76361bd2c037bc8dd0bb3121084a91afeeede52\""
+    "etag": "W/\"fea56d7dba8ac341060e63e1b63d96dcad7ae7240024d2e0f8e64f333b1660ef\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8c573e6655cd6bc94fcfafb3ee53c0d22a792c3fb40ae30790f8ace7e4890acf\""
+    "etag": "W/\"1b0bf7061b3fa8ccb9899ad5268d470de3959d84569bafb3d391c2cf09f20d5d\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"552f2f60305914b2c971b4ab7299b9935b5e69be38d26dd5c1b19ae4def0118f\""
+    "etag": "W/\"d4c9d468f04cb3b2309b38957d568782aaee28082f333b3aeab460a2ed6c8fd7\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e9e25d639a8f4fadc2790dbfc25e50e21ae124a43bb550070dc0e12733bd7810\""
+    "etag": "W/\"24650f4e37b36b2c5477ef92ab7482c2370b33781c76e0a0f78266154180ced7\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"98948c212d6577241efe3f970fad7d8b298457124320df5cb51e8e52d5b3d1c0\""
+    "etag": "W/\"f9221cb4168427e136736f16cd2ecbda678935018307180df9740e8a573b20af\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ec35a697db4d02b345ff3df7f5a9b1671dd660e89a2ab1670cfa0b9beec3d399\""
+    "etag": "W/\"0f08520eb51838f68e429448a3c6a5b3a4c34ad0abf503fc0b39be32b0dd1353\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"99bac6afe5672176110c61f747be2b53af9bd3c2879ed4dcb631f145eaf2b7bf\""
+    "etag": "W/\"185671d72c7e9bf7537f4eb986cab5aee739ac4ad919a287fd2be85924d4659c\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ac3d36ee45e332d06f44630da9b322ca67902718b1095bb4206b406749d35a5c\""
+    "etag": "W/\"730e1da78b6ffdf82113889bba796d63301f1269a16bea0c46c26dc69797b7ac\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"41726141c6651c91afd37303e197a5374ace04bce848135a6e8bfc204dc82934\""
+    "etag": "W/\"42cf88150e3e3639b8d9033cb05692e4088572fc06155cb19f44f3d1a43c0a22\""
    }
   },
   "dock-train": {
@@ -4997,7 +4997,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"833b35afa503bda90f083f47f413ccc70b07dd0ee61fec9847c5f5bc51a21922\""
+    "etag": "W/\"fa454d60216e11a4080b1e8606e2dd1d55accfd71d5702015cf3d1679db7b6a1\""
    }
   },
   "eco-island": {
@@ -5126,7 +5126,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7aea5895f7df6622dfa08480d1ee95ff413d4845ba360c3c20cc57b63199a819\""
+    "etag": "W/\"10667a277f5919fa138ee3c89cd1d1b6c06c59fb6de8487c6802e0ad2f41c03e\""
    }
   },
   "mochi-park": {
@@ -5260,7 +5260,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"949cef3c01c0f8109649f522f81cd32022922480ef5e5e52edd9b1352f848139\""
+    "etag": "W/\"c553f0dc39260f1460766cb8b3bd8e496730f05a801205ff09c6fc7301589807\""
    }
   },
   "anniversary-island": {
@@ -5339,7 +5339,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9fc77ba3850cb7f84affb5ba17f59fd852c020dfbbcc58b4accab9a747df0956\""
+    "etag": "W/\"22644fad36d000072795d7085331d96216bc4510e8f53aace987995f4949b90a\""
    }
   },
   "class-island": {
@@ -5418,7 +5418,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d12c0b5f6d9f65cb0c1a333686c6f98cc82d91e7a8a2fff85461cf6ffb6fd50c\""
+    "etag": "W/\"6b1d20b3dfc52b20f9aaf3871cf3e28404c1fd68217c3c36a45b1f8f6d434973\""
    }
   },
   "salary-island": {
@@ -5497,7 +5497,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"85b1fc1696acce82ed831c8d38917087db0cf1ac1bcfb0559f76853ec33fdc6c\""
+    "etag": "W/\"d42bd573fc2b66b817cdbae6328d57ff207332738e33e4e939d2f88d964d28be\""
    }
   },
   "desktop-fishing": {
@@ -5635,7 +5635,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"40c2efcbf9a064659a76927306d3324095222d210d4b23e41789b5b2100eef76\""
+    "etag": "W/\"ecc046456892b19cff54647c56ab4505d9c40fcbc0675c521a1b1d11e181b378\""
    }
   },
   "market-island": {
@@ -5752,7 +5752,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6fa8e8955724f9b97879c4b9b40910bab9ee4c80339d4e6b2b7944a55270304c\""
+    "etag": "W/\"8cb423d4d74edc931ee3dbd2e55d13abcf6c3ac82fc24cf8efc63c07b928aa9d\""
    }
   },
   "pixel-town": {
@@ -5891,7 +5891,353 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bf77b591e95ce05fa4ba83822213d1ea3426236869f8f7cb0729eb19421bd4d7\""
+    "etag": "W/\"333faf0af0f938c8c9b1ed87a7cfaa82f8d566f5e5d16f4c6a7c914a7b239192\""
+   }
+  },
+  "ambient-light": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-ambient-light",
+      "repositoryId": 1519449939,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "5dad30a8cc57d191c9fc6913e7928a9484fa286d"
+     },
+     "api": 12,
+     "minApp": null,
+     "permissions": [
+      "media",
+      "layer",
+      "spectrum"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "news": {
+      "zh": [
+       "首次发布。支持多屏和实时频谱，默认宽度 16 px、亮度 45%。"
+      ],
+      "en": [
+       "First release with multiple displays and live spectrum response. Defaults to 16 px width and 45% brightness."
+      ]
+     },
+     "package": {
+      "name": "ambient-light-1.0.0.zip",
+      "size": 13972,
+      "sha256": "3a834448e028e0297e5250de0fd31d7ad64ae23c389aa3372283a596bb5c20b0"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 11542,
+       "sha256": "4a7a2c9189419d0d3f5ba9634a09382bea1ba3bdbda1bf6879a3b7a07bafdda0"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1060,
+       "sha256": "f0bd889c3dbc80e28d8b22a60b1c12519d14d873185cd82436586b9316fedb0d"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 56598,
+      "sha256": "68541e791cae24e94cc006c378ba8ecd630ecb46bafcd1f98d6278d070b66cb4"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 151109,
+      "sha256": "b5b062c3b2a385a0f95412b5a779bcde55f7f1102c30927c9baf6e7cc96120a0"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "音乐氛围灯",
+     "en": "Ambient Light"
+    },
+    "desc": {
+     "zh": "屏幕四边随音乐泛起微光。宽度、亮度可调，配色跟随专辑封面。",
+     "en": "Music lights up the edges of your screen. Adjust width, brightness and colors."
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点顶栏灯泡调节光带，右键选择专辑配色或冰蓝、紫红与暖橙渐变。控制中心也能一键开关。"
+     ],
+     "en": [
+      "Click the lightbulb to adjust the glow. Right-click for album colors or the ice, violet and apricot gradient. Toggle it in Control Center."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "使用本机系统混音频谱。静音时保留微光，光带可穿透点击，全屏时收起。"
+     ],
+     "en": [
+      "Uses the local system mix. The glow dims in silence, lets clicks through and hides on fullscreen displays."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "3a834448e028e0297e5250de0fd31d7ad64ae23c389aa3372283a596bb5c20b0": {
+     "about": {
+      "zh": [
+       "点顶栏灯泡调节光带，右键选择专辑配色或冰蓝、紫红与暖橙渐变。控制中心也能一键开关。"
+      ],
+      "en": [
+       "Click the lightbulb to adjust the glow. Right-click for album colors or the ice, violet and apricot gradient. Toggle it in Control Center."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "使用本机系统混音频谱。静音时保留微光，光带可穿透点击，全屏时收起。"
+      ],
+      "en": [
+       "Uses the local system mix. The glow dims in silence, lets clicks through and hides on fullscreen displays."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"ba6e91c5c4208fea321a91ac634cf03dc77f4cbeeda2bd97dc7592d605b52af2\""
+   }
+  },
+  "github-workbench": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-github-workbench",
+      "repositoryId": 1519450325,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "f87fd1aa4f7b77662e2d904913918563f00c4def"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "net"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "github-workbench-1.0.0.zip",
+      "size": 18925,
+      "sha256": "fb9bb1322bc607f2fdf525cebfb4b421a6c2f42de52e088360c4b0c1c22d1512"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 15819,
+       "sha256": "4c6c7a3b4db9d50850a653735227eb7c9480d137ba341b90aa36422371812959"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1736,
+       "sha256": "0f3197a25a65d93ac84f1567df761faebd1eb0eb74dba15f2e63a7b6c319453e"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 18807,
+      "sha256": "2021a6c41dd2c15a4ecb4a11b053a643ee4810742108f77f3c5a79d29b4ace53"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 106310,
+      "sha256": "90dc3f8d741af05354d6bae6c30fffc94d127e3d75587aa0bfce6999ba7d6822"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "GitHub 工作台",
+     "en": "GitHub Workbench"
+    },
+    "desc": {
+     "zh": "在顶栏切换公开仓库，查看打开的 PR、Issues 和 Actions 构建状态",
+     "en": "Switch public repos and check open PRs, issues and Actions from the top bar"
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点击仓库名切换项目，点击条目在浏览器打开详情。PR 和 Issues 页面底部显示最近一次工作流运行及近期结果。",
+      "可选填 GitHub 用户名。直接邀请该用户审核的 PR 会有单独标记，团队邀请除外。"
+     ],
+     "en": [
+      "Switch projects from the repository selector. Click any item to open it in your browser. Pull requests and issues include the latest workflow run and recent results.",
+      "Optionally enter a GitHub username to highlight direct review requests. Team requests are excluded."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "匿名只读访问 api.github.com，无需令牌，仅支持公开仓库。结果缓存在本机，限流后暂停刷新。预览为示例数据。"
+     ],
+     "en": [
+      "Anonymous, read-only access to api.github.com for public repositories. Results are cached locally. Refresh pauses on rate limits. Preview uses sample data."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "fb9bb1322bc607f2fdf525cebfb4b421a6c2f42de52e088360c4b0c1c22d1512": {
+     "about": {
+      "zh": [
+       "点击仓库名切换项目，点击条目在浏览器打开详情。PR 和 Issues 页面底部显示最近一次工作流运行及近期结果。",
+       "可选填 GitHub 用户名。直接邀请该用户审核的 PR 会有单独标记，团队邀请除外。"
+      ],
+      "en": [
+       "Switch projects from the repository selector. Click any item to open it in your browser. Pull requests and issues include the latest workflow run and recent results.",
+       "Optionally enter a GitHub username to highlight direct review requests. Team requests are excluded."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "匿名只读访问 api.github.com，无需令牌，仅支持公开仓库。结果缓存在本机，限流后暂停刷新。预览为示例数据。"
+      ],
+      "en": [
+       "Anonymous, read-only access to api.github.com for public repositories. Results are cached locally. Refresh pauses on rate limits. Preview uses sample data."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"cace0a769713c6c00f49e9839b40501dc88aa5394ea68dfba2db75309f02c55c\""
+   }
+  },
+  "screen-time": {
+   "releases": [
+    {
+     "version": "1.0.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-screen-time",
+      "repositoryId": 1519449856,
+      "ownerId": 34746579,
+      "tag": "v1.0.0",
+      "commit": "dc184270aed88afdb1c74ad4bc93fad003931b32"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "window"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "screen-time-1.0.0.zip",
+      "size": 15159,
+      "sha256": "bbff1588913ffb8ba2a7365a3b64a130b7bef113c122c6c0a4b3cc91e42308b1"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 12487,
+       "sha256": "c9c810aafe16545a1830b03761b5715ceb0b594e10eb3a07b1e05cc337ddd76c"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1302,
+       "sha256": "be93abda38da2d5f694ef091a6b7596f17dc1fa502c3e9ccd2051b66de24f628"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 18163,
+      "sha256": "3468c57782348fd985ff96e69bf2dbfa7c5b35823e0087419e60e9a69af2b17f"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 145642,
+      "sha256": "b226a435757d68deec25d8fd00dfb1358c718b62bb5824d9bb943dc05c9740dc"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "屏幕使用时间",
+     "en": "Screen Time"
+    },
+    "desc": {
+     "zh": "顶栏查看今日用时，按小时和近七天查看前台应用排行",
+     "en": "See today's screen time, hourly activity and app rankings for the last week"
+    },
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点击顶栏，在「日」和「周」之间切换。柱状图和下方排行使用相同配色。周视图包含今天和前六天。",
+      "从首次切换窗口起统计。空闲超过五分钟、锁屏或休眠时暂停。可手动暂停，也可在面板底部清空记录。"
+     ],
+     "en": [
+      "Click the top bar to switch between Day and Week. The bars use the same colors as the app rankings. Week includes today and the previous six days.",
+      "Tracking starts on the first window switch and pauses after five idle minutes, on lock or during sleep. You can pause tracking or clear the history in the panel."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "仅需 window 权限。只在本机保存程序文件名和每小时累计时长，保留七天。忽略窗口标题和路径，不联网。预览图为示意。"
+     ],
+     "en": [
+      "Only the window permission is needed. Executable names and hourly totals stay on this device for seven days. Titles and paths are ignored. No network access. The preview is illustrative."
+     ]
+    }
+   },
+   "metaByPkg": {
+    "bbff1588913ffb8ba2a7365a3b64a130b7bef113c122c6c0a4b3cc91e42308b1": {
+     "about": {
+      "zh": [
+       "点击顶栏，在「日」和「周」之间切换。柱状图和下方排行使用相同配色。周视图包含今天和前六天。",
+       "从首次切换窗口起统计。空闲超过五分钟、锁屏或休眠时暂停。可手动暂停，也可在面板底部清空记录。"
+      ],
+      "en": [
+       "Click the top bar to switch between Day and Week. The bars use the same colors as the app rankings. Week includes today and the previous six days.",
+       "Tracking starts on the first window switch and pauses after five idle minutes, on lock or during sleep. You can pause tracking or clear the history in the panel."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "仅需 window 权限。只在本机保存程序文件名和每小时累计时长，保留七天。忽略窗口标题和路径，不联网。预览图为示意。"
+      ],
+      "en": [
+       "Only the window permission is needed. Executable names and hourly totals stay on this device for seven days. Titles and paths are ignored. No network access. The preview is illustrative."
+      ]
+     }
+    }
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"caac311bb4bc38360307555bcfeb73cb20d7ecd69f278d9450b7cf77fb4848b4\""
    }
   }
  },
@@ -10073,6 +10419,42 @@
   "p-pixel-town-v1.0.0/preview.jpg": {
    "sha256": "687ab7cc8b2b11480f6c27b13b384206f4bdc20ee98552c44e513b61e4d9f847",
    "size": 210153
+  },
+  "p-github-workbench-v1.0.0/github-workbench-1.0.0.zip": {
+   "sha256": "fb9bb1322bc607f2fdf525cebfb4b421a6c2f42de52e088360c4b0c1c22d1512",
+   "size": 18925
+  },
+  "p-ambient-light-v1.0.0/ambient-light-1.0.0.zip": {
+   "sha256": "3a834448e028e0297e5250de0fd31d7ad64ae23c389aa3372283a596bb5c20b0",
+   "size": 13972
+  },
+  "p-ambient-light-v1.0.0/icon.png": {
+   "sha256": "68541e791cae24e94cc006c378ba8ecd630ecb46bafcd1f98d6278d070b66cb4",
+   "size": 56598
+  },
+  "p-ambient-light-v1.0.0/preview.jpg": {
+   "sha256": "b5b062c3b2a385a0f95412b5a779bcde55f7f1102c30927c9baf6e7cc96120a0",
+   "size": 151109
+  },
+  "p-github-workbench-v1.0.0/icon.png": {
+   "sha256": "2021a6c41dd2c15a4ecb4a11b053a643ee4810742108f77f3c5a79d29b4ace53",
+   "size": 18807
+  },
+  "p-screen-time-v1.0.0/screen-time-1.0.0.zip": {
+   "sha256": "bbff1588913ffb8ba2a7365a3b64a130b7bef113c122c6c0a4b3cc91e42308b1",
+   "size": 15159
+  },
+  "p-screen-time-v1.0.0/icon.png": {
+   "sha256": "3468c57782348fd985ff96e69bf2dbfa7c5b35823e0087419e60e9a69af2b17f",
+   "size": 18163
+  },
+  "p-github-workbench-v1.0.0/preview.jpg": {
+   "sha256": "90dc3f8d741af05354d6bae6c30fffc94d127e3d75587aa0bfce6999ba7d6822",
+   "size": 106310
+  },
+  "p-screen-time-v1.0.0/preview.jpg": {
+   "sha256": "b226a435757d68deec25d8fd00dfb1358c718b62bb5824d9bb943dc05c9740dc",
+   "size": 145642
   }
  },
  "revoked": [],
