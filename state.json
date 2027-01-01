@@ -1,6 +1,6 @@
 {
- "serial": 87,
- "sha": "1feb39ccab8d283ab798898806791abb5416c7c0f4f38a53123bcce698171bce",
+ "serial": 88,
+ "sha": "5a9adca43b8eb38bb68a6981112a8f3b35b4c19ae11c0c798a3af627ada67a5c",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"194e6730465ebbc30152a2261c0cf8cc93fb14877e7fb1143f3b472ce92d3d36\""
+    "etag": "W/\"e7ae9957e2d88717ede4bb8ac4e79ab01326dde615bc3a6d77b083ff4ad51d24\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"37fef458166d8bb590039016f8e5b11a0aaa48d853100deb2b83ee62c18bc6f8\""
+    "etag": "W/\"1b0fbb9a7f77a2508da4109226195f9d1c275ca049a5418f30db5ee25bc133d0\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4ae152c7a0545fc1d7e64031bbb9d8adb44d7bed0e3001ec181cbd53d5e027bb\""
+    "etag": "W/\"a6e4e35c503c41074a783c4a093c2cb4ea4b44ac500c852845c48e1323416e8a\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"195b7509314308cd1e250ca67d6ede23062046f54f07314cd8d53b314206d82d\""
+    "etag": "W/\"6995333c77c113532e430aaa3adea3379906931b0cb99224a9e398dd9e8f8f4d\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"49efd6d81f6e81da84f0be900c67a005a2eb2089f11c783f69645d0879fd9ccd\""
+    "etag": "W/\"2b4107bade3186f64cc990e1a15f5893dbcc0be3c376cd2de29f0c83928ca31a\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"88b77917c9063a458a7008d42e23d03ea91c3395b2f2ac8bce31a506f15216af\""
+    "etag": "W/\"2938fc9fee9deff4a87133343a5e3a52588efaa0513aecc3781d8f1ea53600ab\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bb2eb9aa068dc676aa8ac4076db93236076569a5199c7e315bd715c1bca2cde2\""
+    "etag": "W/\"56148853e6f9de73929912e0149bd90c8f0d891a4113eb3c5fba0b4a4340ead7\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dcd338b06bf1d6ff975fdb1234881e057d97cd878bf8429179070e6f105d9948\""
+    "etag": "W/\"401dc3bcb75e3aafdcdcb969663ee073d2773c42d3ab769b80d475b4c381d390\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fa66a293c3e51e0e5e1a14428e6a2386cca0463e26a722f94193329b425ea1f4\""
+    "etag": "W/\"9052db510046a22786e27de906e5328f8e7abc20857af5ad4ab315ae517016e1\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0fe00a577b19f261efb13e1b3a4f8792b89714dc2e1007a0c352cb5d74b991fe\""
+    "etag": "W/\"d201a26cae838b1ad400eeacbb4793e9c4fee967d1a560701855a0b8e0701052\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e001d5c85c9d6bcc0cfa6c7b90d86d99db4daf300649c7029ff86d9e89a969ad\""
+    "etag": "W/\"4ee380ad9d72da6197b31eb6760dc037f52153a8e221a5e2139bb4f953fcaefc\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"01eda743c11ea8699913697b1fd2afd3c052835278bd839d869a75db665f2a70\""
+    "etag": "W/\"7f15e0df580ae6070ed1bb5514d526f2792c36dd828dba07f6c8d83b8cd41fe3\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2b5d332827462819d03eb04ba7f1df1b0b15ee5bbaf5aa8edc6976d897cc1423\""
+    "etag": "W/\"9a68cc8607a259f34100c276ce975c9f813714ca423d1b97f6bdc1826462d267\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a1b6c2ea7b04751a3c0835bc9e6ea5789fd5f9048b9f8efbd56e49513c696522\""
+    "etag": "W/\"d56ee4eb2f166720a83f8439d27b8ef6b932f5ebe3c29d628970ef57c94b20f5\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bfed2a849df8749e9097416c705537b7bdaeb6ed243f7e7edd18d83a1507a81f\""
+    "etag": "W/\"e71df18dfeb85022a7b36d76283e3e1896e2aafe7383c70a9aca7cbef6c78ddc\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"08a891a0ce33915dfd1ced39a9a673c10950304fa4d73731f2113cc4cc7b6451\""
+    "etag": "W/\"59f44e095065c0f14b57729c0eb415e8ceca2a2f8aa9047237b4edb0f3423dac\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8a063af6386685ae981f9159cd08b1787219a6193cdaabe268779899a01199ba\""
+    "etag": "W/\"95660a76f79e1793ac1e1af8f12180f1b3c2fda1fe798968047cd5aa4dc87d82\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"44b652b33e52d3c8474332fd0e8d6d18b3c6904deb52e9ecf28d272779a8eac4\""
+    "etag": "W/\"b39972e7cd446f793d0a4c7d18b48eba15561a55f337f10b52c3df25dec31d67\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9eca3318178f246f34e40b1fc7d2c530c9d4b4339b4d1a9e8d14519f001f5dbd\""
+    "etag": "W/\"b4960419b5b7245be06da7d063c6cd62237aedb93b2f1a7737d958bffa35934c\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7a9cbf23a3734ad980c9898041188c21a8d463f4f8c0d907d74a3015b381feba\""
+    "etag": "W/\"056a5628c2d56df8c66863b32508226a7d2b7c3c6e36790350c97f04883f8977\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"13f1d0642cd187031cf122fbb6faa0450e8fdbf1c6c1556246f5cd6a9ecd2c00\""
+    "etag": "W/\"fb127db4c19a73ab86c98d414c027d2ff9f6e0299172504b4a73937b209a8d6a\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ea0f704ddfc422a086ca6d5886722d0f5cd3fbfe600e9ea58b139a9026a21ae6\""
+    "etag": "W/\"a0aed68e402272f25d57a01095ecdc2a23176f14635100d71aebde050fc6ba7a\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"310a1aba0a670dea12425b185cb308b5800c3806f988f713dba726bb0052e504\""
+    "etag": "W/\"8228cc60c282685e9409c35f161008863ac05bc0de63dc93d81eee69d38d4a9d\""
    }
   },
   "dock-train": {
@@ -5297,7 +5297,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"658ac2bc4d84a202593d44e8f66b879104aec9dbd55d6f0e0fb611217d05b435\""
+    "etag": "W/\"85e87b95883cb3311536698c88d19fcdedafb6ebc91e8fc4eca08740109f2728\""
    }
   },
   "eco-island": {
@@ -5426,7 +5426,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"390cd00e99915b8ec74e99598b48c7779a0570d5f4a2bab6bffa76e81ca5b176\""
+    "etag": "W/\"7b2c57eb871e4293423cbdbdcb47ffcc5aedacdd0347fa4164dc21124b4407a5\""
    }
   },
   "mochi-park": {
@@ -5654,7 +5654,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"052c3568c8fea8bfa5e1be0b05d3268a089b91c142440c425b92dddcbeab9760\""
+    "etag": "W/\"82406ab2a0856604e261fe123a62fce861f4d746842b980d11528b0e8e925c18\""
    }
   },
   "anniversary-island": {
@@ -6029,7 +6029,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"309c5daeb5ef998190dd9c2ae0ec9cacbb02aa8607dbd7aa125d5a1e388343b8\""
+    "etag": "W/\"afe6d71455c2f3db15194bc12d9a38f09d6064507720275fd46fdb14761a8aae\""
    }
   },
   "market-island": {
@@ -6285,7 +6285,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"24feb803fea76553c450a746e8f9a6f74951f0f55c2ff66af172c2a2041a8088\""
+    "etag": "W/\"c7c29bb98fd971c6143e1162396bf2b983b905db0aaec816d54f647779ed3bd1\""
    }
   },
   "ambient-light": {
@@ -6485,7 +6485,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ee03058a484322236c3441ac5b0d87b95b1390215897bda9ac84f093250b65eb\""
+    "etag": "W/\"1494cbd6b5a1c86996707d458b3ce39caadcc9c9f4e184a93c2eb7ce1dd293c2\""
    }
   },
   "github-workbench": {
@@ -6677,7 +6677,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cb727dee4be4d426ee95bf9337307ff6e50c24e2fe4fc399c25ac4e251a98183\""
+    "etag": "W/\"5f853551214953277e80da8caa8d5883e5153ed021d5051204b5281a2c58ee2b\""
    }
   },
   "screen-time": {
@@ -6790,7 +6790,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bc38ca7f1894e855d3bb3af44fa9881edca2d8187fb287477fced16bb8ad3d18\""
+    "etag": "W/\"c592ca6cbe128714718d1d1650b439fa2405e317a664bed9a35c16f4b4789cd3\""
    }
   }
  },
@@ -7086,38 +7086,49 @@
      "en": "Keep Awake"
     },
     "desc": {
-     "zh": "定时防息屏与防休眠，支持灵动岛提醒与电源计划快切，不联网",
-     "en": "Prevent sleep with timers, Dynamic Island badge and power plans, offline"
+     "zh": "定时或按全屏、应用和日程防息屏，支持低电量保护与电源计划切换",
+     "en": "Keep awake with timers, apps or schedules. Switch power plans on AC or battery."
     },
     "author": "li-debug-eng",
     "category": "系统"
    },
    "release": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "58f878c9b05cf75030c629b32dfee65a90442d35"
+     "ref": "532c2f7561bad00c4f154757171408cb142ce29e"
     },
-    "api": 4,
+    "api": 11,
     "minApp": null,
     "permissions": [
-     "run"
+     "run",
+     "window"
     ],
     "capabilities": [
      "js",
      "control"
     ],
+    "news": {
+     "zh": [
+      "新增四个快捷键命令、全屏和应用触发、每天或工作日的跨夜日程。手动计时与自动防息屏互不影响。",
+      "支持低电量和锁屏自动停止，插拔电源时可切换默认计划。面板关闭后不再定时启动 PowerShell 查询计划。"
+     ],
+     "en": [
+      "Four shortcut commands, fullscreen and app triggers, and daily or weekday schedules with overnight support. Manual timers run independently.",
+      "Stop on low battery or lock, and switch plans when plugging in or unplugging. Hidden panels no longer poll power plans with PowerShell."
+     ]
+    },
     "package": {
-     "name": "caffeine-58f878c9b05cf75030c629b32dfee65a90442d35.zip",
-     "size": 29033,
-     "sha256": "b2e9ded882ee44311b4403de5eda4f4b0cc731d50da0b62da25347113e18f5f6"
+     "name": "caffeine-532c2f7561bad00c4f154757171408cb142ce29e.zip",
+     "size": 46868,
+     "sha256": "572f7970b60aa9740f82b9a7ac90ccd5609df851d4450a2591d9a723222938be"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 1373,
-      "sha256": "fb3b72cb603ce6fa714974dba3e314b3698f8a5104d08bc3ee9ce363c0987d67"
+      "size": 6556,
+      "sha256": "83327761adb6b87542215a0df059befb3a7aa70cee38b41987851e858b460b48"
      },
      {
       "name": "caff.ps1",
@@ -7126,13 +7137,13 @@
      },
      {
       "name": "main.js",
-      "size": 20747,
-      "sha256": "a0816e6a1f514e1540d75f3ec184decc973aea01c6f8d32f384b6441e4c5e615"
+      "size": 31553,
+      "sha256": "9a600bab4cf5d8ef706f40beec35ac48c9628a0ab57cc1067dc9ab915648a708"
      },
      {
       "name": "plugin.ini",
-      "size": 1048,
-      "sha256": "3113a93ee666e21a7060b56aa3b855febe32452994202e9346d59baa8ecbe3ab"
+      "size": 2894,
+      "sha256": "85458fbd4528c9936a24e5a2e886d0437d675f0aec252b81ec5eaf86c8f13005"
      }
     ],
     "icon": {
@@ -9287,16 +9298,17 @@
     "category": "系统"
    },
    "release": {
-    "version": "2.0.0",
+    "version": "2.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "22937e16e540377b40b761a1530da539cdd1ae0e"
+     "ref": "532c2f7561bad00c4f154757171408cb142ce29e"
     },
     "api": 11,
     "minApp": null,
     "permissions": [
-     "audio"
+     "audio",
+     "devices"
     ],
     "capabilities": [
      "js",
@@ -9304,36 +9316,36 @@
     ],
     "news": {
      "zh": [
-      "全面迁移至 DeskGlaze API 11 原生 Rust 音频接口，移除 PowerShell 脚本与 run 权限，面板收起后零后台轮询",
-      "滑块拖动实时跟手；新增顶栏右键快捷菜单、单应用「快速静音」、一键取消全部静音与顶栏动态图标",
-      "原生输出设备快切会尝试依次切换默认播放、多媒体与通信设备角色"
+      "新增 6 个可绑定快捷键的命令，支持主音量、静音、输出切换、取消全部应用静音和麦克风静音",
+      "可选按输出设备记忆音量，支持置顶或隐藏应用，以及保存和切换最多 4 个音频场景",
+      "面板和顶栏右键菜单可控制麦克风静音，新增的 devices 权限仅用于读取和设置麦克风静音"
      ],
      "en": [
-      "Migrated to DeskGlaze API 11 native Rust audio APIs; removed PowerShell helper and run permission with zero hidden polling",
-      "Live throttled slider dragging; added top bar context menu, per-app Quick Mute, unmute-all, and dynamic bar icons",
-      "Native output switching attempts to update default console, multimedia, and communications device roles together"
+      "Bind six shortcuts for master volume and mute, output switching, unmuting all apps and microphone mute.",
+      "Optionally remember volume per output, pin or hide apps and save up to four audio scenes.",
+      "Control microphone mute from the panel or top bar menu. The new devices permission is used only to read and set microphone mute."
      ]
     },
     "package": {
-     "name": "volume-mixer-22937e16e540377b40b761a1530da539cdd1ae0e.zip",
-     "size": 102755,
-     "sha256": "4d159bc89c13865d430c44e0ff2dd963fef152fafb7e9eb7dc01eb6c9686fa1b"
+     "name": "volume-mixer-532c2f7561bad00c4f154757171408cb142ce29e.zip",
+     "size": 123610,
+     "sha256": "5f4991289d30624dff4b1a94abe04b3d3d55e7aa8ee5a94b20d0b4bdfcb864b0"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 2932,
-      "sha256": "7484f29dccb65e451af08dc4734c20c314a94304fa7b38ef2109ec5c7007cab5"
+      "size": 5633,
+      "sha256": "5200590dd1e71b0a232b0a3d1541682f2e639b7391d73917a95f8e737e9e3143"
      },
      {
       "name": "main.js",
-      "size": 97730,
-      "sha256": "6a0a4a4b89faf94fb0dfeedfa2346bed382660ee9032affbb776f255edfb3ad8"
+      "size": 115265,
+      "sha256": "7af39ece0af87e21e1022aaee98bfe08cc65f72d49df7b145209f1181bc8c274"
      },
      {
       "name": "plugin.ini",
-      "size": 1791,
-      "sha256": "2cb72e7809b409ab2fe916ef79ffcab76809986f24bc49088621daf3021b4ab0"
+      "size": 2410,
+      "sha256": "ef18228e6d5660d1b051afa3d4ee9d1f62e8a910867f11c0726750d2a20df5e1"
      }
     ],
     "icon": {
@@ -11280,6 +11292,30 @@
   "legacy-window-snap-c4e85cb3b680189b520c8572e8652d9034ceff41/window-snap-c4e85cb3b680189b520c8572e8652d9034ceff41.zip": {
    "sha256": "bebfae2954bed58b74e211491f970ec1ad0a81f6a2574bebb8c96354b27245aa",
    "size": 48491
+  },
+  "legacy-caffeine-532c2f7561bad00c4f154757171408cb142ce29e/icon.png": {
+   "sha256": "280ba202aaa423408e02d66056c767d6279ce17dd3c2276a532c55947a14a865",
+   "size": 6802
+  },
+  "legacy-caffeine-532c2f7561bad00c4f154757171408cb142ce29e/caffeine-532c2f7561bad00c4f154757171408cb142ce29e.zip": {
+   "sha256": "572f7970b60aa9740f82b9a7ac90ccd5609df851d4450a2591d9a723222938be",
+   "size": 46868
+  },
+  "legacy-caffeine-532c2f7561bad00c4f154757171408cb142ce29e/preview.png": {
+   "sha256": "843b99e60f73407991d6c8ce38cd0b46a876720cf1a0115e214fe9819def7b43",
+   "size": 84113
+  },
+  "legacy-volume-mixer-532c2f7561bad00c4f154757171408cb142ce29e/volume-mixer-532c2f7561bad00c4f154757171408cb142ce29e.zip": {
+   "sha256": "5f4991289d30624dff4b1a94abe04b3d3d55e7aa8ee5a94b20d0b4bdfcb864b0",
+   "size": 123610
+  },
+  "legacy-volume-mixer-532c2f7561bad00c4f154757171408cb142ce29e/icon.png": {
+   "sha256": "709d43c9b3944d1111afa3fc25924dc832985e1c923a2f617fd48087e6215b83",
+   "size": 7281
+  },
+  "legacy-volume-mixer-532c2f7561bad00c4f154757171408cb142ce29e/preview.png": {
+   "sha256": "e6fe2d1ca898a73e39914ef174f83540041ad4026ec8b28f18273836d39ee888",
+   "size": 78261
   }
  },
  "revoked": [],
