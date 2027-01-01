@@ -1,6 +1,6 @@
 {
- "serial": 90,
- "sha": "73a3959e55451378680f3ede598b0eba4fd505d06514627fd55c927da9159d2f",
+ "serial": 91,
+ "sha": "58ff75c802ad1cd9c339666aa410a151d85aa3c94e9dfc66dec50069fc8517b1",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e64a8af0b90aa775d4366a1fb81da5d52a40ca79c3d4d14f8d755b3b591bbe90\""
+    "etag": "W/\"7e39f60d59c9c8a1ec1bcd7cefddfc791a1e141454620fdf399aa9c20009f6fa\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ac172573ba96b466642c56cc4e0fe4aef1f631b38a2d1dfb6d00b784b8d4eb43\""
+    "etag": "W/\"9e33832354d58e0f82b795bc76a0a45d2c90858511e70cb981d652ef41640bb3\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"373bcabca5c3a4457bd72dbe37c90e910be0e0682eb089eab47d77a8f449dc0f\""
+    "etag": "W/\"ad722dd50fad1a4a6d3172ddb704cf938f9f49eafe36960755541c9eda9533c9\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8c2942a62e04e9519c7bb63e81a017167affbc2a4f20739e4955dc189548c899\""
+    "etag": "W/\"de49ee94412db758fb4457fccd9bc9c58991daac9ef36798193012cb5622ba89\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"782903bd2a9f11804471b58f313b25adfb9c6443cb287d2929024487df2aea86\""
+    "etag": "W/\"533664d521a46e635820f91a0c13165f4167c941b1b6794ff120988a5ab34314\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"42fe49e1ab6ce1644c52be25db65e085f14ab5bf7830c02fc3a988912eb30182\""
+    "etag": "W/\"c1bca1bb0ebc3678f23b9b8075a95c17cd68c1ec524099fefefff8dac72b1058\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2b93679426f52235bde2849b1e936ecc27c5422e6461f97c25b89111c18882ed\""
+    "etag": "W/\"3673f74c2ff45d3904e403ac2f7d8c3e7a4650a7198b5e19ef28e6370eb966c5\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3784a0a2e4920a593eef0425ce07493df7d9ce02f4c2648f970b075e4dc44391\""
+    "etag": "W/\"6822f60d27a67f39c85c75384a9b7733831e116c0015633b9a08b654adb3c8fb\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"579a6516d38955190d6a61d9024ad2b413e2ae410628dbbea90649d7cc8c1dda\""
+    "etag": "W/\"41baefb1a6d800bb6a39b2627d30c78dd4270e6c38b37782395b7d916074a439\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bbe0cc3dd5c26b03d3fe01732193e17cecb9889b66b89e755a66dcd944671a49\""
+    "etag": "W/\"65674d54d45564dbf4ecb0f5a9dfc75260a0c2c9c307deb7b7be771b6bad86b3\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3d9af9a7eb735f458128c58372e24dbf64901b1f348ce451bb4bb857b691f7fc\""
+    "etag": "W/\"241e60990ae3e2465fb633c55c04bf5005acc3197a5d03b88b72e63dcda341ea\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"854db02dd2c19071d6f83e4c90cb7beee5e854d37a11b5fd44432ebbddd23dd2\""
+    "etag": "W/\"b2a66871524a19aa19b130b36ee4eba824259c51ff37ff339629a38d63121dad\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0be258a98d37cb2b1dd26905d2123115822b38100b21e10cd20714953ebcbbe9\""
+    "etag": "W/\"6ba26bdf8a275f0872025ec98c69335c02e240696d9bbc52752dd1b1ed02773c\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a50f12100d572c1d903a411e3d17ecd6bc8d6b394b84ab62ab8a471fda4788a4\""
+    "etag": "W/\"cecb08438afc36b424702810e77384743985af79cfff4fa8835ff5efd6d99dbb\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4dbb3fc9881f018c3676b88df65f0ce5024acc7a8bf0aab80f60d4b0eec22c3f\""
+    "etag": "W/\"2c5d25a6fc54284ab2b3b927a508f9cbee7b13061d1e638b954cea5f5a3851d0\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7d3faecea24f084d5fca5120ecb69ecad27da238a12653f22243333cac29ddb8\""
+    "etag": "W/\"c0b23f17350ba5942dbcefd8ceb13792972b85f09317e8ed2a9e62c7d4f34ced\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5cf685085c77d6dd64e5090606ba6e60242b055f361ce482151a25b53a1d9539\""
+    "etag": "W/\"f50b8beb08cea8949a5465f1cecd4fc1fe9a8dae459e424785d02bbfa2adaa7f\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bb6bfc9369a329ea034410df92e851db7e8604791e17cc8a0fd887687159970d\""
+    "etag": "W/\"cdde0903c36836f96054a32bcc3044affc18a890304cbaee1cd978987fbbcb52\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"972c40937ec272ef3ae64418443abcd4b2e4f1d21307efc5049c17e106a38232\""
+    "etag": "W/\"c85ddde1a06d6bd094ddd69a20833b4c5341e7869970a4d7443595021938aa95\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0fbe69d179b33c33d1227b81b913cd6641c1100c170fc3514599cdc1f36b3dd3\""
+    "etag": "W/\"3036b1a4cb3250d4caf9b1a27de624ea1a1c8e790a1268cd9042eb398197eb90\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8ae1ea5f0fd8a82a0f07fbcf756e2ae57abfc5487a58e284e56959b55e6a3fa5\""
+    "etag": "W/\"06937da1c14e4de00e5169e612a72c106f94d2562601b5eb0dbde48d6c55afe8\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5d11e9f78672c13eb62294fba3dc62f6661ee6bd29f4bb288c7f9e7174718d59\""
+    "etag": "W/\"db0f80526f107acc92e0137470f5d5219bace5c9a3b50a115adadbb043f8ca6b\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"806f1095e2c2ad6609c1e4ce4be15af7a56e59110f4fbb198bfceb6b796f28fb\""
+    "etag": "W/\"eea4552a735cb9ec7ac7d6772d27a46c0439e79a8f0efb5350477ccbe923404a\""
    }
   },
   "dock-train": {
@@ -5297,7 +5297,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7b76897c81a26a0a47f53698fab5e8f335ff3d19b1e01f3d03aa695c9435941e\""
+    "etag": "W/\"74abc626729c547ed893af7773c03712f8724a7578e9935112925d05f5d49d8e\""
    }
   },
   "eco-island": {
@@ -5426,7 +5426,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1fa7358c1d0aa822d749ae4a6c44bc2e156e0e9e268448dc6a0df4ce435fe23a\""
+    "etag": "W/\"166e4c057ff4f5120600f1a87d08d7f5b40b03f24f1cdc1a5be52dcbf2eb25f3\""
    }
   },
   "mochi-park": {
@@ -5654,11 +5654,73 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f8f6005717730f990edeae25016da57d7b71e5bbca41fcf1db2e3a52aef169e9\""
+    "etag": "W/\"8ec2f8db92f3d820d8bf8a4cabaddaaaeeb9691b206ea41ce06d6bc16ec7f5ae\""
    }
   },
   "anniversary-island": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-anniversary-island",
+      "repositoryId": 1519450171,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "fd1602ebfc0d04f91786aae11bddee1f269b179f"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "日期选择器显示完整年月日，支持输入日期和名称。岛上只在展开时展示摘要，编辑移到顶栏面板。"
+      ],
+      "en": [
+       "The calendar shows the full date and accepts typed dates with names. Only the summary appears on the expanded island. Edit from the top bar."
+      ]
+     },
+     "package": {
+      "name": "anniversary-island-1.0.1.zip",
+      "size": 35758,
+      "sha256": "8c0405b00f936c84eeeab1b473a62359a41fcf015f5035baa738994f6a09ef6b"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "icon.png",
+       "size": 24957,
+       "sha256": "208caa6dc35e0914d5df7686545218d4a9d09f27ca48438474f76c765bdff2e4"
+      },
+      {
+       "name": "main.js",
+       "size": 8177,
+       "sha256": "ccf40c9d8160caf1c46f447065f1bfc6e3bad91b778847cf6d79f8b234c70a5b"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1162,
+       "sha256": "486bd30becdc59e44c8aaad4a8c9f70a9aaee841f490aceda48c29f77aea39e4"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 24957,
+      "sha256": "208caa6dc35e0914d5df7686545218d4a9d09f27ca48438474f76c765bdff2e4"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 51862,
+      "sha256": "658de6ef4599f364086e4b2ca8ae1d4b2915485d10502d123c342ed7061a009c"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -5720,24 +5782,120 @@
      "en": "Anniversary Island"
     },
     "desc": {
-     "zh": "正数纪念日、倒数生日，在岛上查看重要日子，只存本机",
-     "en": "Track milestones, birthdays and upcoming dates on your island. Local only."
+     "zh": "在展开的灵动岛查看纪念日和生日，点顶栏心形管理日期",
+     "en": "View anniversaries on the expanded island. Manage dates from the top-bar heart."
     },
-    "author": "perfree"
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点顶栏心形打开插件面板，选「添加纪念日」。填名称后点日历选日期，也能直接输入「2028-02-29 生日」。按回车或点保存。"
+     ],
+     "en": [
+      "Open the heart on the top bar. Choose Add a date, enter a name and pick a day, or type “2028-02-29 Birthday”. Press Enter or Save."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "请点顶栏心形管理日期。DeskGlaze 0.3.0 及更早版本仅提供顶栏入口。数据只保存在本机。"
+     ],
+     "en": [
+      "Manage dates via the top-bar heart. DeskGlaze 0.3.0 and earlier only show the top-bar entry. Data stays local."
+     ]
+    }
    },
    "metaByPkg": {
-    "769eb1e9340017fc9a752ed3b2a14232d34988c193eac27c8edf7d8dcb362d54": {}
+    "769eb1e9340017fc9a752ed3b2a14232d34988c193eac27c8edf7d8dcb362d54": {},
+    "8c0405b00f936c84eeeab1b473a62359a41fcf015f5035baa738994f6a09ef6b": {
+     "about": {
+      "zh": [
+       "点顶栏心形打开插件面板，选「添加纪念日」。填名称后点日历选日期，也能直接输入「2028-02-29 生日」。按回车或点保存。"
+      ],
+      "en": [
+       "Open the heart on the top bar. Choose Add a date, enter a name and pick a day, or type “2028-02-29 Birthday”. Press Enter or Save."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "请点顶栏心形管理日期。DeskGlaze 0.3.0 及更早版本仅提供顶栏入口。数据只保存在本机。"
+      ],
+      "en": [
+       "Manage dates via the top-bar heart. DeskGlaze 0.3.0 and earlier only show the top-bar entry. Data stays local."
+      ]
+     }
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"22644fad36d000072795d7085331d96216bc4510e8f53aace987995f4949b90a\""
+    "etag": "W/\"78fad60620d42ff06abc5700aa25e64b7d459cc11f308ac87f35a2c98e736d1a\""
    }
   },
   "class-island": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-class-island",
+      "repositoryId": 1519450092,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "5faef96c3e4afae384ad8dbfc8f3941b774ac2f2"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "仅在展开岛上显示课表摘要。请在插件面板添加和编辑课程。"
+      ],
+      "en": [
+       "Only the expanded island shows your timetable. Edit classes in the plugin panel."
+      ]
+     },
+     "package": {
+      "name": "class-island-1.0.1.zip",
+      "size": 33991,
+      "sha256": "dbb5a720a2a51861455fe77655c9ca92aae1a95d5e71c26ec7c26a3daa8a9cdd"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "icon.png",
+       "size": 22965,
+       "sha256": "28c1a239c508bf6d4b750a072083eaf45ba4217fe1988cd3d22d038b2be38ccb"
+      },
+      {
+       "name": "main.js",
+       "size": 8573,
+       "sha256": "6937611ddbe60e21d1d2e31e4030467de3af3b1b23d4411d5177470f97f59976"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 991,
+       "sha256": "5a0318b4071796ea14f7dd76a0db217dc7139a895e8dc500b44ada0bb3c7f46f"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 22965,
+      "sha256": "28c1a239c508bf6d4b750a072083eaf45ba4217fe1988cd3d22d038b2be38ccb"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 60413,
+      "sha256": "72f6f1edac1f8878011757ca8b4530e4241e429aae20d753aff2a73c831316d8"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -5802,21 +5960,117 @@
      "zh": "显示本节课、教室、下课进度和下一节课，按星期排课，数据只存本机",
      "en": "See your current class, room and next lesson on the island. Stored locally."
     },
-    "author": "perfree"
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点顶栏学士帽，选星期，点「添加课程」。选择时段，输入课名后回车，教室选填。"
+     ],
+     "en": [
+      "Click the top bar cap, pick a weekday, then add a class. Choose a time and enter a name. The room is optional."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "可直接输入「08:30-10:00 高数 @A302」。课程只保存在本机。DeskGlaze 0.3.0 及更早版本只提供顶栏入口。"
+     ],
+     "en": [
+      "You can also enter “08:30-10:00 Maths @A302”. Stored locally. On 0.3.0 and earlier, use the top bar."
+     ]
+    }
    },
    "metaByPkg": {
-    "47afe5823d15eec1ff95ad12c8535ed4fde5b90d369511715dd2981743ad12ea": {}
+    "47afe5823d15eec1ff95ad12c8535ed4fde5b90d369511715dd2981743ad12ea": {},
+    "dbb5a720a2a51861455fe77655c9ca92aae1a95d5e71c26ec7c26a3daa8a9cdd": {
+     "about": {
+      "zh": [
+       "点顶栏学士帽，选星期，点「添加课程」。选择时段，输入课名后回车，教室选填。"
+      ],
+      "en": [
+       "Click the top bar cap, pick a weekday, then add a class. Choose a time and enter a name. The room is optional."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "可直接输入「08:30-10:00 高数 @A302」。课程只保存在本机。DeskGlaze 0.3.0 及更早版本只提供顶栏入口。"
+      ],
+      "en": [
+       "You can also enter “08:30-10:00 Maths @A302”. Stored locally. On 0.3.0 and earlier, use the top bar."
+      ]
+     }
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6b1d20b3dfc52b20f9aaf3871cf3e28404c1fd68217c3c36a45b1f8f6d434973\""
+    "etag": "W/\"7eafcc57b8ef6bb358a3a3ec46163e06f39ab34bcc6ba835cf0145fe050b47fc\""
    }
   },
   "salary-island": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-salary-island",
+      "repositoryId": 1519450247,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "07558555928e6f4ca6e6ac27bff8709e48d616ae"
+     },
+     "api": 10,
+     "minApp": null,
+     "permissions": [],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "在插件设置页直接填写薪资和上下班时间。灵动岛仅展开时显示摘要。"
+      ],
+      "en": [
+       "Edit pay and working hours in plugin settings. The island shows the summary only when expanded."
+      ]
+     },
+     "package": {
+      "name": "salary-island-1.0.1.zip",
+      "size": 32132,
+      "sha256": "d335cfb2ca671f349f714cc18e580b064c4cbad8b4487b01c5810e2bb56aa7c6"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "icon.png",
+       "size": 21931,
+       "sha256": "46c0579775f581eb12e7daf57fdfc4dcbe73bce9cc659599bcf1a8603dfe6b6e"
+      },
+      {
+       "name": "main.js",
+       "size": 6866,
+       "sha256": "a1e67a7be2871254db87fd76145f1beaece6324de9bd4592121573bace9f8568"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1873,
+       "sha256": "ee7f87a381e480d2c0abfecb27b375cbb5cf3492487fa4eddb56aea8f48522b9"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 21931,
+      "sha256": "46c0579775f581eb12e7daf57fdfc4dcbe73bce9cc659599bcf1a8603dfe6b6e"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 63298,
+      "sha256": "f3d66ef45829c82aa3992b7142120ed8283032a7539908fb58a0e249fdaa71a8"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -5881,17 +6135,51 @@
      "zh": "按工作时段估算今日收入，看看还有多久下班。离线计算，可隐藏金额",
      "en": "Estimate daily pay and count down to clock-out. Hide earnings at any time."
     },
-    "author": "perfree"
+    "author": "perfree",
+    "about": {
+     "zh": [
+      "点顶栏图标，选择「设置薪资和工时」。修改后按回车或点到其他设置，按上下班时间扣除午休计算有效工时。"
+     ],
+     "en": [
+      "Click the top bar icon and open Pay and hours. Press Enter or leave the field to apply. Hours exclude the break."
+     ]
+    },
+    "notes": {
+     "zh": [
+      "薪资以明文存入本机设置，填 0 可清除。隐藏金额只影响展示。DeskGlaze 0.3.0 及更早版本只提供顶栏入口。"
+     ],
+     "en": [
+      "Pay is stored locally as plain text. Enter 0 to clear. Masking only affects the display. Use the top bar on 0.3.0 and earlier."
+     ]
+    }
    },
    "metaByPkg": {
-    "6d3f23a399b7790c7cbfd7fd298c352fc1d81be280d4280311ae162b2a357024": {}
+    "6d3f23a399b7790c7cbfd7fd298c352fc1d81be280d4280311ae162b2a357024": {},
+    "d335cfb2ca671f349f714cc18e580b064c4cbad8b4487b01c5810e2bb56aa7c6": {
+     "about": {
+      "zh": [
+       "点顶栏图标，选择「设置薪资和工时」。修改后按回车或点到其他设置，按上下班时间扣除午休计算有效工时。"
+      ],
+      "en": [
+       "Click the top bar icon and open Pay and hours. Press Enter or leave the field to apply. Hours exclude the break."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "薪资以明文存入本机设置，填 0 可清除。隐藏金额只影响展示。DeskGlaze 0.3.0 及更早版本只提供顶栏入口。"
+      ],
+      "en": [
+       "Pay is stored locally as plain text. Enter 0 to clear. Masking only affects the display. Use the top bar on 0.3.0 and earlier."
+      ]
+     }
+    }
    },
    "entry": {
     "js": "main.js",
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d42bd573fc2b66b817cdbae6328d57ff207332738e33e4e939d2f88d964d28be\""
+    "etag": "W/\"629b56cef6038e95bf1a4131d26edec475b053dc202294af52749e0f9b0a35cf\""
    }
   },
   "desktop-fishing": {
@@ -6029,11 +6317,70 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9915884d4c6392efa2eb841d03617d262c5f7234a0e98bd5a59424fdfa21fe53\""
+    "etag": "W/\"1d5f1ee9ffc40eb5b6495225d9a3d603c361f2bf1c09126550a614e256ed4f87\""
    }
   },
   "market-island": {
    "releases": [
+    {
+     "version": "1.0.1",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-market-island",
+      "repositoryId": 1519450012,
+      "ownerId": 34746579,
+      "tag": "v1.0.1",
+      "commit": "72439c2b5200997e126467d7d3a4582268a3f02e"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "net"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "仅在展开时显示行情页，顶栏面板仍可独立使用。"
+      ],
+      "en": [
+       "The market page appears only on expansion. The top bar panel also works independently."
+      ]
+     },
+     "package": {
+      "name": "market-island-1.0.1.zip",
+      "size": 16106,
+      "sha256": "13ee57b9fd15f45d13e8772bf751fe3261eb1f4aa6bf6e803074dd7ffd0c7a07"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "b303a62ddcc25424368b58062e13acade6b10f878f45cdec5eed67e8d74121f2"
+      },
+      {
+       "name": "main.js",
+       "size": 12526,
+       "sha256": "031476e753b57c9999bf1b293f61075bf6e89ab7a8616ac27be5cce636d2a7d4"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2210,
+       "sha256": "1707d21b04671f66a63fd29856cf30884274b22fadf0aba7bf731e68320928e2"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 46440,
+      "sha256": "2e5b77a431d08aee3845448a0285e74db0639b5b52bf5d5c027f8847a265eaea"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 109156,
+      "sha256": "7aae1b9fbfea806fd6d46421fb80f7d4a18195ebfe33e8bc8da8f623b0d3aea0"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -6098,7 +6445,7 @@
     "author": "perfree",
     "about": {
      "zh": [
-      "收起看涨跌，展开看分时。点击右侧自选切换主图，点击底部刷新。红色表示上涨，绿色表示下跌。",
+      "展开后查看价格、涨跌和分时。点击右侧自选切换主图，点击底部刷新。红色表示上涨，绿色表示下跌。",
       "默认跟踪上证指数、深证成指和创业板指。在插件设置中输入 sh 或 sz 加六位数字，例如 sh000300。"
      ],
      "en": [
@@ -6109,11 +6456,11 @@
     "notes": {
      "zh": [
       "仅向腾讯证券 web.ifzq.gtimg.cn 查询所选代码。时间为源端北京时间。行情可能延迟或中断，缓存单独标记。预览数据为示意，仅供参考，不构成投资建议。",
-      "需启用任一灵动岛提供者才能上岛。未启用时仍可点击顶栏图标查看。"
+      "需要支持展开页的宿主和灵动岛提供者。DeskGlaze 0.3.0 及更早版本请从顶栏查看。"
      ],
      "en": [
       "Only selected symbols are queried at web.ifzq.gtimg.cn (Tencent). Quote times use UTC+8. Quotes may be delayed or unavailable. Cached quotes are marked. Preview figures are illustrative. For information only.",
-      "Enable an island provider to see this activity. The top bar panel also works on its own."
+      "Use a host with expanded-only pages and an island provider. On 0.3.0 and earlier, use the top bar."
      ]
     }
    },
@@ -6139,6 +6486,28 @@
        "Enable an island provider to see this activity. The top bar panel also works on its own."
       ]
      }
+    },
+    "13ee57b9fd15f45d13e8772bf751fe3261eb1f4aa6bf6e803074dd7ffd0c7a07": {
+     "about": {
+      "zh": [
+       "展开后查看价格、涨跌和分时。点击右侧自选切换主图，点击底部刷新。红色表示上涨，绿色表示下跌。",
+       "默认跟踪上证指数、深证成指和创业板指。在插件设置中输入 sh 或 sz 加六位数字，例如 sh000300。"
+      ],
+      "en": [
+       "See percentage changes at a glance. Expand the island for intraday charts, click a row to focus it, or use Refresh. Gains are red, losses green.",
+       "Defaults to SSE Composite, Shenzhen Component and ChiNext. Enter sh or sz plus six digits in plugin settings, e.g. sh000300."
+      ]
+     },
+     "notes": {
+      "zh": [
+       "仅向腾讯证券 web.ifzq.gtimg.cn 查询所选代码。时间为源端北京时间。行情可能延迟或中断，缓存单独标记。预览数据为示意，仅供参考，不构成投资建议。",
+       "需要支持展开页的宿主和灵动岛提供者。DeskGlaze 0.3.0 及更早版本请从顶栏查看。"
+      ],
+      "en": [
+       "Only selected symbols are queried at web.ifzq.gtimg.cn (Tencent). Quote times use UTC+8. Quotes may be delayed or unavailable. Cached quotes are marked. Preview figures are illustrative. For information only.",
+       "Use a host with expanded-only pages and an island provider. On 0.3.0 and earlier, use the top bar."
+      ]
+     }
     }
    },
    "entry": {
@@ -6146,7 +6515,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8cb423d4d74edc931ee3dbd2e55d13abcf6c3ac82fc24cf8efc63c07b928aa9d\""
+    "etag": "W/\"1cae98f1d616ad37bc53afd46d413f597048349dee34d483981126d1f0534787\""
    }
   },
   "pixel-town": {
@@ -6285,7 +6654,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7d6e2a696af98b782d0859aff15d57624ed8f16e9663a98414b02eb1ab0288ab\""
+    "etag": "W/\"c8ac566a4a0695eaf5f0e173cab6c3c7d4c94007e6beb819454ce01ee6698e2a\""
    }
   },
   "ambient-light": {
@@ -6485,7 +6854,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3f9df57030bb6d08b47f1447f4c714222ce006a929f46236bab58263196da960\""
+    "etag": "W/\"6c65daa31fe4dd212d0cc4c88cee6b77648fa7fb371deb446a962bba85ea3909\""
    }
   },
   "github-workbench": {
@@ -6677,7 +7046,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"08ed820981726cc9ccca844bdb6d3d41be37ea68aa15ee6a28c12af213332207\""
+    "etag": "W/\"65f4fa7e8cec8f63a86c4f79b7eda1aef0ac6c749ff9de99c4f38523493171b7\""
    }
   },
   "screen-time": {
@@ -6790,7 +7159,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f52318118e12ede92a15d7aeea6e91f72fde90753900ffbf1a827069d107334f\""
+    "etag": "W/\"4569d8ff497f4d390a2eff9e13f75d1318e802a4a83c2f79882a631f03b565ea\""
    }
   },
   "lulu": {
@@ -6967,7 +7336,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1f32ade9f97d3663ac82bd76238541e560a2c11231b16d3c70d6e11d8b40c0fb\""
+    "etag": "W/\"b8ca3d8e2b07ba1d14542b72e41775a1c518bf4259c4ea5abe58cef325d1245d\""
    }
   }
  },
@@ -11525,6 +11894,54 @@
   "p-lulu-v1.2.0/lulu-1.2.0.zip": {
    "sha256": "1bc7d040197dc2e6439562aa435051641a24cec480d453eaf3b4c643ad3f9d60",
    "size": 16901370
+  },
+  "p-anniversary-island-v1.0.1/icon.png": {
+   "sha256": "208caa6dc35e0914d5df7686545218d4a9d09f27ca48438474f76c765bdff2e4",
+   "size": 24957
+  },
+  "p-class-island-v1.0.1/class-island-1.0.1.zip": {
+   "sha256": "dbb5a720a2a51861455fe77655c9ca92aae1a95d5e71c26ec7c26a3daa8a9cdd",
+   "size": 33991
+  },
+  "p-anniversary-island-v1.0.1/anniversary-island-1.0.1.zip": {
+   "sha256": "8c0405b00f936c84eeeab1b473a62359a41fcf015f5035baa738994f6a09ef6b",
+   "size": 35758
+  },
+  "p-anniversary-island-v1.0.1/preview.jpg": {
+   "sha256": "658de6ef4599f364086e4b2ca8ae1d4b2915485d10502d123c342ed7061a009c",
+   "size": 51862
+  },
+  "p-class-island-v1.0.1/icon.png": {
+   "sha256": "28c1a239c508bf6d4b750a072083eaf45ba4217fe1988cd3d22d038b2be38ccb",
+   "size": 22965
+  },
+  "p-class-island-v1.0.1/preview.jpg": {
+   "sha256": "72f6f1edac1f8878011757ca8b4530e4241e429aae20d753aff2a73c831316d8",
+   "size": 60413
+  },
+  "p-salary-island-v1.0.1/salary-island-1.0.1.zip": {
+   "sha256": "d335cfb2ca671f349f714cc18e580b064c4cbad8b4487b01c5810e2bb56aa7c6",
+   "size": 32132
+  },
+  "p-salary-island-v1.0.1/icon.png": {
+   "sha256": "46c0579775f581eb12e7daf57fdfc4dcbe73bce9cc659599bcf1a8603dfe6b6e",
+   "size": 21931
+  },
+  "p-salary-island-v1.0.1/preview.jpg": {
+   "sha256": "f3d66ef45829c82aa3992b7142120ed8283032a7539908fb58a0e249fdaa71a8",
+   "size": 63298
+  },
+  "p-market-island-v1.0.1/market-island-1.0.1.zip": {
+   "sha256": "13ee57b9fd15f45d13e8772bf751fe3261eb1f4aa6bf6e803074dd7ffd0c7a07",
+   "size": 16106
+  },
+  "p-market-island-v1.0.1/icon.png": {
+   "sha256": "2e5b77a431d08aee3845448a0285e74db0639b5b52bf5d5c027f8847a265eaea",
+   "size": 46440
+  },
+  "p-market-island-v1.0.1/preview.jpg": {
+   "sha256": "7aae1b9fbfea806fd6d46421fb80f7d4a18195ebfe33e8bc8da8f623b0d3aea0",
+   "size": 109156
   }
  },
  "revoked": [],
