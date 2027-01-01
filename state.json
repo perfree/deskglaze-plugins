@@ -1,6 +1,6 @@
 {
- "serial": 89,
- "sha": "f3a4a8f1cb1a38175a49516e4fcbcb6f53e055c1944fa992958b5956b059c091",
+ "serial": 90,
+ "sha": "73a3959e55451378680f3ede598b0eba4fd505d06514627fd55c927da9159d2f",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1948246e57fa1ef0d9d23c810cc557338d3b7291ae26ae786f38920600ce5b29\""
+    "etag": "W/\"e64a8af0b90aa775d4366a1fb81da5d52a40ca79c3d4d14f8d755b3b591bbe90\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"820945ffb0380a7ec118ac92b6ad3b2ed60f90b61825b794c451eb637de706d3\""
+    "etag": "W/\"ac172573ba96b466642c56cc4e0fe4aef1f631b38a2d1dfb6d00b784b8d4eb43\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3f66f31fdfb25eff1bf9d5245db210663fbc403f0fadfa83221112234299f72c\""
+    "etag": "W/\"373bcabca5c3a4457bd72dbe37c90e910be0e0682eb089eab47d77a8f449dc0f\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8116b087014dd30fea8ed13f7075afc08969d7f88e944d445c896ab9b18e131e\""
+    "etag": "W/\"8c2942a62e04e9519c7bb63e81a017167affbc2a4f20739e4955dc189548c899\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f64dd86f16409404437f114af529649025bb67ff9ec33926fbcd88653b0e2c22\""
+    "etag": "W/\"782903bd2a9f11804471b58f313b25adfb9c6443cb287d2929024487df2aea86\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2149,7 +2149,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9e6fbb71e894de77b08ec202b907b00f29a7491a3ce05fa44274f313d50475a1\""
+    "etag": "W/\"42fe49e1ab6ce1644c52be25db65e085f14ab5bf7830c02fc3a988912eb30182\""
    }
   },
   "aquarium": {
@@ -2289,7 +2289,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6314e4ad0d6d1ba9306dc3b8205e9c7d907d4e56c9a49a2e45dd7dbcf1470da5\""
+    "etag": "W/\"2b93679426f52235bde2849b1e936ecc27c5422e6461f97c25b89111c18882ed\""
    }
   },
   "desk-widgets": {
@@ -2542,7 +2542,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0170aa29b0a3d9faa12900e2564a48e992979c529f38f6a9bdb2d9deaa616542\""
+    "etag": "W/\"3784a0a2e4920a593eef0425ce07493df7d9ce02f4c2648f970b075e4dc44391\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2656,7 +2656,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8f6451dd1d90ea4066007d5be8a8fc1836a0a418d618fbbfdcc1f75fc95466f6\""
+    "etag": "W/\"579a6516d38955190d6a61d9024ad2b413e2ae410628dbbea90649d7cc8c1dda\""
    }
   },
   "dock-pinball": {
@@ -2775,7 +2775,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9fd703e95958504a41dce866cf200858f2b21ef55ef3f6bf12268a21cf913a3d\""
+    "etag": "W/\"bbe0cc3dd5c26b03d3fe01732193e17cecb9889b66b89e755a66dcd944671a49\""
    }
   },
   "fluent-icons": {
@@ -2852,7 +2852,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b88710096ec0d648a247c4e86b84984d7556e8db2e4b7fdced8d5e68792a699f\""
+    "etag": "W/\"3d9af9a7eb735f458128c58372e24dbf64901b1f348ce451bb4bb857b691f7fc\""
    }
   },
   "seasons": {
@@ -2952,7 +2952,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ea85cdae7a1c3920b43c4b96d40002974ae756108cfd761a769074e4fc04d3d4\""
+    "etag": "W/\"854db02dd2c19071d6f83e4c90cb7beee5e854d37a11b5fd44432ebbddd23dd2\""
    }
   },
   "sticky-notes": {
@@ -3060,7 +3060,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fb69b5c9eac659235e30d93b9ad8a98bc07d8075407394326f69ba5f165b731e\""
+    "etag": "W/\"0be258a98d37cb2b1dd26905d2123115822b38100b21e10cd20714953ebcbbe9\""
    }
   },
   "theme-pack": {
@@ -3132,7 +3132,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fbaabcb0a38e8af80731f1323bae6caabbe1ee323265751ee66979b7275b7193\""
+    "etag": "W/\"a50f12100d572c1d903a411e3d17ecd6bc8d6b394b84ab62ab8a471fda4788a4\""
    }
   },
   "wooden-fish": {
@@ -3255,7 +3255,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f4b0b9794742acbba3907d57e0ff35ff65bc567944971bceba69a201eea22e4c\""
+    "etag": "W/\"4dbb3fc9881f018c3676b88df65f0ce5024acc7a8bf0aab80f60d4b0eec22c3f\""
    }
   },
   "island": {
@@ -3845,7 +3845,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"be801c372eb4643025833551c8fb2e85847b7e91c9d59d86ad5e9a41715b37ab\""
+    "etag": "W/\"7d3faecea24f084d5fca5120ecb69ecad27da238a12653f22243333cac29ddb8\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4099,7 +4099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0ea08460ed71df4c8e17e3efdae71a0b41cd8ee005ed4147db369417b59f56c5\""
+    "etag": "W/\"5cf685085c77d6dd64e5090606ba6e60242b055f361ce482151a25b53a1d9539\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4211,7 +4211,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1837322f2bba0d56b58c59c0da7ec3fef2c504ac78ca9d92a72306d778c2ccd9\""
+    "etag": "W/\"bb6bfc9369a329ea034410df92e851db7e8604791e17cc8a0fd887687159970d\""
    }
   },
   "let-it-boom": {
@@ -4414,7 +4414,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0b174c510d36823cedd24d72e64e349d891bef4a9186fe2242106d4bb5b33e2e\""
+    "etag": "W/\"972c40937ec272ef3ae64418443abcd4b2e4f1d21307efc5049c17e106a38232\""
    }
   },
   "scheduled-mute": {
@@ -4543,7 +4543,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0864436d04706d7857a8568fde761f8f3d76ac34406b77b6d4cc9a24ccb1d272\""
+    "etag": "W/\"0fbe69d179b33c33d1227b81b913cd6641c1100c170fc3514599cdc1f36b3dd3\""
    }
   },
   "happy-new-year": {
@@ -4676,7 +4676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6505633f63d299c69e7652bd8450a5a26e950e261830e611a2106e2ef02f40c6\""
+    "etag": "W/\"8ae1ea5f0fd8a82a0f07fbcf756e2ae57abfc5487a58e284e56959b55e6a3fa5\""
    }
   },
   "show-desktop": {
@@ -4783,7 +4783,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b1b8e5b07ce389d67eaca23395f82641f74296a11b40cc5cc8a1d1daec5279af\""
+    "etag": "W/\"5d11e9f78672c13eb62294fba3dc62f6661ee6bd29f4bb288c7f9e7174718d59\""
    }
   },
   "mochi-icons": {
@@ -4863,7 +4863,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c11963c8d4fdf3db7ffad4e5dd6d1987d641aee97beec3a92a9641ebdfb40310\""
+    "etag": "W/\"806f1095e2c2ad6609c1e4ce4be15af7a56e59110f4fbb198bfceb6b796f28fb\""
    }
   },
   "dock-train": {
@@ -5297,7 +5297,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"14417d4ce19cbeb29ada9c25aaff084ff788e91c9e5ec4081cc5650c746cca11\""
+    "etag": "W/\"7b76897c81a26a0a47f53698fab5e8f335ff3d19b1e01f3d03aa695c9435941e\""
    }
   },
   "eco-island": {
@@ -5426,7 +5426,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2946bfe57bf6e3d84dfedb38fe2bfac8e997f89f5eadc4e8320f0428a431a3a1\""
+    "etag": "W/\"1fa7358c1d0aa822d749ae4a6c44bc2e156e0e9e268448dc6a0df4ce435fe23a\""
    }
   },
   "mochi-park": {
@@ -5654,7 +5654,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b934046384512176e2d8bd9108060b31f40168c1e964e794d6ca90c597684878\""
+    "etag": "W/\"f8f6005717730f990edeae25016da57d7b71e5bbca41fcf1db2e3a52aef169e9\""
    }
   },
   "anniversary-island": {
@@ -6029,7 +6029,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a79d86c040126cfa27dbb982411b0df883c3375ca3be19b174d92e1f9037ebba\""
+    "etag": "W/\"9915884d4c6392efa2eb841d03617d262c5f7234a0e98bd5a59424fdfa21fe53\""
    }
   },
   "market-island": {
@@ -6285,7 +6285,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"66cb05806c4a39b2df2a0bf6652b0b5607091cbb8193100f0ef9edc81c75819d\""
+    "etag": "W/\"7d6e2a696af98b782d0859aff15d57624ed8f16e9663a98414b02eb1ab0288ab\""
    }
   },
   "ambient-light": {
@@ -6485,7 +6485,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7284235d12d4b1e7b3a463ea1a59f61bca746c1b41c285b3fbb6f05e766600dc\""
+    "etag": "W/\"3f9df57030bb6d08b47f1447f4c714222ce006a929f46236bab58263196da960\""
    }
   },
   "github-workbench": {
@@ -6677,7 +6677,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"843abff425036051cc5b9a1524b825914456254c5f282b1f343b8f51eb71f277\""
+    "etag": "W/\"08ed820981726cc9ccca844bdb6d3d41be37ea68aa15ee6a28c12af213332207\""
    }
   },
   "screen-time": {
@@ -6790,7 +6790,184 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9b2a12f0780eaed9477e20b61e90ba04673626461134f16a4989ed1c5568083a\""
+    "etag": "W/\"f52318118e12ede92a15d7aeea6e91f72fde90753900ffbf1a827069d107334f\""
+   }
+  },
+  "lulu": {
+   "releases": [
+    {
+     "version": "1.2.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-lulu",
+      "repositoryId": 1520412833,
+      "ownerId": 34746579,
+      "tag": "v1.2.0",
+      "commit": "4279d182e7ce273360467ce7cc7c6de85e2340c6"
+     },
+     "api": 12,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "layer",
+      "layout",
+      "bus",
+      "audio",
+      "clipboard",
+      "apps",
+      "files",
+      "wallpaper",
+      "notifications",
+      "manage",
+      "devices",
+      "sound",
+      "calendar",
+      "spectrum"
+     ],
+     "capabilities": [
+      "js",
+      "control"
+     ],
+     "package": {
+      "name": "lulu-1.2.0.zip",
+      "size": 16901370,
+      "sha256": "1bc7d040197dc2e6439562aa435051641a24cec480d453eaf3b4c643ad3f9d60"
+     },
+     "files": [
+      {
+       "name": "dance.js",
+       "size": 6097,
+       "sha256": "1ea223371b2324f87515f2f34180cb52e9d362046931c12aea2cad1b31bf4ad6"
+      },
+      {
+       "name": "dance0.png",
+       "size": 990312,
+       "sha256": "0c9132dadbd28572d3e152eb627a177197b7b5ef8f2bac171ae64aed353add53"
+      },
+      {
+       "name": "dance1.png",
+       "size": 997408,
+       "sha256": "070af280ee85b14d4548e34407392471b16fd2e9c53fc9b8a6de4e5012d029f3"
+      },
+      {
+       "name": "dance2.png",
+       "size": 976314,
+       "sha256": "34554f8848f7a3472cec9dca4064aec3e42e9c375f9d013a76ea2559ed593d3e"
+      },
+      {
+       "name": "dance3.png",
+       "size": 928091,
+       "sha256": "e9e30e3fdc87d76e680924170772de01d06f76cb4f4ac60de0aeaeb63b1c63d0"
+      },
+      {
+       "name": "dance4.png",
+       "size": 1030755,
+       "sha256": "dc2e4493af41f760f81d664c92f6584bd1642a2d3d4fc2265a6507a87513f973"
+      },
+      {
+       "name": "dance5.png",
+       "size": 996320,
+       "sha256": "f7159c17b4a56cf324b520c1fb99c5002e101b857d5a4612cb3e04807774c874"
+      },
+      {
+       "name": "desk.png",
+       "size": 2279664,
+       "sha256": "046c777861beb23c2a8388f62055b36dd4e0889c252895771b87516ac44a170b"
+      },
+      {
+       "name": "events.js",
+       "size": 15947,
+       "sha256": "76017f8e02b0f33b1610140fab39c31c61eac504df24e95e886ee0b608200476"
+      },
+      {
+       "name": "hide.js",
+       "size": 8604,
+       "sha256": "be3bb7f124911f0a274afd1db342b91e0923322bde05bcd23b0fa9efb58aed35"
+      },
+      {
+       "name": "landing.js",
+       "size": 23313,
+       "sha256": "80eb2a02d49ebf88591adf505c3cf91543f16235f4dcf2e10ee658d5e019d40d"
+      },
+      {
+       "name": "lulu.png",
+       "size": 2240239,
+       "sha256": "a043665430b3f3d186452191a2c682cd40aaf7b30738ac065143cf3de62ec38b"
+      },
+      {
+       "name": "main.js",
+       "size": 33712,
+       "sha256": "645dc8ecab19e5af2e68ca7349d7a5f168b3e2f40065eb03c1a1ebd45364e7ea"
+      },
+      {
+       "name": "motion.png",
+       "size": 2327357,
+       "sha256": "9b143bcb0583154972009a8f2d761cf0e6799b740f1053c6ee13797142ed6935"
+      },
+      {
+       "name": "panel.js",
+       "size": 11220,
+       "sha256": "620da35b0b35b090cd2f838bad75efdcd9b83a15aa118e409410203a5cac252b"
+      },
+      {
+       "name": "play.png",
+       "size": 2330941,
+       "sha256": "6b0d9b6c5798917c7e113a0b6442725d6d24de3752a969c17e8186f2450b904b"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 2459,
+       "sha256": "c4660f328a98c4b770b820c4942fd34b3e1a422a1ee7ea29b9051f72b4b9cf63"
+      },
+      {
+       "name": "tools.js",
+       "size": 5125,
+       "sha256": "050a5fd75a4296e12db4efd7b4461a9271d9a93f81723025f2967845765ede5c"
+      },
+      {
+       "name": "transitions0.png",
+       "size": 647643,
+       "sha256": "99db7a7a35e1fc70e2c649223cacbf613ecc40bfb8f2b5deb5f5a62a537b7fb1"
+      },
+      {
+       "name": "transitions1.png",
+       "size": 1047921,
+       "sha256": "e6e3ed7f09f62acd17ec2f14bb247cc06f6fc8eeccd0d901f650b86cb1a5e8de"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 28976,
+      "sha256": "c8de968fef55b3be34cbef01074e77858b33392e33e3fc148df922e17718e15d"
+     },
+     "preview": {
+      "name": "preview.png",
+      "size": 199513,
+      "sha256": "8f8088f5b7c46a08bfd94d838c07f22a2d73ae805afba3774019fb0c946f29b7"
+     }
+    }
+   ],
+   "meta": {
+    "name": {
+     "zh": "噜噜击掌队",
+     "en": "Lulu & Friends"
+    },
+    "desc": {
+     "zh": "主动找你捉迷藏、伸爪求击掌的小水豚。逛窗沿和顶栏，听歌就跳舞。",
+     "en": "A dancing desktop pet who invites you to play hide-and-seek and high-five."
+    },
+    "author": "perfree"
+   },
+   "metaByPkg": {
+    "1bc7d040197dc2e6439562aa435051641a24cec480d453eaf3b4c643ad3f9d60": {}
+   },
+   "entry": {
+    "js": "main.js",
+    "run": ""
+   },
+   "seen": {
+    "etag": "W/\"1f32ade9f97d3663ac82bd76238541e560a2c11231b16d3c70d6e11d8b40c0fb\""
    }
   }
  },
@@ -11336,6 +11513,18 @@
   "legacy-dev-search-22aae1a3383043ceb1acc80f5437b71b5f59a6e9/dev-search-22aae1a3383043ceb1acc80f5437b71b5f59a6e9.zip": {
    "sha256": "d18fdbcd1ab9324a5e88e78254d10086987a40ec11d7b91f09d5a2a16c16864a",
    "size": 108977
+  },
+  "p-lulu-v1.2.0/icon.png": {
+   "sha256": "c8de968fef55b3be34cbef01074e77858b33392e33e3fc148df922e17718e15d",
+   "size": 28976
+  },
+  "p-lulu-v1.2.0/preview.png": {
+   "sha256": "8f8088f5b7c46a08bfd94d838c07f22a2d73ae805afba3774019fb0c946f29b7",
+   "size": 199513
+  },
+  "p-lulu-v1.2.0/lulu-1.2.0.zip": {
+   "sha256": "1bc7d040197dc2e6439562aa435051641a24cec480d453eaf3b4c643ad3f9d60",
+   "size": 16901370
   }
  },
  "revoked": [],
