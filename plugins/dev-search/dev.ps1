@@ -6,6 +6,10 @@
     [string]$Arg4 = ''
 )
 
+if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
+    '{"ok":false,"error":"helper_unavailable"}'
+    return
+}
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = 'Stop'
 
@@ -28,6 +32,7 @@ public static class DeskGlazeDevCtl
     const int AF_INET = 2;
     const int AF_INET6 = 23;
     const int TCP_TABLE_OWNER_PID_LISTENER = 3;
+    const int UDP_TABLE_OWNER_PID = 1;
     const uint ERROR_NOT_SUPPORTED = 50;
     const uint ERROR_INSUFFICIENT_BUFFER = 122;
     const uint ERROR_NO_DATA = 232;
@@ -56,6 +61,9 @@ public static class DeskGlazeDevCtl
 
     [DllImport("iphlpapi.dll", SetLastError = true)]
     static extern uint GetExtendedTcpTable(IntPtr pTcpTable, ref int dwOutBufLen, bool sort, int ipVersion, int tblClass, uint reserved);
+
+    [DllImport("iphlpapi.dll", SetLastError = true)]
+    static extern uint GetExtendedUdpTable(IntPtr pUdpTable, ref int dwOutBufLen, bool sort, int ipVersion, int tblClass, uint reserved);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, int dwProcessId);
@@ -227,62 +235,63 @@ public static class DeskGlazeDevCtl
         }
     }
 
-    static bool CollectListeners(int ipVersion, List<ListenEntry> list)
+    static uint ReadTable(bool udp, int ipVersion, IntPtr buf, ref int size)
+    {
+        return udp
+            ? GetExtendedUdpTable(buf, ref size, false, ipVersion, UDP_TABLE_OWNER_PID, 0)
+            : GetExtendedTcpTable(buf, ref size, false, ipVersion, TCP_TABLE_OWNER_PID_LISTENER, 0);
+    }
+
+    static bool CollectListeners(int ipVersion, List<ListenEntry> list, bool udp = false)
     {
         int size = 0;
-        uint first = GetExtendedTcpTable(IntPtr.Zero, ref size, false, ipVersion, TCP_TABLE_OWNER_PID_LISTENER, 0);
-        if (first == ERROR_NO_DATA || (ipVersion == AF_INET6 && (first == ERROR_NOT_SUPPORTED || first == ERROR_NOT_FOUND)))
-            return true;
+        uint first = ReadTable(udp, ipVersion, IntPtr.Zero, ref size);
+        if (first == ERROR_NO_DATA) return true;
+        if (!udp && ipVersion == AF_INET6 && (first == ERROR_NOT_SUPPORTED || first == ERROR_NOT_FOUND)) return true;
         if (first != 0 && first != ERROR_INSUFFICIENT_BUFFER) return false;
-        if (size <= 0) return true;
+        if (size == 0 && first == 0) return true;
 
         for (int attempt = 0; attempt < 4; attempt++)
         {
-            IntPtr buf = Marshal.AllocHGlobal(size);
+            if (size < 4) return false;
+            int capacity = size;
+            IntPtr buf = Marshal.AllocHGlobal(capacity);
             try
             {
-                uint res = GetExtendedTcpTable(buf, ref size, false, ipVersion, TCP_TABLE_OWNER_PID_LISTENER, 0);
+                uint res = ReadTable(udp, ipVersion, buf, ref size);
                 if (res == ERROR_INSUFFICIENT_BUFFER) continue;
                 if (res == ERROR_NO_DATA) return true;
-                if (res != 0) return false;
+                if (res != 0 || size < 4 || size > capacity) return false;
 
                 int count = Marshal.ReadInt32(buf, 0);
-                int offset = 4;
-                if (ipVersion == AF_INET)
+                // MIB_{TCP,UDP}{,6}ROW_OWNER_PID. The PID is the final DWORD.
+                bool v6 = ipVersion == AF_INET6;
+                int rowSize = v6 ? (udp ? 28 : 56) : (udp ? 12 : 24);
+                if (count < 0 || 4 + (long)count * rowSize > size) return false;
+                byte[] addrBytes = v6 ? new byte[16] : null;
+                for (int i = 0; i < count; i++)
                 {
-                    const int rowSize = 24;
-                    if (count < 0 || 4 + (long)count * rowSize > size) return false;
-                    for (int i = 0; i < count; i++)
+                    int row = 4 + i * rowSize;
+                    int rawPort = Marshal.ReadInt32(buf, row + (v6 ? 20 : udp ? 4 : 8));
+                    int port = ((rawPort & 0xFF) << 8) | ((rawPort >> 8) & 0xFF);
+                    int pid = Marshal.ReadInt32(buf, row + rowSize - 4);
+                    if (pid <= 0 || port <= 0) continue;
+                    string addr;
+                    if (v6)
                     {
-                        int row = offset + i * rowSize;
-                        uint addrVal = (uint)Marshal.ReadInt32(buf, row + 4);
-                        int rawPort = Marshal.ReadInt32(buf, row + 8);
-                        int pid = Marshal.ReadInt32(buf, row + 20);
-                        int port = ((rawPort & 0xFF) << 8) | ((rawPort >> 8) & 0xFF);
-                        if (pid <= 4 || port <= 0) continue;
-                        string addr = new IPAddress(addrVal).ToString();
-                        list.Add(new ListenEntry { Port = port, Pid = pid, Addr = addr });
-                    }
-                }
-                else
-                {
-                    const int rowSize = 56;
-                    if (count < 0 || 4 + (long)count * rowSize > size) return false;
-                    byte[] addrBytes = new byte[16];
-                    for (int i = 0; i < count; i++)
-                    {
-                        int row = offset + i * rowSize;
-                        Marshal.Copy(new IntPtr(buf.ToInt64() + row), addrBytes, 0, 16);
-                        // MIB_TCP6ROW_OWNER_PID.dwLocalScopeId is stored in network byte order
+                        Marshal.Copy(IntPtr.Add(buf, row), addrBytes, 0, 16);
+                        // Both IPv6 tables store dwLocalScopeId in network byte order.
                         uint scopeId = (uint)IPAddress.NetworkToHostOrder(Marshal.ReadInt32(buf, row + 16));
-                        int rawPort = Marshal.ReadInt32(buf, row + 20);
-                        int pid = Marshal.ReadInt32(buf, row + 52);
-                        int port = ((rawPort & 0xFF) << 8) | ((rawPort >> 8) & 0xFF);
-                        if (pid <= 4 || port <= 0) continue;
-                        var ipObj = new IPAddress(addrBytes);
-                        if (ipObj.IsIPv6LinkLocal && scopeId > 0) ipObj.ScopeId = scopeId;
-                        list.Add(new ListenEntry { Port = port, Pid = pid, Addr = "[" + ipObj.ToString() + "]" });
+                        var ip = new IPAddress(addrBytes);
+                        if (ip.IsIPv6LinkLocal && scopeId > 0) ip.ScopeId = scopeId;
+                        addr = "[" + ip.ToString() + "]";
                     }
+                    else
+                    {
+                        uint addrVal = (uint)Marshal.ReadInt32(buf, row + (udp ? 0 : 4));
+                        addr = new IPAddress(addrVal).ToString();
+                    }
+                    list.Add(new ListenEntry { Port = port, Pid = pid, Addr = addr });
                 }
                 return true;
             }
@@ -359,9 +368,23 @@ public static class DeskGlazeDevCtl
         };
     }
 
-    public static string ListPorts(string filter, bool exactOnly)
+    public static string ListPorts(string filter, string mode)
     {
         filter = (filter ?? "").Trim();
+        bool exactOnly = mode == "ports-exact";
+        bool udp = mode == "portu";
+        var watched = new HashSet<int>();
+        if (mode == "watch")
+        {
+            foreach (string part in filter.Split(','))
+            {
+                int port;
+                if (int.TryParse(part, out port) && port >= 1 && port <= 65535) watched.Add(port);
+                if (watched.Count == 8) break;
+            }
+            if (watched.Count == 0) return "{\"ok\":true,\"ports\":[]}";
+            filter = "";
+        }
         if (exactOnly && string.IsNullOrEmpty(filter))
         {
             return "{\"ok\":true,\"ports\":[]}";
@@ -389,7 +412,16 @@ public static class DeskGlazeDevCtl
         }
 
         List<ListenEntry> listeners;
-        if (!EnumListeners(out listeners))
+        string partial = "";
+        if (udp)
+        {
+            listeners = new List<ListenEntry>();
+            bool ok4 = CollectListeners(AF_INET, listeners, true);
+            bool ok6 = CollectListeners(AF_INET6, listeners, true);
+            if (!ok4 && !ok6) return "{\"ok\":false,\"error\":\"udp_table_failed\"}";
+            if (!ok4 || !ok6) partial = ok4 ? "IPv6" : "IPv4";
+        }
+        else if (!EnumListeners(out listeners))
         {
             return "{\"ok\":false,\"error\":\"tcp_table_failed\"}";
         }
@@ -409,7 +441,12 @@ public static class DeskGlazeDevCtl
 
         foreach (var item in listeners)
         {
+            if (watched.Count > 0 && !watched.Contains(item.Port)) continue;
+            if (exactOnly && item.Pid <= 4) continue;
+            if (isNum && item.Port != exactPort &&
+                (exactOnly || !item.Port.ToString().StartsWith(filter, StringComparison.Ordinal))) continue;
             string dedup = item.Port + "/" + item.Pid;
+            if (udp) dedup += "/" + item.Addr;
             if (!seen.Add(dedup)) continue;
 
             ProcMeta meta;
@@ -419,32 +456,18 @@ public static class DeskGlazeDevCtl
                 metaCache[item.Pid] = meta;
             }
 
-            if (!string.IsNullOrEmpty(filter))
+            if (!isNum && !string.IsNullOrEmpty(filter))
             {
-                if (isNum)
+                if (exactOnly)
                 {
-                    if (exactOnly)
-                    {
-                        if (item.Port != exactPort) continue;
-                    }
-                    else
-                    {
-                        if (item.Port != exactPort && !item.Port.ToString().StartsWith(filter, StringComparison.Ordinal)) continue;
-                    }
+                    // Match the complete, verified image name before truncation for display.
+                    string matchTarget = meta.IdentityVerified ? meta.FullName : "";
+                    if (string.IsNullOrEmpty(matchTarget) || !matchTarget.Equals(filter, StringComparison.OrdinalIgnoreCase)) continue;
                 }
                 else
                 {
-                    if (exactOnly)
-                    {
-                        // 精确终止匹配必须针对未截断的完整句柄进程名
-                        string matchTarget = meta.IdentityVerified ? meta.FullName : "";
-                        if (string.IsNullOrEmpty(matchTarget) || !matchTarget.Equals(filter, StringComparison.OrdinalIgnoreCase)) continue;
-                    }
-                    else
-                    {
-                        string searchName = !string.IsNullOrEmpty(meta.FullName) ? meta.FullName : meta.DisplayName;
-                        if (searchName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                    }
+                    string searchName = !string.IsNullOrEmpty(meta.FullName) ? meta.FullName : meta.DisplayName;
+                    if (searchName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
                 }
             }
 
@@ -461,9 +484,11 @@ public static class DeskGlazeDevCtl
             return a.Item2.Pid.CompareTo(b.Item2.Pid);
         });
 
-        int take = Math.Min(12, matched.Count);
+        // A busy port must not crowd other watched ports out of the response.
+        int take = watched.Count > 0 ? matched.Count : Math.Min(12, matched.Count);
+        int perPort = 0;
         var sb = new StringBuilder();
-        string header = "{\"ok\":true,\"ports\":[";
+        string header = "{\"ok\":true,\"partial\":\"" + partial + "\",\"ports\":[";
         sb.Append(header);
         int usedBytes = Encoding.UTF8.GetByteCount(header) + 4;
         int emitted = 0;
@@ -472,15 +497,17 @@ public static class DeskGlazeDevCtl
         {
             var e = matched[i].Item2;
             var m = matched[i].Item3;
+            if (i == 0 || e.Port != matched[i - 1].Item2.Port) perPort = 0;
+            if (watched.Count > 0 && ++perPort > 4) continue;
             string entry = (emitted > 0 ? "," : "")
                 + "{\"port\":" + e.Port
                 + ",\"pid\":" + e.Pid
                 + ",\"name\":\"" + JsonEsc(m.DisplayName)
-                + "\",\"fullName\":\"" + JsonEsc(m.FullName)
+                + "\",\"fullName\":\"" + (exactOnly ? JsonEsc(m.FullName) : "")
                 + "\",\"addr\":\"" + JsonEsc(e.Addr)
-                + "\",\"startTicks\":\"" + m.StartTicks
-                + "\",\"killable\":" + (m.Killable ? "true" : "false")
-                + ",\"proto\":\"TCP\"}";
+                + "\",\"startTicks\":\"" + (exactOnly ? m.StartTicks : 0)
+                + "\",\"killable\":" + (exactOnly && m.Killable ? "true" : "false")
+                + ",\"proto\":\"" + (udp ? "UDP" : "TCP") + "\"}";
             int b = Encoding.UTF8.GetByteCount(entry);
             if (usedBytes + b > MAX_UTF8_BYTES) break;
             sb.Append(entry);
@@ -748,6 +775,17 @@ function Decode-Arg([string]$s) {
 }
 
 try {
+    if ($Cmd -eq 'copy') {
+        $value = Decode-Arg $Arg1
+        if (-not $value -or $value.Length -gt 512) { throw 'invalid_copy' }
+        try {
+            Set-Clipboard -Value $value -ErrorAction Stop
+            '{"ok":true}'
+        } catch {
+            '{"ok":false,"error":"copy_failed"}'
+        }
+        return
+    }
     if (-not ('DeskGlazeDevCtl' -as [type])) {
         Add-Type -TypeDefinition $code -Language CSharp
     }
@@ -758,11 +796,8 @@ try {
     $a4 = Decode-Arg $Arg4
 
     switch ($Cmd.ToLowerInvariant()) {
-        'ports' {
-            [DeskGlazeDevCtl]::ListPorts($a1, $false)
-        }
-        'ports-exact' {
-            [DeskGlazeDevCtl]::ListPorts($a1, $true)
+        { $_ -in 'ports', 'ports-exact', 'portu', 'watch' } {
+            [DeskGlazeDevCtl]::ListPorts($a1, $_)
         }
         'kill' {
             [DeskGlazeDevCtl]::SafeKill($a1, $a2, $a3, $a4)

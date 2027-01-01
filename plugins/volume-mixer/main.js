@@ -13,6 +13,19 @@ const VOLUME_ECHO_MS = 280;
 const SESSION_OP_TIMEOUT_MS = 6000;
 const BULK_UNMUTE_DEADLINE_MS = 12000;
 const MAX_UNRESOLVED_SET_SESSIONS = 2;
+const MIC_TIMEOUT_MS = 1500;
+const MAX_PENDING_ACTIONS = 32;
+const MAX_SAVED_KEYS = 32;
+const MAX_SCENES = 4;
+const PATH_PATTERN = /[a-z]:[\\/]|\\\\|^(?:\.{0,2}|~)[\\/]/i;
+const COMMANDS = [
+  ['toggle_mute', '主输出静音 / 取消静音', 'Toggle Master Mute'],
+  ['vol_up', '主音量 +5%', 'Volume Up (+5%)'],
+  ['vol_down', '主音量 -5%', 'Volume Down (-5%)'],
+  ['next_output', '切换下一个输出设备', 'Next Output Device'],
+  ['unmute_all', '一键取消全部应用静音', 'Unmute All Apps'],
+  ['toggle_mic', '麦克风静音 / 取消静音', 'Toggle Microphone Mute'],
+];
 
 const HAS_NATIVE_AUDIO =
   typeof desk.audio === 'object' &&
@@ -101,6 +114,11 @@ const state = {
   mutedAppsCount: 0,
   allMutedNonSysIds: [],
   appMode: 'volume',
+  showHidden: false,
+  managingApp: '',
+  micMute: null,
+  micChecked: false,
+  nextOutputId: '',
   master: { vol: 50, confirmedVol: 50, mute: false },
   outputs: [],
   outputsTotal: 0,
@@ -164,15 +182,26 @@ let mustReconcileSettings = false;
 let mustReconcileError = false;
 let mustReconcileErrorMsg = '';
 let lastSessionsSetting = desk.settings.sessions || 'all';
+let rememberEnabled = desk.settings.remember_vol === '1';
 let tokenSeq = 0;
 let outTokenById = Object.create(null);
 let outIdByToken = Object.create(null);
 let appTokenById = Object.create(null);
 let appIdByToken = Object.create(null);
+let appNameById = Object.create(null);
 const pendingSliders = Object.create(null);
 const sliderLastEmit = Object.create(null);
 const mutationQueue = [];
 const cleanups = [];
+let activeMicNative = null;
+let micTail = Promise.resolve();
+let micTasks = 0;
+let previousOutputId = '';
+let pendingScene = null;
+let volumeSaveTimer = 0;
+const deviceVolumes = loadDeviceVolumes();
+const appPrefs = loadAppPrefs();
+const scenes = loadScenes();
 
 function t(zh, en) {
   return ZH ? zh : en;
@@ -270,6 +299,101 @@ function sanitizeLabel(s, maxLen = 80) {
   return truncCodePoints(cleaned, maxLen);
 }
 
+// 若标签含程序路径，界面与偏好只保留末段。不以端点 ID 代替设备名。
+function displayName(value, limit = 80) {
+  if (typeof value !== 'string') return '';
+  const leaf = PATH_PATTERN.test(value) || value.includes('\\') ? value.split(/[\\/]/).pop() : value;
+  return sanitizeLabel(leaf, limit);
+}
+
+function loadStored(key) {
+  try { return desk.storage.get(key, null); } catch { return null; }
+}
+
+function saveStored(key, value) {
+  try {
+    desk.storage.set(key, value);
+    return true;
+  } catch {
+    setError(t('无法保存本地设置', 'Could not save local settings'), 'mutation');
+    return false;
+  }
+}
+
+// 按 JSON 转义后的 UTF-8 字节上界限制键长，32 个设备、两组各 32 个应用及 4 个场景合计低于 32 KiB。
+function fitsKey(value, maxBytes) {
+  return JSON.stringify(value).replace(/[^\x00-\x7f]/g, 'xxx').length <= maxBytes;
+}
+
+function validOutputKey(id) {
+  return typeof id === 'string' && !!id && id.length <= 320 && id === sanitizeLabel(id, 320) &&
+    !PATH_PATTERN.test(id) && fitsKey(id, 320);
+}
+
+function appKey(name) {
+  const key = displayName(name).toLowerCase();
+  return key && fitsKey(key, 244) ? key : '';
+}
+
+function loadDeviceVolumes() {
+  const raw = loadStored('device_vols');
+  const map = Object.create(null);
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    for (const id of Object.keys(raw).slice(-MAX_SAVED_KEYS)) {
+      if (validOutputKey(id) && Number.isFinite(raw[id])) map[id] = clampPct(raw[id]);
+    }
+  }
+  return map;
+}
+
+function loadAppPrefs() {
+  const raw = loadStored('app_prefs');
+  const list = (arr) => Array.isArray(arr)
+    ? Array.from(new Set(arr.slice(-MAX_SAVED_KEYS).map(appKey).filter(Boolean)))
+    : [];
+  return { pinned: list(raw && raw.pinned), hidden: list(raw && raw.hidden) };
+}
+
+function loadScenes() {
+  const raw = loadStored('scenes');
+  const result = [];
+  if (!Array.isArray(raw)) return result;
+  for (const item of raw.slice(0, MAX_SCENES)) {
+    if (!item || !validOutputKey(item.outputId) || !Number.isFinite(item.masterVol) ||
+        typeof item.masterMute !== 'boolean') continue;
+    const name = displayName(item.name, 24);
+    if (!name) continue;
+    result.push({
+      token: String(++tokenSeq), name, outputId: item.outputId,
+      masterVol: clampPct(item.masterVol), masterMute: item.masterMute,
+      micMute: typeof item.micMute === 'boolean' ? item.micMute : null,
+    });
+  }
+  return result;
+}
+
+function flushDeviceVolumes() {
+  if (!volumeSaveTimer) return;
+  clearTimeout(volumeSaveTimer);
+  volumeSaveTimer = 0;
+  saveStored('device_vols', deviceVolumes);
+}
+
+function rememberConfirmedVolume(fromWrite = false) {
+  const id = state.endpointId;
+  if (desk.settings.remember_vol !== '1' || !isMasterUsable() || !validOutputKey(id) ||
+      pendingSliders.master || (!fromWrite && dirtyMaster)) return;
+  const vol = clampPct(state.master.confirmedVol);
+  if (deviceVolumes[id] === vol) return;
+  delete deviceVolumes[id];
+  const ids = Object.keys(deviceVolumes);
+  if (ids.length >= MAX_SAVED_KEYS) delete deviceVolumes[ids[0]];
+  deviceVolumes[id] = vol;
+  // 拖动期间只更新已确认值，停稳后合并为一次存储写入。
+  if (volumeSaveTimer) clearTimeout(volumeSaveTimer);
+  volumeSaveTimer = setTimeout(flushDeviceVolumes, VOLUME_ECHO_MS);
+}
+
 function clampPct(v) {
   return Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 }
@@ -321,11 +445,52 @@ function withTimeout(promise, ms, errCode) {
   });
 }
 
+// 麦克风独立于播放端点。超时只释放调用方，底层请求迟返前不再占用新的宿主线程。
+async function nativeMic(target) {
+  if (unloaded || activeMicNative || !desk.devices || typeof desk.devices.microphoneMuted !== 'function') return null;
+  try {
+    const native = Promise.resolve(target === undefined
+      ? desk.devices.microphoneMuted()
+      : desk.devices.microphoneMuted(target));
+    activeMicNative = native;
+    const release = () => { activeMicNative = null; };
+    native.then(release, release);
+    const result = await withTimeout(native, MIC_TIMEOUT_MS, 'mic_timeout');
+    return typeof result === 'boolean' ? result : null;
+  } catch {
+    return null;
+  }
+}
+
+function requestMic(mode = 'read', target, valid = () => true) {
+  if (unloaded || micTasks >= 4) return Promise.resolve(null);
+  micTasks++;
+  const run = async () => {
+    try {
+      if (unloaded || !valid()) return null;
+      let value = mode === 'set' ? await nativeMic(target) : await nativeMic();
+      if (mode === 'toggle' && value !== null && !unloaded && valid()) {
+        value = await nativeMic(!value);
+      }
+      if (!unloaded) {
+        state.micMute = value;
+        state.micChecked = true;
+        draw();
+      }
+      return value;
+    } finally {
+      micTasks--;
+    }
+  };
+  micTail = micTail.then(run, run);
+  return micTail;
+}
+
 function callNativeSessions(isLateCompensation = false) {
   if (activeSessionsPromise) {
     return Promise.reject(new Error('sessions_busy'));
   }
-  const nativeP = Promise.resolve().then(() => desk.audio.sessions());
+  const nativeP = Promise.resolve().then(() => unloaded ? [] : desk.audio.sessions());
   activeSessionsPromise = nativeP;
   let timedOut = false;
   const onNativeSettled = () => {
@@ -368,7 +533,11 @@ function callNativeSetSession(appId, opts, deadlinePromise = null) {
   totalPendingNativeSetSessions += 1;
   pendingNativeSetSessionByApp[key] = (pendingNativeSetSessionByApp[key] || 0) + 1;
   let timedOut = false;
-  const nativeP = Promise.resolve().then(() => desk.audio.setSession(appId, opts));
+  const gen = endpointGen;
+  const nativeP = Promise.resolve().then(() => {
+    if (unloaded || gen !== endpointGen || state.switchingOutput || requiresManualConfirmation || dirtyTopology) return false;
+    return desk.audio.setSession(appId, opts);
+  });
   const onNativeSettled = () => {
     totalPendingNativeSetSessions = Math.max(0, totalPendingNativeSetSessions - 1);
     pendingNativeSetSessionByApp[key] = Math.max(0, (pendingNativeSetSessionByApp[key] || 1) - 1);
@@ -410,6 +579,7 @@ function callNativeSetSession(appId, opts, deadlinePromise = null) {
 function resetAppTokens() {
   appTokenById = Object.create(null);
   appIdByToken = Object.create(null);
+  appNameById = Object.create(null);
   for (const k of Object.keys(sliderLastEmit)) {
     if (k.startsWith('app:')) delete sliderLastEmit[k];
   }
@@ -418,7 +588,7 @@ function resetAppTokens() {
 function syncOutputTokens(outputs) {
   const nextById = Object.create(null);
   const nextByTok = Object.create(null);
-  for (let i = 0; i < outputs.length; i++) {
+  for (let i = 0; i < Math.min(outputs.length, MAX_OUTPUTS); i++) {
     const id = outputs[i].id;
     const tok = outTokenById[id] || String(++tokenSeq);
     nextById[id] = tok;
@@ -438,14 +608,17 @@ function rotateOutputTokens() {
 function syncAppTokens(apps) {
   const nextById = Object.create(null);
   const nextByTok = Object.create(null);
+  const names = Object.create(null);
   for (let i = 0; i < apps.length; i++) {
     const idKey = String(apps[i].id);
-    const tok = appTokenById[idKey] || String(++tokenSeq);
+    names[idKey] = apps[i].name;
+    const tok = (appNameById[idKey] === names[idKey] && appTokenById[idKey]) || String(++tokenSeq);
     nextById[idKey] = tok;
     nextByTok[tok] = apps[i].id;
   }
   appTokenById = nextById;
   appIdByToken = nextByTok;
+  appNameById = names;
   for (const k of Object.keys(sliderLastEmit)) {
     if (k.startsWith('app:') && !nextById[k.slice(4)]) {
       delete sliderLastEmit[k];
@@ -496,6 +669,7 @@ function dropQueuedMasterMutations() {
 }
 
 function invalidateAppsView() {
+  state.managingApp = '';
   state.apps = [];
   state.appsTotal = 0;
   state.activeAppsCount = 0;
@@ -525,6 +699,7 @@ function suspendForExternalOutputChange() {
 }
 
 function enterManualConfirmGate(reason) {
+  pendingScene = null;
   requiresManualConfirmation = true;
   manualConfirmGen += 1;
   manualConfirmReason = reason;
@@ -689,7 +864,7 @@ function hasPendingMasterOrSwitch() {
 
 function computeOutputsSig(outputs, defId) {
   const ids = outputs.map((o) => o.id).sort();
-  return `${defId || ''}|${ids.join('|')}`;
+  return JSON.stringify([defId || '', ids]);
 }
 
 function parseDGAudio(raw) {
@@ -704,18 +879,21 @@ function parseDGAudio(raw) {
     const id = typeof item[0] === 'string' ? item[0] : '';
     if (!id || seen[id]) continue;
     seen[id] = true;
-    const name = sanitizeLabel(item[1], 80) || sanitizeLabel(id, 80);
+    const name = displayName(item[1]) || t('音频输出', 'Audio output');
     outputs.push({ id, name, isDefault: !!item[2] });
   }
   outputs.sort((a, b) => {
-    if (a.isDefault !== b.isDefault) return a.isDefault ? -1 : 1;
     const an = a.name.toLowerCase();
     const bn = b.name.toLowerCase();
     if (an !== bn) return an < bn ? -1 : 1;
     return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   });
 
-  const defOut = outputs.find((o) => o.isDefault) || null;
+  // 先在固定顺序中求后继，再把默认项提到面板首位，避免快捷键只在前两台设备间往返。
+  const index = outputs.findIndex((o) => o.isDefault);
+  const nextOutputId = index >= 0 && outputs.length > 1 ? outputs[(index + 1) % outputs.length].id : '';
+  if (index > 0) outputs.unshift(outputs.splice(index, 1)[0]);
+  const defOut = index >= 0 ? outputs[0] : null;
   const hasEndpoint = !!defOut;
   const endpointId = defOut ? defOut.id : '';
   const outputName = defOut ? defOut.name : '';
@@ -739,7 +917,9 @@ function parseDGAudio(raw) {
     outputsSig: computeOutputsSig(outputs, endpointId),
     master: { vol: masterVol, mute: masterMute },
     outputsTotal: outputs.length,
-    outputs: outputs.slice(0, MAX_OUTPUTS),
+    nextOutputId,
+    // 列表之外只保留已存场景对应的设备，仍可使用快捷键遍历所有输出。
+    outputs: outputs.filter((o, i) => i < MAX_OUTPUTS || scenes.some((s) => s.outputId === o.id)),
   };
 }
 
@@ -753,7 +933,7 @@ function parseSessions(raw, activeOnly) {
     const s = raw[i];
     if (!s || typeof s !== 'object') continue;
     if (typeof s.id !== 'number' || !Number.isSafeInteger(s.id) || s.id < 0) continue;
-    const name = sanitizeLabel(s.name, 80);
+    const name = displayName(s.name);
     if (!name) continue;
     const sys = isSystemSoundsName(name);
     const vol = pctFromScalar(s.volume);
@@ -761,7 +941,7 @@ function parseSessions(raw, activeOnly) {
     const active = !!s.active;
     const idKey = String(s.id);
     if (!byId[idKey]) {
-      byId[idKey] = { id: s.id, name, vol, confirmedVol: vol, mute, active, sys };
+      byId[idKey] = { id: s.id, name, key: sys ? '' : appKey(name), vol, confirmedVol: vol, mute, active, sys };
       order.push(idKey);
     } else {
       const g = byId[idKey];
@@ -789,19 +969,15 @@ function parseSessions(raw, activeOnly) {
     nonSys.push(g);
   }
 
-  nonSys.sort((a, b) => {
-    if (a.active !== b.active) return a.active ? -1 : 1;
-    const an = localizedAppName(a).toLowerCase();
-    const bn = localizedAppName(b).toLowerCase();
-    if (an !== bn) return an < bn ? -1 : 1;
-    return a.id - b.id;
-  });
+  nonSys.sort(compareApps);
   sysApps.sort((a, b) => a.id - b.id);
 
   const appsTotal = nonSys.length + sysApps.length;
   const reservedSys = Math.min(sysApps.length, MAX_APPS);
   const maxNonSys = Math.max(0, MAX_APPS - reservedSys);
-  const apps = nonSys.slice(0, maxNonSys).concat(sysApps.slice(0, reservedSys));
+  // 隐藏列表单独限额，不占用主列表的 60 个位置。批量取消静音仍覆盖筛选前的所有应用。
+  const apps = nonSys.filter((a) => !isHiddenApp(a)).slice(0, maxNonSys)
+    .concat(sysApps.slice(0, reservedSys), nonSys.filter(isHiddenApp).slice(0, MAX_APPS));
 
   return {
     apps,
@@ -811,21 +987,45 @@ function parseSessions(raw, activeOnly) {
   };
 }
 
+function isHiddenApp(app) {
+  return appPrefs.hidden.includes(app.key);
+}
+
+function compareApps(a, b) {
+  const pin = Number(appPrefs.pinned.includes(b.key)) - Number(appPrefs.pinned.includes(a.key));
+  if (pin) return pin;
+  if (a.sys !== b.sys) return a.sys ? 1 : -1;
+  if (a.active !== b.active) return a.active ? -1 : 1;
+  const an = localizedAppName(a).toLowerCase();
+  const bn = localizedAppName(b).toLowerCase();
+  return an !== bn ? (an < bn ? -1 : 1) : a.id - b.id;
+}
+
 function buildMenu(mv, muted) {
   if ((desk.settings.bar ?? '1') === '0') return [];
   const items = [];
+  const settings = { text: t('插件设置', 'Plugin settings'), icon: 'E713', open: ':settings' };
   if (state.unsupported) {
     items.push({ text: t('需要更新 DeskGlaze (API 11)', 'Update DeskGlaze (API 11)'), icon: 'E7BA', open: ':settings' });
     return items;
   }
+  if (desk.devices && typeof desk.devices.microphoneMuted === 'function') {
+    items.push({
+      text: state.micMute === null ? t('切换麦克风静音', 'Toggle microphone mute')
+        : state.micMute ? t('取消麦克风静音', 'Unmute microphone') : t('麦克风静音', 'Mute microphone'),
+      icon: state.micMute ? 'EC54' : 'E720',
+      act: 'toggle_mic',
+    });
+  }
   if (!state.ready) {
     items.push({ text: t('刷新音频状态', 'Refresh audio'), icon: 'E72C', act: 'refresh' });
-    items.push({ text: t('插件设置', 'Plugin settings'), icon: 'E713', open: ':settings' });
+    items.push(settings);
     return items;
   }
   if (state.switchingOutput) {
     // 切换期间状态提示项保持不可点击，避免提前触发刷新或误解门控
     items.push({ text: t('正在切换输出设备…', 'Switching output…'), icon: 'E9E9' });
+    items.push(settings);
     return items;
   }
 
@@ -878,8 +1078,7 @@ function buildMenu(mv, muted) {
   } else {
     items.push({ text: t('刷新', 'Refresh'), icon: 'E72C', act: 'refresh' });
   }
-  items.push({ text: t('插件设置', 'Plugin settings'), icon: 'E713', open: ':settings' });
-  return items.slice(0, MAX_MENU_ITEMS);
+  return items.slice(0, MAX_MENU_ITEMS - 1).concat(settings);
 }
 
 function appendAppsSection(els) {
@@ -976,20 +1175,48 @@ function appendAppsSection(els) {
 
   const modeVol = t('调节音量', 'Volume');
   const modeMute = t('快速静音', 'Quick Mute');
+  const modeManage = t('管理', 'Manage');
+  const hidden = state.apps.filter(isHiddenApp);
+  if (!hidden.length) state.showHidden = false;
   els.push({
     tag: 'select',
-    options: [modeVol, modeMute],
-    value: state.appMode === 'mute' ? modeMute : modeVol,
+    options: [modeVol, modeMute, modeManage],
+    value: state.appMode === 'manage' ? modeManage : state.appMode === 'mute' ? modeMute : modeVol,
     act: 'app_mode',
   });
 
-  const shownApps = state.apps.slice(0, MAX_APPS);
+  if (hidden.length) {
+    els.push({
+      tag: 'button',
+      text: state.showHidden ? t('返回应用列表', 'Back to apps')
+        : t(`显示已隐藏 (${hidden.length})`, `Show hidden (${hidden.length})`),
+      act: `show_hidden:${endpointGen}`,
+    }, { tag: 'line' });
+  }
+  const shownApps = (state.showHidden ? hidden : state.apps.filter((a) => !isHiddenApp(a))).slice(0, MAX_APPS);
   shownApps.forEach((a) => {
     const tok = appTokenById[String(a.id)];
     if (!tok) return;
     const av = clampPct(a.vol);
-    const baseName = localizedAppName(a);
+    const pinned = appPrefs.pinned.includes(a.key);
+    const baseName = (pinned ? '📌 ' : '') + localizedAppName(a);
     const label = a.active && !a.sys ? `${baseName} · ${t('播放中', 'Playing')}` : baseName;
+    if (state.appMode === 'manage') {
+      if (!a.key) {
+        els.push({ tag: 'row', text: label, dim: true });
+        return;
+      }
+      const open = state.managingApp === tok;
+      els.push({ tag: 'row', text: label, right: open ? '−' : '···', act: `manage:${tok}` });
+      if (open) {
+        els.push(
+          { tag: 'button', text: pinned ? t('取消置顶', 'Unpin') : t('置顶', 'Pin'), act: `pin:${tok}` },
+          { tag: 'button', text: isHiddenApp(a) ? t('取消隐藏', 'Unhide') : t('隐藏', 'Hide'), act: `hide:${tok}` },
+          { tag: 'line' }
+        );
+      }
+      return;
+    }
     if (isAppQuarantined(a.id)) {
       els.push({
         tag: 'row',
@@ -1036,7 +1263,7 @@ function appendAppsSection(els) {
     });
   }
 
-  const hiddenApps = Math.max(0, (state.appsTotal || state.apps.length) - shownApps.length);
+  const hiddenApps = state.showHidden ? 0 : Math.max(0, state.appsTotal - hidden.length - shownApps.length);
   if (hiddenApps > 0) {
     els.push({
       tag: 'text',
@@ -1146,6 +1373,30 @@ function drawChrome() {
   desk.menu(buildMenu(mv, muted));
 }
 
+function appendScenes(els) {
+  if (!isMasterUsable()) return;
+  els.push({ tag: 'title', text: t('音频场景', 'Audio scenes'), right: `${scenes.length}/${MAX_SCENES}` });
+  if (scenes.length < MAX_SCENES) {
+    els.push({
+      tag: 'input', text: t('输入场景名称，回车保存', 'Scene name, Enter to save'),
+      act: `scene_save:${endpointGen}`,
+    });
+  }
+  for (const scene of scenes) {
+    const suffix = `${endpointGen}:${scene.token}`;
+    const output = state.outputs.find((o) => o.id === scene.outputId);
+    const device = output ? shortDeviceLabel(output.name) : t('设备未连接', 'Disconnected');
+    const level = scene.masterMute ? t('静音', 'Muted') : `${scene.masterVol}%`;
+    const mic = scene.micMute === null ? '' : scene.micMute ? t(' · 麦克风关', ' · Mic off') : t(' · 麦克风开', ' · Mic on');
+    els.push({
+      tag: 'row', text: scene.name, sub: `${device} · ${level}${mic}`,
+      right: t('应用', 'Apply'), act: `scene_apply:${suffix}`,
+    }, {
+      tag: 'button', icon: 'E74D', text: t('删除场景', 'Delete scene'), act: `scene_delete:${suffix}`,
+    }, { tag: 'line' });
+  }
+}
+
 function drawPanel() {
   if (unloaded) return;
   const muted = !!state.master.mute;
@@ -1245,6 +1496,17 @@ function drawPanel() {
     });
   }
 
+  if (state.micMute !== null) {
+    els.push({
+      tag: 'switch', text: t('麦克风静音', 'Mute microphone'),
+      sub: state.micMute ? t('已静音', 'Muted') : t('麦克风已开启', 'Microphone on'),
+      icon: state.micMute ? 'EC54' : 'E720', check: state.micMute, act: 'mic_mute',
+    });
+  } else if (state.micChecked) {
+    els.push({ tag: 'row', text: t('麦克风不可用', 'Microphone unavailable'), icon: 'E720', dim: true });
+  }
+  appendScenes(els);
+
   if (desk.settings.outputs_pos === 'top') {
     appendOutputsSection(els);
     appendAppsSection(els);
@@ -1253,7 +1515,7 @@ function drawPanel() {
     appendOutputsSection(els);
   }
 
-  // 底部按钮（仅使用 audio 权限下主程序允许的内置目标）
+  // 底部按钮只打开内置目标。
   els.push({ tag: 'gap' });
   els.push({
     tag: 'columns',
@@ -1282,6 +1544,7 @@ function applyMasterSnapshot(parsed, isEndpointChanged) {
   state.hasEndpoint = parsed.hasEndpoint;
   state.masterAvailable = parsed.masterAvailable;
   state.endpointId = parsed.endpointId;
+  state.nextOutputId = parsed.nextOutputId;
   state.activeOutputName = parsed.outputName;
   state.outputs = parsed.outputs;
   state.outputsTotal = parsed.outputsTotal;
@@ -1299,6 +1562,7 @@ function mergePendingRead(req) {
   const reqLateGen = req.reconcileLateGen || 0;
   if (!pendingRead) {
     pendingRead = {
+      actions: req.actions,
       full: !!req.full,
       silent: req.silent !== false,
       force: !!req.force,
@@ -1318,6 +1582,7 @@ function mergePendingRead(req) {
     return;
   }
   pendingRead.full = pendingRead.full || !!req.full;
+  if (req.actions.length) pendingRead.actions = pendingRead.actions.concat(req.actions).slice(-MAX_PENDING_ACTIONS);
   pendingRead.silent = pendingRead.silent && req.silent !== false;
   pendingRead.force = pendingRead.force || !!req.force;
   pendingRead.manualRefresh = pendingRead.manualRefresh || !!req.manualRefresh;
@@ -1341,6 +1606,7 @@ function mergePendingRead(req) {
 function requestRead(req = {}) {
   if (state.unsupported || unloaded) return;
   const normalized = {
+    actions: req.actions || [],
     full: req.full !== false,
     silent: req.silent !== false,
     force: !!req.force,
@@ -1361,7 +1627,7 @@ function requestRead(req = {}) {
   if (!normalized.force && hasPendingMutations()) {
     pendingDrainRefresh = true;
     if (normalized.full) markDirtySessions();
-    if (normalized.manualConfirm || normalized.manualRefresh) {
+    if (normalized.manualConfirm || normalized.manualRefresh || normalized.actions.length) {
       mergePendingRead(normalized);
     }
     if (!normalized.silent) {
@@ -1511,7 +1777,7 @@ async function runSingleFlightRead(opts) {
     const shouldDiscardForMutation = gen !== mutationGen;
     const shouldDiscardForSettings = sVer !== settingsVer;
     const shouldDiscardForPending = !opts.force && hasPendingMutations();
-    const shouldDiscardForEcho = !wantFull && elapsedSince(lastMasterSlideAt) < VOLUME_ECHO_MS;
+    const shouldDiscardForEcho = !wantFull && !opts.actions.length && elapsedSince(lastMasterSlideAt) < VOLUME_ECHO_MS;
 
     if (drifted) {
       // 只要 get() 已返回不同默认端点，无论本次读取是否继续提交，都必须立刻吊销旧端点控件与旧输出令牌
@@ -1586,7 +1852,12 @@ async function runSingleFlightRead(opts) {
       !switchExhausted &&
       !stayLockedManual &&
       parsed.hasEndpoint &&
-      (wantFull && (state.shown || !opts.silent || appsFailureBlocked || opts.reconcileApps || hasLateObligation || dirtySessions || opts.reconciledError || activeOptSwitch || opts.reconcileSettings || opts.reconcilePlain || isManualUnlock || epChanged || !wasReady));
+      wantFull && (
+        state.shown || !opts.silent || appsFailureBlocked || opts.reconcileApps || hasLateObligation ||
+        dirtySessions || opts.reconciledError || activeOptSwitch || opts.reconcileSettings ||
+        opts.reconcilePlain || isManualUnlock || epChanged || !wasReady ||
+        opts.actions.some((a) => a.id === 'unmute_all')
+      );
 
     if (needSessions) {
       startSessGen = sessionsDirtyGen;
@@ -1596,9 +1867,8 @@ async function runSingleFlightRead(opts) {
       try {
         const rawSessions = await callNativeSessions(!!opts.isLateCompensation);
         parsedSessions = parseSessions(rawSessions, desk.settings.sessions === 'active');
-      } catch (se) {
+      } catch {
         sessionsError = true;
-        console.error('audio.sessions failed:', se && se.message ? se.message : String(se));
       }
     }
 
@@ -1776,9 +2046,12 @@ async function runSingleFlightRead(opts) {
         clearError();
       }
     }
-  } catch (e) {
-    const msg = e && e.message ? e.message : String(e || 'audio_failed');
-    console.error('audio status failed:', msg);
+    // 只在所有代次和端点检查通过后消费一次。丢弃的快照及读取失败均不得触发后续动作。
+    onConfirmedOutput(switchSettled);
+    for (const action of opts.actions) {
+      if (action.gen === endpointGen && isMasterUsable()) runConfirmedAction(action);
+    }
+  } catch {
     if (seq === refreshSeq && !unloaded) {
       if (gen !== mutationGen || sVer !== settingsVer || sGen !== switchGen || topologyEventGen !== startTopoGen) {
         restoreObligations(opts, sVer !== settingsVer);
@@ -1924,8 +2197,9 @@ function schedulePostDrainReconcile() {
     const isManualRefresh = !!(p && p.manualRefresh);
     const confirmGen = p ? p.confirmGen : manualConfirmGen;
     const isLateComp = !!(lateGen && !errMsg && !swGen && !isSettings && !isPlain && !isApps && !isManualConfirm && !isManualRefresh && (!p || p.isLateCompensation));
-    if (!needFull && !dirtyMaster && !isMaster) return;
+    if (!needFull && !dirtyMaster && !isMaster && !(p && p.actions.length)) return;
     requestRead({
+      actions: p && p.actions,
       full: needFull,
       silent: p ? p.silent : true,
       force: !!(errMsg || swGen || isSettings || isPlain || isMaster || isApps || lateGen || isManualConfirm),
@@ -2004,11 +2278,9 @@ async function drainMutationQueue() {
           clearError();
           draw();
         }
-      } catch (e) {
+      } catch {
         if (unloaded) return;
-        const msg = e && e.message ? e.message : String(e || 'mutation_failed');
-        console.error('audio mutation failed:', msg);
-        if (item.onError) item.onError(msg);
+        if (item.onError) item.onError();
       }
     }
   } finally {
@@ -2139,10 +2411,128 @@ function reconcileReturnedMaster(rawAudio, ep, myEpGen, myMasterIntent, expected
     }
     state.master.vol = actualVol;
     state.master.mute = actualMute;
+    rememberConfirmedVolume(true);
     draw();
     return true;
   }
   return false;
+}
+
+// 音量档位、快捷键、设备记忆和场景共享同一条主音量写入路径。只调音量时保留静音状态。
+function applyMasterLevel(vol, mute, scene = null) {
+  if (unloaded || !isMasterUsable()) return;
+  const ep = state.endpointId;
+  const gen = endpointGen;
+  const intent = ++masterIntentGen;
+  ++mutationGen;
+  lastSlideAt = lastMasterSlideAt = nowMs();
+  cancelPendingSlider('master');
+  dropQueuedMasterMutations();
+  state.master.vol = vol;
+  if (mute !== null) state.master.mute = mute;
+  draw();
+  const failZh = '主音量调节失败，已同步当前状态';
+  const failEn = 'Failed to set master volume, state synced';
+  enqueueMutation(`master:${ep}`, gen, async () => {
+    const prev = state.master.confirmedVol;
+    const opts = { volume: scalarFromPct(vol) };
+    if (mute !== null) opts.mute = mute;
+    const raw = await desk.audio.set(opts);
+    const confirmed = reconcileReturnedMaster(raw, ep, gen, intent, vol, prev, mute, failZh, failEn);
+    if (!confirmed || !scene || scene.micMute === null) return confirmed;
+    // 场景的最后一步必须等主音量回执正确，且等待麦克风队列时没有新意图或拓扑变更。
+    const valid = () => gen === endpointGen && intent === masterIntentGen && isMasterUsable();
+    const result = await requestMic('set', scene.micMute, valid);
+    if (unloaded || !valid()) return false;
+    if (result !== scene.micMute) {
+      setError(t('已应用输出设置，麦克风未能同步', 'Output applied, microphone update failed'), 'mutation');
+      draw();
+      return false;
+    }
+    return true;
+  }, {
+    onSuccess: (confirmed) => confirmed,
+    onError: () => handleMutationFailure(failZh, failEn, false, gen),
+  });
+}
+
+function onConfirmedOutput(switchSettled) {
+  const scene = switchSettled ? pendingScene : null;
+  if (switchSettled) pendingScene = null;
+  if (!isMasterUsable()) {
+    if (scene) setError(t('主音量不可用，场景未应用', 'Master unavailable, scene not applied'), 'mutation');
+    return;
+  }
+  // endpointId 在切换及外部事件期间会被清空，以最后一个真正确认的端点判断是否发生转换。
+  const id = state.endpointId;
+  const changed = previousOutputId && previousOutputId !== id;
+  previousOutputId = id;
+  if (queuedOutputTargetId && queuedOutputTargetId !== id && state.outputs.some((o) => o.id === queuedOutputTargetId)) return;
+  if (hasPendingMutations()) return;
+  if (scene && scene.outputId === id) {
+    applyMasterLevel(scene.masterVol, scene.masterMute, scene);
+    return;
+  }
+  const saved = deviceVolumes[id];
+  if (changed && desk.settings.remember_vol === '1' && saved !== undefined && saved !== state.master.confirmedVol) {
+    applyMasterLevel(saved, null);
+  } else {
+    rememberConfirmedVolume();
+  }
+}
+
+function updateScenes(next) {
+  const records = next.map(({ token, ...record }) => record);
+  if (saveStored('scenes', records)) scenes.splice(0, scenes.length, ...next);
+  draw();
+}
+
+async function saveScene(name) {
+  const gen = endpointGen;
+  const intent = masterIntentGen;
+  const outputId = state.endpointId;
+  if (!name || !validOutputKey(outputId)) {
+    setError(t('请检查场景名称和输出设备', 'Check the scene name and output device'), 'mutation');
+    draw();
+    return;
+  }
+  const micMute = await requestMic();
+  if (unloaded || gen !== endpointGen || intent !== masterIntentGen || !isMasterUsable() || scenes.length >= MAX_SCENES) return;
+  updateScenes(scenes.concat({
+    token: String(++tokenSeq), name, outputId, micMute,
+    masterVol: state.master.confirmedVol, masterMute: state.master.mute,
+  }));
+}
+
+// 快捷键和场景没有长期有效的写权限。执行前通过单飞读取核对端点，批量命令也要刷新隐藏面板的会话。
+function requestAction(id, value) {
+  if (unloaded || !isMasterUsable()) return;
+  requestRead({ full: id === 'unmute_all', actions: [{ id, value, gen: endpointGen }] });
+}
+
+function runConfirmedAction({ id, value }) {
+  if (id === 'toggle_mute') {
+    applyMasterMute(!state.master.mute);
+  } else if (id === 'vol_up' || id === 'vol_down') {
+    const level = clampPct(state.master.vol + (id === 'vol_up' ? 5 : -5));
+    if (level !== state.master.vol) applyMasterLevel(level, state.master.mute);
+  } else if (id === 'next_output') {
+    if (state.nextOutputId) beginOutputSwitch(state.nextOutputId);
+  } else if (id === 'unmute_all') {
+    handleAction({ act: `unmute_all:${endpointGen}:${syncBulkUnmuteGen()}` });
+  } else if (id === 'scene_save') {
+    if (scenes.length < MAX_SCENES) saveScene(value);
+  } else if (id === 'scene_apply') {
+    const scene = scenes.find((s) => s.token === value);
+    if (!scene) return;
+    if (scene.outputId === state.endpointId) {
+      applyMasterLevel(scene.masterVol, scene.masterMute, scene);
+    } else if (state.outputs.some((o) => o.id === scene.outputId)) {
+      beginOutputSwitch(scene.outputId, scene);
+    } else {
+      setError(t('场景设备未连接，未更改当前音量', 'Scene output disconnected, volume unchanged'), 'mutation');
+    }
+  }
 }
 
 function applyMasterMute(targetMute) {
@@ -2181,13 +2571,15 @@ function applyMasterMute(targetMute) {
   });
 }
 
-function beginOutputSwitch(targetId) {
+function beginOutputSwitch(targetId, scene = null) {
   ++mutationGen;
   ++switchGen;
   ++endpointGen;
   ++masterIntentGen;
   ++manualConfirmGen;
   const mySwitchGen = switchGen;
+  pendingScene = scene;
+  if (requiresManualConfirmation) rotateOutputTokens();
   expectedEndpointId = targetId;
   switchRetryCount = 0;
   reconcileSwitchGen = 0;
@@ -2319,8 +2711,40 @@ function register(ev, fn) {
   if (typeof off === 'function') cleanups.push(off);
 }
 
-register('act', ({ act, text }) => {
+function manageApp(action, token) {
+  if (state.appMode !== 'manage' || state.appsStale || appsFailureBlocked) return;
+  const app = state.apps.find((a) => a.id === appIdByToken[token]);
+  if (!app || !app.key || isHiddenApp(app) !== state.showHidden) return;
+  if (action === 'manage') {
+    state.managingApp = state.managingApp === token ? '' : token;
+  } else if (state.managingApp === token) {
+    const key = action === 'pin' ? 'pinned' : 'hidden';
+    const current = appPrefs[key];
+    const next = current.includes(app.key)
+      ? current.filter((name) => name !== app.key)
+      : current.concat(app.key).slice(-MAX_SAVED_KEYS);
+    if (saveStored('app_prefs', { ...appPrefs, [key]: next })) {
+      appPrefs[key] = next;
+      state.apps.sort(compareApps);
+      state.managingApp = '';
+      delete appTokenById[String(app.id)];
+      syncAppTokens(state.apps);
+    }
+  }
+  draw();
+}
+
+function handleAction({ act, text }) {
   if (state.unsupported || unloaded) return;
+
+  if (act === 'toggle_mic') {
+    requestMic('toggle');
+    return;
+  }
+  if (act === 'mic_mute') {
+    if (state.micMute !== null && (text === '1' || text === '0')) requestMic('set', text === '1');
+    return;
+  }
 
   if (act && act.startsWith('confirm_refresh:')) {
     const g = Number(act.slice(16));
@@ -2328,6 +2752,7 @@ register('act', ({ act, text }) => {
       draw();
       return;
     }
+    requestMic();
     markDirtySessions();
     requestRead({
       full: true,
@@ -2346,6 +2771,7 @@ register('act', ({ act, text }) => {
       draw();
       return;
     }
+    requestMic();
     markDirtySessions();
     requestRead({
       full: true,
@@ -2357,7 +2783,8 @@ register('act', ({ act, text }) => {
 
   if (act === 'app_mode') {
     const modeMute = t('快速静音', 'Quick Mute');
-    state.appMode = text === modeMute ? 'mute' : 'volume';
+    state.appMode = text === t('管理', 'Manage') ? 'manage' : text === modeMute ? 'mute' : 'volume';
+    state.managingApp = '';
     draw();
     return;
   }
@@ -2400,6 +2827,29 @@ register('act', ({ act, text }) => {
     return;
   }
 
+  if (act === `show_hidden:${endpointGen}`) {
+    state.showHidden = !state.showHidden;
+    state.managingApp = '';
+    draw();
+    return;
+  }
+  if (/^(manage|pin|hide):\d+$/.test(act)) {
+    const [action, token] = act.split(':');
+    manageApp(action, token);
+    return;
+  }
+  if (act === `scene_save:${endpointGen}`) {
+    if (scenes.length < MAX_SCENES) requestAction('scene_save', displayName(text, 24));
+    return;
+  }
+  if (/^scene_(apply|delete):\d+:\d+$/.test(act)) {
+    const [action, gen, token] = act.split(':');
+    if (Number(gen) !== endpointGen || !scenes.some((s) => s.token === token)) return;
+    if (action === 'scene_delete') updateScenes(scenes.filter((s) => s.token !== token));
+    else requestAction(action, token);
+    return;
+  }
+
   if (act && act.startsWith('toggle_mute:')) {
     if (Number(act.slice(12)) !== endpointGen) {
       draw();
@@ -2438,38 +2888,7 @@ register('act', ({ act, text }) => {
     }
     if (!state.masterAvailable || mustReconcileMaster) return;
     const v = Math.max(1, Math.min(100, Math.round(Number(parts[2]) || 0)));
-    ++mutationGen;
-    const myMasterIntent = ++masterIntentGen;
-    const now = nowMs();
-    lastSlideAt = now;
-    lastMasterSlideAt = now;
-    const ep = state.endpointId;
-    const myEpGen = endpointGen;
-    cancelPendingSlider('master');
-    dropQueuedByKey(`master:${ep}`);
-    dropQueuedByKey(`mastermute:${ep}`);
-    state.master.vol = v;
-    state.master.mute = false;
-    draw();
-    let prevConfirmedAtSend = state.master.confirmedVol;
-    enqueueMutation(`master:${ep}`, myEpGen, () => {
-      prevConfirmedAtSend = state.master.confirmedVol;
-      return desk.audio.set({ volume: scalarFromPct(v), mute: false });
-    }, {
-      onSuccess: (rawAudio) =>
-        reconcileReturnedMaster(
-          rawAudio,
-          ep,
-          myEpGen,
-          myMasterIntent,
-          v,
-          prevConfirmedAtSend,
-          false,
-          '主音量调节失败，已同步当前状态',
-          'Failed to set master volume; state synced'
-        ),
-      onError: () => handleMutationFailure('主音量调节失败，已同步当前状态', 'Failed to set master volume; state synced', false, myEpGen),
-    });
+    applyMasterLevel(v, false);
     return;
   }
 
@@ -2800,10 +3219,28 @@ register('act', ({ act, text }) => {
       );
     }, v === 0);
   }
-});
+}
+
+register('act', handleAction);
+if (desk.commands && typeof desk.commands.register === 'function') {
+  for (const [id, zh, en] of COMMANDS) {
+    const off = desk.commands.register(id, { title: t(zh, en) }, () => {
+      if (unloaded || state.unsupported) return;
+      if (id === 'toggle_mic') requestMic('toggle');
+      else requestAction(id);
+    });
+    if (typeof off === 'function') cleanups.push(off);
+  }
+}
 
 register('set', () => {
   if (unloaded) return;
+  const nextRemember = desk.settings.remember_vol === '1';
+  if (rememberEnabled !== nextRemember) {
+    rememberEnabled = nextRemember;
+    if (rememberEnabled && !hasPendingMutations()) rememberConfirmedVolume();
+    else flushDeviceVolumes();
+  }
   const nextSessions = desk.settings.sessions || 'all';
   const needReload = nextSessions !== lastSessionsSetting;
   lastSessionsSetting = nextSessions;
@@ -2847,6 +3284,7 @@ register('show', () => {
   state.shown = true;
   drawPanel();
   if (state.unsupported) return;
+  requestMic();
   if (requiresManualConfirmation) {
     // 人工确认门控期间不自动刷新，等待用户明确点击「刷新并确认当前设备」或重新选择设备
   } else if (state.switchingOutput) {
@@ -2885,6 +3323,9 @@ register('hide', () => {
 
 register('unload', () => {
   unloaded = true;
+  flushDeviceVolumes();
+  pendingScene = null;
+  pendingRead = null;
   clearInterval(panelTimer);
   clearTimeout(postSwitchTimer);
   clearTimeout(eventSyncTimer);

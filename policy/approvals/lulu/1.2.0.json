@@ -1,0 +1,30 @@
+{
+  "repositoryId": 1520412833,
+  "ownerId": 34746579,
+  "tagCommit": "4279d182e7ce273360467ce7cc7c6de85e2340c6",
+  "version": "1.2.0",
+  "packageSha256": "1bc7d040197dc2e6439562aa435051641a24cec480d453eaf3b4c643ad3f9d60",
+  "iconSha256": "c8de968fef55b3be34cbef01074e77858b33392e33e3fc148df922e17718e15d",
+  "previewSha256": "8f8088f5b7c46a08bfd94d838c07f22a2d73ae805afba3774019fb0c946f29b7",
+  "capabilities": [
+    "window",
+    "media",
+    "layer",
+    "layout",
+    "bus",
+    "audio",
+    "clipboard",
+    "apps",
+    "files",
+    "wallpaper",
+    "notifications",
+    "manage",
+    "devices",
+    "sound",
+    "calendar",
+    "spectrum",
+    "js",
+    "control"
+  ],
+  "reviewedBy": "Codex (for perfree)"
+}

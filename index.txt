@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=22937e16e540377b40b761a1530da539cdd1ae0e
-time=1798718489
+ref=f384d4d68ada8bd24c0949abd18535659ffd5226
+time=1798804159
 top=island
 tag=效率
 tag.en=Productivity
@@ -46,10 +46,11 @@ desc.en=Hosts Argus native taskbar monitor window in the top bar
 author=AhYi8
 tag=监控
 run=1
-version=1.0.2
+version=1.0.3
 api=6
 icon=icon.png|7fdd8b313c24d62a0c3a187a9b2f50450a04eaab8e33bcb5dad76e5592259d4f|14383
-file=plugin.ini|0933f703b51a0304a2db0d771223e554861411084aa9979661e87a16c0594af6|433
+preview=preview.jpg|e8a772816bfd4862a58d7a0d86fc7b770a9b7102f371653f4d86cc58da1ba11a|144267
+file=plugin.ini|909fcf6b611fe1050ab5716dc3284ee8acba4e4a8c5e5ddaf6b86944bf934f88|433
 file=reattach.ps1|39b7858789363b9ad691db5962b350fdd14dd77450dce2439910f810db45bc2f|11434
 
 [ask-ai]
@@ -66,17 +67,19 @@ file=ask.ps1|38046ad6a0279e34cceb82baa37aedd36130d8f07053e67c6033ae0cecc7da50|17
 file=plugin.ini|8375c1c23f2b3fff1f7ff029c229024dd0941f94e3f23e14f81f8aa0b54cb13e|1013
 
 [audio-visualizer]
-name=音频可视化
+name=音乐律动
 desc=监听系统音频频谱，7 种可视化（需 0.3.0+ / API 12）
-name.en=Audio Visualizer
+name.en=Music Rhythm
 desc.en=7 desktop audio visualizers (requires DeskGlaze 0.3.0+ / API 12)
 author=AhYi8
 tag=影音
-version=1.0.0
+version=1.0.1
 api=12
 permissions=spectrum,layer,media
-file=main.js|ff7fb6d5e126d7b49a653141c57680b26fc57f0145088b3c86e00f303e1fd716|43056
-file=plugin.ini|0558dc18fa00631fd3cfe44e11c43e43aeea700c93b4c92e3332f1236afc5935|3276
+icon=icon.png|72add713b2a38caafd7ea6328afc205128d87909a96f8818c0073b9b7ebf9759|56244
+preview=preview.jpg|cf1a4ca4219098bc03d56d7fb2250bd9a5d1a9273d1e36fd62f9476f62ca9c74|213748
+file=main.js|4f59cbb97d66f25a86715ec2b8d4300803676e06f30607e55dfe505151c6cc1e|43063
+file=plugin.ini|25fce1729e596b83afc4970876d475d564aa32ffd8bd5956b23de02233330c6a|3269
 
 [auto-theme]
 name=日夜模式
@@ -94,20 +97,20 @@ file=plugin.ini|fa522788db3230ea8de36560406521a3d00eccc40df0ed30bee096c8d94477c3
 
 [caffeine]
 name=防息屏
-desc=定时防息屏与防休眠，支持灵动岛提醒与电源计划快切，不联网
+desc=定时或按全屏、应用和日程防息屏，支持低电量保护与电源计划切换
 name.en=Keep Awake
-desc.en=Prevent sleep with timers, Dynamic Island badge and power plans, offline
+desc.en=Keep awake with timers, apps or schedules. Switch power plans on AC or battery.
 author=li-debug-eng
 tag=系统
-version=1.1.0
-api=4
-permissions=run
+version=1.2.0
+api=11
+permissions=run,window
 icon=icon.png|280ba202aaa423408e02d66056c767d6279ce17dd3c2276a532c55947a14a865|6802
 preview=preview.png|843b99e60f73407991d6c8ce38cd0b46a876720cf1a0115e214fe9819def7b43|84113
-file=README.md|fb3b72cb603ce6fa714974dba3e314b3698f8a5104d08bc3ee9ce363c0987d67|1373
+file=README.md|83327761adb6b87542215a0df059befb3a7aa70cee38b41987851e858b460b48|6556
 file=caff.ps1|3cc92f5dc5d8cb2e57adc232e46502e5ca8d47790739bc14a6fb14f4b5aafcce|5471
-file=main.js|a0816e6a1f514e1540d75f3ec184decc973aea01c6f8d32f384b6441e4c5e615|20747
-file=plugin.ini|3113a93ee666e21a7060b56aa3b855febe32452994202e9346d59baa8ecbe3ab|1048
+file=main.js|9a600bab4cf5d8ef706f40beec35ac48c9628a0ab57cc1067dc9ab915648a708|31553
+file=plugin.ini|85458fbd4528c9936a24e5a2e886d0437d675f0aec252b81ec5eaf86c8f13005|2894
 
 [calendar]
 name=农历日历
@@ -139,6 +142,20 @@ file=capy1.png|56a038c417c918b6e19328489f78b5f4f8fef28ad021461c98864324b85e138f|
 file=main.js|4aeca1156b908b1d61808da46d5d71e8061060e23b5bf1d9ab621eb301e52ea2|134220
 file=plugin.ini|c5e75b6409632001e4a4bb3b2998d27dbf822be967099b34c7bd9be79a11d552|2082
 
+[clip-vault]
+name=剪贴板与短语
+desc=原生剪贴板历史、置顶收藏与常用短语库，支持应用面板秒搜与隐私暂停，不联网
+name.en=Clip Vault
+desc.en=Native clipboard history, pinned snippets, app search & privacy pause, offline
+author=li-debug-eng
+tag=效率
+version=1.0.0
+api=11
+permissions=clipboard
+file=README.md|969c1a32508f2c34dd946cc1f76ed5a020a8714f909ba2ba77971d9700586fab|5254
+file=main.js|7de38508b25244e3cbe94ecf493a67a99977d2a09de1573a7bc701bf2eea4973|22718
+file=plugin.ini|e763621082b5d593a9f68b4f82536e1afc7f0c45a26036725963c84dc14411df|1927
+
 [countdown]
 name=倒数日
 desc=生日、纪念日与节日还有几天，支持农历，不联网
@@ -167,20 +184,20 @@ file=plugin.ini|6ca7c532ae368b1928032bde837a2d08080533dec90d5d574386132734b822a7
 
 [dev-search]
 name=开发搜索
-desc=应用面板搜算式、时间戳、端口查杀、编解码、颜色、UUID 与 IP，不联网
+desc=离线查端口和网速，解析 JWT、Cron、JSON，计算摘要与换算单位
 name.en=Dev Search
-desc.en=Apps search: math, timestamps, port lookup/kill, Base64, color, UUID & IP
+desc.en=Offline dev tools for ports, network speed, JWT, cron, JSON, hashes and units
 author=li-debug-eng
 tag=开发
-version=1.1.0
-api=4
+version=1.2.0
+api=11
 permissions=run
 icon=icon.png|d3a75a902986963c0ec20627da441ab60b792ea459062ae5bb66805d6c07fc07|8955
 preview=preview.png|4ffbfa4a398848d656f2118548c588a9263c4ad38b88529a53eb887cf2cc24e8|77814
-file=README.md|aed44c96a21f8055306b76ab7dde2c0ccc11374b295518b37170d1a690d44845|1825
-file=dev.ps1|ce75e5e22300d8707c30911c678544dde0b02a23cc7330f67050beec1b8a44b9|29424
-file=main.js|19ee9f457dc2fdb175bcb914cbdfcefcb413b7d250a2bc2757f129849891c889|40938
-file=plugin.ini|e4320ac2f30796847e2fee006fbfce97311d294c83f5793eed07343f6ef6dff6|783
+file=README.md|ac0cb19e35bda337b9af2fe7cc440d148837494d263f4fa875491415be625861|8791
+file=dev.ps1|1def72ccde7d729c16884565175a9ffa1b843ca30894e8841da0c81161476827|31111
+file=main.js|fcf47bb65d517274ab4ea715a08f6d01f4e041d3f596c672d91571a3ebf97f69|67429
+file=plugin.ini|fbc9019aef50036ebe9f5f7c8dcecc975dd1365c98efdd0f38837f4ee683bbfc|1254
 
 [disk]
 name=磁盘空间
@@ -248,14 +265,16 @@ name.en=File search
 desc.en=Instant local file search powered by Arke or Everything
 author=AhYi8
 tag=效率
-version=1.1.0
+version=1.1.1
 api=7
 permissions=ipc,run
+icon=icon.png|7a79c3c8a60fa2e5c2b6be479137179a0e75ddbed87bef1e0d194d3b8adc22c8|52743
+preview=preview.jpg|1732bbe56924a1dcef31e6ad17ccc6551d481a879dd5dcff9577f4d255738a07|126498
 file=README.md|5bd814488cf7f41f9b435ea1e4a8b922f181b6a9b3fc7727c2ee73eeb48f5baa|3365
 file=arke.js|9126df34788a15d9b5eb57c323eed7e5aa6738640967b7168c867a47cdf0518c|6093
 file=everything.js|936565b5d5d76a73e0f5dc82039830a58ee49f64e4cb168d661bf453a9ad12f4|7418
 file=main.js|1c8b70f3af05081054afe484ef947ad46feb5bde0a712ea6dfd737a0d0636736|30369
-file=plugin.ini|a4568876978dafe1232bbe0d65fb9b6930abaa45b5a94887f2075f2268cc928b|2253
+file=plugin.ini|f3b5984c2a5c1cb17f7c6ca4e1c1ac6b2c1e84247189786219246cb671bf27e2|2253
 file=preview.js|7e0519783cc5416df996456288eb10ac2001c4357647b4fc506c009f7e2ebb7b|16314
 file=qlite-setup.png|374d3bfb4c10c58656ab48be7f1ce0c3be89fc95f54f7c6ef60920950c0b1b06|63134
 
@@ -598,14 +617,14 @@ name.en=Volume Mixer
 desc.en=Native low-latency per-app volume mixer and output switcher, offline
 author=li-debug-eng
 tag=系统
-version=2.0.0
+version=2.1.0
 api=11
-permissions=audio
+permissions=audio,devices
 icon=icon.png|709d43c9b3944d1111afa3fc25924dc832985e1c923a2f617fd48087e6215b83|7281
 preview=preview.png|e6fe2d1ca898a73e39914ef174f83540041ad4026ec8b28f18273836d39ee888|78261
-file=README.md|7484f29dccb65e451af08dc4734c20c314a94304fa7b38ef2109ec5c7007cab5|2932
-file=main.js|6a0a4a4b89faf94fb0dfeedfa2346bed382660ee9032affbb776f255edfb3ad8|97730
-file=plugin.ini|2cb72e7809b409ab2fe916ef79ffcab76809986f24bc49088621daf3021b4ab0|1791
+file=README.md|5200590dd1e71b0a232b0a3d1541682f2e639b7391d73917a95f8e737e9e3143|5633
+file=main.js|7af39ece0af87e21e1022aaee98bfe08cc65f72d49df7b145209f1181bc8c274|115265
+file=plugin.ini|ef18228e6d5660d1b051afa3d4ee9d1f62e8a910867f11c0726750d2a20df5e1|2410
 
 [wallpaper]
 name=每日壁纸
@@ -633,6 +652,20 @@ icon=icon.png|6406814fa0339ad298468cea30b65146912cc7aa0a66fc086a8b9dd298d945e4|4
 preview=preview.jpg|d0c9ed9118d0d88f682c3c2b32c95d6e77a949a407971167e4d10d4da8fda9e7|28911
 file=plugin.ini|aada20416408f9a357f35488031f5caa65463b1f7f55a0596539f5780d696540|1152
 file=weather.ps1|03d94f6c3635c8b6e9d5878051cb3c5b402a093ab0bec30d9c488a5477a1eaa3|5894
+
+[window-snap]
+name=窗口分屏
+desc=一键窗口分屏、跨屏移动与工作区布局记忆，原生零外部进程，不联网
+name.en=Window Snap
+desc.en=One-click window tiling, multi-monitor move, and workspace layouts, offline
+author=li-debug-eng
+tag=效率
+version=1.0.0
+api=11
+permissions=manage,layout,window,layer
+file=README.md|a36915305a806d7dc50dacb1536d8178d10a6bb0663c3971c401da2a8b530840|8894
+file=main.js|5a4bd2cc0dd94b952390bc5a8521b291cf1bafbd7259a12f03c544f727b7429e|36290
+file=plugin.ini|9f0d0783abba7c374d5ebb29b6993ef19bbbf971ba4e62c495dfdb4915e7c06a|3005
 
 [world-clock]
 name=世界时钟

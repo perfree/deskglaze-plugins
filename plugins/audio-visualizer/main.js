@@ -1,4 +1,4 @@
-// 音频可视化：基于 DeskGlaze API 12 的动态按需 4096 点 RFFT（最高 256 频段）与紧凑批量画布原语（bars/rbars/mgrid/curveu）。
+// 音乐律动（原音频可视化）：基于 DeskGlaze API 12 的动态按需 4096 点 RFFT（最高 256 频段）与紧凑批量画布原语（bars/rbars/mgrid/curveu）。
 // v6 极限性能版：每组件单条紧凑指令 + 12-bit URL-safe Base64 数值流（零坐标重复、零色标重复、零冗余 HWND）。
 (() => {
 const REQUIRED_API = 12;
@@ -14,7 +14,7 @@ if (!hostOk) {
     : 'This DeskGlaze version does not support this plugin (requires API 12 / 0.3.0+)';
   desk.bar?.({ text: isZh ? '需升级' : 'Outdated', icon: 'E7BA' });
   desk.panel?.([
-    { tag: 'title', text: isZh ? '音频可视化' : 'Audio Visualizer', right: 'API 12+' },
+    { tag: 'title', text: isZh ? '音乐律动' : 'Music Rhythm', right: 'API 12+' },
     { tag: 'text', text: msg },
   ]);
   return;
@@ -945,7 +945,7 @@ function syncSub(forceMount = false) {
 
 function drawPanel() {
   const items = [
-    { tag: 'title', text: tr('音频可视化', 'Audio Visualizer'), right: `${activeWidgets().length} / ${WIDGETS.length}` },
+    { tag: 'title', text: tr('音乐律动', 'Music Rhythm'), right: `${activeWidgets().length} / ${WIDGETS.length}` },
   ];
   for (const w of WIDGETS) {
     items.push({ tag: 'switch', text: tr(w.zh, w.en), check: widgetEnabled(w.id), act: `toggle:${w.id}` });

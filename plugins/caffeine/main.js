@@ -3,7 +3,6 @@ const EN = desk.lang === 'en';
 const PS = 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{dir}\\caff.ps1"';
 const PULSE_MS = 20000;
 const RETRY_PULSE_MS = 5000;
-const BG_PLAN_POLL_MS = 60000;
 const GUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
 function t(zh, en) {
@@ -49,13 +48,23 @@ if (saved.enabled && saved.untilTs > 0 && saved.untilTs <= Date.now()) {
 }
 
 const state = {
-  enabled: !!saved.enabled,
-  pulseStatus: saved.enabled ? 'pending' : 'idle', // idle | pending | ok | error
+  manualEnabled: !!saved.enabled,
+  autoFullscreen: false,
+  autoApps: new Set(),
+  autoSchedule: false,
+  get enabled() {
+    return this.manualEnabled || this.autoFullscreen || this.autoApps.size > 0 || this.autoSchedule;
+  },
+  pulseStatus: 'idle', // idle | pending | ok | error
   pulseFailCount: 0,
   pulseError: '',
-  untilTs: Number(saved.untilTs) || 0,
-  totalMs: Number(saved.totalMs) || 0,
+  untilTs: saved.enabled ? Number(saved.untilTs) || 0 : 0,
+  totalMs: saved.enabled ? Number(saved.totalMs) || 0 : 0,
   preset: saved.preset || '30m',
+  battery: null,
+  locked: false,
+  suspended: false,
+  scheduleHint: '',
   plans: [],
   plansLoaded: false,
   plansLoadFailed: false,
@@ -66,9 +75,17 @@ const state = {
   shown: false,
 };
 
+const disposers = [];
+let unloaded = false;
+let powerSeq = 0;
+let powerReady = false;
+let appNames = new Set();
+let scheduleText;
+let schedule = null;
+const preferred = desk.storage.get('caffeinePlans', {});
+
 let tickTimer = 0;
 let pulseTimer = 0;
-let bgPlanTimer = 0;
 let retryPulseTimer = 0;
 let pulseInFlight = false;
 let pulseRerun = false;
@@ -83,11 +100,13 @@ let queuedPlanGuid = '';
 let mustReconcilePlan = false;
 let mustReconcilePlanError = '';
 let pendingPlanRefresh = false;
+let pendingCycles = 0;
 let lastTileSub = '';
 
 function saveState() {
+  // 沿用 1.1 的存储格式。自动触发不写入手动开关，也不改变截止时间。
   desk.storage.set('caffeine', {
-    enabled: state.enabled,
+    enabled: state.manualEnabled,
     untilTs: state.untilTs,
     totalMs: state.totalMs,
     preset: state.preset,
@@ -130,6 +149,7 @@ function computeTileSub(now) {
   if (!state.enabled) return activePlanName();
   if (state.pulseStatus === 'pending') return t('正在启用…', 'Activating…');
   if (state.pulseStatus === 'error') return t('心跳失败', 'Pulse failed');
+  if (!state.manualEnabled) return t('自动防息屏', 'Auto awake');
   if (state.untilTs > 0) return shortRemain(Math.max(0, state.untilTs - now));
   return t('保持唤醒中', 'Keeping awake');
 }
@@ -146,8 +166,9 @@ function helperErrorText(code, fallbackZh, fallbackEn) {
 }
 
 function draw(includePanel = true) {
+  if (unloaded) return;
   const now = Date.now();
-  const timed = state.enabled && state.untilTs > 0;
+  const timed = state.manualEnabled && state.untilTs > 0;
   const leftMs = timed ? Math.max(0, state.untilTs - now) : 0;
   const confirmedActive = state.enabled && state.pulseStatus === 'ok';
   const showBar = desk.settings.bar !== '0';
@@ -211,28 +232,40 @@ function draw(includePanel = true) {
     });
   }
 
+  const auto = [];
+  if (state.autoFullscreen) auto.push(t('全屏', 'Fullscreen'));
+  if (state.autoApps.size) auto.push(t('指定应用', 'Apps'));
+  if (state.autoSchedule) auto.push(t('日程', 'Schedule'));
   let swSub;
-  if (!state.enabled) {
-    swSub = t('开启后阻止自动息屏与休眠', 'Prevent display sleep & standby');
+  if (lowBattery()) {
+    swSub = t('低电量保护中', 'Low battery protection');
+  } else if (!state.enabled) {
+    swSub = t('按所选时长阻止自动休眠', 'Keep awake for the selected duration');
   } else if (state.pulseStatus === 'pending') {
     swSub = t('正在确认防息屏状态…', 'Confirming keep-awake pulse…');
   } else if (state.pulseStatus === 'error') {
     swSub = t('防息屏心跳未确认，保护可能未生效', 'Keep-awake pulse failed; protection unconfirmed');
   } else if (timed) {
-    swSub = t(`剩余 ${formatRemain(leftMs)} · 到时自动关闭`, `${formatRemain(leftMs)} remaining`);
+    swSub = t(`手动计时剩余 ${formatRemain(leftMs)}`, `${formatRemain(leftMs)} remaining`);
+  } else if (!state.manualEnabled) {
+    swSub = t('可另开手动计时', 'Start a separate manual timer');
   } else {
     swSub = t('持续生效中 · 需手动关闭', 'Active indefinitely');
   }
 
   els.push({
     tag: 'switch',
-    text: t('保持唤醒（防息屏）', 'Keep Awake'),
+    text: t('手动防息屏', 'Manual Keep Awake'),
     sub: swSub,
     icon: 'EC32',
-    check: state.enabled,
+    check: state.manualEnabled,
     act: 'power',
     bold: true,
   });
+  if (auto.length) {
+    els.push({ tag: 'text', text: t('自动防息屏 · ', 'Auto awake · ') + auto.join(' / ') });
+  }
+  if (state.scheduleHint) els.push({ tag: 'text', text: state.scheduleHint, dim: true });
 
   const presets = getPresets();
   els.push({
@@ -248,6 +281,12 @@ function draw(includePanel = true) {
     right: state.loading ? t('刷新中…', 'Refreshing…') : t('刷新', 'Refresh'),
     act: 'refresh',
   });
+  const battery = state.battery;
+  if (battery) {
+    const source = battery.ac ? t('已插电', 'AC power') : t('使用电池', 'On battery');
+    const charging = battery.charging ? t(' · 充电中', ' · Charging') : '';
+    els.push({ tag: 'text', text: `${source} · ${battery.percent}%${charging}`, dim: true });
+  }
 
   if (!state.plansLoaded && state.plansLoadFailed) {
     els.push({ tag: 'text', text: t('读取电源计划失败，请点击刷新重试', 'Failed to read power plans; tap Refresh'), dim: true });
@@ -272,6 +311,14 @@ function draw(includePanel = true) {
         check: isConfirmed,
         act: `plan:${idx}`,
       });
+      if (desk.settings.ac_auto_plan === '1') {
+        const ac = preferred.ac === p.guid;
+        const dc = preferred.battery === p.guid;
+        els.push(
+          { tag: 'button', text: ac ? t('插电默认', 'AC default') : t('设为插电默认', 'Set for AC'), check: ac, act: `ac:${idx}` },
+          { tag: 'button', text: dc ? t('电池默认', 'Battery default') : t('设为电池默认', 'Set for battery'), check: dc, act: `battery:${idx}` },
+        );
+      }
     });
     if (state.plans.length === 1) {
       els.push({
@@ -320,6 +367,7 @@ async function runCaff(args, kind = 'mutation', timeout = 10) {
 }
 
 async function refreshPlans(silent = false, opts = {}) {
+  if (unloaded) return;
   if (!opts.force && hasPendingPlanWrites()) {
     pendingPlanRefresh = true;
     return;
@@ -349,8 +397,10 @@ async function refreshPlans(silent = false, opts = {}) {
 
     state.plansLoaded = true;
     state.plansLoadFailed = false;
-    state.plans = res.plans.slice(0, 32).map((p) => ({ guid: String(p.guid || ''), name: String(p.name || '') }));
-    state.activeGuid = typeof res.active === 'string' ? res.active : '';
+    state.plans = res.plans.slice(0, 32)
+      .filter(p => p && typeof p.guid === 'string' && GUID_RE.test(p.guid))
+      .map(p => ({ guid: p.guid.toLowerCase(), name: String(p.name || '') }));
+    state.activeGuid = typeof res.active === 'string' ? res.active.toLowerCase() : '';
     state.pendingGuid = '';
     if (opts.reconcilePlan) mustReconcilePlan = false;
     if (opts.reconciledError) {
@@ -359,7 +409,9 @@ async function refreshPlans(silent = false, opts = {}) {
     } else if (!mustReconcilePlanError) {
       state.planError = '';
     }
+    if (pendingCycles) cycleKnownPlans(pendingCycles);
   } catch (e) {
+    if (unloaded) return;
     const code = e && e.message ? e.message : 'status_failed';
     console.error('caff status failed:', code);
     if (seq === planRefreshSeq) {
@@ -369,6 +421,7 @@ async function refreshPlans(silent = false, opts = {}) {
         return;
       }
       if (!state.plansLoaded) state.plansLoadFailed = true;
+      pendingCycles = 0;
       state.pendingGuid = '';
       if (opts.reconciledError) {
         mustReconcilePlan = false;
@@ -406,7 +459,7 @@ async function refreshPlans(silent = false, opts = {}) {
 }
 
 function runPostPlanDrainReconcile() {
-  if (hasPendingPlanWrites()) return;
+  if (unloaded || hasPendingPlanWrites()) return;
   const errMsg = mustReconcilePlanError;
   const needPlan = mustReconcilePlan;
   const needPlain = pendingPlanRefresh;
@@ -423,13 +476,14 @@ async function drainPlanQueue() {
   if (planQueueRunning) return;
   planQueueRunning = true;
   try {
-    while (queuedPlanGuid) {
+    while (!unloaded && queuedPlanGuid) {
       const guid = queuedPlanGuid;
       queuedPlanGuid = '';
       state.pendingGuid = guid;
       draw(true);
       try {
         await runCaff(`plan ${guid}`, 'mutation', 10);
+        if (unloaded) return;
         // 仅在切换确认成功后更新已确认 activeGuid
         state.activeGuid = guid;
         if (!queuedPlanGuid) state.pendingGuid = '';
@@ -437,6 +491,7 @@ async function drainPlanQueue() {
         if (!mustReconcilePlanError) state.planError = '';
         draw(true);
       } catch (e) {
+        if (unloaded) return;
         const code = e && e.message ? e.message : 'plan_failed';
         console.error('switch plan failed:', code);
         // 切换失败绝不把目标计划标成 activeGuid，保留上次已确认状态并允许立即重试
@@ -457,15 +512,43 @@ async function drainPlanQueue() {
   }
 }
 
-function enqueuePlanSwitch(guid) {
+function enqueuePlanSwitch(guid, sourceChanged = false) {
+  if (unloaded || typeof guid !== 'string' || !GUID_RE.test(guid)) return;
+  pendingCycles = 0;
+  // 插拔电源时缓存可能已过期（用户在 Windows 中切换过计划），只去重进行中的写入。
+  if (guid === state.pendingGuid) return;
+  if (!sourceChanged && !state.pendingGuid && guid === state.activeGuid) return;
+  planGen += 1;
+  state.planError = '';
   queuedPlanGuid = guid;
   state.pendingGuid = guid;
   draw(true);
   drainPlanQueue();
 }
 
+function cycleKnownPlans(steps) {
+  pendingCycles = 0;
+  if (state.plans.length < 2) return;
+  const current = state.plans.findIndex(p => p.guid === (state.pendingGuid || state.activeGuid));
+  enqueuePlanSwitch(state.plans[(current + steps) % state.plans.length].guid);
+}
+
+function cyclePlan() {
+  // 后台不轮询，快捷键需以 Windows 当前计划为准。连按时合并读取，按待切换目标继续轮换。
+  if (state.plansLoaded && (hasPendingPlanWrites() || (state.shown && !planStatusInFlight))) {
+    cycleKnownPlans(1);
+  } else {
+    pendingCycles++;
+    if (!planStatusInFlight) refreshPlans(true);
+  }
+}
+
 async function sendPulse() {
-  if (!state.enabled) return;
+  if (unloaded || state.suspended || !state.enabled) return;
+  if (state.untilTs > 0 && Date.now() >= state.untilTs) {
+    finishExpired();
+    if (!state.enabled) return;
+  }
   if (pulseInFlight) {
     pulseRerun = true;
     return;
@@ -485,9 +568,9 @@ async function sendPulse() {
     state.pulseError = '';
     draw(true);
   } catch (e) {
+    if (myEpoch !== pulseEpoch || !state.enabled) return;
     const code = e && e.message ? e.message : 'pulse_failed';
     console.error('caff pulse failed:', code);
-    if (myEpoch !== pulseEpoch || !state.enabled) return;
     state.pulseFailCount += 1;
     state.pulseStatus = 'error';
     state.pulseError = state.pulseFailCount >= 3
@@ -518,114 +601,258 @@ async function sendPulse() {
   }
 }
 
-function syncTimers() {
+function stopTimers() {
+  pulseEpoch++;
+  pulseRerun = false;
   clearInterval(pulseTimer);
   clearInterval(tickTimer);
-  if (retryPulseTimer) clearTimeout(retryPulseTimer);
-  pulseTimer = 0;
-  tickTimer = 0;
-  retryPulseTimer = 0;
+  clearTimeout(retryPulseTimer);
+  pulseTimer = tickTimer = retryPulseTimer = 0;
+  state.pulseFailCount = 0;
+  state.pulseError = '';
+  state.pulseStatus = 'idle';
+}
 
-  if (!state.enabled) return;
-
-  sendPulse();
-  pulseTimer = setInterval(() => {
-    if (!state.enabled) return;
-    if (state.untilTs > 0 && Date.now() >= state.untilTs) {
-      finishExpired();
-      return;
-    }
-    sendPulse();
-  }, PULSE_MS);
-
-  if (state.untilTs > 0) {
-    tickTimer = setInterval(() => {
-      if (!state.enabled) return;
-      const now = Date.now();
-      if (now >= state.untilTs) {
-        finishExpired();
-      } else if (state.shown) {
-        draw(true);
-      } else {
-        const needSecondTick = desk.settings.island !== '0'
-          || (desk.settings.bar !== '0' && desk.settings.bar_timer !== '0');
-        if (needSecondTick || computeTileSub(now) !== lastTileSub) {
-          draw(false);
-        }
-      }
-    }, 1000);
+function tick() {
+  if (unloaded || !state.untilTs) return;
+  const now = Date.now();
+  if (now >= state.untilTs) {
+    finishExpired();
+  } else if (state.shown) {
+    draw(true);
+  } else {
+    const needSecondTick = desk.settings.island !== '0'
+      || (desk.settings.bar !== '0' && desk.settings.bar_timer !== '0');
+    if (needSecondTick || computeTileSub(now) !== lastTileSub) draw(false);
   }
 }
 
-function finishExpired() {
-  pulseEpoch += 1;
-  state.enabled = false;
-  state.pulseStatus = 'idle';
-  state.pulseFailCount = 0;
-  state.pulseError = '';
-  state.untilTs = 0;
-  state.totalMs = 0;
+function lowBattery() {
+  const limit = Number(desk.settings.low_battery);
+  const b = state.battery;
+  return limit > 0 && !!b && !b.ac && !b.charging && b.percent <= limit;
+}
+
+function blocked() {
+  return (state.locked && desk.settings.stop_on_lock === '1') || lowBattery();
+}
+
+function clearManual() {
+  state.manualEnabled = false;
+  state.untilTs = state.totalMs = 0;
   saveState();
-  syncTimers();
+}
+
+// 只有最后一个来源退出才停止心跳。改变显示模式后必须重新确认，旧心跳不能点亮方块。
+function syncAwake() {
+  if (unloaded) return;
+  if (state.enabled && blocked()) {
+    state.autoFullscreen = state.autoSchedule = false;
+    state.autoApps.clear();
+    if (state.manualEnabled) clearManual();
+    if (lowBattery()) {
+      desk.notify({
+        title: t('已停止防息屏以节省电量', 'Keep Awake stopped to save battery'),
+        sub: state.battery.percent + t('% 电量 · 接通电源后可重新开启', '% remaining · Plug in to start again'),
+        icon: 'EC32',
+      });
+    }
+  }
+  if (state.untilTs > 0 && Date.now() >= state.untilTs) {
+    finishExpired();
+    return;
+  }
+
+  const keepDisplay = desk.settings.keep_display === '0' ? '0' : '1';
+  const ready = !state.suspended && (powerReady || !(Number(desk.settings.low_battery) > 0));
+  if (pulseTimer && (!state.enabled || !ready || keepDisplay !== lastKeepDisplay)) stopTimers();
+  lastKeepDisplay = keepDisplay;
+  if (state.enabled && !pulseTimer) {
+    state.pulseStatus = 'pending';
+    if (ready) {
+      pulseTimer = setInterval(sendPulse, PULSE_MS);
+      sendPulse();
+    }
+  } else if (!state.enabled) {
+    state.pulseStatus = 'idle';
+  }
+  if (ready && state.untilTs > 0 && !tickTimer) tickTimer = setInterval(tick, 1000);
+  if (!state.untilTs && tickTimer) {
+    clearInterval(tickTimer);
+    tickTimer = 0;
+  }
   draw(true);
+}
+
+function finishExpired() {
+  if (!state.manualEnabled) return;
+  clearManual();
+  syncAwake();
   if (desk.settings.notify_end !== '0') {
     desk.notify({
-      title: t('防息屏已自动结束', 'Keep Awake finished'),
-      sub: t('系统已恢复正常自动息屏与休眠设置', 'Normal display sleep settings restored'),
+      title: t('防息屏计时已结束', 'Keep Awake timer finished'),
+      sub: state.enabled
+        ? t('自动防息屏仍在生效', 'Automatic Keep Awake is still on')
+        : t('系统已恢复正常自动息屏与休眠设置', 'Normal display sleep settings restored'),
       icon: 'EC32',
     });
   }
 }
 
-function setEnabled(on) {
-  pulseEpoch += 1;
-  state.enabled = !!on;
-  state.pulseFailCount = 0;
-  state.pulseError = '';
-  if (state.enabled) {
-    state.pulseStatus = 'pending';
-    const p = presetByKey(state.preset);
-    if (p.mins > 0) {
-      state.totalMs = p.mins * 60 * 1000;
-      state.untilTs = Date.now() + state.totalMs;
-    } else {
-      state.totalMs = 0;
-      state.untilTs = 0;
-    }
+function setManual(on, preset = state.preset) {
+  state.preset = preset;
+  if (on) {
+    state.manualEnabled = true;
+    state.totalMs = presetByKey(preset).mins * 60000;
+    state.untilTs = state.totalMs ? Date.now() + state.totalMs : 0;
+    if (!blocked()) saveState();
   } else {
-    state.pulseStatus = 'idle';
-    state.untilTs = 0;
-    state.totalMs = 0;
+    clearManual();
   }
-  saveState();
-  syncTimers();
-  draw(true);
+  syncAwake();
 }
 
-desk.on('act', ({ act, text }) => {
-  if (act === 'toggle' || act === 'power') {
-    const wantOn = text === '1' ? true : text === '0' ? false : !state.enabled;
-    setEnabled(wantOn);
+async function readPower(refreshVisiblePlans = false) {
+  const seq = ++powerSeq;
+  const gen = planGen;
+  let power;
+  try {
+    power = await desk.system.power();
+  } catch (e) {
+    if (seq !== powerSeq || unloaded) return;
+    console.error('caffeine power:', e);
+  }
+  if (seq !== powerSeq || unloaded) return;
+  powerReady = true;
+  const previous = state.battery;
+  if (power) state.battery = power.battery;
+  syncAwake();
+
+  // 第一次读数只建立基线。电量变化、切换计划引发的 power 事件都不覆盖手动选择。
+  const b = state.battery;
+  if (previous && b && previous.ac !== b.ac && desk.settings.ac_auto_plan === '1'
+      && gen === planGen && !pendingCycles) {
+    enqueuePlanSwitch(b.ac ? preferred.ac : preferred.battery, true);
+  }
+  // 写入队列结束时一定会回读，避免同一次电源变化再启动一个 status 进程。
+  if (refreshVisiblePlans && state.shown && !hasPendingPlanWrites()) refreshPlans(true);
+}
+
+function exeName(value) {
+  return String(value || '').trim().split(/[\\/]/).pop().toLowerCase().replace(/\.exe$/, '');
+}
+
+function updateApp({ exe, id }, started) {
+  const name = exeName(exe);
+  if (!appNames.has(name) || id == null || unloaded) return;
+  const key = name + '/' + id;
+  if (started) {
+    if (blocked() || state.autoApps.has(key)) return;
+    state.autoApps.add(key);
+  } else if (!state.autoApps.delete(key)) {
     return;
   }
-  if (act === 'preset') {
-    const p = presetByLabel(text);
-    state.preset = p.key;
-    if (state.enabled) {
-      if (p.mins > 0) {
-        state.totalMs = p.mins * 60 * 1000;
-        state.untilTs = Date.now() + state.totalMs;
-      } else {
-        state.totalMs = 0;
-        state.untilTs = 0;
-      }
-      syncTimers();
+  syncAwake();
+}
+
+const appDisposers = [];
+
+function configureApps() {
+  appNames = new Set((desk.settings.auto_apps || '').split(/[,，]/).map(exeName).filter(Boolean));
+  for (const key of state.autoApps) {
+    if (!appNames.has(key.split('/')[0])) state.autoApps.delete(key);
+  }
+  if (!appNames.size) {
+    dispose(appDisposers);
+  } else if (!appDisposers.length) {
+    appDisposers.push(
+      desk.on('app.started', e => updateApp(e, true)),
+      desk.on('app.closed', e => updateApp(e, false)),
+    );
+  }
+}
+
+function parseSchedule(text) {
+  const match = /^(?:(工作日|weekdays|每天|daily)\s+)?((?:[01]\d|2[0-3]):[0-5]\d)-((?:[01]\d|2[0-3]):[0-5]\d)$/i.exec(text);
+  if (!match || match[2] === match[3]) return null;
+  const [, prefix, start, end] = match;
+  return { start, end, weekdays: /^(工作日|weekdays)$/i.test(prefix), overnight: start > end };
+}
+
+// 返回本次日程的本地开始日期，区分跨夜延续与休眠时错过的下一次日程。
+function scheduleStartDay(range) {
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  if (range.overnight && time < range.end) {
+    now.setDate(now.getDate() - 1);
+  } else if (time < range.start || (!range.overnight && time >= range.end)) {
+    return '';
+  }
+  if (range.weekdays && (now.getDay() === 0 || now.getDay() === 6)) return '';
+  return now.toDateString();
+}
+
+function cancelSchedule() {
+  schedule = null;
+  state.autoSchedule = false;
+  desk.schedule.cancel('awake_start');
+  desk.schedule.cancel('awake_end');
+}
+
+function configureSchedule() {
+  const text = (desk.settings.schedule || '').trim();
+  if (text === scheduleText) return;
+  scheduleText = text;
+  cancelSchedule();
+  state.scheduleHint = '';
+  if (!text) return;
+  const range = parseSchedule(text);
+  if (!range) {
+    state.scheduleHint = t('日程无效，请填写不同的起止时间，如 09:00-18:00', 'Invalid schedule. Try 09:00-18:00 with distinct times.');
+    return;
+  }
+  schedule = range;
+  const bind = (id, time, start) => {
+    const fire = () => {
+      if (unloaded || schedule !== range) return;
+      state.autoSchedule = start && !blocked();
+      if (state.autoSchedule) range.startedOn = new Date().toDateString();
+      syncAwake();
+    };
+    const opts = { missed: 'skip' };
+    if (range.weekdays) {
+      // 工作日按开始日计，跨夜时周五的结束事件落在周六。
+      const days = !start && range.overnight ? [2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
+      desk.schedule.weekly(id, days, time, fire, opts);
+    } else {
+      desk.schedule.daily(id, time, fire, opts);
     }
-    saveState();
-    draw(true);
-    return;
-  }
-  if (act === 'refresh') {
+  };
+  bind('awake_start', range.start, true);
+  bind('awake_end', range.end, false);
+  range.startedOn = scheduleStartDay(range);
+  state.autoSchedule = !!range.startedOn && !blocked();
+}
+
+function configure() {
+  if (desk.settings.auto_fullscreen !== '1') state.autoFullscreen = false;
+  configureApps();
+  configureSchedule();
+  syncAwake();
+}
+
+function act({ act, text }) {
+  if (unloaded) return;
+  if (act === 'toggle' || act === 'power' || act === 'toggle_awake') {
+    const on = text === '1' ? true : text === '0' ? false : !state.manualEnabled;
+    setManual(on);
+  } else if (act === 'awake_30m' || act === 'awake_1h') {
+    setManual(true, act === 'awake_30m' ? '30m' : '1h');
+  } else if (act === 'preset') {
+    setManual(state.manualEnabled, presetByLabel(text).key);
+  } else if (act === 'cycle_plan') {
+    cyclePlan();
+  } else if (act === 'refresh') {
     if (hasPendingPlanWrites()) {
       pendingPlanRefresh = true;
       state.loading = true;
@@ -633,55 +860,98 @@ desk.on('act', ({ act, text }) => {
     } else {
       refreshPlans(false);
     }
-    return;
-  }
-  if (act && act.startsWith('plan:')) {
-    const idx = Number(act.slice(5));
-    const plan = state.plans[idx];
+  } else {
+    const match = /^(plan|ac|battery):(\d+)$/.exec(act);
+    if (!match) return;
+    const plan = state.plans[Number(match[2])];
     if (!plan || !GUID_RE.test(plan.guid)) return;
-    if (plan.guid === state.activeGuid && !state.pendingGuid) return;
-    planGen += 1;
-    state.planError = '';
-    enqueuePlanSwitch(plan.guid);
-  }
-});
-
-desk.on('set', () => {
-  const nextKeepDisplay = desk.settings.keep_display === '0' ? '0' : '1';
-  if (nextKeepDisplay !== lastKeepDisplay) {
-    lastKeepDisplay = nextKeepDisplay;
-    if (state.enabled) {
-      // 仅当防息屏模式真正变更时递增版本号并回退到 pending，避免旧模式请求误确认新模式
-      pulseEpoch += 1;
-      state.pulseStatus = 'pending';
-      state.pulseFailCount = 0;
-      state.pulseError = '';
+    const kind = match[1];
+    if (kind === 'plan') {
+      enqueuePlanSwitch(plan.guid);
+    } else if (desk.settings.ac_auto_plan === '1') {
+      preferred[kind] = preferred[kind] === plan.guid ? '' : plan.guid;
+      desk.storage.set('caffeinePlans', preferred);
       draw(true);
-      sendPulse();
-      return;
     }
   }
-  draw(true);
-});
+}
 
-desk.on('theme', () => draw(true));
-
-desk.on('show', () => {
-  state.shown = true;
-  if (!hasPendingPlanWrites()) {
-    refreshPlans(false);
-  } else {
-    pendingPlanRefresh = true;
+function dispose(list) {
+  for (const off of list.splice(0)) {
+    try { if (typeof off === 'function') off(); } catch {}
   }
-});
+}
 
-desk.on('hide', () => {
-  state.shown = false;
-});
+function unload() {
+  if (unloaded) return;
+  unloaded = true;
+  powerSeq++;
+  planRefreshSeq++;
+  queuedPlanGuid = '';
+  stopTimers();
+  cancelSchedule();
+  dispose(appDisposers);
+  dispose(disposers);
+}
 
-syncTimers();
-draw(true);
-refreshPlans(true);
-bgPlanTimer = setInterval(() => {
-  if (!state.shown && !hasPendingPlanWrites()) refreshPlans(true);
-}, BG_PLAN_POLL_MS);
+if (typeof desk.commands?.register === 'function') {
+  for (const [id, title] of [
+    ['toggle_awake', t('开关防息屏', 'Toggle Keep Awake')],
+    ['awake_30m', t('防息屏 30 分钟', 'Keep Awake 30 min')],
+    ['awake_1h', t('防息屏 1 小时', 'Keep Awake 1 hr')],
+    ['cycle_plan', t('切换下一个电源计划', 'Cycle Power Plan')],
+  ]) {
+    disposers.push(desk.commands.register(id, { title }, () => act({ act: id })));
+  }
+}
+
+if (typeof desk.hints === 'function') {
+  try {
+    desk.hints('schedule', [
+      { label: t('工作日 09:00-18:00', 'Weekdays 09:00-18:00'), value: t('工作日 09:00-18:00', 'weekdays 09:00-18:00') },
+      { label: t('每天 09:00-22:00', 'Daily 09:00-22:00'), value: t('每天 09:00-22:00', 'daily 09:00-22:00') },
+      { label: t('清空', 'Clear'), value: '' },
+    ]);
+  } catch {}
+}
+
+disposers.push(
+  desk.on('act', act),
+  desk.on('set', configure),
+  desk.on('theme', () => draw(true)),
+  desk.on('show', () => {
+    state.shown = true;
+    readPower();
+    refreshPlans(false);
+  }),
+  desk.on('hide', () => { state.shown = false; }),
+  desk.on('power', () => readPower(true)),
+  desk.on('system.lock', () => {
+    state.locked = true;
+    if (desk.settings.stop_on_lock === '1') syncAwake();
+  }),
+  desk.on('system.unlock', () => { state.locked = false; }),
+  desk.on('system.suspend', () => {
+    state.suspended = true;
+    powerSeq++;
+    syncAwake();
+  }),
+  desk.on('system.resume', () => {
+    state.suspended = false;
+    powerReady = false;
+    stopTimers();
+    // 跳过错过的开始事件，同时防止休眠期间漏掉结束事件而一直保持唤醒。
+    if (state.autoSchedule && (!schedule || schedule.startedOn !== scheduleStartDay(schedule))) state.autoSchedule = false;
+    syncAwake();
+    readPower(true);
+  }),
+  desk.on('fullscreen.changed', isFull => {
+    if (desk.settings.auto_fullscreen !== '1') return;
+    state.autoFullscreen = isFull && !blocked();
+    syncAwake();
+  }),
+  desk.on('unload', unload),
+);
+
+configure();
+readPower();
