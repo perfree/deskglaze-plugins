@@ -368,6 +368,7 @@ public static class DeskGlazeBigCursor
                 if (natural < baseSize) natural = baseSize;
                 int size = (int)Math.Round(natural * factor);
                 if (size > 256) size = 256;
+                int target = size;
                 bool rim = glow > 0;
                 if (rim)
                 {
@@ -378,7 +379,13 @@ public static class DeskGlazeBigCursor
                         size -= 2;
                         RimMetrics(size, out band, out edge, out pad);
                     }
-                    if (size + 2 * pad > 256) rim = false;
+                    // The rim does not fit even after shrinking a little: drop
+                    // the rim only and keep the full enlargement target.
+                    if (size + 2 * pad > 256)
+                    {
+                        rim = false;
+                        size = target;
+                    }
                 }
                 // Never shrink a cursor that is already larger than the target.
                 if (size <= natural) continue;

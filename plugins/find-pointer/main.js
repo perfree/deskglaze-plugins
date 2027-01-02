@@ -32,6 +32,8 @@ let errorText = '';
 let triggers = 0;   // 本次运行识别到的晃动次数
 let lastAt = 0;     // 上次识别到的时间
 let previewing = false;
+let previewNote = ''; // 预览遇到监听正忙时的提示，几秒后自动消失
+let noteTimer = 0;
 let applyTimer = 0;
 let appliedKey = '';
 
@@ -53,6 +55,7 @@ function draw() {
   desk.panel([
     { tag: 'row', text: T('状态', 'Status'), right: status, icon: errorText ? 'E783' : 'E8B0' },
     { tag: 'row', text: T('已找到', 'Found'), right: found, icon: 'E721' },
+    ...(previewNote ? [{ tag: 'text', text: previewNote, dim: true }] : []),
     { tag: 'gap' },
     {
       tag: 'text',
@@ -83,14 +86,25 @@ function draw() {
   ]);
 }
 
+function clearNote() {
+  clearTimeout(noteTimer);
+  noteTimer = 0;
+  previewNote = '';
+}
+
 async function preview() {
   if (previewing) return;
   previewing = true;
+  clearNote();
   draw();
   const o = options();
   try {
-    await desk.run(`${PS} -Test -Factor ${o.factor} -Hold ${o.hold} -Glow ${o.glow ? 1 : 0}`, { timeout: 14 });
+    const out = String(await desk.run(`${PS} -Test -Factor ${o.factor} -Hold ${o.hold} -Glow ${o.glow ? 1 : 0}`, { timeout: 14 }));
     errorText = '';
+    if (/"busy"\s*:\s*true/.test(out)) {
+      previewNote = T('指针正在放大，稍后再试', 'The pointer is busy; try again in a moment');
+      noteTimer = setTimeout(() => { previewNote = ''; noteTimer = 0; draw(); }, 4000);
+    }
   } catch (e) {
     errorText = String((e && e.message) || e);
     console.warn('preview: ' + errorText);
@@ -166,6 +180,7 @@ desk.on('act', ({ act }) => {
 });
 
 desk.on('set', () => {
+  clearNote();
   draw();
   gen++;
   signalStop();
@@ -184,6 +199,7 @@ desk.on('set', () => {
 
 desk.on('unload', () => {
   stopped = true;
+  clearNote();
   clearTimeout(applyTimer);
   signalStop();
   try {
