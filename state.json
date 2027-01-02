@@ -1,6 +1,6 @@
 {
- "serial": 96,
- "sha": "e47dca83c81438736a095c4b1b1b38d7fbadaafc5f2c7aa2434dbd5c9321d998",
+ "serial": 97,
+ "sha": "342ac61cfbafe56225b2f365cdd7c664b6f641f376726cbc7968e3311a2397de",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8bd5641640a356273d2353caf6ffeb48b90807fb549064b3e598821c0dea10e2\""
+    "etag": "W/\"ba2c839884991dd9e88ba76599b9127830cbd26ffa398556d20980ced09302ed\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7882581ff8e8b4e932afe2b4a1552610d323e96fd31166cf7a91d33f85dbd610\""
+    "etag": "W/\"4547872e8250970907c9b50993281c35dd376f0a42f544da5639513b8438a8bb\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"37c17941a07023b4e61ca12fa496051259418dde67510f26eff5230ca6a0e53e\""
+    "etag": "W/\"e7da445c25a934a8b5e18a8de2d86c0ab38f7bfc6bf79fa7f8902cd18d66b028\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0333b99f57c1f03719c5ca9515e092bbb83ebd738b623012a4fc1fbda2e32c86\""
+    "etag": "W/\"2017b6430e1e270d672e3be7104bc48cfdf319909e72a283f6072dd80b79c663\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"475bc3801b0c1f3d8172543100587ac6a5812eae8de1920ddca5d57e7877a85c\""
+    "etag": "W/\"5cde1d934288471178cf20544f806c86eb63ffbf38097b91648c7e9d7172b1e8\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2241,7 +2241,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4d8952bbfe42b408c22373b5911e6bbd497ab57b0f714664665ce35714bc1dd1\""
+    "etag": "W/\"834492e7f398a936ab04e26ac8d4a73ae0815a00c92db55c44ce3c1b006e5757\""
    },
    "metaByPkg": {
     "af3fadb0f64cbb2525565d03e046c85ab440ec8fdcfd0ec3aaec90a72f8a6409": {}
@@ -2384,7 +2384,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"456b2205c8a4ba7da053822e19952a61963f7f7476d9444fb555ac0436297ec5\""
+    "etag": "W/\"79ac739de1092282dc2f2b70f13073f7ac552a1a77ad311baf5e2b9960ffc612\""
    }
   },
   "desk-widgets": {
@@ -2637,7 +2637,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"de70a7f895f8f374b53a0e600ae18137f474b2da9e9c11a6afec64bba2738731\""
+    "etag": "W/\"00213c19eb20be33b8adbda3e6ca109ddcc73111f9dc6851604bfb85a4098d69\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2751,7 +2751,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4d8626c1dc3de6f6d7c6fd87e15b611b77e4e1e9fc0293f58c3556dc29c52fa4\""
+    "etag": "W/\"b1aafaa87c916199033a6b9a35778af48379d36cce454e1ded7a324fdc2ea7ba\""
    }
   },
   "dock-pinball": {
@@ -2870,7 +2870,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a1722993518ac137ce041ed967a824e4a5f1443afe2c3cd2ba0204ecf46cf860\""
+    "etag": "W/\"8959eb343eb96fad76767ce721c583bb20e04e7aedb170b1a9249363755e764d\""
    }
   },
   "fluent-icons": {
@@ -2947,7 +2947,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f626b94ae76a5ded0c5af94340f56cb51ac6b499e586deb24f1c340871bb829f\""
+    "etag": "W/\"208a3c5ffa32363f8944544dbdcf9d21d8681979f1beacb0097a5c2b8edfc633\""
    }
   },
   "seasons": {
@@ -3047,11 +3047,107 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b4f822d9e2b0e533657168ace879a2036908c778ce6e71d33c4cb5f59a422994\""
+    "etag": "W/\"d477c59ae768728a22c930d5c6d4cdf87a051ba515d820d75c42699b06ed39d4\""
    }
   },
   "sticky-notes": {
    "releases": [
+    {
+     "version": "1.1.0",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-sticky-notes",
+      "repositoryId": 1515369899,
+      "ownerId": 34746579,
+      "tag": "v1.1.0",
+      "commit": "d1383ad9665cb1cd6bd0fec22a50141f18dc7aaa"
+     },
+     "api": 5,
+     "minApp": null,
+     "permissions": [
+      "layer"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "点一行就能只改几个字。支持预填的主程序会自动带入原文，按回车保存，按 Esc 取消。",
+       "在 DeskGlaze 0.3.1 上，可点一个字或依次点首尾选中一段，再输入新内容按回车。长行可跨页选择。"
+      ],
+      "en": [
+       "Click a line to edit part of it. When DeskGlaze fills in the original text, press Enter to save or Esc to cancel.",
+       "On DeskGlaze 0.3.1, click one character or the first and last characters of a range. Type the replacement and press Enter. Selections can span pages."
+      ]
+     },
+     "package": {
+      "name": "sticky-notes-1.1.0.zip",
+      "size": 163922,
+      "sha256": "adeb32f31ca3b3655fa66bcb481d1c65f21e3b9f76b04d50d890506f93892bbe"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "fold.png",
+       "size": 73620,
+       "sha256": "67bbbf10e9beae3c1c228127748a034f2c663be9271fe1b7656aa7b33baff809"
+      },
+      {
+       "name": "main.js",
+       "size": 33684,
+       "sha256": "cad7efe24dd38d50226931de5443a843fae1da92f45360e3ed9d675a54c15b21"
+      },
+      {
+       "name": "pin.png",
+       "size": 7571,
+       "sha256": "1791f6997d2c0b754f3037c84f8f3a44a03c8be2c27ec950e4d673e71939dbb2"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1361,
+       "sha256": "dc00e6f1c84ef4f6ac2860fe67d021565a07bbb57406cefe466e717b079a5328"
+      },
+      {
+       "name": "shade1.png",
+       "size": 11762,
+       "sha256": "7aa96e157e8903371352844dcb1d5f8d8d3476ea3cb4e11388b95e50b86a5ce8"
+      },
+      {
+       "name": "shade2.png",
+       "size": 11184,
+       "sha256": "7d3a7a6c4efde82e6d033cecb9de1df70bffc52f251af71357aa2d898479cd3a"
+      },
+      {
+       "name": "shade3.png",
+       "size": 9643,
+       "sha256": "23781c66ffa63efb519457f0a6e4ded6f3e19c679a4d5ce8b7a8e2dd70899d9e"
+      },
+      {
+       "name": "sheen.png",
+       "size": 455,
+       "sha256": "12f3fc063a31aecd380cb36f5abac29cf19bfa93eed3fad9b4c44a3b342af844"
+      },
+      {
+       "name": "tape.png",
+       "size": 12616,
+       "sha256": "22bc6ea34838c13af989d037f04a0efd3fb71dd23d283ede03ed580bbd119cdd"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 11765,
+      "sha256": "d2988de9ff6bc31c17c2da5b8dc470917da3dcbde74c4855fdd3988fce3b4c83"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 53046,
+      "sha256": "4ca25047911c1a9aa6d1d033e3785a33f1f9bfe5d225a1f731cf8d6c70d16461"
+     }
+    },
     {
      "version": "1.0.0",
      "source": {
@@ -3145,8 +3241,8 @@
      "en": "Sticky notes"
     },
     "desc": {
-     "zh": "贴在桌面上的便签，能拖动、换颜色、勾待办，内容只存在本机",
-     "en": "Notes on your desktop: drag, recolor, tick off to-dos. Stored locally only"
+     "zh": "可拖动的桌面便签，支持局部修改、勾选待办和撤销，内容只存在本机",
+     "en": "Edit parts of a line, check off tasks and undo changes. Notes stay on your PC."
     },
     "author": "perfree"
    },
@@ -3155,7 +3251,10 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"db470d5414f448f763daf02168c45551227cc12fdbc7e66f6e4f456ebee4b3d1\""
+    "etag": "W/\"04f583b1b76e70ad9b7c7d76b31b6c53454b29e41516e372619610e084f598e3\""
+   },
+   "metaByPkg": {
+    "adeb32f31ca3b3655fa66bcb481d1c65f21e3b9f76b04d50d890506f93892bbe": {}
    }
   },
   "theme-pack": {
@@ -3227,7 +3326,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"524abc0ef83dc4e3088097fadf720dcfd4a2979382e72a9da69e05b76bcf3f54\""
+    "etag": "W/\"26666e446a688f832d5291783752b90c5cc29f54027dea8cbe37b19acc91b8f9\""
    }
   },
   "wooden-fish": {
@@ -3350,7 +3449,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fcdf02ef8399c84764f2b26daf8d75c6f93056a5e56120ed7e598a32289e50bd\""
+    "etag": "W/\"bedae8f415d307ef1f63dc770a2da78732f907c2a24f2ffe991f76b50d1fff5a\""
    }
   },
   "island": {
@@ -4016,7 +4115,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7ab2e35018b147830a9dd80637af391433e164ad995c1b1c329024a29c42130e\""
+    "etag": "W/\"65eb1137fc9cfe0c9197a0faaf6c6228374d5a2dd9c6e877d5e057cf0751b38b\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4280,7 +4379,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a3b8c1629be168f6a3c13fb587896d8ba71e6040dc4ef403d0b0f7dcbbcfd117\""
+    "etag": "W/\"c6cf5305df91cbf497d4ba6b35f9a66788149702fd54426e503babc5132c8490\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4392,7 +4491,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"91cf8be7588e73c6530f54e3c477cdbc2564740ff30a06b273e30233e5f39bc6\""
+    "etag": "W/\"4fadf4be7f66dfe4711d9634baee37702b0e9d0037088523b76e84d15c69488a\""
    }
   },
   "let-it-boom": {
@@ -4595,7 +4694,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9fcd167d79fc088708660a2afc34eaf9266a550c6103456214ae793dee27fe08\""
+    "etag": "W/\"78e22d065eac8afccd51d82dccb9b1dcff2c7b4d52d73206b189946e64300359\""
    }
   },
   "scheduled-mute": {
@@ -4724,7 +4823,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6b08f886df3376d585836ae79446c7b0d5fae15e08c95298453a1747c8712fbb\""
+    "etag": "W/\"55cd0b0c4eec772ff95b5c469eb9029a70ea878ee08c6c38b87ddc2a18d87965\""
    }
   },
   "happy-new-year": {
@@ -4857,7 +4956,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"60cb794e5ed30897a248059d4fdcd4345dc8b9f8da0fa38b25e429aee180b039\""
+    "etag": "W/\"7c4fe1af393efc49709c0e38730be1f0016ab65d22592b62ed7c83a9bb26a0a9\""
    }
   },
   "show-desktop": {
@@ -4964,7 +5063,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"4f42ec9f907690485d21650555aaa247dc4e9f5a5e6769820aa3c66e620d0d33\""
+    "etag": "W/\"5c7c64772fb683fd113c2da6ef9de560bcc6ce72fe156cdca465de999124fa2b\""
    }
   },
   "mochi-icons": {
@@ -5044,7 +5143,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"eb5702a47f26584260a59faa2b05f1e970291a1f3a5751658b041791180a5415\""
+    "etag": "W/\"f298dc4d7d32a314be6bdc5365b41593a3d6ee742a3e34da4120f1eb90a4ad2b\""
    }
   },
   "dock-train": {
@@ -5478,7 +5577,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"27855118186371633695b45a846878cb89f6e37d7ae9cffa7680d64f650fed7b\""
+    "etag": "W/\"c60ab27e1b0f0d0028d9cb98c66d2545f6eaf29d72947319fc0897af43be0f82\""
    }
   },
   "eco-island": {
@@ -5607,7 +5706,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5747bc07492463df99b08a1dfc2e0d091b1efcfbc78f45dcc082ddd3c5ac0126\""
+    "etag": "W/\"13e417fdab2ccf48ae7bc70bca9db4a189488c204236949348c295ee26ccf7b9\""
    }
   },
   "mochi-park": {
@@ -5835,7 +5934,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d8305aa6b4b5e25bfe62730b335aa11afe813e5237c95a14abe169c585366c0f\""
+    "etag": "W/\"1d44861f691feef69de371009c111a74f716b92461e959428584dfd0522f3e62\""
    }
   },
   "anniversary-island": {
@@ -6010,7 +6109,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e91d68987cb4957db1cdc3793e3e637cd0184a2820cfc1460df8cc23d658f71a\""
+    "etag": "W/\"bef647fcad5c40933124f6d4bb10e6a8df7032a5a7b182bd1dade273eb3eecca\""
    }
   },
   "class-island": {
@@ -6185,7 +6284,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d806f83f39d711429f8142760247cdd1d2591e3f154099c3e57079a642a9cbe7\""
+    "etag": "W/\"4acf69411db265047f55875223bc9b1782eaed1373cc3990b0c61b4753c92976\""
    }
   },
   "salary-island": {
@@ -6360,7 +6459,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"635f465c147b07d51ecfd6a26b511c8be6c842dc895ad7e6e34c6664f4e69721\""
+    "etag": "W/\"ff5f62cda059d50e90e70a9af13bdf65a7ebcf589deb47f3e227d78886d9d0db\""
    }
   },
   "desktop-fishing": {
@@ -6498,7 +6597,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"50b408a46eeb064b604ed84cfb7848bfa3355be7cb73b0231bed6bceaf0b61cf\""
+    "etag": "W/\"fcb1732f0bb73eb499ec5b63ea0115b1d124cdb6db351c388a564b88c9322041\""
    }
   },
   "market-island": {
@@ -6696,7 +6795,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9e529ae223d00748f2b0d3280ecfd154e74cf74a75e9bfc079c006ddd6326c30\""
+    "etag": "W/\"40a02fbdc0f8dc8f58530fb573fc90a85a6839fdf9ed92f69970ef8f5649d4da\""
    }
   },
   "pixel-town": {
@@ -6835,7 +6934,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0e7f2460eeea2dab2c45111463fdbf185a77e1864c4a04ddbd2e12184729b6ce\""
+    "etag": "W/\"72201faa239ba2ae66f81fec66a580e431b07ee40476f3ae05336478e7d96f11\""
    }
   },
   "ambient-light": {
@@ -7035,7 +7134,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"9683c0c68b594aa6410aa79f45ac95b5ce1f7fe0e7dfa101682c05785cf26ad7\""
+    "etag": "W/\"97304a84643a198e34e67982b03982c7cd3fd0490ed7bad6bb1425d0a6b939d6\""
    }
   },
   "github-workbench": {
@@ -7227,7 +7326,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8e9af7007fb76f73c8bea6765728804b4534363294b0af30d499fa3dcfa1d95d\""
+    "etag": "W/\"80f20f898955f17fa29075acff8a8cb3c48fba206d1a6849df115e65216007cd\""
    }
   },
   "screen-time": {
@@ -7340,7 +7439,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c3712860e50e224ac3eb8ca091f9cf8aca7aa43127a07e8ea0a3bbcdad22d845\""
+    "etag": "W/\"ec069326873c8a14389d9c19ebeb65bcf2f4e3a31520f89bf99c362b8c41c8e6\""
    }
   },
   "lulu": {
@@ -7517,7 +7616,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"afc5cf0a408383e8c80a98b577c9d5a85b6113d2dc15d03bf651a8269a7c5d81\""
+    "etag": "W/\"96c8a7e1175d9c49be1a18471618d0e6ffdb12f3b88fac5dcda89a22167667ac\""
    }
   }
  },
@@ -12194,8 +12293,105 @@
   "p-island-v2.1.7/island-2.1.7.zip": {
    "sha256": "14180ebbb80d65be7fcd27dab881ad2ac515e0df8be5c403df6195ca64a53c9e",
    "size": 52890
+  },
+  "p-sticky-notes-v1.1.0/icon.png": {
+   "sha256": "d2988de9ff6bc31c17c2da5b8dc470917da3dcbde74c4855fdd3988fce3b4c83",
+   "size": 11765
+  },
+  "p-sticky-notes-v1.1.0/preview.jpg": {
+   "sha256": "4ca25047911c1a9aa6d1d033e3785a33f1f9bfe5d225a1f731cf8d6c70d16461",
+   "size": 53046
+  },
+  "p-sticky-notes-v1.1.0/sticky-notes-1.1.0.zip": {
+   "sha256": "adeb32f31ca3b3655fa66bcb481d1c65f21e3b9f76b04d50d890506f93892bbe",
+   "size": 163922
   }
  },
  "revoked": [],
- "cursor": null
+ "cursor": null,
+ "firstListedAt": {
+  "ai-usage": 1798182777,
+  "ambient-light": 1798722011,
+  "anniversary-island": 1798721242,
+  "aquarium": 1798474325,
+  "argus": 1798344463,
+  "ask-ai": 1798182777,
+  "audio-visualizer": 1798712486,
+  "auto-theme": 1798554518,
+  "caffeine": 1798344402,
+  "calendar": 1798112322,
+  "capybara": 1798249160,
+  "class-island": 1798721242,
+  "clip-vault": 1798794829,
+  "colloid-icons": 1798474325,
+  "countdown": 1798182777,
+  "currency": 1798182777,
+  "desk-widgets": 1798474325,
+  "desktop-fishing": 1798721515,
+  "desktop-icons": 1798367275,
+  "dev-search": 1798344463,
+  "disk": 1798110892,
+  "dock-beats": 1798641651,
+  "dock-clock": 1798110892,
+  "dock-cpu": 1798110892,
+  "dock-music": 1798110892,
+  "dock-pinball": 1798474325,
+  "dock-train": 1798720886,
+  "docker": 1798182777,
+  "eco-island": 1798720886,
+  "file-search": 1798383391,
+  "fluent-icons": 1798474325,
+  "github": 1798182777,
+  "github-workbench": 1798722011,
+  "habit": 1798182777,
+  "happy-new-year": 1798688777,
+  "hitokoto": 1798110280,
+  "island": 1798110892,
+  "island-orbit": 1798527921,
+  "js-clock": 1798214597,
+  "js-demo": 1798214597,
+  "js-search": 1798214597,
+  "js-widgets": 1798214597,
+  "ledger": 1798182777,
+  "let-it-boom": 1798641651,
+  "links": 1798110892,
+  "lulu": 1798805870,
+  "lyrics": 1798110892,
+  "market-island": 1798721515,
+  "memory": 1798110280,
+  "mochi-icons": 1798703924,
+  "mochi-park": 1798720886,
+  "music": 1798110892,
+  "netspeed": 1798110892,
+  "offwork": 1798337322,
+  "paper-plane": 1798376158,
+  "pixel-town": 1798721515,
+  "pomodoro": 1798192320,
+  "ports": 1798182777,
+  "quick-calc": 1798182777,
+  "quota-island": 1798260676,
+  "salary-island": 1798721242,
+  "scheduled-mute": 1798681113,
+  "screen-time": 1798722011,
+  "seasons": 1798474325,
+  "show-desktop": 1798699961,
+  "snow": 1798249160,
+  "sticky-notes": 1798474325,
+  "sysmon": 1798110892,
+  "theme-pack": 1798474325,
+  "theme-paper": 1798214597,
+  "todo": 1798112322,
+  "translate": 1798622910,
+  "uptime": 1798110280,
+  "virtual-keyboard": 1798681086,
+  "volume-mixer": 1798344402,
+  "wallpaper": 1798182777,
+  "weather": 1798112322,
+  "whitesur-icons": 1798342217,
+  "window-snap": 1798794867,
+  "wooden-fish": 1798474559,
+  "world-clock": 1798182777,
+  "year-progress": 1798110280,
+  "youtuan": 1798344123
+ }
 }
