@@ -1,37 +1,109 @@
 # 剪贴板与短语 · Clip Vault
 
-适用于 DeskGlaze API 11。只申请 `clipboard` 权限，用于读取和写入系统剪贴板的文本。插件不联网，不执行外部程序，不申请文件访问权限。
+DeskGlaze API 11 · v1.1.0 · [English](#english)
 
-## 日常使用
+**关机、重启、退出 DeskGlaze 或重新加载插件都不会清空历史。** 要清空未置顶历史，请在 5 秒内再次执行同一操作。置顶和短语会保留。
 
-- 左键点击顶栏图标打开面板。**历史**和**置顶**支持输入关键词后按回车筛选，点击「清除筛选」恢复全部记录。默认点击一条即可复制。
-- 选择**置顶与管理**，点击条目即可置顶或取消置顶。打开「点击删除单条」可逐条删除。**清空未置顶历史**需要在 5 秒内再次点击确认，保留置顶和短语。使用同名命令时也需执行两次。
-- 在**常用短语**中输入 `公司邮箱 | hello@example.com` 后按回车，复制时只复制邮箱。直接输入正文会取前 18 个字符作为标题。「将当前剪贴板存为短语」会原样保存文本中的竖线和换行。「管理短语」下点击条目即可删除。
-- 从面板、顶栏右键菜单或命令中选择**剪贴板去格式纯文本**，用纯文本覆盖当前剪贴板的富文本格式。换行从 CRLF 转为 LF，保留缩进和末尾空行。受宿主 32,000 字符（Unicode 码点）读取上限限制，当读取结果达到该上限时会拒绝转换并保持原剪贴板不变，避免长文本被静默截断；转换时会替换剪贴板中的其他格式。
-- 右键菜单也能快速复制短语、置顶和最近记录。设置里可隐藏顶栏图标、显示历史条数或启用 2 秒的灵动岛复制提示。面板关闭时灵动岛提示与悬停展开均不展示已保存的剪贴板内容（仅显示快捷操作与计数）。
+## 记录、搜索与暂停
 
-## 应用面板搜索
+- 点击顶栏图标打开面板。「历史」「置顶」和「常用短语」默认各显示 **5 条**。在设置中拖动「面板展示历史条数」滑块（`visible_history`，3–20 条）即可调整，保存上限不变。列表放不下时，标题显示当前范围和总数（如 `1–5 / 12`）。拖动列表下方的滚动条可逐条移动，也可用「上一页」「下一页」翻页。
+- 在「历史」或「置顶」中输入关键词，按回车筛选。点击条目复制原文。选择「置顶与管理」后可切换置顶，打开「点击删除单条」可逐条删除。右键菜单可快速复制短语、置顶和最近记录。
+- 在应用面板输入 `cb 邮箱`、`clip 邮箱` 或 `剪贴板 邮箱`，最多返回 6 条。只输入前缀和空格或匹配分数相同时，依次显示短语、置顶和最近历史，同组内保留原顺序。「直接搜索」支持至少两个字符的无前缀搜索，也可以关闭搜索。
+- 「模糊搜索」（`fuzzy_search`）默认开启，适用于应用搜索和面板筛选。连续匹配排在最前。多个词用空格分隔，顺序不限，标题和正文合起来须包含每个词（最多 8 个）。单个词至少两个字符时可按顺序跳字，字符间距过大则不匹配。例如 `dgp` 能找到 `DeskGlaze Plugins`，`剪贴方` 能找到「剪贴板配置方案」。关闭后只匹配连续文本，保留原顺序。两种模式都忽略大小写，最多取查询的前 64 个 Unicode 码点。
+- 通过面板、顶栏右键菜单、控制中心磁贴或命令暂停记录。暂停状态会保留到下次启动。暂停期间不自动读取剪贴板，恢复后不补录。手动操作、菜单和搜索仍可用。
+- 设置中可隐藏顶栏图标、显示条数或启用 2 秒复制提示。面板关闭时，灵动岛提示和悬停展开都不显示已保存的内容。
 
-输入 `cb 邮箱`、`clip 邮箱` 或 `剪贴板 邮箱` 查找标题或正文。只输入前缀和空格可查看前 6 条。短语优先，其次是置顶，再是最近历史。搜索结果中的换行显示为 ↵，回车复制保存的完整正文。
+## 文本变换
 
-设置里的「直接搜索历史与短语」允许不加前缀搜索，关键词去掉两端空白后至少两个字符。共享屏幕时可将搜索触发方式改为「关闭」。
+在「点击复制」模式使用以下工具。操作在本机完成，成功后会用纯文本替换剪贴板中的其他格式。
 
-## 隐私与容量
+| 操作 | 效果 |
+| --- | --- |
+| 去格式纯文本 | 将 CRLF 转为 LF，保留缩进和末尾空行。 |
+| 整理空白 / 合并单行 | 去掉每行两端空白及首尾空行，连续空行只留一个。 |
+| 大小写切换 | ASCII 小写字母较多时转大写，否则转小写。其他字符保持原样。 |
+| JSON 格式化 | 按两空格缩进，保留原始数字精度。JSON 无效时不改写剪贴板。 |
+| 提取链接 / 邮箱 | 按出现顺序去重，每行一项。未找到时不改写剪贴板。 |
 
-- 在控制中心点击磁贴、右键顶栏图标、切换面板开关或运行「暂停/恢复记录」命令，都能暂停自动记录。暂停状态会保存在本机。暂停期间剪贴板变化不会触发读取，恢复后也不会补录。手动保存剪贴板和去格式仍会按需读取。
-- 暂停只影响自动记录。已有内容仍可在菜单、面板和启用的搜索中看到。数据通过 `desk.storage` 保存在本机，插件未额外加密。插件不记录搜索词，也不会将剪贴板内容、短语或搜索词写入日志。
-- 默认自动跳过疑似私钥、常见令牌、JWT 和授权头。规则可能误判或漏掉密码、验证码等敏感内容。复制敏感内容前请先暂停。手动保存的短语不经过此过滤。
-- 单条历史或短语正文最多保留前 6,000 个 Unicode 码点，最多 60 条短语。重复内容默认移到历史首位，已有置顶状态不变。
-- 历史上限可选 30、50 或 80 条。超过条数或 650,000 字节的 UTF-8 JSON 总预算时，优先淘汰最旧的未置顶历史。调低上限不会删除已有置顶。受保护的内容占满空间后，需先手动删除部分记录或短语才能继续新增。
+五个可绑定命令为 `toggle_pause`、`copy_plain`、`clear_history`、`format_json` 和 `trim_lines`。清空命令同样需要两次确认。
+
+## 动态短语与标签
+
+在「常用短语」输入 `跟进 #工作 | {date} 已收到：{clip}` 并按回车。也可直接输入正文，自动取前 18 个字符作为标题。「将当前剪贴板存为短语」保留竖线和换行。
+
+- 面板、右键菜单和应用搜索都会在**选中复制时**展开正文中的占位符，原模板不变。`{date}`、`{time}`、`{datetime}` 分别使用本地时间 `YYYY-MM-DD`、`HH:mm:ss`、`YYYY-MM-DD HH:mm`。
+- 只有正文含 `{clip}` 才为展开操作读取剪贴板。多处占位符共用一次读取，剪贴板中没有文本时填入空串。读取失败、超时或结果为空时保留原剪贴板。
+- 标题和正文都支持 `#工作`、`#sql` 等标签。最多显示 6 个不同的快捷标签，选「全部」重置。应用搜索可用 `cb #工作` 或 `cb #工作 跟进` 查找短语。标签不区分大小写，放在标题中就不会随正文复制。
+- 在「管理短语」中点选条目，输入 `标题 | 内容` 后回车原位更新。可点「复制原稿」获取未展开的模板，再粘贴修改（标题中的 `|` 和 `\` 会自动转义为 `\|` 与 `\\`）。也可选择「取消编辑」或「删除这条短语」。
+
+## 备份和导入
+
+在「管理短语」中点「导出短语 JSON」，再把剪贴板内容粘贴到安全位置。插件会跳过这次导出的自动记录。下例备份只包含短语模板，不含历史、设置或前台应用信息。
+
+```json
+{"version":1,"snippets":[{"title":"跟进 #工作","text":"{date} 已收到：{clip}"}]}
+```
+
+从其他应用复制备份前，建议暂停记录。复制后点「从剪贴板导入短语」。插件先校验整份 JSON，再清理控制字符，按标题 80、正文 6,000 个 Unicode 码点截取。相同正文只保留一份。导入会显示实际新增条数，超出剩余容量的条目会跳过。格式错误时整批不导入。
+
+**读取上限**为 32,000 个 Unicode 码点。达到上限或读取期间剪贴板发生变化时，文本变换、含 `{clip}` 的展开和导入都会取消，即使已经暂停记录。为避免导出后无法再通过剪贴板导入，若短语 JSON 序列化后达到 32,000 个码点，导出会直接取消并保持剪贴板不变，需先精简部分短语再导出。
+
+## 权限与存储
+
+- `clipboard` 用于接收变更通知及读写文本。`window` 仅用于忽略指定前台应用。插件只在内存里比对最近收到的进程文件名，不使用窗口标题，不保存或记录观察到的进程名。插件不联网，不申请文件或运行外部程序的权限。
+- 「自动跳过疑似密钥/Token」默认开启，同时检查私钥、令牌、JWT、授权头、额外关键词和前台应用。关键词按子串匹配，进程名按完整文件名匹配，均用逗号分隔且不区分大小写。默认忽略 `KeePass.exe`、`KeePassXC.exe`、`1Password.exe` 和 `Bitwarden.exe`。清空应用列表即可单独关闭应用过滤。
+- 前台应用不一定是复制来源，敏感文本检测也可能漏判。复制敏感内容前请先暂停。手动保存和导入绕过上述过滤。数据保存在本机 `desk.storage`，没有额外加密。插件不记录剪贴板、短语或搜索词到日志。
+- 最多 60 条短语，每条历史或短语正文最多 6,000 个码点。历史上限可选 30、50 或 80 条。重复内容默认移到首位并保留置顶状态。达到条数或 650,000 字节的 UTF-8 JSON 总预算时，优先淘汰最旧的未置顶历史。置顶和短语不会被自动淘汰。
 
 ## English
 
-Clip Vault runs locally on DeskGlaze API 11 with the **clipboard** permission alone. It uses native clipboard change events. It has no network, file or external command permissions.
+**History survives shutdown, reboot, app exit and plugin reload.** To clear unpinned history, repeat the action within five seconds. Pins and snippets are kept.
 
-Click the bar icon to browse, filter and copy clips. Use **Pin & manage** to pin, unpin or delete individual entries. To clear unpinned history, repeat the action within five seconds. Pins and snippets survive a clear. Under **Snippets**, enter `Title | body` or plain text, or save the current clipboard directly. **Convert to plain text** rewrites the clipboard as plain text (converting CRLF to LF and replacing other formats); if the host read reaches its 32,000 Unicode code-point limit, conversion is aborted so long clipboard text is never truncated. When the panel is closed, the optional island tip and its hover preview show only safe controls and counts without revealing saved entries.
+### Capture and search
 
-Search with `cb `, `clip ` or `剪贴板 ` followed by an optional keyword. Results show up to six matches, with snippets first, then pins and recent clips. Select a result to copy its saved text. Direct mode accepts two or more characters without a prefix. Search can also be turned off.
+Open the bar icon to see **5 items** at a time in History, Pinned or Snippets. Adjust **Visible clips in panel** (`visible_history`, 3–20) without changing the storage limit. Longer lists show the current range and total, such as `1–5 / 12`. Drag the scrollbar below the rows to move one item at a time or use **Prev** and **Next** to page through the list.
 
-Pause capture from the tile, menu, panel or command before copying sensitive data. The pause persists across restarts. Manual clipboard actions still work. Saved entries remain visible and searchable. Automatic secret detection can miss credentials, and manual saves bypass it. Data stays in local DeskGlaze storage without additional encryption. Clip Vault never logs clipboard text, snippets or queries.
+In History or Pinned, type a filter and press Enter, then select a row to copy it. Use **Pin & manage** to toggle pins or enable individual deletion. The context menu offers quick access to snippets, pins and recent clips.
 
-Each saved body is limited to 6,000 Unicode code points. Keep up to 60 snippets and choose a history limit of 30, 50 or 80. Oldest unpinned clips are evicted first to respect that limit and the 650,000-byte JSON budget. If protected items fill the available space, remove some before adding more.
+Search with `cb `, `clip ` or `剪贴板 ` and an optional keyword. Up to six results appear. With an empty query or equal scores, snippets come first, then pins and recent history, keeping the original order within each group. Direct mode accepts at least two characters without a prefix. App search can also be disabled.
+
+**Fuzzy search** (`fuzzy_search`) is on by default for both app search and panel filters. Contiguous matches rank first. Space-separated terms can appear in any order, but all must occur in the title or body (up to eight terms). For a single term of at least two characters, letters may be skipped if the matches stay close together and in order. For example, `dgp` finds `DeskGlaze Plugins` and `剪贴方` finds `剪贴板配置方案`. Turn it off to keep only contiguous matches in the original order. Both modes ignore case and use the first 64 Unicode code points of the query.
+
+Pause capture from the panel, bar menu, tile or command. Pause persists across restarts. Clip Vault skips automatic reads while paused and never backfills missed clips. Manual actions, the menu and search still work. With the panel closed, the optional two-second island tip and hover view never show saved content.
+
+### Offline text tools
+
+In **Tap to copy** mode, these tools replace clipboard formats with plain text on success.
+
+- **Convert to plain text** converts CRLF to LF and keeps indentation and trailing blank lines.
+- **Trim & Compact** trims each line, removes outer blank lines and collapses consecutive blank lines into one.
+- **Toggle Case** uppercases ASCII letters if lowercase letters dominate. Otherwise it lowercases them.
+- **Format JSON** indents by two spaces, preserving numeric precision. Invalid JSON leaves the clipboard intact.
+- **Extract URLs / Emails** lists unique matches in order, one per line. No matches leave the clipboard intact.
+
+Bind `toggle_pause`, `copy_plain`, `clear_history`, `format_json` or `trim_lines` to shortcuts. The clear command also requires two steps.
+
+### Snippets and tags
+
+In **Snippets**, enter `Follow-up #work | {date} Received {clip}` or just the body. A missing title defaults to the first 18 characters. **Save clipboard as snippet** keeps literal pipes and line breaks.
+
+The panel, menu and app search expand placeholders only when you select a snippet. Stored templates stay intact. Local placeholders are `{date}` (YYYY-MM-DD), `{time}` (HH:mm:ss) and `{datetime}` (YYYY-MM-DD HH:mm). Only templates containing `{clip}` need a clipboard read, shared across all occurrences. A textless clipboard supplies an empty string. Read failure, timeout or an empty result leaves the clipboard untouched.
+
+Add tags such as `#work` or `#sql` to titles or bodies. Up to six distinct tags appear as quick filters. Choose **All** to reset. Search for `cb #work` or `cb #work follow` to match whole tags regardless of case. Put tags in titles to keep them out of copied text.
+
+Under **Manage snippets**, select an item, enter `Title | text` and press Enter to update it in place. **Copy draft** copies the unexpanded template for pasting and editing (escaping `|` and `\` in the title as `\|` and `\\`). You can also cancel or delete the selected snippet.
+
+### Clipboard backup
+
+Use **Export snippets JSON** in **Manage snippets** and paste the backup somewhere safe. It contains only templates in the form `{"version":1,"snippets":[{"title":"Greeting","text":"Hello {date}"}]}`. The plugin skips its own export during automatic capture.
+
+Pause capture before copying a backup from another app, then choose **Import snippets from clipboard**. An invalid document is rejected as a whole. Import cleans control characters, limits titles to 80 and bodies to 6,000 Unicode code points, skips duplicate bodies and items that exceed capacity, and reports the number added.
+
+DeskGlaze reads at most 32,000 Unicode code points. Text tools, `{clip}` expansion and imports stop at that limit or if the clipboard changes during a read, even while paused. To avoid producing a backup that cannot be imported back via the clipboard, export is canceled without modifying the clipboard if the serialized JSON reaches 32,000 code points; trim snippets before exporting.
+
+### Permissions and limits
+
+- `clipboard` provides change events and text access. `window` is used only for foreground exclusions. Clip Vault compares the latest executable basename in memory, ignores window titles and never stores or logs observed process names. It requests no network, file or external command access.
+- **Skip possible keys and tokens** covers private keys, tokens, JWTs, authorization headers, extra keyword substrings and exact executable names. Lists are comma-separated and case-insensitive. The default exclusions are `KeePass.exe`, `KeePassXC.exe`, `1Password.exe` and `Bitwarden.exe`. Empty the app list to disable only app exclusions.
+- The foreground app may differ from the copy source, and secret detection can miss sensitive text. Pause before copying secrets. Manual saves and imports bypass these filters. Data stays in local `desk.storage` without additional encryption. Clipboard text, snippets and search terms are never logged.
+- Keep up to 60 snippets and choose 30, 50 or 80 history entries. Each saved body is limited to 6,000 code points. Duplicates move to the top by default and keep their pin. The oldest unpinned clips are evicted first to respect the count and 650,000-byte UTF-8 JSON limits. Pins and snippets are protected.
