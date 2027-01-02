@@ -8,7 +8,7 @@ const STOP_EVENT = 'DGFindPointer-' + Date.now().toString(36) + Math.random().to
 
 const T = (zh, en) => (EN ? en : zh);
 const clamp = (v, lo, hi, fallback) => {
-  const n = Number(v);
+  const n = v === '' || v == null ? NaN : Number(v);
   return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
 };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -16,9 +16,10 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 function options() {
   const sens = ['0', '1', '2'].includes(desk.settings.sens) ? desk.settings.sens : '1';
   return {
-    factor: clamp(desk.settings.factor, 1.5, 4, 2),
+    factor: clamp(desk.settings.factor, 1.5, 4, 3),
     hold: clamp(desk.settings.hold, 0.2, 3, 1),
     sens,
+    glow: desk.settings.glow !== '0',
     label: desk.settings.label !== '0',
   };
 }
@@ -34,7 +35,7 @@ let previewing = false;
 let applyTimer = 0;
 let appliedKey = '';
 
-const keyOf = o => `${o.factor}|${o.hold}|${o.sens}`;
+const keyOf = o => `${o.factor}|${o.hold}|${o.sens}|${o.glow ? 1 : 0}`;
 
 function draw() {
   const o = options();
@@ -55,10 +56,15 @@ function draw() {
     { tag: 'gap' },
     {
       tag: 'text',
-      text: T(
-        `左右或上下快速晃动鼠标就会放大指针；指针停下约 ${o.hold} 秒后自动恢复。`,
-        `Shake the mouse left-right or up-down to enlarge the pointer; it returns to normal about ${o.hold} s after the pointer stops.`,
-      ),
+      text: o.glow
+        ? T(
+            `左右或上下快速晃动鼠标就会放大并高亮指针；指针停下约 ${o.hold} 秒后自动恢复。`,
+            `Shake the mouse left-right or up-down to enlarge and highlight the pointer; it returns to normal about ${o.hold} s after the pointer stops.`,
+          )
+        : T(
+            `左右或上下快速晃动鼠标就会放大指针；指针停下约 ${o.hold} 秒后自动恢复。`,
+            `Shake the mouse left-right or up-down to enlarge the pointer; it returns to normal about ${o.hold} s after the pointer stops.`,
+          ),
       dim: true,
     },
     { tag: 'gap' },
@@ -83,7 +89,7 @@ async function preview() {
   draw();
   const o = options();
   try {
-    await desk.run(`${PS} -Test -Factor ${o.factor} -Hold ${o.hold}`, { timeout: 14 });
+    await desk.run(`${PS} -Test -Factor ${o.factor} -Hold ${o.hold} -Glow ${o.glow ? 1 : 0}`, { timeout: 14 });
     errorText = '';
   } catch (e) {
     errorText = String((e && e.message) || e);
@@ -118,7 +124,7 @@ async function lane(myGen) {
   try {
     while (!stopped && myGen === gen) {
       const o = options();
-      const cmd = `${PS} -Factor ${o.factor} -Hold ${o.hold} -Sens ${o.sens} -Seconds ${CYCLE} -Event ${STOP_EVENT}`;
+      const cmd = `${PS} -Factor ${o.factor} -Hold ${o.hold} -Sens ${o.sens} -Seconds ${CYCLE} -Event ${STOP_EVENT} -Glow ${o.glow ? 1 : 0}`;
       try {
         const pending = desk.run(cmd, { timeout: CYCLE + 10 });
         if (!ready) {
