@@ -15,6 +15,15 @@
 
 新商店出任何问题，旧商店都照常。
 
+## 首次上架时间
+
+`catalog` 按插件 ID 在 `dist-v1/state.json` 的 `firstListedAt` 中保存时间。新插件进入签名目录时自动记录。已在旧商店公开的插件沿用 `index.txt` 的上架时间，`index-more.txt` 中的插件等签名目录收录后再计时。待审核或尚未完成首次镜像的独立插件不计时。更新、转交、下架再恢复都保留原时间。
+
+[`policy/first-listed.json`](../policy/first-listed.json) 是一次性回填的历史数据，日常上架无需修改。沿两个分支的第一父提交回溯到最初的清单，每个 ID 取以下时间中最早的一个。
+
+- `main` 截至 `de5b5fa` 的 60 份 `index.txt` 取文件头的 `time`。最初 4 份未写时间，涉及的 14 个首次上架记录取清单的 Git 提交时间。
+- `dist-v1` 截至 `73e70d8` 的 96 份 `index-v2.json` 验签后取 `issuedAt`。第 96 期的 83 个插件中，49 个在旧商店首次上架，34 个在新商店首次上架。
+
 ## 第一次启用
 
 1. 在 CNB 建公开仓库 `ORG/deskglaze-plugins`，初始化 `main` 分支和 README（说明这是镜像、上游地址、问题去哪反馈）。**不要绑定付费预算**

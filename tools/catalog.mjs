@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { args, sha, same, quiet, validate } from './lib/util.mjs';
+import { args, sha, same, quiet, validate, ID } from './lib/util.mjs';
 import { open, seal, next, loadKey, pubHex } from './lib/seal.mjs';
 import { load as legacyLoad, fromGit } from './lib/legacy.mjs';
 import { registry, revocations, visit, recheck, compose, regress, banned } from './lib/catalog.mjs';
@@ -28,6 +28,7 @@ export function repoFiles(dir = root) {
   for (const id of names(path.join(dir, 'policy/approvals'))) for (const f of names(path.join(dir, 'policy/approvals', id))) approvals[`${id}/${f.replace(/\.json$/, '')}`] = json(path.join(dir, 'policy/approvals', id, f));
   return {
     regs: names(path.join(dir, 'registry')).filter(f => f.endsWith('.json')).map(file => ({ file, r: json(path.join(dir, 'registry', file)) })), approvals,
+    firstListedAt: json(path.join(dir, 'policy/first-listed.json')),
     revoked: json(path.join(dir, 'policy/revoked.json')), removed: json(path.join(dir, 'policy/v1-removed.json')), index: fs.readFileSync(path.join(dir, 'index.txt'), 'utf8'), more: fs.existsSync(path.join(dir, 'index-more.txt')) ? fs.readFileSync(path.join(dir, 'index-more.txt'), 'utf8') : null, top: rows(path.join(dir, 'top.txt'))[0] ?? null,
     featured: fs.existsSync(path.join(dir, 'featured.txt')) ? rows(path.join(dir, 'featured.txt')) : [],
     categories: rows(path.join(dir, 'tags.txt')).map(l => l.split('=').map(s => s.trim())).map(([name, en]) => ({ name, en })), read: fromGit(dir), schema: json(path.join(root, 'schemas/index-v2.json')),
@@ -46,6 +47,9 @@ export async function baseline(branch, keys, now, init) {
 export function check(repo) {
   const legacy = [...`${repo.index}\n${repo.more ?? ''}`.matchAll(/^\[(.+)\]$/gm)].map(m => m[1]);
   const errs = [...registry(repo.regs, { owned: legacy, kinds: repo.categories.map(c => c.name) }), ...revocations(repo.revoked)];
+  for (const [id, time] of Object.entries(repo.firstListedAt)) {
+    if (!ID.test(id) || !Number.isSafeInteger(time) || time < 1) errs.push(`policy/first-listed.json: ${id} 的首次上架时间记录不合规`);
+  }
   if (errs.length) throw new Error(errs.join('\n'));
 }
 const union = (a, b) => [...a, ...b.filter(x => !a.some(y => y.id === x.id && y.scope === x.scope && y.sha256 === x.sha256))];
@@ -129,6 +133,13 @@ export async function publish({ repo, base, got, branch, cnb, keys, kid, key, no
   // 第一次必须一个不少；以后个别没镜像好的，保留它上次的版本
   if (!base.doc) errs.push(...lost.map(id => `${id} 还没有镜像好`));
   if (errs.length) throw new Error(['目录不完整，没有发布：', ...errs, ...failed].join('\n'));
+  // 按 ID 独立保存，下架、升级和旧插件转交作者时都沿用首次上架时间。
+  const first = Object.assign(Object.create(null), repo.firstListedAt, state.firstListedAt);
+  for (const p of base.doc?.plugins ?? []) if (p.firstListedAt) first[p.id] = p.firstListedAt;
+  // index.txt 已在旧商店公开。index-more.txt 和独立发布的插件要等真正进入签名目录。
+  for (const { id } of l?.index.list ?? []) first[id] ??= l.index.time;
+  for (const p of content.plugins) p.firstListedAt = first[p.id] ??= now;
+  state.firstListedAt = first;
   const doc = next('store', base.doc, content, now, state.serial + 1);
   let text = base.text;
   if (doc) {
