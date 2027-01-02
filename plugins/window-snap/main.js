@@ -5,6 +5,7 @@ const t = (zh, en) => ZH ? zh : en;
 const NAME = t('窗口分屏', 'Window Snap');
 const ICON = 'E8A9';
 const CUSTOM_COMMANDS = ['custom_1', 'custom_2', 'custom_3', 'custom_4'];
+const LAYOUT_COMMANDS = ['layout_1', 'layout_2', 'layout_3'];
 const COMMANDS = new Map([
   ['snap_left', t('左半屏', 'Snap Left')],
   ['snap_right', t('右半屏', 'Snap Right')],
@@ -16,9 +17,14 @@ const COMMANDS = new Map([
   ['snap_br', t('右下四分屏', 'Bottom-Right Quarter')],
   ['move_next', t('移至下一块屏', 'Move to Next Screen')],
   ['undo_snap', t('撤销上次分屏', 'Undo Last Snap')],
+  ['pair_side', t('双窗并排', 'Tile Top Two Windows')],
+  ['swap_pair', t('交换双窗位置', 'Swap Top Two Windows')],
   ...CUSTOM_COMMANDS.map((id, i) => [id, t('自定义分屏 ', 'Custom Snap ') + (i + 1)]),
+  ['edit_custom_grid', t('可视化编辑分屏', 'Visual Split Editor')],
+  ...LAYOUT_COMMANDS.map((id, i) => [id, t('恢复布局 ', 'Restore Layout ') + (i + 1)]),
 ]);
 const LIMIT_LAYOUTS = 6, LIMIT_WINDOWS = 24, LIMIT_CUSTOM = 8;
+const LIMIT_UNDO = 5, LIMIT_RULES = 12;
 const NO_WINDOW = t('没有可操作的窗口', 'No eligible window');
 const NO_SCREEN = t('无法获取屏幕信息', 'Screen information unavailable');
 const UNSUPPORTED = t('窗口管理不可用，请检查权限和版本', 'Check window permissions and API version');
@@ -47,23 +53,33 @@ function sanitizeLabel(value, max) {
   return chars.length <= max ? chars.join('') : chars.slice(0, max - 1).join('') + '…';
 }
 
+const TEMPLATES = [
+  { label: t('默认：70/30 + 居中 80%', 'Default: 70/30 + 80% center'),
+    value: t('左70%:0,0,70,100; 右30%:70,0,30,100; 居中80%:10,5,80,90',
+      'Left 70%:0,0,70,100; Right 30%:70,0,30,100; Center 80%:10,5,80,90') },
+  { label: t('编程三区', 'Coding: 3 zones'),
+    value: t('代码:0,0,65,100; 预览:65,0,35,50; 终端:65,50,35,50',
+      'Code:0,0,65,100; Preview:65,0,35,50; Terminal:65,50,35,50') },
+  { label: t('带鱼屏 25/50/25', 'Ultrawide 25/50/25'),
+    value: t('左侧:0,0,25,100; 中间:25,0,50,100; 右侧:75,0,25,100',
+      'Left:0,0,25,100; Middle:25,0,50,100; Right:75,0,25,100') },
+  { label: t('非对称 60/40 + 顶部横条', 'Asymmetric 60/40 + top strip'),
+    value: t('左侧:0,0,60,100; 右上:60,0,40,45; 右下:60,45,40,55; 顶部:0,0,100,45',
+      'Left:0,0,60,100; Top right:60,0,40,45; Bottom right:60,45,40,55; Top:0,0,100,45') },
+];
+
 function registerCustomHints() {
   if (typeof desk.hints !== 'function') return;
   try {
-    desk.hints('custom_presets', [
-      { label: t('默认：70/30 + 居中 80%', 'Default: 70/30 + 80% center'),
-        value: t('左70%:0,0,70,100; 右30%:70,0,30,100; 居中80%:10,5,80,90',
-          'Left 70%:0,0,70,100; Right 30%:70,0,30,100; Center 80%:10,5,80,90') },
-      { label: t('编程三区', 'Coding: 3 zones'),
-        value: t('代码:0,0,65,100; 预览:65,0,35,50; 终端:65,50,35,50',
-          'Code:0,0,65,100; Preview:65,0,35,50; Terminal:65,50,35,50') },
-      { label: t('带鱼屏 25/50/25', 'Ultrawide 25/50/25'),
-        value: t('左侧:0,0,25,100; 中间:25,0,50,100; 右侧:75,0,25,100',
-          'Left:0,0,25,100; Middle:25,0,50,100; Right:75,0,25,100') },
-      { label: t('非对称 60/40 + 顶部横条', 'Asymmetric 60/40 + top strip'),
-        value: t('左侧:0,0,60,100; 右上:60,0,40,45; 右下:60,45,40,55; 顶部:0,0,100,45',
-          'Left:0,0,60,100; Top right:60,0,40,45; Bottom right:60,45,40,55; Top:0,0,100,45') },
+    desk.hints('custom_presets', [...TEMPLATES,
       { label: t('清空自定义分屏', 'Clear custom snaps'), value: '' },
+    ]);
+    desk.hints('auto_rules', [
+      { label: t('代码靠左，微信用预设 1', 'Code on the left, WeChat in zone 1'),
+        value: 'Code.exe:snap_left; WeChat.exe:custom_1' },
+      { label: t('浏览器和记事本并排', 'Browser and Notepad side by side'),
+        value: 'msedge.exe:snap_left; notepad.exe:snap_right' },
+      { label: t('关闭自动分屏', 'Disable auto-snap'), value: '' },
     ]);
   } catch {}
 }
@@ -324,6 +340,489 @@ function projected(r, screen) {
   return physical({ x: a.x + clamp(r.rx * a.w, 0, a.w - w), y: a.y + clamp(r.ry * a.h, 0, a.h - h), w, h });
 }
 
+const ZONE_COLORS = ['#448AFF', '#00B998', '#955CFF', '#EF7050', '#178DD4', '#D25193', '#CA8B12', '#4C63E6'];
+let gridTimer = null;
+function clearGrid() {
+  if (gridTimer === null) return;
+  clearTimeout(gridTimer);
+  gridTimer = null;
+  try { desk.layer('snap_grid', null); } catch {}
+}
+
+function previewGrid() {
+  if (gridTimer !== null) return clearGrid();
+  if (!shown || !customPresets.length) return;
+  const win = target(), screen = screenFor(win && currentRect(win));
+  if (!screen || typeof desk.layer !== 'function') {
+    feedback(screen ? UNSUPPORTED : NO_SCREEN);
+    return panel();
+  }
+  const { scale } = screen, draw = [], labels = [];
+  const width = screen.w / scale, height = screen.h / scale;
+  customPresets.forEach((p, i) => {
+    const rect = customRect(p, screen), color = ZONE_COLORS[i];
+    const x = (rect.x - screen.x) / scale, y = (rect.y - screen.y) / scale;
+    const w = rect.w / scale, h = rect.h / scale;
+    draw.push(['rect', x, y, w, h, 4, color + '20'].join(' '),
+      ['poly 3', color, x + 2, y + 2, x + w - 2, y + 2, x + w - 2, y + h - 2,
+        x + 2, y + h - 2, x + 2, y + 2].join(' '));
+    // Keep numbers above all fills, including zones with a shared corner.
+    const start = clamp(x + Math.min(20, w / 2), 16, width - 16);
+    let cx = start, cy = clamp(y + Math.min(20, h / 2), 16, height - 16);
+    const step = cy > height / 2 ? -32 : 32;
+    for (let tries = 0; tries < 16 && labels.some(l => Math.abs(l.cx - cx) < 32 && Math.abs(l.cy - cy) < 32); tries++) {
+      cx += 32;
+      if (cx > x + w - 16) { cx = start; cy = clamp(cy + step, 16, height - 16); }
+    }
+    labels.push({ cx, cy, color });
+  });
+  labels.forEach(({ cx, cy, color }, i) => draw.push(['circle', cx, cy, 14, color].join(' '),
+    ['text', cx - 14, cy - 14, '28 28 17 c #FFFFFF', i + 1].join(' ')));
+  try {
+    desk.layer('snap_grid', { screen: screen.id, x: 0, y: 0, w: width, h: height, hit: false, draw });
+    gridTimer = setTimeout(clearGrid, 2500);
+  } catch { feedback(FAILED); panel(); }
+}
+
+// Keep the popup draft independent of the live presets and their action tokens.
+let editor = null;
+const MIN_ZONE = 5;
+const HANDLE_DIRS = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+const fmtPct = n => String(Math.round(n * 10000) / 10000);
+const zoneName = (z, i) => z.name || t('区域 ', 'Zone ') + (i + 1);
+const zoneInfo = z => [z.x, z.y].map(fmtPct).join('，') + ' · ' + [z.w, z.h].map(fmtPct).join('×') + '%';
+
+function boundedZone(base, x, y, w, h) {
+  // Subtracting decimal edges can leave a nominal 5% span just below the minimum.
+  x = clamp(x, 0, 100 - MIN_ZONE);
+  y = clamp(y, 0, 100 - MIN_ZONE);
+  return { ...base, x, y, w: clamp(w, MIN_ZONE, 100 - x), h: clamp(h, MIN_ZONE, 100 - y) };
+}
+
+function editableZones(presets) {
+  return presets.map((p, colorIdx) => boundedZone(
+    { name: p.name.replace(/[:：;；,，]/g, ' ').trim(), colorIdx }, p.x, p.y, p.x2 - p.x, p.y2 - p.y));
+}
+
+function serializeZones(zones) {
+  const names = zones.map((z, i) => Array.from(zoneName(z, i)));
+  const coords = zones.map(z => [z.x, z.y, z.w, z.h].map(fmtPct).join(','));
+  const encode = () => coords.map((rect, i) => (names[i].length ? names[i].join('') + ':' : '') + rect).join('; ');
+  // Shorten the longest labels first, never split a Unicode character or truncate a coordinate.
+  let value = encode();
+  while (value.length > 300) {
+    const longest = names.reduce((a, b) => a.length >= b.length ? a : b);
+    if (!longest.length) break;
+    longest.pop();
+    value = encode();
+  }
+  return value;
+}
+
+function closeEditor() {
+  if (!editor) return;
+  editor = null;
+  try { desk.layer('snap_editor', null); } catch {}
+}
+
+function saveEditor(ed) {
+  const value = serializeZones(ed.zones);
+  if (value.length > 300) {
+    ed.notice = t('超过 300 字，请减少区域', 'Over 300 characters. Remove a zone.');
+    return drawEditor(ed);
+  }
+  try {
+    if (desk.set('custom_presets', value) === false) throw new Error();
+  } catch {
+    ed.notice = t('保存失败，请重试', 'Could not save. Try again.');
+    return drawEditor(ed);
+  }
+  clearGrid();
+  applyCustomPresets(value);
+  closeEditor();
+  feedback(t('已保存自定义分屏', 'Custom snaps saved'));
+  menu();
+  panel();
+}
+
+function aspectLabel({ w, h }) {
+  for (const [a, b] of [[16, 9], [16, 10], [21, 9], [32, 9], [4, 3], [3, 2], [5, 4], [1, 1]]) {
+    const ratio = w >= h ? a / b : b / a;
+    if (Math.abs(w / h / ratio - 1) < 0.025) return w >= h ? a + ':' + b : b + ':' + a;
+  }
+  return (w / h).toFixed(2) + ':1';
+}
+
+function editorLayout(ed, screen) {
+  const sw = Math.floor(screen.w / screen.scale), sh = Math.floor(screen.h / screen.scale);
+  const winW = Math.max(1, Math.min(660, sw - 32)), winH = Math.max(1, Math.min(450, sh - 48));
+  const x = clamp(ed.x ?? Math.round((sw - winW) / 2), 0, sw - winW);
+  const y = clamp(ed.y ?? Math.round((sh - winH) / 2), 0, sh - winH);
+  // On very small logical desktops, scale the controls with the drawing and hit tests.
+  const zoom = Math.min(1, winW / 310, winH / 260), w = winW / zoom, h = winH / zoom;
+  const rows = w < 520 ? [['add', 'delete', 'snap', 'template'], ['clear', 'cancel', 'save']]
+    : [['add', 'delete', 'snap', 'template', 'clear', 'cancel', 'save']];
+  const pad = w < 400 || h < 300 ? 8 : 16, bh = h < 300 ? 24 : 32;
+  const toolbarY = h - pad - rows.length * (bh + 6) + 6, buttons = [];
+  rows.forEach((row, j) => {
+    const bw = (w - 2 * pad + 6) / row.length - 6;
+    row.forEach((act, i) => buttons.push({
+      act, x: pad + i * (bw + 6), y: toolbarY + j * (bh + 6), w: bw, h: bh,
+    }));
+  });
+  const infoY = toolbarY - 29, top = 42, area = workArea(screen);
+  const scale = Math.max(0.001, Math.min((w - 40) / area.w, (infoY - top - 28) / area.h));
+  const cw = area.w * scale, ch = area.h * scale;
+  const canvas = { x: (w - cw) / 2, y: (top + infoY - ch) / 2, w: cw, h: ch };
+  Object.assign(ed, { screen, area, dodge: enabled('dodge'), sw, sh, x, y, w, h, winW, winH, zoom, pad, buttons, infoY, canvas,
+    close: { x: w - 42, y: 4, w: 34, h: 34 } });
+}
+
+function refreshEditorScreen() {
+  if (!editor || !screens.length) return;
+  const old = editor.screen, screen = screens.find(s => s.id === old.id) || screens[0];
+  if (screen.id === old.id && screen.scale === old.scale && screen.w === old.w && screen.h === old.h &&
+      editor.dodge === enabled('dodge') && sameRect(editor.area, workArea(screen))) return;
+  editor.drag = editor.draft = null;
+  editor.guides = {};
+  editorLayout(editor, screen);
+  drawEditor(editor);
+}
+
+async function toggleEditor() {
+  if (editor) return closeEditor();
+  clearGrid();
+  if (typeof desk.layer !== 'function') throw new SnapError(UNSUPPORTED);
+  if (!screens.length) await ensureScreens();
+  if (screens.length > 1 && (!shown || !windows.length)) {
+    // A shortcut may run before the first panel refresh. An empty desktop still supports editing.
+    try { await readWindows(); } catch { requireLoaded(); }
+  }
+  const win = target(), screen = screenFor(win && currentRect(win));
+  if (!screen) throw new SnapError(NO_SCREEN);
+  const ed = { zones: editableZones(customPresets), selected: customPresets.length ? 0 : -1,
+    step: 5, template: 0, notice: '', drag: null, draft: null, guides: {} };
+  editorLayout(ed, screen);
+  drawEditor(ed);
+  editor = ed;
+}
+
+function zonePixels(c, z) {
+  return { x: c.x + c.w * z.x / 100, y: c.y + c.h * z.y / 100, w: c.w * z.w / 100, h: c.h * z.h / 100 };
+}
+
+function handles({ x, y, w, h }) {
+  return HANDLE_DIRS.map(dir => ({ dir,
+    x: x + (dir.includes('w') ? 0 : dir.includes('e') ? w : w / 2),
+    y: y + (dir.includes('n') ? 0 : dir.includes('s') ? h : h / 2),
+  }));
+}
+
+function zoneTabs(ed) {
+  // Numbered selectors keep even fully overlapping zones accessible.
+  const step = Math.min(27, (ed.w - 2 * ed.pad - 125) / LIMIT_CUSTOM);
+  return ed.zones.map((z, i) => ({ x: ed.pad + i * step, y: ed.infoY, w: step - 3, h: 22 }));
+}
+
+function drawEditor(ed) {
+  const { screen, x, y, w, h, canvas: c, zones, selected, guides, draft } = ed;
+  const dark = desk.dark, ink = dark ? '#F2F7FF' : '#182539', muted = dark ? '#BBC9DD' : '#465872';
+  const tint = dark ? '#FFFFFF13' : '#183B650F', accent = dark ? '#86CCFF' : '#105CE0';
+  const draw = [];
+  function add(...parts) {
+    draw.push(parts.map(p => typeof p === 'number' ? Math.round(p * ed.zoom * 100) / 100 : p).join(' '));
+  }
+  function box(r, radius, fill) { add('rect', r.x, r.y, r.w, r.h, radius, fill); }
+  function label(r, size, color, text) { add('text', r.x, r.y, r.w, r.h, size, 'c', color, text); }
+  function axis(vertical, pct, width, color) {
+    const px = c.x + c.w * pct / 100, py = c.y + c.h * pct / 100;
+    if (vertical) add('line', px, c.y, px, c.y + c.h, width, color);
+    else add('line', c.x, py, c.x + c.w, py, width, color);
+  }
+
+  add('rect', 0, 0, w, h, 18, dark ? '#10192774' : '#F5F9FF80');
+  add('text', 16, 0, w - 166, 42, w < 360 ? 13 : 16, 'l', ink,
+    t('可视化分屏编辑器', 'Visual Split Editor'));
+  add('rect', w - 149, 10, 60, 22, 7, tint);
+  add('text', w - 149, 10, 60, 22, 12, 'c', muted, aspectLabel(screen));
+  add('text', w - 86, 0, 40, 42, 13, 'c', ink, zones.length + '/' + LIMIT_CUSTOM);
+  label(ed.close, 17, muted, '✕');
+  add('line', 16, 42, w - 16, 42, 1, tint);
+
+  add('rect', c.x - 8, c.y - 8, c.w + 16, c.h + 16, 10, dark ? '#53647B66' : '#59749530');
+  box(c, 4, dark ? '#0C1626' : '#F9FCFF');
+  if (ed.dodge) {
+    const dock = screen.dock?.pos;
+    add('rect', c.x + c.w * .15, screen.bar?.low ? c.y + c.h + 3 : c.y - 5, c.w * .7, 2, 1, muted + '99');
+    if (dock === 1 || dock === 2) {
+      add('rect', dock === 1 ? c.x - 6 : c.x + c.w + 2, c.y + c.h * .3, 4, c.h * .4, 2, muted + 'AA');
+    } else add('rect', c.x + c.w * .35, c.y + c.h + 2, c.w * .3, 4, 2, muted + 'AA');
+  }
+  for (let i = 5; i < 100; i += 5) {
+    if (i === 50) continue;
+    axis(true, i, 1, tint);
+    axis(false, i, 1, tint);
+  }
+  for (const pct of [33, 50, 67]) {
+    axis(true, pct, pct === 50 ? 1.5 : 1, muted + '68');
+    axis(false, pct, pct === 50 ? 1.5 : 1, muted + '68');
+  }
+
+  function paintZone(z, active) {
+    const r = zonePixels(c, z), color = ZONE_COLORS[z.colorIdx];
+    const right = r.x + r.w, bottom = r.y + r.h, bevel = Math.min(4, r.w / 3, r.h / 3);
+    const edge = active ? accent : color;
+    box(r, bevel, color + (active ? '50' : '29'));
+    add('poly', active ? 2.5 : 1.5, edge, r.x + bevel, r.y, right - bevel, r.y, right, r.y + bevel,
+      right, bottom - bevel, right - bevel, bottom, r.x + bevel, bottom, r.x, bottom - bevel,
+      r.x, r.y + bevel, r.x + bevel, r.y);
+  }
+  zones.forEach((z, i) => { if (i !== selected) paintZone(z, false); });
+  const current = zones[selected];
+  if (current) paintZone(current, true);
+  if (draft) paintZone(draft, true);
+
+  // Reserve the selected label first. Try another row or just a badge if
+  // zones overlap. The strip below always gives the selected zone's values.
+  const grips = current ? handles(zonePixels(c, current)) : [];
+  const labels = grips.map(p => ({ x: p.x - 5, y: p.y - 5, w: 10, h: 10 }));
+  function paintLabel(z, i) {
+    const r = zonePixels(c, z), name = zoneName(z, i), info = zoneInfo(z);
+    const detail = r.w >= 124 && r.h >= 64;
+    const width = Math.min(r.w - 16, Math.max(detail ? 112 : 64, 40 + Array.from(name).length * (ZH ? 13 : 8)));
+    const height = detail ? 48 : 28;
+    const fits = rect => labels.every(l => rect.x >= l.x + l.w + 3 || rect.y >= l.y + l.h + 3 ||
+      l.x >= rect.x + rect.w + 3 || l.y >= rect.y + rect.h + 3);
+    let labelRect;
+    for (const compact of [false, true]) {
+      if (!compact && (width < 60 || r.h < height + 12)) continue;
+      const lw = compact ? 20 : width, lh = compact ? 20 : height;
+      const dx = Math.min(8, (r.w - lw) / 2), dy = Math.min(8, (r.h - lh) / 2);
+      for (let ly = r.y + dy; ly <= r.y + r.h - lh - dy + .01 && !labelRect; ly += lh + 4) {
+        for (let lx = r.x + dx; lx <= r.x + r.w - lw - dx + .01; lx += lw + 4) {
+          const candidate = { x: lx, y: ly, w: lw, h: lh };
+          if ((compact && i === selected) || fits(candidate)) { labelRect = candidate; break; }
+        }
+      }
+      if (labelRect) break;
+    }
+    if (!labelRect) return;
+    labels.push(labelRect);
+    const compact = labelRect.w === 20, cx = labelRect.x + (compact ? 10 : 15), cy = labelRect.y + (compact ? 10 : 14);
+    if (!compact) {
+      box(labelRect, 7, dark ? '#0B192BC0' : '#FFFFFFD6');
+      add('text', cx + 15, cy - 11, width - 34, 22, 13, 'l', ink, name);
+      if (detail) add('text', cx - 8, cy + 10, width - 12, 20, 11, 'l', muted, info);
+    }
+    add('circle', cx, cy, 9.5, i === selected ? '#175FCC' : ZONE_COLORS[z.colorIdx]);
+    add('text', cx - 10, cy - 10, 20, 20, 12, 'c', '#FFFFFF', String(i + 1));
+  }
+  if (current) paintLabel(current, selected);
+  zones.forEach((z, i) => { if (i !== selected) paintLabel(z, i); });
+  if (guides.x != null) axis(true, guides.x, 2, dark ? '#64FFE6' : '#00836C');
+  if (guides.y != null) axis(false, guides.y, 2, dark ? '#64FFE6' : '#00836C');
+  for (const p of grips) {
+    add('circle', p.x, p.y, 5, '#1455BD');
+    add('circle', p.x, p.y, 3.5, '#FFFFFF');
+  }
+
+  const tabs = zoneTabs(ed);
+  tabs.forEach((r, i) => {
+    box(r, 6, i === selected ? '#175FCC' : ZONE_COLORS[zones[i].colorIdx] + '30');
+    label(r, 12, i === selected ? '#FFFFFF' : ink, String(i + 1));
+  });
+  const start = tabs.length ? tabs.at(-1).x + tabs.at(-1).w + 8 : ed.pad;
+  const detail = draft || current;
+  const hint = detail ? (w > 490 && !draft ? zoneName(current, selected) + '   ' : '') + zoneInfo(detail)
+    : t('在空白处拖出分屏区域，或选择模板', 'Drag to draw a zone or choose a template');
+  add('text', start, ed.infoY, w - ed.pad - start, 22, 12, tabs.length ? 'r' : 'c',
+    ed.notice ? ink : muted, ed.notice || hint);
+
+  const titles = { add: t('+ 添加', '+ Add'), delete: t('删除', 'Delete'), snap: t('吸附 ', 'Snap ') + ed.step + '%',
+    template: t('模板', 'Template'), clear: t('清空', 'Clear'), cancel: t('取消', 'Cancel'), save: t('保存', 'Save') };
+  for (const r of ed.buttons) {
+    const save = r.act === 'save', disabled = !zones.length && (r.act === 'delete' || r.act === 'clear');
+    box(r, 8, save ? '#175FCC' : r.act === 'snap' ? accent + '1C' : tint);
+    label(r, r.w < 72 ? 11 : 13, save ? '#FFFFFF' : disabled ? muted + '88' : r.act === 'snap' ? accent : ink, titles[r.act]);
+  }
+  desk.layer('snap_editor', { screen: screen.id, x, y, w: ed.winW, h: ed.winH, glass: 18, material: 'frost', hit: true, draw });
+}
+
+function newZone(ed) {
+  return { name: '', colorIdx: ZONE_COLORS.findIndex((_, i) => !ed.zones.some(z => z.colorIdx === i)) };
+}
+
+const FULL_GRID = t('最多 8 个区域', 'Limit of 8 zones');
+function editorAction(ed, act) {
+  if (act === 'cancel') return closeEditor();
+  if (act === 'save') return saveEditor(ed);
+  ed.notice = '';
+  if (act === 'add') {
+    if (ed.zones.length >= LIMIT_CUSTOM) ed.notice = FULL_GRID;
+    else {
+      const offset = 5 + ed.zones.length * 5;
+      const [x, y] = [[5, 5], [55, 5], [5, 55], [55, 55]].find(([x, y]) =>
+        ed.zones.every(z => x + 40 <= z.x || y + 40 <= z.y || z.x + z.w <= x || z.y + z.h <= y)) || [offset, offset];
+      ed.zones.push({ ...newZone(ed), x, y, w: 40, h: 40 });
+      ed.selected = ed.zones.length - 1;
+    }
+  } else if (act === 'delete' && ed.selected >= 0) {
+    ed.zones.splice(ed.selected, 1);
+    ed.selected = ed.zones.length ? Math.max(0, ed.selected - 1) : -1;
+  } else if (act === 'snap') ed.step = ed.step === 5 ? 1 : 5;
+  else if (act === 'template') {
+    const template = TEMPLATES[ed.template];
+    ed.template = (ed.template + 1) % TEMPLATES.length;
+    ed.zones = editableZones(parseCustomPresets(template.value).presets);
+    ed.selected = 0;
+    ed.notice = template.label;
+  } else if (act === 'clear') {
+    ed.zones = [];
+    ed.selected = -1;
+  }
+  drawEditor(ed);
+}
+
+// Measure magnetic attraction before grid rounding. When translating, both
+// edges compete for the nearest guide and the original span stays fixed.
+function snapped(value, lo, hi, span, axis, drag, guides) {
+  value = clamp(value, lo, hi);
+  // At a hard stop, keep the exact boundary even when the fixed edge is off-grid.
+  const atLimit = value === lo || value === hi;
+  let result = atLimit ? value : clamp(Math.round(value / drag.step) * drag.step, lo, hi);
+  let distance = atLimit ? 1e-9 : 2.00001;
+  for (const line of drag.lines[axis]) {
+    for (const pos of span ? [line, line - span] : [line]) {
+      const d = Math.abs(value - pos);
+      if (pos < lo || pos > hi || d >= distance) continue;
+      result = pos;
+      distance = d;
+      guides[axis] = line;
+    }
+  }
+  return result;
+}
+
+function beginZoneDrag(ed, mode, x, y, dir = '') {
+  const c = ed.canvas, base = mode === 'draw_new' ? newZone(ed) : { ...ed.zones[ed.selected] };
+  const lines = { x: [0, 33, 50, 67, 100], y: [0, 33, 50, 67, 100] };
+  ed.zones.forEach((z, i) => {
+    if (i === ed.selected && mode !== 'draw_new') return;
+    lines.x.push(z.x, z.x + z.w);
+    lines.y.push(z.y, z.y + z.h);
+  });
+  ed.drag = { mode, x, y, dir, base, lines, step: ed.step };
+  if (mode === 'draw_new') {
+    base.x = snapped((x - c.x) * 100 / c.w, 0, 100, 0, 'x', ed.drag, {});
+    base.y = snapped((y - c.y) * 100 / c.h, 0, 100, 0, 'y', ed.drag, {});
+  }
+}
+
+function editorDown(ed, x, y) {
+  const inside = r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  if (inside(ed.close)) return closeEditor();
+  const button = ed.buttons.find(inside);
+  if (button) return editorAction(ed, button.act);
+  const tab = zoneTabs(ed).findIndex(inside);
+  if (tab >= 0) {
+    ed.selected = tab;
+    ed.notice = '';
+    return drawEditor(ed);
+  }
+
+  const c = ed.canvas, rects = ed.zones.map(z => zonePixels(c, z)), current = rects[ed.selected];
+  let redraw = !!ed.notice;
+  ed.notice = '';
+  if (current) {
+    // Pick the nearest handle where hit areas overlap on small zones.
+    let handle, radius = inside(current) ? Math.min(11, current.w * .35, current.h * .35) : 11;
+    for (const p of handles(current)) {
+      const distance = Math.hypot(x - p.x, y - p.y);
+      if (distance <= radius) { handle = p.dir; radius = distance; }
+    }
+    if (handle) {
+      if (redraw) drawEditor(ed);
+      return beginZoneDrag(ed, 'resize', x, y, handle);
+    }
+  }
+  let index = current && inside(current) ? ed.selected : rects.length - 1;
+  while (index >= 0 && !inside(rects[index])) index--;
+  if (index >= 0) {
+    redraw = redraw || ed.selected !== index;
+    ed.selected = index;
+    beginZoneDrag(ed, 'move', x, y);
+  } else if (inside(c)) {
+    if (ed.zones.length < LIMIT_CUSTOM) beginZoneDrag(ed, 'draw_new', x, y);
+    else { ed.notice = FULL_GRID; redraw = true; }
+  } else if (y >= 0 && y <= 42) ed.drag = { mode: 'drag_window', x, y };
+  if (redraw) drawEditor(ed);
+}
+
+function dragZone(ed, x, y, up) {
+  const { canvas: c, drag, selected } = ed, { mode, base, dir } = drag;
+  const guides = {};
+  function interval(axis, start, span, delta, length, low, high, pointer) {
+    const snap = (value, lo, hi, size = 0) => snapped(value, lo, hi, size, axis, drag, guides);
+    if (mode === 'draw_new') {
+      const end = snap(pointer * 100 / length, 0, 100);
+      return [Math.min(start, end), Math.abs(end - start)];
+    }
+    const shift = delta * 100 / length;
+    if (!shift) return [start, span];
+    if (mode === 'move') return [snap(start + shift, 0, 100 - span, span), span];
+    if (dir.includes(low)) {
+      const pos = snap(start + shift, 0, start + span - MIN_ZONE);
+      return [pos, start + span - pos];
+    }
+    if (dir.includes(high)) return [start, snap(start + span + shift, start + MIN_ZONE, 100) - start];
+    return [start, span];
+  }
+  const [left, w] = interval('x', base.x, base.w, x - drag.x, c.w, 'w', 'e', x - c.x);
+  const [top, h] = interval('y', base.y, base.h, y - drag.y, c.h, 'n', 's', y - c.y);
+  const drawing = mode === 'draw_new', previous = drawing ? ed.draft : ed.zones[selected];
+  const zone = drawing && !up ? { ...base, x: left, y: top, w, h } : boundedZone(base, left, top, w, h);
+  const old = ed.guides;
+  ed.guides = up ? {} : guides;
+  if (drawing && up) {
+    if (w >= MIN_ZONE - 1e-9 && h >= MIN_ZONE - 1e-9) {
+      ed.zones.push(zone);
+      ed.selected = ed.zones.length - 1;
+    }
+    ed.draft = null;
+  } else if (drawing) ed.draft = zone;
+  else ed.zones[selected] = zone;
+  // Moves arrive at display cadence. Skip all paint work while snapped in the same place.
+  if ((drawing && up) || !sameRect(previous, zone) || old.x !== ed.guides.x || old.y !== ed.guides.y) drawEditor(ed);
+}
+
+function onEditorLayer(e) {
+  const ed = editor;
+  if (!ed || e?.name !== 'snap_editor') return;
+  const up = e.type === 'up';
+  if (!Number.isFinite(e.x) || !Number.isFinite(e.y)) {
+    if (up && ed.drag) {
+      ed.drag = ed.draft = null;
+      ed.guides = {};
+      drawEditor(ed);
+    }
+    return;
+  }
+  // The host reports logical coordinates relative to the monitor, including during capture.
+  const x = (e.x - ed.x) / ed.zoom, y = (e.y - ed.y) / ed.zoom;
+  if (e.type === 'down' && e.button === 0) return editorDown(ed, x, y);
+  if (!ed.drag || (e.type !== 'move' && !up)) return;
+  if (ed.drag.mode === 'drag_window') {
+    const nx = clamp(Math.round(e.x - ed.drag.x * ed.zoom), 0, ed.sw - ed.winW);
+    const ny = clamp(Math.round(e.y - ed.drag.y * ed.zoom), 0, ed.sh - ed.winH);
+    if (nx !== ed.x || ny !== ed.y) {
+      ed.x = nx;
+      ed.y = ny;
+      desk.layer('snap_editor', { x: nx, y: ny });
+    }
+  } else dragZone(ed, x, y, up);
+  if (up) ed.drag = null;
+}
+
 function clearFlash() {
   if (flashTimer !== null) clearTimeout(flashTimer);
   flashTimer = null;
@@ -359,9 +858,16 @@ function currentRect(win) {
   return observed;
 }
 
-function remember(win, state) {
+function remember(win, state, before) {
+  const undo = history.get(win.id)?.undo || [];
+  // Only consume an undo step after the host has accepted the move.
+  if (state.action === 'undo_snap') undo.pop();
+  else if (before) {
+    undo.push(before);
+    if (undo.length > LIMIT_UNDO) undo.shift();
+  }
   history.delete(win.id);
-  history.set(win.id, { id: win.id, exe: win.exe, time: Date.now(), ...state });
+  history.set(win.id, { id: win.id, exe: win.exe, time: Date.now(), undo, ...state });
   if (history.size > 20) history.delete(history.keys().next().value);
 }
 
@@ -374,18 +880,149 @@ function isMaximized(win, screen) {
     r.x + r.w >= a.x + a.w - tolerance && r.y + r.h >= a.y + a.h - Math.round(56 * screen.scale);
 }
 
-async function place(win, rect, screen, action) {
-  const preRestore = bounds.get(win.id), before = currentRect(win);
+async function place(win, rect, screen, action, before = currentRect(win), launch) {
+  const preRestore = bounds.get(win.id);
+  const wasMax = !!launch && isMaximized(win, screen);
+  if (wasMax) launch.expectRestore = win.id;
   // API 11 does not expose IsZoomed. Restore before every move, even when
   // the window looks normal, and give its own UI thread time to settle.
-  await windowCall('restore', win.id);
-  await settle();
+  try {
+    await windowCall('restore', win.id);
+    await settle();
+  } finally {
+    if (launch) launch.expectRestore = null;
+  }
+  if (launch && launch.expired(win.id)) {
+    if (wasMax && !launch.moved.has(win.id) && !(history.get(win.id)?.time >= launch.time)) {
+      remember(win, { observed: [preRestore, bounds.get(win.id)], maximized: false, action: 'auto' }, before);
+    }
+    return;
+  }
   const preMove = bounds.get(win.id);
   await windowCall('move', win.id, rect);
   const postMove = bounds.get(win.id);
-  remember(win, { observed: [preRestore, preMove, postMove], requested: rect, undo: action === 'undo_snap' ? null : before, maximized: false, action });
+  remember(win, { observed: [preRestore, preMove, postMove], requested: rect, maximized: false, action }, before);
+  if (launch) return; // Do not steal focus from another app on startup.
   await windowCall('activate', win.id);
   if (action !== 'layout') flash(rect, screen);
+}
+
+function parseAutoRules(text) {
+  const rules = new Map();
+  for (const entry of text.split(/[;；\r\n]+/)) {
+    const parts = entry.split(/[:：]/);
+    if (parts.length !== 2) continue;
+    const [exe, act] = parts.map(s => s.trim().toLowerCase());
+    if (!/^[^\\/:*?"<>|\x00-\x1f]+\.exe$/.test(exe) || rules.has(exe)) continue;
+    if (!GRIDS.has(act) && act !== 'snap_center' && act !== 'snap_max' && !CUSTOM_COMMANDS.includes(act)) continue;
+    rules.set(exe, act);
+    if (rules.size === LIMIT_RULES) break;
+  }
+  return rules;
+}
+
+// app.started / app.closed describe an app's first / last visible window.
+// Their numeric app ID is not a decimal HWND from windows.list().
+const launchedApps = new Set(), pendingLaunches = new Map();
+const eventExe = event => identity(event)?.exe.toLowerCase();
+let autoText = '', autoRules = new Map(), autoOff = [];
+
+async function autoSnap(launch) {
+  const { exe, act, time, moved } = launch;
+  const custom = CUSTOM_COMMANDS.indexOf(act);
+  // A slow RPC or queued layout must not cause an unexpected move much later.
+  const expired = (winId = '') => pendingLaunches.get(exe) !== launch || Date.now() - time > 2500 ||
+    (custom >= 0 && !customPresets[custom]) ||
+    (!!winId && (moved.has(winId) || history.get(winId)?.time >= time));
+  launch.expired = expired;
+  if (expired()) return;
+  await readWindows();
+  if (expired()) return;
+  const win = visibleWindows().find(w => w.exe.toLowerCase() === exe);
+  if (!win || expired(win.id)) return;
+  const before = currentRect(win), screen = screenFor(before);
+  if (act === 'snap_max') {
+    if (isMaximized(win, screen)) return;
+    const observed = bounds.get(win.id);
+    await windowCall('maximize', win.id);
+    remember(win, { observed, maximized: true }, before);
+    return;
+  }
+  const rect = custom >= 0 ? customRect(customPresets[custom], screen) : preset(act, screen);
+  if (!sameRect(rect, before)) await place(win, rect, screen, 'auto', before, launch);
+}
+
+function onAppStarted(event) {
+  const exe = eventExe(event), act = autoRules.get(exe);
+  if (!act || launchedApps.has(exe) || unloaded) return;
+  launchedApps.add(exe);
+  const launch = { exe, act, time: Date.now(), moved: new Set() };
+  pendingLaunches.set(exe, launch);
+  // One delayed lookup per launch, with no background scanning or retry loop.
+  launch.timer = setTimeout(() => {
+    launch.timer = null;
+    queue = queue.then(async () => {
+      try { await autoSnap(launch); } catch {} // A launch may already have exited.
+      finally { if (pendingLaunches.get(exe) === launch) pendingLaunches.delete(exe); }
+    });
+  }, 450);
+}
+
+function cancelLaunch(exe) {
+  launchedApps.delete(exe);
+  const launch = pendingLaunches.get(exe);
+  if (!launch) return;
+  if (launch.timer !== null) clearTimeout(launch.timer);
+  pendingLaunches.delete(exe);
+}
+
+function stopAutoRules() {
+  for (const off of autoOff) {
+    try { off(); } catch {}
+  }
+  autoOff = [];
+  for (const exe of pendingLaunches.keys()) cancelLaunch(exe);
+  launchedApps.clear();
+  autoRules.clear();
+}
+
+function syncAutoRules() {
+  const text = String(desk.settings?.auto_rules ?? '').trim();
+  if (text === autoText) return;
+  stopAutoRules();
+  autoText = text;
+  autoRules = parseAutoRules(text);
+  if (autoRules.size) autoOff = [desk.on('app.started', onAppStarted),
+    desk.on('app.closed', event => cancelLaunch(eventExe(event)))];
+}
+
+function pairRects(screen) {
+  const [a, b] = customPresets;
+  if (a && b && !a.y && !b.y && a.y2 === 100 && b.y2 === 100) {
+    const [left, right] = a.x < b.x ? [a, b] : [b, a];
+    if (!left.x && right.x2 === 100 && Math.abs(left.x2 - right.x) < 0.0001) {
+      const l = customRect(left, screen), r = customRect(right, screen);
+      // Minimum window sizes can make even complementary percentages overlap.
+      if (l.x + l.w <= r.x) return left === a ? [l, r] : [r, l];
+    }
+  }
+  return [preset('snap_left', screen), preset('snap_right', screen)];
+}
+
+async function runPair(act, screen) {
+  // space groups windows by screen. Use the host's global list for a swap.
+  const candidates = act === 'pair_side'
+    ? visibleWindows().filter(w => screenFor(currentRect(w)) === screen)
+    : windows.filter(w => bounds.has(w.id));
+  const [first, second] = candidates;
+  if (!second) throw new SnapError(act === 'pair_side'
+    ? t('当前屏幕需要两个可见窗口', 'Two visible windows are needed on this screen')
+    : t('需要两个可见窗口', 'Two visible windows are needed'));
+  // Snapshot both rectangles before either restore can change the space sample.
+  const a = currentRect(first), b = currentRect(second);
+  const [toA, toB] = act === 'pair_side' ? pairRects(screen) : [physical(b), physical(a)];
+  await place(second, toB, screenFor(toB), act, b);
+  await place(first, toA, screenFor(toA), act, a);
 }
 
 async function runWindowAction(act, arg) {
@@ -403,6 +1040,7 @@ async function runWindowAction(act, arg) {
   if (!win) throw new SnapError(NO_WINDOW);
   const rect = currentRect(win), last = history.get(win.id);
   if (act === 'minimize') {
+    pendingLaunches.get(win.exe.toLowerCase())?.moved.add(win.id);
     await windowCall('minimize', win.id);
     return;
   }
@@ -410,20 +1048,21 @@ async function runWindowAction(act, arg) {
     const observed = bounds.get(win.id);
     const maximize = !isMaximized(win, screenFor(rect));
     await windowCall(maximize ? 'maximize' : 'restore', win.id);
-    remember(win, { observed, maximized: maximize, undo: rect });
+    remember(win, { observed, maximized: maximize }, rect);
     await windowCall('activate', win.id);
     return;
   }
   const source = screenFor(rect);
+  if (act === 'pair_side' || act === 'swap_pair') return runPair(act, source);
   if (act === 'custom') return place(win, customRect(arg, source), source, 'custom');
   if (act === 'quick_center') {
     // The logical-to-physical round trip may shift an edge by a pixel.
-    const centered = last?.action === 'snap_center' && last.undo && sameRect(rect, last.requested, Math.ceil(source.scale));
+    const centered = last?.action === 'snap_center' && last.undo.length && sameRect(rect, last.requested, Math.ceil(source.scale));
     act = centered ? 'undo_snap' : 'snap_center';
   }
   if (act === 'undo_snap') {
-    if (!last?.undo) throw new SnapError(t('此窗口暂无可撤销的分屏', 'No snap to undo for this window'));
-    const original = physical(last.undo);
+    if (!last?.undo.length) throw new SnapError(t('此窗口暂无可撤销的分屏', 'No snap to undo for this window'));
+    const original = physical(last.undo.at(-1));
     return place(win, original, screenFor(original), act);
   }
   if (act === 'move_next' || act === 'move_prev' || act === 'move_to') {
@@ -479,8 +1118,8 @@ function storeLayouts(next) {
   layouts = next;
 }
 
-function saveLayout(text) {
-  if (layouts.length >= LIMIT_LAYOUTS) throw new SnapError(t('已存满 6 个布局，请先删除一个', 'Six layouts saved. Delete one first.'));
+function saveLayout(text, replace) {
+  if (!replace && layouts.length >= LIMIT_LAYOUTS) throw new SnapError(t('已存满 6 个布局，请先删除一个', 'Six layouts saved. Delete one first.'));
   const items = [];
   for (const win of visibleWindows()) {
     const rect = currentRect(win), screen = screenFor(rect);
@@ -489,6 +1128,10 @@ function saveLayout(text) {
     if (items.length === LIMIT_WINDOWS) break;
   }
   if (!items.length) throw new SnapError(t('没有可保存的可见窗口', 'No visible windows to save'));
+  if (replace) {
+    storeLayouts(layouts.map(l => l === replace ? { name: l.name, windows: items } : l));
+    return t('已更新布局 · ', 'Updated layout · ') + replace.name;
+  }
   let name = sanitizeLabel(text, 32);
   if (!name) {
     let n = 1;
@@ -553,14 +1196,21 @@ async function restoreLayout(layout) {
   return t('已恢复 ', 'Restored ') + restored + '/' + layout.windows.length + t(' 个窗口', ' windows');
 }
 
-// Keep names, screen IDs and HWNDs out of actions. Reserve custom_1 through custom_4 for shortcuts.
-let sequence = CUSTOM_COMMANDS.length;
+// Keep names, screen IDs and HWNDs out of actions. Reserve the numbered shortcut slots.
+let sequence = Math.max(CUSTOM_COMMANDS.length, LAYOUT_COMMANDS.length);
 let layoutActions = Object.create(null), panelActions = Object.create(null);
 let customActions = Object.create(null);
-let customPresets = [], customInvalid = 0, customOverflow = 0;
+let customText = null, customPresets = [], customInvalid = 0, customOverflow = 0;
 
 function syncCustomPresets() {
-  const { presets, invalid, overflow } = parseCustomPresets(String(desk.settings?.custom_presets ?? ''));
+  applyCustomPresets(String(desk.settings?.custom_presets ?? ''));
+}
+
+function applyCustomPresets(text) {
+  // Keep freshly published action tokens valid when the host echoes our save.
+  if (text === customText) return;
+  customText = text;
+  const { presets, invalid, overflow } = parseCustomPresets(text);
   customPresets = presets;
   customInvalid = invalid;
   customOverflow = overflow;
@@ -580,7 +1230,8 @@ function layoutId(layout) {
 function menu() {
   const item = act => ({ text: COMMANDS.get(act), act });
   const items = [...['snap_left', 'snap_right', 'snap_center', 'snap_max'].map(item), { sep: true },
-    ...['snap_tl', 'snap_tr', 'snap_bl', 'snap_br'].map(item), { sep: true }];
+    ...['snap_tl', 'snap_tr', 'snap_bl', 'snap_br'].map(item), { sep: true },
+    item('pair_side'), item('swap_pair')];
   if (screens.length > 1) items.push(item('move_next'));
   items.push(item('undo_snap'));
   if (customPresets.length) items.push({ sep: true });
@@ -590,6 +1241,7 @@ function menu() {
   for (const [i, layout] of layouts.entries()) {
     const id = layoutId(layout);
     layoutActions['layout_' + id] = ['layout', layout];
+    layoutActions['update_' + id] = ['update', layout];
     layoutActions['delete_' + id] = ['delete', layout];
     if (i < 4) items.push({ text: t('恢复 · ', 'Restore · ') + layout.name, act: 'layout_' + id });
   }
@@ -626,26 +1278,27 @@ function panel() {
     button('snap_bl', t('↙ 左下', '↙ BL')), button('snap_br', t('↘ 右下', '↘ BR')), line,
     button('snap_center', t('居中', 'Center')), button('snap_max', win && isMaximized(win, source)
       ? t('还原', 'Restore') : t('最大化', 'Maximize')),
-    button('minimize', t('最小化', 'Minimize')), button('undo_snap', t('撤销', 'Undo')));
+    button('minimize', t('最小化', 'Minimize')), button('undo_snap', t('撤销', 'Undo')), line,
+    button('pair_side', COMMANDS.get('pair_side')), button('swap_pair', COMMANDS.get('swap_pair')));
   if (enabled('ultrawide')) {
     items.push(title(t('三等分', 'Thirds')), button('third_left', t('左 ⅓', 'Left ⅓')),
       button('third_center', t('中 ⅓', 'Middle ⅓')), button('third_right', t('右 ⅓', 'Right ⅓')), line,
       button('two_left', t('左 ⅔', 'Left ⅔')), button('two_right', t('右 ⅔', 'Right ⅔')));
   }
-  if (customPresets.length || customInvalid || customOverflow) {
-    items.push(title(t('自定义分屏', 'Custom snaps'), customPresets.length + '/' + LIMIT_CUSTOM));
-    customPresets.forEach((p, i) => {
-      if (i === 4) items.push(line);
-      items.push(button(p.act, p.name));
-    });
-    if (customInvalid || customOverflow) {
-      const skipped = [];
-      if (customInvalid) skipped.push(customInvalid + t(' 项无效', ' invalid'));
-      if (customOverflow) skipped.push(customOverflow + t(' 项超额', ' extra'));
-      items.push({ tag: 'text', size: 12, text: t('已跳过预设（', 'Skipped presets (') + skipped.join(t('、', ', ')) + t('）', ')') });
-    }
-    items.push(line, { tag: 'button', text: t('在设置中编辑分屏', 'Edit custom snaps in Settings'), open: ':settings' });
+  items.push(title(t('自定义分屏', 'Custom snaps'), customPresets.length + '/' + LIMIT_CUSTOM),
+    button('edit_custom_grid', t('可视化编辑分屏', 'Visual split editor')));
+  if (customPresets.length) items.push(button('preview_grid', t('预览自定义网格', 'Preview custom grid')));
+  customPresets.forEach((p, i) => {
+    if (i % 4 === 0) items.push(line);
+    items.push(button(p.act, p.name));
+  });
+  if (customInvalid || customOverflow) {
+    const skipped = [];
+    if (customInvalid) skipped.push(customInvalid + t(' 项无效', ' invalid'));
+    if (customOverflow) skipped.push(customOverflow + t(' 项超额', ' extra'));
+    items.push({ tag: 'text', size: 12, text: t('已跳过预设（', 'Skipped presets (') + skipped.join(t('、', ', ')) + t('）', ')') });
   }
+  items.push(line, { tag: 'button', text: t('在设置中编辑分屏', 'Edit custom snaps in Settings'), open: ':settings' });
   panelActions = Object.create(null);
   if (screens.length > 1) {
     items.push(title(t('跨屏移动', 'Move to screen')), button('move_prev', t('上一块屏', 'Previous')),
@@ -665,7 +1318,7 @@ function panel() {
   for (const layout of layouts) {
     const id = layoutId(layout);
     items.push({ tag: 'row', icon: ICON, text: layout.name, right: layout.windows.length + t(' 个窗口', ' windows'),
-      act: 'layout_' + id }, button('delete_' + id, t('删除 · ', 'Delete · ') + sanitizeLabel(layout.name, 22)));
+      act: 'layout_' + id }, button('update_' + id, t('更新布局', 'Update layout')), button('delete_' + id, t('删除', 'Delete')));
   }
   const others = windows.filter(w => !sameWindow(w, win)).slice(0, 12);
   if (others.length) items.push(title(t('选择其他窗口', 'Select another window')));
@@ -685,6 +1338,13 @@ function feedback(message) {
 }
 
 async function execute(act, arg) {
+  if (act === 'edit_custom_grid') return toggleEditor();
+  const layoutSlot = LAYOUT_COMMANDS.indexOf(act);
+  if (layoutSlot >= 0) {
+    arg = layouts[layoutSlot];
+    if (!arg) throw new SnapError(COMMANDS.get(act) + t('：此位置尚未保存布局', ': No layout saved in this slot'));
+    act = 'layout';
+  }
   const slot = CUSTOM_COMMANDS.indexOf(act);
   if (slot >= 0) {
     arg = customPresets[slot];
@@ -692,7 +1352,7 @@ async function execute(act, arg) {
     act = 'custom';
   }
   if (act === 'custom' && !customPresets.includes(arg)) return;
-  if (act === 'delete' || act === 'layout') {
+  if (act === 'delete' || act === 'layout' || act === 'update') {
     if (!layouts.includes(arg)) return;
     if (act === 'delete') {
       storeLayouts(layouts.filter(l => l !== arg));
@@ -707,6 +1367,7 @@ async function execute(act, arg) {
     return;
   }
   if (act === 'save_layout' || act === 'save_auto') return saveLayout(act === 'save_layout' ? arg : '');
+  if (act === 'update') return saveLayout('', arg);
   if (act === 'layout') return restoreLayout(arg);
   return runWindowAction(act, arg);
 }
@@ -715,6 +1376,9 @@ async function execute(act, arg) {
 // Resolve opaque tokens now, but re-enumerate HWNDs at execution time.
 function dispatch(act, text, refreshOnly = false) {
   if (unloaded || typeof act !== 'string') return;
+  // Use the panel's current sample immediately. Never show a queued preview after hide.
+  if (act === 'preview_grid') return previewGrid();
+  if (act === 'edit_custom_grid' && editor) return closeEditor();
   const token = panelActions[act] || layoutActions[act] || customActions[act];
   if (token) [act, text] = token;
   else if (!COMMANDS.has(act) && !GRIDS.has(act) &&
@@ -776,6 +1440,18 @@ function onSpace(event) {
   const screen = win && screenFor(currentRect(win));
   const maximized = win && isMaximized(win, screen);
   readScreens(event?.screens, true);
+  refreshEditorScreen();
+  // The first bounds can arrive after app.started. Watch subsequent movement
+  // only during the launch delay, so a user's drag always takes precedence.
+  if (pendingLaunches.size) {
+    for (const [id, rect] of bounds) {
+      if (!previous.has(id) || sameRect(previous.get(id), rect)) continue;
+      for (const launch of pendingLaunches.values()) {
+        if (launch.expectRestore === id) launch.expectRestore = null;
+        else launch.moved.add(id);
+      }
+    }
+  }
   if (before.length !== screens.length) { bar(); menu(); }
   if (!shown) return;
   const order = Array.from(previous.keys());
@@ -800,6 +1476,9 @@ function unload() {
   unloaded = true;
   shown = false;
   cancelRefresh();
+  clearGrid();
+  closeEditor();
+  stopAutoRules();
   for (const cancel of activeWatchdogs) cancel();
   clearFlash();
   for (const off of cleanups) {
@@ -813,11 +1492,17 @@ function unload() {
 }
 
 syncCustomPresets();
+syncAutoRules();
 registerCustomHints();
 cleanups.push(desk.on('space', onSpace), desk.on('window', onWindow),
+  desk.on('layer', onEditorLayer),
+  desk.on('theme', () => { if (editor) drawEditor(editor); }),
   desk.on('act', event => dispatch(event?.act, event?.text)),
   desk.on('set', () => {
+    clearGrid();
     syncCustomPresets();
+    refreshEditorScreen();
+    syncAutoRules();
     if (!enabled('flash') && flashTimer !== null) clearFlash();
     bar();
     menu();
@@ -827,7 +1512,8 @@ cleanups.push(desk.on('space', onSpace), desk.on('window', onWindow),
     shown = true;
     return dispatch('refresh', '', true);
   }),
-  desk.on('hide', () => { shown = false; cancelRefresh(); }),
+  // Clicking the editor hides the top-bar panel. The popup owns its own lifetime.
+  desk.on('hide', () => { shown = false; cancelRefresh(); clearGrid(); }),
   desk.on('unload', unload));
 if (typeof desk.commands?.register === 'function') {
   for (const [id, title] of COMMANDS) cleanups.push(desk.commands.register(id, { title }, () => dispatch(id)));
