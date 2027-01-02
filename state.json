@@ -1,6 +1,6 @@
 {
- "serial": 93,
- "sha": "d8a61e4cb1c51e31ea948c289671e357dd2556d84c72fae03078214444e01393",
+ "serial": 94,
+ "sha": "7b185943a57b26fab0255a1fa80082314e7946edb496ce7df06d6b09eaaf1911",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"526eb43ef32ce2b589f5178189d22aa0c7f07454bf22173bb9207fe3e90477e8\""
+    "etag": "W/\"97b65d35517b6d63f86368efd655ea0b5ce14aced2a06a51bbdd1000948b97ec\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d311b7ff466b134fe15a7ea43d056a088f562c17517207b99e30e423906433ce\""
+    "etag": "W/\"6d78090ad909537fb5a9a34b71739aaaa2baf9f5724d6854755bbce04191b3ce\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6816a44e829646c73813db1414ad57fac33fbf7ba27f15e541ef2a80430491ab\""
+    "etag": "W/\"61aa619f786a917f6bd689a2f63f97fb9b00373d8701a64da0e13524a2615018\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"8d121278f084c30e9e5b9689d1f7f5658450b73602c82fa5616dd6dba14e7e93\""
+    "etag": "W/\"27cfd45a278b51164e2c8abef94f7d0b096ebb93e1dbe4cb043d2094474a5ca7\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"bc5f1b6a10d609aaa515e48b766ef9b4fc8a7603c768b7669f31de3cea3d2077\""
+    "etag": "W/\"fd0e4b357ddbea3efdd4a4230225a97f3b8c753480851b6a88c97cdacd75d571\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2309,7 +2309,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1fd0fbd3b80ca7d9b4abb9137047a7cb2c3b2fa882f437dca55ed7768863bee0\""
+    "etag": "W/\"da6e1dcdcf31a2e635e1214d6d5c425d42d8db9b454ba3bded84d2bdf860759a\""
    }
   },
   "desk-widgets": {
@@ -2562,7 +2562,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c7bce00eb9181d0e48f78642dd0624cf2a99d92984aab4b1c3ae04226f5a2fdd\""
+    "etag": "W/\"86b57d7a4f9889a9c89efef158d3f83c05c16898dc9f1602593de49c291e7a02\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2676,7 +2676,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1d2ad101d5bdeb27494783b575acaeeed5d07c6b47836c948470ac177179434f\""
+    "etag": "W/\"459ad728fbc2081b23ef39d6c39aec040750cdab9a6c2979540bfcc2a8016cad\""
    }
   },
   "dock-pinball": {
@@ -2795,7 +2795,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"92d61afc3d905d8eea1314f095e79234066435ee1b91de9a2a3edfc9dc46c4ac\""
+    "etag": "W/\"c0c449d2505e0a2d68952b43f68ce6f770e4582b30e9d10f7037016a041c509a\""
    }
   },
   "fluent-icons": {
@@ -2872,7 +2872,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"367ac4a7019a8219449c88ee09463ad41d062d735af08cf161763d7f9cde99aa\""
+    "etag": "W/\"293d5c79adc7878aba56963b5539bdb0d468789bed04cd1217b433101863af4d\""
    }
   },
   "seasons": {
@@ -2972,7 +2972,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3cfec35e4a9a6f41fac4e9d843f90be45c6bb0dfa4f6553d86bb89286854c0f5\""
+    "etag": "W/\"c0886a8a1ee7f1086972e4dc192c56802170d916ed911060532742234b273d35\""
    }
   },
   "sticky-notes": {
@@ -3080,7 +3080,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a6ed74ed58bb7932007d4887c25dbd13783fb3cd5ad848e271cf2d60fb92862a\""
+    "etag": "W/\"a87fe07cdd658db64581338719b34b8cdc8afb0f4563f93b9ff47d443618216c\""
    }
   },
   "theme-pack": {
@@ -3152,7 +3152,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2707b67cbfbaf933c19834cd86fb5f882d623e39c074e88a5fb9ea3546bb5603\""
+    "etag": "W/\"ee444c8c5f461aed9c4c76a28dc31d2c2e71bb2f7757f1ee9f2b2880715b9577\""
    }
   },
   "wooden-fish": {
@@ -3275,7 +3275,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dbc4f475e324c6700218d9cceb969a3c271dc38d36a133d4bdfa3f56f20b2322\""
+    "etag": "W/\"426101833378d1f9df3d0e41138400727e967d767d1a053b74a666d4c6356347\""
    }
   },
   "island": {
@@ -3865,7 +3865,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"34a35bd83d042af86cd263c8d7fcdf679ee8c0c9d587f9165edad1c7642b28dc\""
+    "etag": "W/\"ba74bdc19b9359f07db7383cff89d32a0e4dfb92fe39d266c6d13bdb37e3be06\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4119,7 +4119,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"fa6804c7c0617c6e60b09e40836ab434f908b3bcd406d81ab2af6bba37d8cd7b\""
+    "etag": "W/\"dd372e8560709ae36600af0fb61d88a4339d46a1984ce18e4c3d6b466a872d9f\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4231,7 +4231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0662116296a8ae2a0fb76478bd3ef1fffe04c8b2804ee8adee41e76dcf8f01de\""
+    "etag": "W/\"b8b46e3cd8cf25e7f12ac3a375c716c84dd261198d881090609ba2113710096c\""
    }
   },
   "let-it-boom": {
@@ -4434,7 +4434,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"535a63f60fcd00455ed720c1b43d42dbedbdcb9353d80c09a6a49028ac0330e1\""
+    "etag": "W/\"6d48d9bf589b9bdc7c1a0e0ffd3e188b849dd9021f75306d258c9e486d3e9356\""
    }
   },
   "scheduled-mute": {
@@ -4563,7 +4563,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"2ce15026889e888c002d3636d060168da36e23fe5976fd6dbb6717fc9100e2c3\""
+    "etag": "W/\"93cc9750ae218313a418ab0efcd0936d7c440ab5f95d3f69abad77c6fe18001c\""
    }
   },
   "happy-new-year": {
@@ -4696,7 +4696,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dbd88b43d49bb858d676235766857cda63fb74c94f8d567bf54bb26bae232e81\""
+    "etag": "W/\"47a20c561c55cda6777dea17481fcc42817df4417ba8692c0592253b67a31497\""
    }
   },
   "show-desktop": {
@@ -4803,7 +4803,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"3588f1b9c4921f94e588c775bbf69a4308466f7c267ccbad68523879755eca80\""
+    "etag": "W/\"663ea8f024aea80075b6509aeb7c9e5bc534dea20f16a3b0a453109735558c0b\""
    }
   },
   "mochi-icons": {
@@ -4883,7 +4883,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"93f9a28ed4d37d84594dabfcf7bb1379461c6cde6cc40915b69c53a6c536d8f4\""
+    "etag": "W/\"5891861a8f63ba6da2bd4b2dbdc688a0350de7193c0e2f4daece95efb8b257e8\""
    }
   },
   "dock-train": {
@@ -5317,7 +5317,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"29a650c9fcff2d1439e61a67881aff7673f05df41484043866e988af06bb3eff\""
+    "etag": "W/\"58806fa22573f66014a1c80784aeeb97392f3b1074fa5920bfef48a3649c7371\""
    }
   },
   "eco-island": {
@@ -5446,7 +5446,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b52f38011cef698294a7f647ff4b42d874a9510cc7ae0a8e7cd4fc8c3e996d01\""
+    "etag": "W/\"d9e9cffccd18008bd8b4004ee72d31b3c094a67be21ccd42f37049b56dccb08e\""
    }
   },
   "mochi-park": {
@@ -5674,7 +5674,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dd847caa171afe9fb9335bfb985350464cdcff085cdcea4c6d6c77e57d9d1839\""
+    "etag": "W/\"536b64999ec6c6403d42055d976e4b335681a788953eecf2aaa15337a4d7cbf2\""
    }
   },
   "anniversary-island": {
@@ -5849,7 +5849,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c59b96e3bf6e54e06ede829e0549784e1476f288a2514b59dce26f1ddfb80563\""
+    "etag": "W/\"8df9733da411c3578ecccf9721b5897b17778190b28e68cedb16656f9aeeab82\""
    }
   },
   "class-island": {
@@ -6024,7 +6024,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e3035217b599330bcbfa12b0534e6533920be67f234ad2dda2cd70edcfda0044\""
+    "etag": "W/\"b111cd91a1ff3561b1ba311959c1370a0900318385203820bba70ca1c92bdbf5\""
    }
   },
   "salary-island": {
@@ -6199,7 +6199,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c59526cca261cb97774a2887023b895a26965cc96daf157f446558db523fdfc8\""
+    "etag": "W/\"ac94d61de12c7be72345083f00d8d1e53666ecf531995c5df624ffb6bcd198e3\""
    }
   },
   "desktop-fishing": {
@@ -6337,7 +6337,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"07b0d5ab771c12abde9e58f92287911612d18ecdd99f1b1d5724e55285cfd92d\""
+    "etag": "W/\"dc43aec3940d9a00fafe9ea9ea5f9abf936378dbcf62422a037058c04d9c8f42\""
    }
   },
   "market-island": {
@@ -6535,7 +6535,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6fa913cb09d61948c1706536629f94bc3c19136d7eaf871ecbbdc944c316f36c\""
+    "etag": "W/\"b7aac9bbe7c5cbb0b11a0dc42c68b4fec47f4ebbb92398e021f2319219331c7d\""
    }
   },
   "pixel-town": {
@@ -6674,7 +6674,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"cd1066b955db41e2812ace58cf0d8bca6367de0a2fb2266a93c1b7f590134bfd\""
+    "etag": "W/\"7a0257404d56e41754eb0d98de71da4b9a1496292a86d4e51824379f3f80b5c4\""
    }
   },
   "ambient-light": {
@@ -6874,7 +6874,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"02ea4763449e548b3e93127d780681dc8a82bb9729c0917f0d059b2702b12eab\""
+    "etag": "W/\"8127b46b569038c759f8d66b74997ad432ad2eb1c0bfc243f9cf6fbe517d4955\""
    }
   },
   "github-workbench": {
@@ -7066,7 +7066,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d11d50b4e5e0198d8a41a81b340d73209f2e0d6153c648c060d789b2b6b892f6\""
+    "etag": "W/\"581a061fbf2b690214961656ba788a49d5b9e8912103c64fff591400d62c3206\""
    }
   },
   "screen-time": {
@@ -7179,7 +7179,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"34e74b6428d5df792998f6d027359d8d3f3fcb9d09a30307d001f423adfd1bfc\""
+    "etag": "W/\"b56655f18b5601f12ab61fa0863b44dd014a82ccf9ccf4381ec287c299322e90\""
    }
   },
   "lulu": {
@@ -7356,7 +7356,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"429862db7f70995399574c9e02db5c3c3fce34c9f1ff222e16d0f5d0f8430efc\""
+    "etag": "W/\"421c26d6238de98184912bf7ea30bfec31771b7a34c6f6d30a0291ff8f224d85\""
    }
   }
  },
@@ -7854,22 +7854,23 @@
      "en": "Clip Vault"
     },
     "desc": {
-     "zh": "原生剪贴板历史、置顶收藏与常用短语库，支持应用面板秒搜与隐私暂停，不联网",
-     "en": "Native clipboard history, pinned snippets, app search & privacy pause, offline"
+     "zh": "本地剪贴板历史、置顶和动态短语，支持应用搜索、文本变换与隐私暂停",
+     "en": "Offline clipboard history, pins, dynamic snippets, text tools and privacy pause"
     },
     "author": "li-debug-eng",
     "category": "效率"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "d796c9e70c9e558f932b2ae2e98ed87393eaff31"
+     "ref": "696a3e60a377cfcdb5ab8767d42909873cb7e49e"
     },
     "api": 11,
     "minApp": null,
     "permissions": [
+     "window",
      "clipboard"
     ],
     "capabilities": [
@@ -7879,38 +7880,50 @@
     ],
     "news": {
      "zh": [
-      "新增本地剪贴板历史、置顶和常用短语，输入 cb 加空格即可搜索。",
-      "支持暂停记录、跳过疑似密钥和去格式复制。"
+      "面板默认显示 5 条，可拖动滚动条或翻页。模糊搜索支持多词和跳字匹配，可在设置中关闭。",
+      "新增空白整理、大小写切换、JSON 格式化和链接或邮箱提取。",
+      "短语支持编辑、#标签筛选、日期时间和剪贴板占位符，可通过剪贴板备份和导入 JSON。",
+      "可按关键词或前台应用跳过记录。新增的 window 权限仅在内存中比对进程名。重启保留历史，清空需两次确认。"
      ],
      "en": [
-      "Save clips locally, pin favorites and create snippets. Type cb and a space to search.",
-      "Pause capture, skip possible secrets and convert clipboard text to plain text."
+      "The panel shows 5 items by default. Drag the scrollbar or page through the list. Toggle fuzzy search for multi-term and subsequence matches.",
+      "Trim lines, toggle case, format JSON and extract links or emails offline.",
+      "Edit snippets, filter by #tag, insert dates, times or clipboard text and transfer JSON backups via the clipboard.",
+      "Skip keywords or foreground apps. The new window permission only checks the app name in memory. History survives restarts and requires two steps to clear."
      ]
     },
     "package": {
-     "name": "clip-vault-d796c9e70c9e558f932b2ae2e98ed87393eaff31.zip",
-     "size": 30201,
-     "sha256": "2175d39ab45a1453dad864235990a816815a2a12f53ffbacaf66a6bf69e9fd39"
+     "name": "clip-vault-696a3e60a377cfcdb5ab8767d42909873cb7e49e.zip",
+     "size": 59391,
+     "sha256": "131d8a297792558d78e56b37cd3540eb53da4d5a0c9fb910a92077a34efac5a8"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 5254,
-      "sha256": "969c1a32508f2c34dd946cc1f76ed5a020a8714f909ba2ba77971d9700586fab"
+      "size": 12863,
+      "sha256": "37a2bc32e64de90658a792b750cc7d64b2dc10638a89b7491ca4f3547f04552c"
      },
      {
       "name": "main.js",
-      "size": 22718,
-      "sha256": "7de38508b25244e3cbe94ecf493a67a99977d2a09de1573a7bc701bf2eea4973"
+      "size": 42808,
+      "sha256": "cf6cdeb22992b7d535aa1cf86d08896593214d8caef5ca622887d73f8e9e7884"
      },
      {
       "name": "plugin.ini",
-      "size": 1927,
-      "sha256": "e763621082b5d593a9f68b4f82536e1afc7f0c45a26036725963c84dc14411df"
+      "size": 3418,
+      "sha256": "880cc814a0975c510e9944df878840ba4f0a73128694ca8e6936bfe299ebaf06"
      }
     ],
-    "icon": null,
-    "preview": null
+    "icon": {
+     "name": "icon.png",
+     "size": 11506,
+     "sha256": "6741569151e34493c4b97406ad06bbf2746be9e219961754f4550320fec38f22"
+    },
+    "preview": {
+     "name": "preview.png",
+     "size": 122658,
+     "sha256": "027c212a307b2905f8a18905b36b3989f933bf385ad71c973d7ec3161c946eb9"
+    }
    }
   },
   "countdown": {
@@ -10066,11 +10079,11 @@
     "category": "效率"
    },
    "release": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": {
      "type": "legacy",
      "repo": "perfree/deskglaze-plugins",
-     "ref": "c4e85cb3b680189b520c8572e8652d9034ceff41"
+     "ref": "696a3e60a377cfcdb5ab8767d42909873cb7e49e"
     },
     "api": 11,
     "minApp": null,
@@ -10086,40 +10099,50 @@
     ],
     "news": {
      "zh": [
-      "可在插件设置中自定义分屏预设，并为前四项绑定快捷键（custom_1 至 custom_4）。",
-      "支持半屏、四分屏、三等分、居中与跨屏移动，可撤销上一次分屏。",
-      "可在本机保存六套工作区布局，按应用与窗口标题匹配并恢复。"
+      "可在可视化分屏编辑器里拖绘、移动、缩放和对齐区域，保存后即可用快捷键分屏。",
+      "一键双窗并排或跨屏交换位置，每个窗口可连续撤销 5 步。",
+      "可直接更新已保存的布局，为列表前 3 套布局绑定恢复快捷键。",
+      "支持预览自定义网格，也可按进程名设置应用启动时的分屏位置，默认关闭。"
      ],
      "en": [
-      "Customize snap presets in Plugin Settings and bind shortcuts to the first four (custom_1 through custom_4).",
-      "Snap to halves, quarters or thirds, center a window, move it between screens and undo the last snap.",
-      "Save up to six layouts locally and restore running windows by app and title."
+      "Draw, move, resize and align zones in the Visual Split Editor. Save to use them immediately with shortcuts.",
+      "Tile two windows or swap their positions across screens. Undo up to five steps per window.",
+      "Update saved layouts in place and bind shortcuts to restore the first three layouts.",
+      "Preview custom zones and optionally snap apps by executable name on launch. Auto-snap is off by default."
      ]
     },
     "package": {
-     "name": "window-snap-c4e85cb3b680189b520c8572e8652d9034ceff41.zip",
-     "size": 48491,
-     "sha256": "bebfae2954bed58b74e211491f970ec1ad0a81f6a2574bebb8c96354b27245aa"
+     "name": "window-snap-696a3e60a377cfcdb5ab8767d42909873cb7e49e.zip",
+     "size": 87039,
+     "sha256": "1e6e377b59d3f382e8d7cf1a816ce9b3541d889b88b51d18fe9893ec127739de"
     },
     "files": [
      {
       "name": "README.md",
-      "size": 8894,
-      "sha256": "a36915305a806d7dc50dacb1536d8178d10a6bb0663c3971c401da2a8b530840"
+      "size": 16205,
+      "sha256": "ecbaad80fe1801f2caf38f260727f780f10e2b7cdcd214de31778e0eba2cfb06"
      },
      {
       "name": "main.js",
-      "size": 36290,
-      "sha256": "5a4bd2cc0dd94b952390bc5a8521b291cf1bafbd7259a12f03c544f727b7429e"
+      "size": 66686,
+      "sha256": "b1249c879c936c4c00c667cc489b11110d5f025df3758dfde48cf4118660874f"
      },
      {
       "name": "plugin.ini",
-      "size": 3005,
-      "sha256": "9f0d0783abba7c374d5ebb29b6993ef19bbbf971ba4e62c495dfdb4915e7c06a"
+      "size": 3846,
+      "sha256": "8b292375b8fc2545318a2fb939f86d9e01413bb63b465464384e2943d8a49197"
      }
     ],
-    "icon": null,
-    "preview": null
+    "icon": {
+     "name": "icon.png",
+     "size": 18356,
+     "sha256": "0c04b802133e70b0618345c54280f4a715caff643c3cdc6bea3cd2f9fa308560"
+    },
+    "preview": {
+     "name": "preview.png",
+     "size": 120714,
+     "sha256": "e2deb8f1f0eb37bfecfd9be25076fd343aeb49efee8e885233e5a1fd2d3367ca"
+    }
    }
   },
   "world-clock": {
@@ -11962,6 +11985,30 @@
   "p-market-island-v1.0.1/preview.jpg": {
    "sha256": "7aae1b9fbfea806fd6d46421fb80f7d4a18195ebfe33e8bc8da8f623b0d3aea0",
    "size": 109156
+  },
+  "legacy-clip-vault-696a3e60a377cfcdb5ab8767d42909873cb7e49e/icon.png": {
+   "sha256": "6741569151e34493c4b97406ad06bbf2746be9e219961754f4550320fec38f22",
+   "size": 11506
+  },
+  "legacy-clip-vault-696a3e60a377cfcdb5ab8767d42909873cb7e49e/clip-vault-696a3e60a377cfcdb5ab8767d42909873cb7e49e.zip": {
+   "sha256": "131d8a297792558d78e56b37cd3540eb53da4d5a0c9fb910a92077a34efac5a8",
+   "size": 59391
+  },
+  "legacy-clip-vault-696a3e60a377cfcdb5ab8767d42909873cb7e49e/preview.png": {
+   "sha256": "027c212a307b2905f8a18905b36b3989f933bf385ad71c973d7ec3161c946eb9",
+   "size": 122658
+  },
+  "legacy-window-snap-696a3e60a377cfcdb5ab8767d42909873cb7e49e/window-snap-696a3e60a377cfcdb5ab8767d42909873cb7e49e.zip": {
+   "sha256": "1e6e377b59d3f382e8d7cf1a816ce9b3541d889b88b51d18fe9893ec127739de",
+   "size": 87039
+  },
+  "legacy-window-snap-696a3e60a377cfcdb5ab8767d42909873cb7e49e/icon.png": {
+   "sha256": "0c04b802133e70b0618345c54280f4a715caff643c3cdc6bea3cd2f9fa308560",
+   "size": 18356
+  },
+  "legacy-window-snap-696a3e60a377cfcdb5ab8767d42909873cb7e49e/preview.png": {
+   "sha256": "e2deb8f1f0eb37bfecfd9be25076fd343aeb49efee8e885233e5a1fd2d3367ca",
+   "size": 120714
   }
  },
  "revoked": [],
