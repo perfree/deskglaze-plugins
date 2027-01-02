@@ -1,6 +1,6 @@
 {
- "serial": 95,
- "sha": "c7423d99359294924dae4dd577bdef6a1ef8fedad7cb0f9a09e0a7e5e813ca13",
+ "serial": 96,
+ "sha": "e47dca83c81438736a095c4b1b1b38d7fbadaafc5f2c7aa2434dbd5c9321d998",
  "plugins": {
   "offwork": {
    "releases": [
@@ -3356,6 +3356,82 @@
   "island": {
    "releases": [
     {
+     "version": "2.1.7",
+     "source": {
+      "type": "github-release",
+      "repo": "perfree/deskglaze-island",
+      "repositoryId": 1516200985,
+      "ownerId": 34746579,
+      "tag": "v2.1.7",
+      "commit": "474ca5f433c3739b3c688766b9251cefb372368d"
+     },
+     "api": 11,
+     "minApp": null,
+     "permissions": [
+      "window",
+      "media",
+      "audio",
+      "clipboard",
+      "files",
+      "island",
+      "notifications",
+      "devices"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "news": {
+      "zh": [
+       "配合新版主程序可搜索、分类和二次确认清除未固定项，也可单独开启文件记录。DeskGlaze 0.2.8–0.3.1 沿用原有剪贴板，清空时仍会删除固定项。",
+       "配合新版主程序可调整水平位置、歌词胶囊宽度和上岛模块，首页与空闲胶囊共用布局。新增毛玻璃、背景颜色与不透明度设置。通知页可删除单条通知或清空本页。",
+       "收起时可选双行歌词、仅歌词或歌词与歌手同行。同行放不下时优先显示歌词。新样式需要 DeskGlaze 0.2.9 或更高版本。",
+       "支持图片历史和 Win+V 的主程序可显示缩略图、双行文字、色块和数字快选角标。图片历史默认关闭。DeskGlaze 0.2.8 保留原来的文字列表。",
+       "细线新增常驻灰白样式。音乐页歌词、进度条和音柱跟随封面配色，队列里的封面填满圆形图标。",
+       "纯黑外观使用不透明背景，逐字歌词跟随强调色。未提供时长的播放器会显示提示。"
+      ],
+      "en": [
+       "With the updated app, search and filter clipboard history, confirm before clearing unpinned items, and opt in to file history. DeskGlaze 0.2.8–0.3.1 retains the old clipboard behavior. Clear still removes pinned items on those versions.",
+       "Adjust position, lyric width, modules and Home slots with the updated app. Set the background color, opacity and frosted style. Dismiss one notification or clear the current page.",
+       "Choose stacked lyrics, lyrics only, or lyrics with the artist on the right. Long lines hide the artist. New styles require DeskGlaze 0.2.9 or later.",
+       "On supported hosts, clipboard history shows thumbnails, two-line text, color swatches and Win+V number badges. Image history is off by default. DeskGlaze 0.2.8 keeps its original text list.",
+       "Choose a constant gray indicator. Lyrics, progress and meters use cover colors when available. Artwork fills the circular queue icon.",
+       "Use an opaque black background, accent-colored word highlights and a hint when the player provides no duration."
+      ]
+     },
+     "package": {
+      "name": "island-2.1.7.zip",
+      "size": 52890,
+      "sha256": "14180ebbb80d65be7fcd27dab881ad2ac515e0df8be5c403df6195ca64a53c9e"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1064,
+       "sha256": "792c5ef93f75934d096b3a7d262a01f5c17a197f408b970612b9aae5d841c91e"
+      },
+      {
+       "name": "main.js",
+       "size": 37583,
+       "sha256": "f3004baf57bc825c0550d89751b6d73482a60ee877b91bef7f0feff798719b2d"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 13937,
+       "sha256": "4226a63a8bdb42036c8ec647d4289e85505c4bd7824bd5a344ce2565f229b4ba"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 3944,
+      "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1"
+     },
+     "preview": {
+      "name": "preview.jpg",
+      "size": 25687,
+      "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507"
+     }
+    },
+    {
      "version": "2.1.6",
      "source": {
       "type": "github-release",
@@ -3940,7 +4016,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6d9a4739eca0271fa3fdb535f931b1fd569d0c7ff03f61c5c46ec7cde998af4f\""
+    "etag": "W/\"7ab2e35018b147830a9dd80637af391433e164ad995c1b1c329024a29c42130e\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -3994,6 +4070,16 @@
      }
     },
     "871524462445e6698c6475190a2f26b1a4f94475c0e781a8e6d831ded8232544": {
+     "notes": {
+      "zh": [
+       "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
+      ],
+      "en": [
+       "Requires DeskGlaze 0.2.8 or later. Update the app first. Separate battery readings depend on nearby broadcasts."
+      ]
+     }
+    },
+    "14180ebbb80d65be7fcd27dab881ad2ac515e0df8be5c403df6195ca64a53c9e": {
      "notes": {
       "zh": [
        "需要 DeskGlaze 0.2.8 或更高版本。请先升级主程序，再更新插件。耳机分项电量取决于设备广播。"
@@ -12096,6 +12182,18 @@
   "p-quota-island-v0.4.1/quota-island-0.4.1.zip": {
    "sha256": "af3fadb0f64cbb2525565d03e046c85ab440ec8fdcfd0ec3aaec90a72f8a6409",
    "size": 113420
+  },
+  "p-island-v2.1.7/icon.png": {
+   "sha256": "9ce6d911beb1b97621f2e632a5be8137c41b3949ea7910672b5c0cea586b85e1",
+   "size": 3944
+  },
+  "p-island-v2.1.7/preview.jpg": {
+   "sha256": "a8a132b6527c6509572a486937e8ce8824958554f8e0008ad278a38829ece507",
+   "size": 25687
+  },
+  "p-island-v2.1.7/island-2.1.7.zip": {
+   "sha256": "14180ebbb80d65be7fcd27dab881ad2ac515e0df8be5c403df6195ca64a53c9e",
+   "size": 52890
   }
  },
  "revoked": [],
