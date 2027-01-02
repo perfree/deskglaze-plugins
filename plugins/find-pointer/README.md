@@ -19,9 +19,9 @@ Shake the mouse quickly left-right or up-down and the system pointer grows for a
 
 ## 工作原理
 
-- `main.js` 在顶栏和面板显示状态，并用 `desk.run` 分段运行同目录的 `big-cursor.ps1`（每段 40 秒，结束立即续上）。
-- `big-cursor.ps1` 用 Windows 的 `GetCursorPos` 采样指针位置，在短时间内出现足够多次折返（换向）时判定为晃动。
-- 判定后读取 `HKCU\Control Panel\Cursors` 中当前指针方案的文件路径（只读），用 `LoadImage` 按放大后的尺寸缩放箭头、文本选择、手形等 12 种静态指针，再用 `SetSystemCursor` 临时换上它们。
+- `main.js` 在顶栏和面板显示状态，并用 `desk.run` 分段运行同目录的 `big-cursor.ps1`（每段 40 秒，结束立即续上）。修改设置或停用插件时，会通过一个命名事件立刻叫停正在跑的那一段，脚本恢复指针后马上退出，新设置随即生效。
+- `big-cursor.ps1` 用 Windows 的 `GetCursorPos` 采样指针位置，在短时间内出现足够多次折返（换向）时判定为晃动；若已到本段结束时间但指针正放大着，会等这次放大自然结束再退出。
+- 判定后读取 `HKCU\Control Panel\Cursors` 中当前指针方案的文件路径（只读），先量出当前指针的实际尺寸（取 `SM_CXCURSOR` 与屏幕上正在显示的指针位图宽度中较大的，再量每个角色加载后的位图），按放大后的尺寸缩放箭头、文本选择、手形等 12 种静态指针，再用 `SetSystemCursor` 临时换上它们；本来已经比目标尺寸大的指针不会被缩小。
 - 指针停下或到达最大保持时间后，用 `SystemParametersInfo(SPI_SETCURSORS)` 让系统按当前方案恢复原来的指针。不改注册表，不改系统设置；两块忙碌动画指针（等待、后台运行）保持原样。
 - 脚本正常退出前一定会先恢复指针；插件载入时也会先恢复一次，防止上次异常中断留下放大的指针。面板里的「恢复默认指针」可以随时手动还原。
 - 常驻内存：PowerShell 启动并编译完 C# 后会调用 `EmptyWorkingSet` 把已用不到的运行库页面换出，空闲时工作集约 2–5 MB（启动瞬间约 76 MB，约半秒后回落）；峰值部分来自 PowerShell 自身，约 62 MB 私有提交可由系统随时分页。
@@ -36,4 +36,4 @@ Shake the mouse quickly left-right or up-down and the system pointer grows for a
 
 Shake the mouse quickly back and forth and the pointer enlarges for a moment; it shrinks back about a second after you stop moving. The top bar item opens a panel with a live status, an "Enlarge now" preview button and a "Restore pointer" button. Factor, how long it stays enlarged and sensitivity can be changed in the plugin settings.
 
-`main.js` runs `big-cursor.ps1` in 40-second cycles through `desk.run` (the only permission is `run`). The script samples the pointer with `GetCursorPos`, counts direction reversals within a short window, scales the cursor roles of the user's current scheme (read-only from `HKCU\Control Panel\Cursors`) with `LoadImage` and swaps them in with `SetSystemCursor`. The original scheme is restored with `SystemParametersInfo(SPI_SETCURSORS)` when the pointer stops or before the script exits. After compiling its C# helper, the script calls `EmptyWorkingSet`, so the idle working set stays around 2-5 MB (about 76 MB briefly at start-up); the ~62 MB private commit is pageable. No network, no files written, no data collected; registry and system settings are left untouched.
+`main.js` runs `big-cursor.ps1` in 40-second cycles through `desk.run` (the only permission is `run`). Changing a setting or disabling the plugin signals a named event, so the running cycle exits within a moment and restores the pointer; a cycle keeps going until an active enlargement finishes even past its deadline. The script samples the pointer with `GetCursorPos`, counts direction reversals within a short window, measures the real size of the current pointer (larger of `SM_CXCURSOR` and the pointer bitmap on screen, then each role's loaded bitmap), scales the cursor roles of the user's current scheme (read-only from `HKCU\Control Panel\Cursors`) with `LoadImage`/`CopyImage` and swaps them in with `SetSystemCursor`; a pointer already larger than the target is never shrunk. The original scheme is restored with `SystemParametersInfo(SPI_SETCURSORS)` when the pointer stops or before the script exits. After compiling its C# helper, the script calls `EmptyWorkingSet`, so the idle working set stays around 2-5 MB (about 76 MB briefly at start-up); the ~62 MB private commit is pageable. No network, no files written, no data collected; registry and system settings are left untouched.

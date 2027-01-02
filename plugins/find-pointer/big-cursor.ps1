@@ -2,7 +2,8 @@ param(
     [double]$Factor = 2,
     [double]$Hold = 1,
     [int]$Sens = 1,
-    [int]$Seconds = 30,
+    [int]$Seconds = 40,
+    [string]$Event = '',
     [switch]$Test,
     [switch]$Restore
 )
@@ -53,6 +54,21 @@ public static class DeskGlazeBigCursor
     static extern bool DestroyCursor(IntPtr h);
     [DllImport("psapi.dll")]
     static extern bool EmptyWorkingSet(IntPtr hProcess);
+    [DllImport("user32.dll")]
+    static extern bool GetIconInfo(IntPtr hIcon, out ICONINFO info);
+    [DllImport("gdi32.dll")]
+    static extern int GetObject(IntPtr h, int c, out BITMAP bm);
+    [DllImport("gdi32.dll")]
+    static extern bool DeleteObject(IntPtr h);
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct ICONINFO { public bool fIcon; public int xHotspot; public int yHotspot; public IntPtr hbmMask; public IntPtr hbmColor; }
+    [StructLayout(LayoutKind.Sequential)]
+    struct CURSORINFO { public int cbSize; public int flags; public IntPtr hCursor; public int x; public int y; }
+    [StructLayout(LayoutKind.Sequential)]
+    struct BITMAP { public int bmType; public int bmWidth; public int bmHeight; public int bmWidthBytes; public ushort bmPlanes; public ushort bmBitsPixel; public IntPtr bmBits; }
+    [DllImport("user32.dll")]
+    static extern bool GetCursorInfo(ref CURSORINFO info);
 
     // PowerShell loads the .NET runtime and compiler pages that are never
     // touched again while polling. Ask Windows to page them out so the idle
@@ -74,15 +90,54 @@ public static class DeskGlazeBigCursor
         SystemParametersInfo(SPI_SETCURSORS, 0, IntPtr.Zero, SPIF_SENDCHANGE);
     }
 
-    static int Enlarge(int baseSize, double factor)
+    // Width of the bitmap behind a cursor handle, so each role is scaled
+    // from the size it really has (custom schemes may use larger cursors than
+    // the nominal SM_CXCURSOR).
+    static int CursorWidth(IntPtr hcur)
     {
-        int size = (int)Math.Round(baseSize * factor);
-        if (size > 256) size = 256;
-        if (size <= baseSize) return 0;
+        ICONINFO ii;
+        if (!GetIconInfo(hcur, out ii)) return 0;
+        int width = 0;
+        try
+        {
+            BITMAP bm;
+            if (ii.hbmColor != IntPtr.Zero && GetObject(ii.hbmColor, Marshal.SizeOf(typeof(BITMAP)), out bm) > 0 && bm.bmWidth > width)
+                width = bm.bmWidth;
+            if (ii.hbmMask != IntPtr.Zero && GetObject(ii.hbmMask, Marshal.SizeOf(typeof(BITMAP)), out bm) > 0 && bm.bmWidth > width)
+                width = bm.bmWidth;
+        }
+        finally
+        {
+            if (ii.hbmColor != IntPtr.Zero) DeleteObject(ii.hbmColor);
+            if (ii.hbmMask != IntPtr.Zero) DeleteObject(ii.hbmMask);
+        }
+        return width;
+    }
+
+    static int LiveCursorWidth()
+    {
+        try
+        {
+            CURSORINFO ci = new CURSORINFO();
+            ci.cbSize = Marshal.SizeOf(typeof(CURSORINFO));
+            if (!GetCursorInfo(ref ci) || ci.hCursor == IntPtr.Zero) return 0;
+            return CursorWidth(ci.hCursor);
+        }
+        catch { return 0; }
+    }
+
+    static int Enlarge(double factor)
+    {
+        // Nominal metric plus the pointer actually on screen right now, so a
+        // custom or accessibility pointer bigger than 32 px is scaled up from
+        // its real size instead of being made smaller.
+        int baseSize = BaseSize();
+        int live = LiveCursorWidth();
+        if (live > baseSize) baseSize = live;
         int applied = 0;
         for (int i = 0; i < Ids.Length; i++)
         {
-            IntPtr h = IntPtr.Zero;
+            IntPtr src = IntPtr.Zero, h = IntPtr.Zero;
             try
             {
                 string path = Registry.GetValue(@"HKEY_CURRENT_USER\Control Panel\Cursors", Names[i], null) as string;
@@ -90,16 +145,24 @@ public static class DeskGlazeBigCursor
                 {
                     path = Environment.ExpandEnvironmentVariables(path.Trim());
                     if (File.Exists(path))
-                        h = LoadImageW(IntPtr.Zero, path, IMAGE_CURSOR, size, size, LR_LOADFROMFILE);
+                        src = LoadImageW(IntPtr.Zero, path, IMAGE_CURSOR, baseSize, baseSize, LR_LOADFROMFILE);
                 }
-                if (h == IntPtr.Zero)
+                if (src == IntPtr.Zero)
                 {
                     // Empty registry value: the scheme uses the stock cursor of
                     // that role. CopyImage scales it and its hotspot.
                     IntPtr shared = LoadCursor(IntPtr.Zero, (IntPtr)(int)Ids[i]);
                     if (shared != IntPtr.Zero)
-                        h = CopyImage(shared, IMAGE_CURSOR, size, size, 0);
+                        src = CopyImage(shared, IMAGE_CURSOR, baseSize, baseSize, 0);
                 }
+                if (src == IntPtr.Zero) continue;
+                int natural = CursorWidth(src);
+                if (natural < baseSize) natural = baseSize;
+                int size = (int)Math.Round(natural * factor);
+                if (size > 256) size = 256;
+                // Never shrink a cursor that is already larger than the target.
+                if (size <= natural) continue;
+                h = CopyImage(src, IMAGE_CURSOR, size, size, 0);
                 if (h == IntPtr.Zero) continue;
                 if (SetSystemCursor(h, Ids[i]))
                 {
@@ -111,6 +174,7 @@ public static class DeskGlazeBigCursor
             finally
             {
                 if (h != IntPtr.Zero) DestroyCursor(h);
+                if (src != IntPtr.Zero) DestroyCursor(src);
             }
         }
         return applied;
@@ -122,9 +186,8 @@ public static class DeskGlazeBigCursor
         return b > 0 ? b : 32;
     }
 
-    public static string Run(double factor, double holdSec, int sens, int seconds)
+    public static string Run(double factor, double holdSec, int sens, int seconds, string eventName)
     {
-        int baseSize = BaseSize();
         int holdMs = (int)Math.Round(holdSec * 1000.0);
         if (holdMs < 100) holdMs = 100;
         int step = sens >= 2 ? 9 : (sens <= 0 ? 20 : 14);
@@ -132,6 +195,16 @@ public static class DeskGlazeBigCursor
         int window = sens >= 2 ? 900 : (sens <= 0 ? 1000 : 800);
 
         RestoreCursors();
+        EventWaitHandle stopEvent = null;
+        if (!string.IsNullOrEmpty(eventName))
+        {
+            try
+            {
+                stopEvent = new EventWaitHandle(false, EventResetMode.ManualReset, eventName);
+                stopEvent.Reset();
+            }
+            catch { stopEvent = null; }
+        }
         Stopwatch sw = Stopwatch.StartNew();
         long deadline = (long)Math.Max(1, seconds) * 1000L;
         int triggers = 0;
@@ -143,14 +216,20 @@ public static class DeskGlazeBigCursor
         int ax = 0, dir = 0;
         long lastTrim = 0;
         Queue<long> flips = new Queue<long>();
-        while (sw.ElapsedMilliseconds < deadline)
+        // Keep running while a detected enlargement is still showing, even
+        // past the cycle deadline, so it is not cut short after ~15 ms.
+        while (sw.ElapsedMilliseconds < deadline || big)
         {
             if (lastTrim == 0 || sw.ElapsedMilliseconds - lastTrim >= 15000)
             {
                 Trim();
                 lastTrim = sw.ElapsedMilliseconds;
             }
-            Thread.Sleep(15);
+            if (stopEvent != null)
+            {
+                if (stopEvent.WaitOne(15)) break;
+            }
+            else Thread.Sleep(15);
             POINT c;
             if (!GetCursorPos(out c)) continue;
             long now = sw.ElapsedMilliseconds;
@@ -167,6 +246,7 @@ public static class DeskGlazeBigCursor
                 }
                 continue;
             }
+            if (now >= deadline) continue;
             if (now < cooldownUntil) { anchorX = c.X; anchorY = c.Y; lastX = c.X; lastY = c.Y; continue; }
             int dx = c.X - anchorX, dy = c.Y - anchorY;
             int adx = Math.Abs(dx), ady = Math.Abs(dy);
@@ -185,7 +265,7 @@ public static class DeskGlazeBigCursor
             while (flips.Count > 0 && now - flips.Peek() > window) flips.Dequeue();
             if (flips.Count >= need)
             {
-                int applied = Enlarge(baseSize, factor);
+                int applied = Enlarge(factor);
                 if (applied > 0)
                 {
                     triggers++;
@@ -205,11 +285,10 @@ public static class DeskGlazeBigCursor
 
     public static string TestRun(double factor, double holdSec)
     {
-        int baseSize = BaseSize();
         int holdMs = (int)Math.Round(holdSec * 1000.0);
         if (holdMs < 100) holdMs = 100;
         RestoreCursors();
-        int applied = Enlarge(baseSize, factor);
+        int applied = Enlarge(factor);
         if (applied > 0)
         {
             Stopwatch sw = Stopwatch.StartNew();
@@ -243,4 +322,4 @@ if ($Test) {
     Write-Output ([DeskGlazeBigCursor]::TestRun($Factor, $Hold))
     exit 0
 }
-Write-Output ([DeskGlazeBigCursor]::Run($Factor, $Hold, $Sens, $Seconds))
+Write-Output ([DeskGlazeBigCursor]::Run($Factor, $Hold, $Sens, $Seconds, $Event))

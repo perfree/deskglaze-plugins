@@ -3,6 +3,8 @@
 const EN = desk.lang === 'en';
 const PS = 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{dir}\\big-cursor.ps1"';
 const CYCLE = 40; // 每段监听多少秒，到点脚本自己退出并恢复指针，这里紧接着再开下一段
+// 改设置或停用插件时，用来叫停在跑的那段监听（脚本里等这个命名事件，最多 15ms 就醒）
+const STOP_EVENT = 'DGFindPointer-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 const T = (zh, en) => (EN ? en : zh);
 const clamp = (v, lo, hi, fallback) => {
@@ -100,12 +102,23 @@ async function restore() {
   }
 }
 
+async function signalStop() {
+  try {
+    await desk.run(
+      `powershell.exe -NoProfile -NonInteractive -Command "try { [System.Threading.EventWaitHandle]::OpenExisting('${STOP_EVENT}').Set() } catch { }"`,
+      { timeout: 8 },
+    );
+  } catch (e) {
+    // 旧的监听还没起来或已经退出时，没有事件可通知，忽略即可
+  }
+}
+
 async function lane(myGen) {
   lanes++;
   try {
     while (!stopped && myGen === gen) {
       const o = options();
-      const cmd = `${PS} -Factor ${o.factor} -Hold ${o.hold} -Sens ${o.sens} -Seconds ${CYCLE}`;
+      const cmd = `${PS} -Factor ${o.factor} -Hold ${o.hold} -Sens ${o.sens} -Seconds ${CYCLE} -Event ${STOP_EVENT}`;
       try {
         const pending = desk.run(cmd, { timeout: CYCLE + 10 });
         if (!ready) {
@@ -122,6 +135,7 @@ async function lane(myGen) {
           triggers += n;
           lastAt = Date.now();
         }
+        draw();
       } catch (e) {
         if (stopped || myGen !== gen) break;
         errorText = String((e && e.message) || e);
@@ -148,6 +162,7 @@ desk.on('act', ({ act }) => {
 desk.on('set', () => {
   draw();
   gen++;
+  signalStop();
   clearTimeout(applyTimer);
   applyTimer = setTimeout(() => {
     if (stopped) return;
@@ -164,6 +179,7 @@ desk.on('set', () => {
 desk.on('unload', () => {
   stopped = true;
   clearTimeout(applyTimer);
+  signalStop();
   try {
     Promise.resolve(desk.run(`${PS} -Restore`, { timeout: 5 })).catch(() => {});
   } catch (e) {
