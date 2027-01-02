@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=4b3808235f9e1beff1cb5fdc07db6082cb28e670
-time=1798850351
+ref=abf962153b9018e392835416002808c7b6bfadb6
+time=1798867335
 top=island
 tag=效率
 tag.en=Productivity
@@ -279,6 +279,23 @@ file=main.js|1c8b70f3af05081054afe484ef947ad46feb5bde0a712ea6dfd737a0d0636736|30
 file=plugin.ini|f3b5984c2a5c1cb17f7c6ca4e1c1ac6b2c1e84247189786219246cb671bf27e2|2253
 file=preview.js|7e0519783cc5416df996456288eb10ac2001c4357647b4fc506c009f7e2ebb7b|16314
 file=qlite-setup.png|374d3bfb4c10c58656ab48be7f1ce0c3be89fc95f54f7c6ef60920950c0b1b06|63134
+
+[find-pointer]
+name=找指针
+desc=晃一晃鼠标，指针立刻放大，方便找到它在哪
+name.en=Find Pointer
+desc.en=Shake the mouse and the pointer grows so you can find it
+author=gensm
+tag=系统
+version=1.0.0
+api=4
+permissions=run
+icon=icon.png|14eda8ddfb3f4d161eaf821b9d0106bbf22835e2874d42900759c589ce73fcfb|51265
+preview=preview.jpg|e922ff56578c4f56e2e65fe0c0244cb6fe7067ddcf56efa93346bdf8827c5ec3|24698
+file=README.md|4e5afd027666342a5dd4f1a584370d4998c83584da58fd488b3d05d253b3860c|4529
+file=big-cursor.ps1|07a29357f44fcd547ce6ee6901620904290241dcd1043f2fb41eab89b2a1c8bf|12889
+file=main.js|5ff62db1d99962a1de283a647f906ea52475ff801cfe66ea7447c5f0760b488e|6113
+file=plugin.ini|1b275c12eff32037c8aa91cc1892044802fa6f591342e1609b93da530b6ae057|2296
 
 [github]
 name=GitHub 仓库动态
