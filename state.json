@@ -1,6 +1,6 @@
 {
- "serial": 94,
- "sha": "7b185943a57b26fab0255a1fa80082314e7946edb496ce7df06d6b09eaaf1911",
+ "serial": 95,
+ "sha": "c7423d99359294924dae4dd577bdef6a1ef8fedad7cb0f9a09e0a7e5e813ca13",
  "plugins": {
   "offwork": {
    "releases": [
@@ -70,7 +70,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ab1892cd494a699b1de4c75d22148b07fed7d283b8fd4bfb435fd2d64c60e649\""
+    "etag": "W/\"8bd5641640a356273d2353caf6ffeb48b90807fb549064b3e598821c0dea10e2\""
    }
   },
   "youtuan": {
@@ -759,7 +759,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"68edf3c9484108e346f558291722df880a0d1bc14607529c291171018c2d4a42\""
+    "etag": "W/\"7882581ff8e8b4e932afe2b4a1552610d323e96fd31166cf7a91d33f85dbd610\""
    }
   },
   "desktop-icons": {
@@ -848,7 +848,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a22b135b90cb34750aecdd675a76a93ebfe1a857ea60d52d03767f2a91418f5f\""
+    "etag": "W/\"37c17941a07023b4e61ca12fa496051259418dde67510f26eff5230ca6a0e53e\""
    }
   },
   "capybara": {
@@ -1231,7 +1231,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d3ca75dc468988dea8974966f12bca3065d650d8471f54fb0f4913b70f2638e8\""
+    "etag": "W/\"0333b99f57c1f03719c5ca9515e092bbb83ebd738b623012a4fc1fbda2e32c86\""
    },
    "metaByPkg": {
     "fbc434d66bd7a01a18629ddb6059376df728d358dfc20473fbdf92e24afef9cf": {
@@ -1981,7 +1981,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"58e03ba2c7621822f4692ccb341483096bb3a8ba9d19d0843d2fc266f8e0ff7f\""
+    "etag": "W/\"475bc3801b0c1f3d8172543100587ac6a5812eae8de1920ddca5d57e7877a85c\""
    },
    "metaByPkg": {
     "98a2e082272d335e68036cf7fa9a750c5410c6937a3d5d270710a7196fd0ae41": {
@@ -2040,6 +2040,98 @@
   },
   "quota-island": {
    "releases": [
+    {
+     "version": "0.4.1",
+     "source": {
+      "type": "github-release",
+      "repo": "asuka832/deskglaze-quota-island",
+      "repositoryId": 1513727621,
+      "ownerId": 266648357,
+      "tag": "v0.4.1",
+      "commit": "8f21122ce3fa281fc788a5db9a26901c5845c4a0"
+     },
+     "api": 6,
+     "minApp": null,
+     "permissions": [
+      "run",
+      "layer"
+     ],
+     "capabilities": [
+      "js"
+     ],
+     "package": {
+      "name": "quota-island-0.4.1.zip",
+      "size": 113420,
+      "sha256": "af3fadb0f64cbb2525565d03e046c85ab440ec8fdcfd0ec3aaec90a72f8a6409"
+     },
+     "files": [
+      {
+       "name": "LICENSE.txt",
+       "size": 1065,
+       "sha256": "50f7ad6cb0ded55f31cfd05176bf795b50b27e2ec285231d6258386db887331a"
+      },
+      {
+       "name": "README.md",
+       "size": 2923,
+       "sha256": "14e5bc83c030620d4237f682e526eeba1f75d2fc620b8b5458fad31b624f23dc"
+      },
+      {
+       "name": "antigravity.png",
+       "size": 35537,
+       "sha256": "5c8d92e3686587ce16e9e53d419dbebc98bcf6c6c7191da3636d7f671afd46ee"
+      },
+      {
+       "name": "claude-status.ps1",
+       "size": 1956,
+       "sha256": "5e08e9e3362cd8f4bb6727deb83944e996c00a4d11086cbed0e88394beea64d0"
+      },
+      {
+       "name": "claude.png",
+       "size": 7432,
+       "sha256": "ecf72df267de7d0cd4aa1831f588ae840449fc2f2d20ef69886d8c7346a66780"
+      },
+      {
+       "name": "codex-light.png",
+       "size": 5680,
+       "sha256": "123bb0c7b15d881deb597b09dc2eba16400e3f0e2ae4d3912f74d0e010137cb4"
+      },
+      {
+       "name": "codex.png",
+       "size": 8068,
+       "sha256": "161a476677df9b699d29cb4f2d7405fe393299155578e38c1285345f7ed9aecf"
+      },
+      {
+       "name": "limits.ps1",
+       "size": 4628,
+       "sha256": "04aea0418de47a9ecc5e67e320155822fda9e3ce507239aef5ffe41703ec5a5a"
+      },
+      {
+       "name": "main.js",
+       "size": 37213,
+       "sha256": "c9dd8a3107492a2a5d018e13613c4374c43ef9f2ab363412d4c884c47f1a1c3a"
+      },
+      {
+       "name": "plugin.ini",
+       "size": 1970,
+       "sha256": "5a66a83975e45195bbdd864e05cf83370d94ae4d88019036d61c7d7786df8ba3"
+      },
+      {
+       "name": "read.ps1",
+       "size": 5848,
+       "sha256": "c5cc9563890d5bec92fa37394996d1aa0d4ae8d47df0c59aceb100eec9bbd998"
+      }
+     ],
+     "icon": {
+      "name": "icon.png",
+      "size": 17213,
+      "sha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05"
+     },
+     "preview": {
+      "name": "preview.png",
+      "size": 103491,
+      "sha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43"
+     }
+    },
     {
      "version": "0.4.0",
      "source": {
@@ -2149,27 +2241,10 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c1bca1bb0ebc3678f23b9b8075a95c17cd68c1ec524099fefefff8dac72b1058\""
+    "etag": "W/\"4d8952bbfe42b408c22373b5911e6bbd497ab57b0f714664665ce35714bc1dd1\""
    },
-   "hold": {
-    "version": "0.4.1",
-    "why": [
-     "能运行外部程序，每个版本都要看"
-    ],
-    "approve": {
-     "repositoryId": 1513727621,
-     "ownerId": 266648357,
-     "tagCommit": "8f21122ce3fa281fc788a5db9a26901c5845c4a0",
-     "version": "0.4.1",
-     "packageSha256": "af3fadb0f64cbb2525565d03e046c85ab440ec8fdcfd0ec3aaec90a72f8a6409",
-     "iconSha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05",
-     "previewSha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43",
-     "capabilities": [
-      "run",
-      "layer",
-      "js"
-     ]
-    }
+   "metaByPkg": {
+    "af3fadb0f64cbb2525565d03e046c85ab440ec8fdcfd0ec3aaec90a72f8a6409": {}
    }
   },
   "aquarium": {
@@ -2309,7 +2384,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f7206f415f8c36b9ec1f46407944a59448778067eb78647d24236bee1690627e\""
+    "etag": "W/\"456b2205c8a4ba7da053822e19952a61963f7f7476d9444fb555ac0436297ec5\""
    }
   },
   "desk-widgets": {
@@ -2562,7 +2637,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f6a2d96ef5c84112c00394f436273cbe973a5b9a81f78cc94d31ea3b8b98e183\""
+    "etag": "W/\"de70a7f895f8f374b53a0e600ae18137f474b2da9e9c11a6afec64bba2738731\""
    },
    "metaByPkg": {
     "df5c1f1cb253fb1cdd890e0b1814933237f98c37e16a9982b7c07f4975d4f473": {
@@ -2676,7 +2751,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"29029d61737d95e664f6c3f489923029fa8846e7f4739ebbf89b448aa0532eac\""
+    "etag": "W/\"4d8626c1dc3de6f6d7c6fd87e15b611b77e4e1e9fc0293f58c3556dc29c52fa4\""
    }
   },
   "dock-pinball": {
@@ -2795,7 +2870,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d49503e09891ee483f784aad79b5f18c3e0fcaffd80b933212892fb12cd40758\""
+    "etag": "W/\"a1722993518ac137ce041ed967a824e4a5f1443afe2c3cd2ba0204ecf46cf860\""
    }
   },
   "fluent-icons": {
@@ -2872,7 +2947,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"675cf451349f43e2371e74d42c131b76715980388bb486cb99f83e294cb2632e\""
+    "etag": "W/\"f626b94ae76a5ded0c5af94340f56cb51ac6b499e586deb24f1c340871bb829f\""
    }
   },
   "seasons": {
@@ -2972,7 +3047,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ec3275856ed005e7f3620cd5ecefad471d526ae706c692fffbd4ac955fea7570\""
+    "etag": "W/\"b4f822d9e2b0e533657168ace879a2036908c778ce6e71d33c4cb5f59a422994\""
    }
   },
   "sticky-notes": {
@@ -3080,7 +3155,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"7af346aedc48c54c27413dfa207492b479c459dca6b1ab738730bd3779ad1d9a\""
+    "etag": "W/\"db470d5414f448f763daf02168c45551227cc12fdbc7e66f6e4f456ebee4b3d1\""
    }
   },
   "theme-pack": {
@@ -3152,7 +3227,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"567300607a97718d34b125c15fc030ab93ee8fd53a9c4ceee347b1ed53e0dc1c\""
+    "etag": "W/\"524abc0ef83dc4e3088097fadf720dcfd4a2979382e72a9da69e05b76bcf3f54\""
    }
   },
   "wooden-fish": {
@@ -3275,7 +3350,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"dc6ff04739a05a90f6b9f179483dbc3dad8a035d9641678be5e09adcf7d7936d\""
+    "etag": "W/\"fcdf02ef8399c84764f2b26daf8d75c6f93056a5e56120ed7e598a32289e50bd\""
    }
   },
   "island": {
@@ -3865,7 +3940,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c91abd89cd5341e575cae2de60e431f2a953915c21742a3143fd8e6c1b7e551a\""
+    "etag": "W/\"6d9a4739eca0271fa3fdb535f931b1fd569d0c7ff03f61c5c46ec7cde998af4f\""
    },
    "metaByPkg": {
     "17351ac6992da96b9247e6bcbcb006a3be9b706d29e86df9cd3ea49372d05544": {
@@ -4119,7 +4194,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"157ef593cfcbafb9ddfc4267c845ec7a86791f03b6f37295062bf81e87fdd8d7\""
+    "etag": "W/\"a3b8c1629be168f6a3c13fb587896d8ba71e6040dc4ef403d0b0f7dcbbcfd117\""
    },
    "metaByPkg": {
     "f8f40f5c3bcd644d6aa5fb98c46c143ce9486c0174fc5e33f89f152b0ef6f664": {
@@ -4231,7 +4306,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"42d752eaf89c143f5a158cc460e1ef94a5f55128220e79be025154eb1d479c18\""
+    "etag": "W/\"91cf8be7588e73c6530f54e3c477cdbc2564740ff30a06b273e30233e5f39bc6\""
    }
   },
   "let-it-boom": {
@@ -4434,7 +4509,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"35aeee6a4bcb2b0ac0c35e5eeffe80ce6210c0a4c35b60b24ecbd1a410cde08a\""
+    "etag": "W/\"9fcd167d79fc088708660a2afc34eaf9266a550c6103456214ae793dee27fe08\""
    }
   },
   "scheduled-mute": {
@@ -4563,7 +4638,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6e64a2a46ad5b4ede4d8b0d7de05ad238679e1ab10fc375d2b5fb3951dc702fc\""
+    "etag": "W/\"6b08f886df3376d585836ae79446c7b0d5fae15e08c95298453a1747c8712fbb\""
    }
   },
   "happy-new-year": {
@@ -4696,7 +4771,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6cecf5591be2f3250681a7abd235bcb9982b41a268276340a8228a46e43a57ec\""
+    "etag": "W/\"60cb794e5ed30897a248059d4fdcd4345dc8b9f8da0fa38b25e429aee180b039\""
    }
   },
   "show-desktop": {
@@ -4803,7 +4878,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"b0cb740df1d85a26e33b6b87a7cd2c8d76ec9c11e3cb741f696fb70657ae5c47\""
+    "etag": "W/\"4f42ec9f907690485d21650555aaa247dc4e9f5a5e6769820aa3c66e620d0d33\""
    }
   },
   "mochi-icons": {
@@ -4883,7 +4958,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ada6603be2fcbf66e3179d0b1befe993b9301dbeb916caff7b34112c8bfaee6d\""
+    "etag": "W/\"eb5702a47f26584260a59faa2b05f1e970291a1f3a5751658b041791180a5415\""
    }
   },
   "dock-train": {
@@ -5317,7 +5392,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"c15055a549325c962811c01ae92224a438c5db2f29c0a54bfb45e1051363e6a1\""
+    "etag": "W/\"27855118186371633695b45a846878cb89f6e37d7ae9cffa7680d64f650fed7b\""
    }
   },
   "eco-island": {
@@ -5446,7 +5521,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"ccbf6019a02628418552fce69da7ca016a8ac49a86ca438e185d18d8068d73d4\""
+    "etag": "W/\"5747bc07492463df99b08a1dfc2e0d091b1efcfbc78f45dcc082ddd3c5ac0126\""
    }
   },
   "mochi-park": {
@@ -5674,7 +5749,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"f039a36894f2bb5aac21b0b792c57ec084325b882684aea23724e60e8dc7fd10\""
+    "etag": "W/\"d8305aa6b4b5e25bfe62730b335aa11afe813e5237c95a14abe169c585366c0f\""
    }
   },
   "anniversary-island": {
@@ -5849,7 +5924,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"5e9eabcba038051cfa394a4e2bd4080e5bf9ac344db6f5d5aee461806ccbf884\""
+    "etag": "W/\"e91d68987cb4957db1cdc3793e3e637cd0184a2820cfc1460df8cc23d658f71a\""
    }
   },
   "class-island": {
@@ -6024,7 +6099,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"1325cb1446a3eb0f8214ca64d785846250892611a0fadc3599810c4a3d0655c1\""
+    "etag": "W/\"d806f83f39d711429f8142760247cdd1d2591e3f154099c3e57079a642a9cbe7\""
    }
   },
   "salary-island": {
@@ -6199,7 +6274,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"0297033647ae7f72ca5db62db7acaeac56866f1ddd1009c6504c775c88984ee0\""
+    "etag": "W/\"635f465c147b07d51ecfd6a26b511c8be6c842dc895ad7e6e34c6664f4e69721\""
    }
   },
   "desktop-fishing": {
@@ -6337,7 +6412,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"e289ca97ab966a10eaef4b959ea4b73d90db562cff09b5e4a4ac0063341c1d64\""
+    "etag": "W/\"50b408a46eeb064b604ed84cfb7848bfa3355be7cb73b0231bed6bceaf0b61cf\""
    }
   },
   "market-island": {
@@ -6535,7 +6610,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"11957345a5ce4347c6a85b62341cafb9a83a6ba1f3caa694f676eca77cb91373\""
+    "etag": "W/\"9e529ae223d00748f2b0d3280ecfd154e74cf74a75e9bfc079c006ddd6326c30\""
    }
   },
   "pixel-town": {
@@ -6674,7 +6749,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"eb40849d9010b0a354a01ec56288dff12025a30e11a0a9515ce7d38b35dbf08d\""
+    "etag": "W/\"0e7f2460eeea2dab2c45111463fdbf185a77e1864c4a04ddbd2e12184729b6ce\""
    }
   },
   "ambient-light": {
@@ -6874,7 +6949,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"a1778f72741ead7577aca10a5c45348ba60f630b29379ee5271095eead33435f\""
+    "etag": "W/\"9683c0c68b594aa6410aa79f45ac95b5ce1f7fe0e7dfa101682c05785cf26ad7\""
    }
   },
   "github-workbench": {
@@ -7066,7 +7141,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"d11fb39314fd1010496f87e3b14a8569a1288e0446fca26584adf52f33e8c5f2\""
+    "etag": "W/\"8e9af7007fb76f73c8bea6765728804b4534363294b0af30d499fa3dcfa1d95d\""
    }
   },
   "screen-time": {
@@ -7179,7 +7254,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"6289831d28edc3a1c039518e4f9fea8fc9dbf893eda61faf74f56da386f52d9b\""
+    "etag": "W/\"c3712860e50e224ac3eb8ca091f9cf8aca7aa43127a07e8ea0a3bbcdad22d845\""
    }
   },
   "lulu": {
@@ -7356,7 +7431,7 @@
     "run": ""
    },
    "seen": {
-    "etag": "W/\"754bb201e78063019fd64872117a2821cb8cf9ba5eee34c3ab3f009f36bef0d8\""
+    "etag": "W/\"afc5cf0a408383e8c80a98b577c9d5a85b6113d2dc15d03bf651a8269a7c5d81\""
    }
   }
  },
@@ -12009,6 +12084,18 @@
   "legacy-window-snap-696a3e60a377cfcdb5ab8767d42909873cb7e49e/preview.png": {
    "sha256": "e2deb8f1f0eb37bfecfd9be25076fd343aeb49efee8e885233e5a1fd2d3367ca",
    "size": 120714
+  },
+  "p-quota-island-v0.4.1/icon.png": {
+   "sha256": "7dd256f235b5fb51da426b6de6c112e66b78d52c614345fe72080751e0e88d05",
+   "size": 17213
+  },
+  "p-quota-island-v0.4.1/preview.png": {
+   "sha256": "49090e14c653206c84660ee1f90005ed6cc868f35ab4b1ec742edc710117fa43",
+   "size": 103491
+  },
+  "p-quota-island-v0.4.1/quota-island-0.4.1.zip": {
+   "sha256": "af3fadb0f64cbb2525565d03e046c85ab440ec8fdcfd0ec3aaec90a72f8a6409",
+   "size": 113420
   }
  },
  "revoked": [],
