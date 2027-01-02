@@ -1,6 +1,6 @@
 # 自动生成，不要手改
-ref=f384d4d68ada8bd24c0949abd18535659ffd5226
-time=1798804159
+ref=696a3e60a377cfcdb5ab8767d42909873cb7e49e
+time=1798850338
 top=island
 tag=效率
 tag.en=Productivity
@@ -144,17 +144,19 @@ file=plugin.ini|c5e75b6409632001e4a4bb3b2998d27dbf822be967099b34c7bd9be79a11d552
 
 [clip-vault]
 name=剪贴板与短语
-desc=原生剪贴板历史、置顶收藏与常用短语库，支持应用面板秒搜与隐私暂停，不联网
+desc=本地剪贴板历史、置顶和动态短语，支持应用搜索、文本变换与隐私暂停
 name.en=Clip Vault
-desc.en=Native clipboard history, pinned snippets, app search & privacy pause, offline
+desc.en=Offline clipboard history, pins, dynamic snippets, text tools and privacy pause
 author=li-debug-eng
 tag=效率
-version=1.0.0
+version=1.1.0
 api=11
-permissions=clipboard
-file=README.md|969c1a32508f2c34dd946cc1f76ed5a020a8714f909ba2ba77971d9700586fab|5254
-file=main.js|7de38508b25244e3cbe94ecf493a67a99977d2a09de1573a7bc701bf2eea4973|22718
-file=plugin.ini|e763621082b5d593a9f68b4f82536e1afc7f0c45a26036725963c84dc14411df|1927
+permissions=clipboard,window
+icon=icon.png|6741569151e34493c4b97406ad06bbf2746be9e219961754f4550320fec38f22|11506
+preview=preview.png|027c212a307b2905f8a18905b36b3989f933bf385ad71c973d7ec3161c946eb9|122658
+file=README.md|37a2bc32e64de90658a792b750cc7d64b2dc10638a89b7491ca4f3547f04552c|12863
+file=main.js|cf6cdeb22992b7d535aa1cf86d08896593214d8caef5ca622887d73f8e9e7884|42808
+file=plugin.ini|880cc814a0975c510e9944df878840ba4f0a73128694ca8e6936bfe299ebaf06|3418
 
 [countdown]
 name=倒数日
@@ -660,12 +662,14 @@ name.en=Window Snap
 desc.en=One-click window tiling, multi-monitor move, and workspace layouts, offline
 author=li-debug-eng
 tag=效率
-version=1.0.0
+version=1.1.0
 api=11
 permissions=manage,layout,window,layer
-file=README.md|a36915305a806d7dc50dacb1536d8178d10a6bb0663c3971c401da2a8b530840|8894
-file=main.js|5a4bd2cc0dd94b952390bc5a8521b291cf1bafbd7259a12f03c544f727b7429e|36290
-file=plugin.ini|9f0d0783abba7c374d5ebb29b6993ef19bbbf971ba4e62c495dfdb4915e7c06a|3005
+icon=icon.png|0c04b802133e70b0618345c54280f4a715caff643c3cdc6bea3cd2f9fa308560|18356
+preview=preview.png|e2deb8f1f0eb37bfecfd9be25076fd343aeb49efee8e885233e5a1fd2d3367ca|120714
+file=README.md|ecbaad80fe1801f2caf38f260727f780f10e2b7cdcd214de31778e0eba2cfb06|16205
+file=main.js|b1249c879c936c4c00c667cc489b11110d5f025df3758dfde48cf4118660874f|66686
+file=plugin.ini|8b292375b8fc2545318a2fb939f86d9e01413bb63b465464384e2943d8a49197|3846
 
 [world-clock]
 name=世界时钟
